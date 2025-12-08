@@ -1,5 +1,5 @@
-import { LayoutCustomProps } from "@jindc/types";
-import { cn } from "@jindc/ui";
+import { LayoutCustomProps } from "@workspace/types";
+import { cn } from "@workspace/ui";
 import React from "react";
 
 import "../styles/globals.css";

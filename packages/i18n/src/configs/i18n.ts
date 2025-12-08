@@ -1,4 +1,4 @@
-import { LangKey } from "#constants";
+import { LangKey } from "@workspace/i18n";
 
 export const i18n = {
   defaultLocale: "ar",

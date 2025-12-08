@@ -1,5 +1,4 @@
-import { i18n } from "#configs";
-import { ar, en } from "#locales";
+import { ar, en, i18n } from "@workspace/i18n";
 
 export type Lang = (typeof i18n)["locales"][number];
 

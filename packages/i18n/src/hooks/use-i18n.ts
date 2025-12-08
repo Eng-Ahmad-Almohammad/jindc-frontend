@@ -1,8 +1,6 @@
 "use client";
 
-import { ar } from "#locales";
-import { Lang, Locale } from "#types";
-import { getLocales } from "#utils";
+import { Lang, Locale, ar, getLocales } from "@workspace/i18n";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { useMemo } from "react";
 

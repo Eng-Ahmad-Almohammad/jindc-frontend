@@ -21,12 +21,12 @@ Whenever you want to add a new message to be used as a multilingual text, follow
 
 ## Usage
 
-> First of all, assure that the `@jindc/i18n` package is installed at your app or package
+> First of all, assure that the `@workspace/i18n` package is installed at your app or package
 
 In server components:
 
 ```typescript
-import { getLocales } from "@jindc/i18n";
+import { getLocales } from "@workspace/i18n";
 
 const locale = getLocales(lang); // current lang must be provided
 ```
@@ -34,7 +34,7 @@ const locale = getLocales(lang); // current lang must be provided
 In client components:
 
 ```typescript
-import { useI18n } from "@jindc/i18n";
+import { useI18n } from "@workspace/i18n";
 
 const { locale } = useI18n(); // no need to provide the current lang, hook can access it
 ```

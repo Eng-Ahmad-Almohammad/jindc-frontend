@@ -1,5 +1,5 @@
-import { getLocales } from "@jindc/i18n";
-import { PageCustomProps } from "@jindc/types";
+import { getLocales } from "@workspace/i18n";
+import { PageCustomProps } from "@workspace/types";
 import React from "react";
 
 export default async function Page({ params }: PageCustomProps) {

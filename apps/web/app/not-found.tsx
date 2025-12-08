@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@jindc/ui";
+import { cn } from "@workspace/ui";
 import NextError from "next/error";
 import React from "react";
 

@@ -21,6 +21,7 @@
     "node": ">=18"
   },
   "dependencies": {
+    "@commitlint/config-conventional": "^20.2.0",
     "husky": "^9.1.7",
     "tailwindcss": "^4.1.17"
   }

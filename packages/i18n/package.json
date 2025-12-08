@@ -1,5 +1,6 @@
 {
-  "name": "@jindc/i18n",
+  "name": "@workspace/i18n",
+  "type": "module",
   "version": "1.0.0",
   "private": true,
   "exports": {
@@ -8,17 +9,14 @@
       "types": "./src/index.ts"
     }
   },
-  "imports": {
-    "#*": "./src/*"
-  },
   "scripts": {
     "lint": "eslint . --max-warnings 0",
     "generate:component": "turbo gen react-component",
     "check-types": "tsc --noEmit"
   },
   "devDependencies": {
-    "@jindc/eslint-config": "workspace:*",
-    "@jindc/typescript-config": "workspace:*",
+    "@workspace/eslint-config": "workspace:*",
+    "@workspace/typescript-config": "workspace:*",
     "@types/node": "^22.15.3",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",

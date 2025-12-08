@@ -3,7 +3,6 @@ const nextConfig = {
     experimental: {
         optimizeCss: true,
     },
-    basePath: '',
 };
 
 export default nextConfig;
