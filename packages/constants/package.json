@@ -1,6 +1,6 @@
 {
-  "name": "@jindc/ui",
-  "version": "0.0.0",
+  "name": "@jindc/constants",
+  "version": "1.0.0",
   "private": true,
   "exports": {
     ".": {

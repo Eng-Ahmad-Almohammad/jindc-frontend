@@ -1,4 +1,9 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+    experimental: {
+        optimizeCss: true,
+    },
+    basePath: '',
+};
 
 export default nextConfig;

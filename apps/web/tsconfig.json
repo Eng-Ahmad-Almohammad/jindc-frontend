@@ -2,6 +2,7 @@
   "extends": "@jindc/typescript-config/nextjs.json",
   "compilerOptions": {
     "jsx": "react",
+    "composite": true,
     "plugins": [
       {
         "name": "next"
@@ -15,5 +16,9 @@
     "next.config.js",
     ".next/types/**/*.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules"],
+  "references": [
+    { "path": "../../packages/i18n" },
+    { "path": "../../packages/ui" }
+  ]
 }

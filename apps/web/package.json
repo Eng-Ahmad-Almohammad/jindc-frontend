@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@jindc/ui": "workspace:*",
+    "@jindc/i18n": "workspace:*",
+    "@jindc/types": "workspace:*",
     "next": "^16.0.7",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
