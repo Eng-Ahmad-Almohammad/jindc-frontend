@@ -25,7 +25,7 @@ pnpm dev
 
 Branch name must follow the following format:
 
-`TYPE(SCOPE)/SUBJECT`
+`TYPE-SCOPE-SUBJECT`
 
 **Segments:**
 
@@ -40,16 +40,16 @@ Branch name must follow the following format:
   - `revert`: reverting a logic
   - `release`: a release branch
 - `SCOPE`: a two-terms identifier for the branch that relies on the ticket ID. e.g:
-  - JIRA-452
-  - ABC-123
+  - DOS-452
+  - DOS-123
   - JINDC-4
 - `SUBJECT`: a short description of the purpose of the branch following the `kebab-case` structure, it should start with a **Capital-letter word**
 
 **Correct examples:**
 
-- `feat/JINDC-1323-add-login-page`
+- `feat/DOS-1323-add-login-page`
 - `fix/JINDC-987-null-pointer-crash`
-- `chore/JINDC-45-update-readme`
+- `chore/DOS-45-update-readme`
 - `refactor/JINDC-2025-improve-performance`
 
 ### Commit message

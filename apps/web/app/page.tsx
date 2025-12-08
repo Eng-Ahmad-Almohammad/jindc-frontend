@@ -1,5 +1,6 @@
-import React from "react";
+import { LangKey } from "@workspace/i18n";
+import { redirect } from "next/navigation";
 
-export default function Home() {
-  return <div></div>;
+export default async function Page() {
+  redirect(LangKey.ARABIC);
 }
