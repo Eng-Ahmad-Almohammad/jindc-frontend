@@ -2,11 +2,13 @@
   "extends": "@workspace/typescript-config/react-library.json",
   "compilerOptions": {
     "outDir": "dist",
-    "baseUrl": ".",
+    "module": "es2022",
+    "moduleResolution": "bundler",
     "composite": true,
     "incremental": true,
+    "baseUrl": ".",
     "paths": {
-      "#*": ["./src/*"]
+      "@workspace/types": ["./src"]
     }
   },
   "include": ["src"],
