@@ -3,6 +3,11 @@
   "compilerOptions": {
     "jsx": "react",
     "composite": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@providers": ["./src/providers"]
+    },
     "plugins": [
       {
         "name": "next"
