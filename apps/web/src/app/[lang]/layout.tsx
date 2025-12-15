@@ -1,7 +1,4 @@
-import { BASE_BACKEND_API } from "@/constants";
-import { apiGet } from "@workspace/api";
-import { BackendEndpoints } from "@workspace/constants";
-import { AvailableDashboard, LayoutCustomProps } from "@workspace/types";
+import { LayoutCustomProps } from "@workspace/types";
 import { cn } from "@workspace/ui";
 import React from "react";
 
@@ -12,14 +9,6 @@ export default async function RootLayout({
   params,
 }: Readonly<LayoutCustomProps>) {
   const { lang } = await params;
-
-  const res = await apiGet<AvailableDashboard[]>({
-    baseUrl: BASE_BACKEND_API,
-    endpoint: BackendEndpoints.SUPERSET_AVAILABLE_DASHBOARDS,
-    lang,
-  });
-
-  console.log(res);
 
   return (
     <html lang={lang}>

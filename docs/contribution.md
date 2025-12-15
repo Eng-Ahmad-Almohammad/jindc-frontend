@@ -1,0 +1,46 @@
+# 🏗️ Contributions Guide
+
+[🏠 Home Page](../README.md)
+
+## Branch name
+
+> NOTE: creating a branch that doesn't follow the rules bellow will cause a failure at pushing your commits
+
+Branch name must follow the following format:
+
+`TYPE/SCOPE-SUBJECT`
+
+**Segments:**
+
+- `TYPE`: is one of the following:
+  - `feat`: adding a feature
+  - `fix`: fixing a bug
+  - `hotfix`: fixing a critical urgent bug
+  - `docs`: adding a documentation
+  - `refactor`: refactoring a piece of code
+  - `test`: adding test cases
+  - `chore`: adding a configuration
+  - `revert`: reverting a logic
+  - `release`: a release branch
+- `SCOPE`: a two-terms identifier for the branch that relies on the ticket ID. e.g:
+  - DOS-452
+  - DOS-123
+  - JINDC-4
+- `SUBJECT`: a short description of the purpose of the branch following the `kebab-case` structure, it should start with a **Capital-letter word**
+
+**Correct examples:**
+
+- `feat/DOS-1323-add-login-page`
+- `fix/JINDC-987-null-pointer-crash`
+- `chore/DOS-45-update-readme`
+- `refactor/JINDC-2025-improve-performance`
+
+## Commit message
+
+> NOTE: providing a commit message that doesn't follow the rules bellow will cause a failure at registering your commit
+
+Commit message must follow the following format (exactly as the branch name except for the spaces instead of the `kebab-case`):
+
+`TYPE(SCOPE): SUBJECT`
+
+[🏠 Home Page](../README.md) ___ [Next Page ➡️](./code-structure.md)

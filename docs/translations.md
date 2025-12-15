@@ -1,4 +1,6 @@
-# The i18n Package (Translations)
+# 🌐 Translations (The i18n Package)
+
+[🏠 Home Page](../README.md)
 
 ## Structure
 
@@ -36,7 +38,9 @@ In client components:
 ```typescript
 import { useI18n } from "@workspace/i18n";
 
-const { locale } = useI18n(); // no need to provide the current lang, hook can access it
+const { locale } = useI18n(); // no need to provide the current lang, the custom hook can access it
 ```
 
 The `locale` object holds all the strings provided with currently selected (or provided from server) language
+
+[⬅️ Previous Page](./conventions.md)
