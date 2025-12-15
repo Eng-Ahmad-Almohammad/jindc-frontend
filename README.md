@@ -17,7 +17,7 @@ pnpm install
 pnpm dev
 ```
 
-## Links
+## Docs Links
 
 [🏗️ Contribution Guide](./docs/contribution.md)
 
