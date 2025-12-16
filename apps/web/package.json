@@ -11,21 +11,28 @@
     "check-types": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@workspace/ui": "workspace:*",
-    "@workspace/i18n": "workspace:*",
-    "@workspace/types": "workspace:*",
+    "@heroui/react": "^2.8.6",
+    "@heroui/theme": "^2.4.24",
+    "@tailwindcss/postcss": "^4.1.18",
     "@workspace/api": "workspace:*",
     "@workspace/constants": "workspace:*",
+    "@workspace/i18n": "workspace:*",
+    "@workspace/types": "workspace:*",
+    "@workspace/ui": "workspace:*",
+    "framer-motion": "^12.23.26",
+    "lucide-react": "^0.561.0",
     "next": "^16.0.7",
+    "postcss": "^8.5.3",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
-    "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
     "@types/node": "^22.15.3",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
+    "@workspace/eslint-config": "workspace:*",
+    "@workspace/typescript-config": "workspace:*",
     "eslint": "^9.39.1",
     "typescript": "5.9.2"
   }

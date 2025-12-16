@@ -1,3 +1,3 @@
 export const headerEn = {
-  welcome: "Welcome to our website!",
+  login: "Log In",
 };
