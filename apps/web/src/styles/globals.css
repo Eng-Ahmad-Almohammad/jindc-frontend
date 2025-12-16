@@ -1,18 +1,18 @@
 @import "tailwindcss";
 @plugin "./hero.ts";
-@source "../../../../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}";
+@source "../../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --color-green-500: #236962;
+  --color-green-1: #236962;
 
-  --color-gray-400: #394140;
-  --color-gray-500: #697170;
-  --color-gray-600: #7f8a89;
+  --color-gray-1: #394140;
+  --color-gray-2: #697170;
+  --color-gray-3: #7f8a89;
 
   --color-background: #eef1f0;
-  --color-foreground: var(--color-gray-600);
+  --color-foreground: var(--color-gray-3);
 
   --background: var(--color-background);
   --foreground: var(--color-foreground);
@@ -24,7 +24,7 @@
 }
 
 @theme inline {
-  --color-primary: var(--color-green-500);
+  --color-primary: var(--color-green-1);
 }
 
 /* @media (prefers-color-scheme: dark) {
