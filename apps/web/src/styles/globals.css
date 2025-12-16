@@ -6,33 +6,36 @@
 
 :root {
   --color-green-1: #236962;
+  --color-green-2: #262c2b;
 
   --color-gray-1: #394140;
   --color-gray-2: #697170;
   --color-gray-3: #7f8a89;
+  --color-gray-4: #eef1f0;
 
-  --color-background: #eef1f0;
-  --color-foreground: var(--color-gray-3);
+  --color-black-1: #061210;
 
-  --background: var(--color-background);
-  --foreground: var(--color-foreground);
+  --background: var(--color-gray-4);
+  --foreground: var(--color-gray-3);
+  --color-card-background: white;
 }
 
 .dark {
-  --background: var(--color-background);
-  --foreground: var(--color-foreground);
+  --background: var(--color-black-1);
+  --foreground: var(--color-gray-3);
+  --color-card-background: var(--color-green-2);
 }
 
 @theme inline {
   --color-primary: var(--color-green-1);
 }
 
-/* @media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-} */
+}
 
 html,
 body {
