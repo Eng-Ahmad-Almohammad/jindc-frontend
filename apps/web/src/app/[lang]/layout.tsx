@@ -1,3 +1,4 @@
+import { Providers } from "@/providers";
 import { LayoutCustomProps } from "@workspace/types";
 import { cn } from "@workspace/ui";
 import React from "react";
@@ -11,13 +12,13 @@ export default async function RootLayout({
   const { lang } = await params;
 
   return (
-    <html lang={lang}>
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
       <body
         className={cn(
-          `w-full max-w-screen overflow-x-hidden flex h-fit flex-col antialiased`,
+          `w-full min-h-screen max-w-screen overflow-x-hidden flex h-fit flex-col antialiased bg-background text-foreground`,
         )}
       >
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

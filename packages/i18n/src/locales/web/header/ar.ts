@@ -1,3 +1,3 @@
 export const headerAr = {
-  welcome: "مرحبًا بكم في موقعنا!",
+  login: "تسجيل الدخول",
 };
