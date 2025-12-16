@@ -1,3 +1,4 @@
+import { Footer, Header } from "@/components";
 import { Providers } from "@/providers";
 import { LayoutCustomProps } from "@workspace/types";
 import { cn } from "@workspace/ui";
@@ -18,7 +19,11 @@ export default async function RootLayout({
           `w-full min-h-screen max-w-screen overflow-x-hidden flex h-fit flex-col antialiased bg-background text-foreground`,
         )}
       >
-        <Providers>{children}</Providers>
+        <Providers>
+          <Header />
+          {children}
+          <Footer />
+        </Providers>
       </body>
     </html>
   );
