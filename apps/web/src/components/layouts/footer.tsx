@@ -1,5 +1,4 @@
 "use client";
-import { Link } from "@heroui/link";
 import { useI18n } from "@workspace/i18n";
 import { Facebook, Linkedin, X } from "lucide-react";
 import Image from "next/image";
