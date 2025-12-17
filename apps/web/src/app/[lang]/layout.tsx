@@ -16,7 +16,8 @@ export default async function RootLayout({
     <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
       <body
         className={cn(
-          `w-full min-h-screen max-w-screen overflow-x-hidden flex h-fit flex-col antialiased bg-background text-foreground`,
+          `w-full min-h-screen max-w-screen overflow-x-hidden flex h-fit flex-col antialiased`,
+          "bg-gray-4 text-gray-3 dark:bg-black-1 dark:text-gray-6",
         )}
       >
         <Providers>

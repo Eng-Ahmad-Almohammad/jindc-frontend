@@ -1,1 +1,4 @@
-export const landingPageAr = {};
+export const landingPageAr = {
+  mainIndicators: "المؤشرات الرئيسية",
+  mainTopics: "المواضيع الرئيسية",
+};

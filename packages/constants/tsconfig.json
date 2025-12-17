@@ -2,6 +2,8 @@
   "extends": "@workspace/typescript-config/react-library.json",
   "compilerOptions": {
     "outDir": "dist",
+    "composite": true,
+    "incremental": true,
     "baseUrl": ".",
     "paths": {
       "@workspace/constants": ["./src"]

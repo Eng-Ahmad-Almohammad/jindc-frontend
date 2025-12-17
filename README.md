@@ -17,6 +17,14 @@ pnpm install
 pnpm dev
 ```
 
+## Resetting the app
+
+Whenever you add or edit a package, you need to reset the types on node_modules globally. To do that, just run this on the root:
+
+```bash
+pnpm reset
+```
+
 ## Docs Links
 
 [🏗️ Contribution Guide](./docs/contribution.md)
