@@ -6,6 +6,7 @@ import React from "react";
 
 export function Footer() {
   const { locale } = useI18n();
+
   const {
     statisticalCalendar,
     transToSearch,
@@ -31,28 +32,34 @@ export function Footer() {
 
   const toolsAndService = [
     statisticalCalendar,
-
     transToSearch,
     disclaimer,
-
     serviceDataRequest,
     rightToInformation,
   ];
+
   const usagePolicies = [
     publishingPolicy,
     accessPolicy,
-
     termsConditions,
     privacyPolicy,
     faq,
   ];
+
   const contacts = [address, phone, email, workingHours, workingDays];
 
-  const renderLinkList = (items: string[], title: string) => (
-    <>
+  const renderLinkList = ({
+    items,
+    title,
+  }: {
+    items: string[];
+    title: string;
+  }) => (
+    <div>
       <h4 className="text-base font-bold mb-4 pb-2 border-b border-white/50">
         {title}
       </h4>
+
       <ul className="space-y-2">
         {items.map((item) => (
           <li key={item}>
@@ -62,7 +69,7 @@ export function Footer() {
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 
   return (
@@ -70,20 +77,20 @@ export function Footer() {
       {/* Upper Section - Four Columns */}
       <div className=" w-[90%] mx-auto px-5 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* column 1: tools and services */}
-          <div>{renderLinkList(toolsAndService, toolsAndServices)}</div>
+          {renderLinkList({
+            items: toolsAndService,
+            title: toolsAndServices,
+          })}
 
-          {/* Column 2: Usage Policy */}
+          {renderLinkList({ items: usagePolicies, title: usagePolicy })}
 
-          <div>{renderLinkList(usagePolicies, usagePolicy)}</div>
+          {renderLinkList({ items: contacts, title: contactUs })}
 
-          {/* Column 3: Contact Us */}
-          <div>{renderLinkList(contacts, contactUs)}</div>
-          {/* Column 4: Links */}
           <div>
             <h4 className="text-base font-bold mb-4 pb-2 border-b border-white/50">
               {contactLinks}
             </h4>
+
             <div>
               <div className="flex flex-wrap gap-2">
                 <a
@@ -100,7 +107,6 @@ export function Footer() {
                 >
                   <Linkedin className="w-5 h-5 text-white" />
                 </a>
-
                 <a
                   href="#"
                   className="p-3 rounded-lg bg-white/10   flex items-center justify-center hover:bg-white/20 transition-colors"
@@ -121,7 +127,6 @@ export function Footer() {
 
           <div>
             {/* Bottom */}
-
             <div className="flex align-start  w-[90%] mx-auto border-white/10  justify-between items-center gap-3">
               <div className="flex flex-col w-[90%]  justify-start gap-3">
                 {/* Copyright */}
@@ -129,6 +134,7 @@ export function Footer() {
                   {copyright}
                 </div>
               </div>
+
               {/* Logo Section */}
               <div className="flex items-center gap-4">
                 {/* DOS Logo Placeholder - Replace with actual logo */}
