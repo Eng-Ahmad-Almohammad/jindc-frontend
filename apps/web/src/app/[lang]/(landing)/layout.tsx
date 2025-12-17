@@ -1,0 +1,31 @@
+import { MainIndicators, MainTopicsSlider } from "@/components";
+import { Hero } from "@/components/landing/hero";
+import { LayoutCustomProps } from "@workspace/types";
+import React from "react";
+
+export default async function RootLayout({
+  children,
+  map,
+  topicsChart,
+}: Readonly<
+  LayoutCustomProps & {
+    map: React.ReactNode;
+    topicsChart: React.ReactNode;
+  }
+>) {
+  return (
+    <main className="w-full flex flex-col items-center">
+      <Hero />
+
+      <section className="w-full flex flex-col max-w-5xl p-4">
+        <section className="w-full gap-4 h-130 grid md:grid-cols-[40%_auto]">
+          {children}
+          {map}
+        </section>
+        <MainIndicators />
+        <MainTopicsSlider />
+        {topicsChart}
+      </section>
+    </main>
+  );
+}
