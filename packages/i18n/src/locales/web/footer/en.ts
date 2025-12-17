@@ -26,6 +26,6 @@ export const footerEn = {
     "All rights reserved © 2025 Department of Statistics and Information Technology",
   relatedLinks: "Related Links",
   contactLinks: "Contact Links",
-  transToSearch: "Trans To Search",
+  transToSearch: "Transfer to Search Service",
   serviceDataRequest: "Service Data Request",
 };
