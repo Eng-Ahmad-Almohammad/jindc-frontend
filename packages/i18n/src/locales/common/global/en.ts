@@ -3,4 +3,9 @@ export const globalEn = {
     long: "العربية",
     short: "ع",
   },
+  search: {
+    placeholder: "Search...",
+    button: "Search",
+    filter: "Text",
+  },
 };
