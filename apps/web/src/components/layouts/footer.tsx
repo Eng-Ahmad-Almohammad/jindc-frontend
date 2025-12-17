@@ -48,16 +48,21 @@ export function Footer() {
   ];
   const contacts = [address, phone, email, workingHours, workingDays];
 
-  const renderLinkList = (items: string[]) => (
-    <ul className="space-y-2">
-      {items.map((item) => (
-        <li key={item}>
-          <a className="text-white font-light text-md hover:text-gray-300 transition-colors">
-            {item}
-          </a>
-        </li>
-      ))}
-    </ul>
+  const renderLinkList = (items: string[], title: string) => (
+    <>
+      <h4 className="text-base font-bold mb-4 pb-2 border-b border-white/50">
+        {title}
+      </h4>
+      <ul className="space-y-2">
+        {items.map((item) => (
+          <li key={item}>
+            <a className="text-white font-light text-md hover:text-gray-300 transition-colors">
+              {item}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 
   return (
@@ -66,29 +71,14 @@ export function Footer() {
       <div className=" w-[90%] mx-auto px-5 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* column 1: tools and services */}
-          <div>
-            <h4 className="text-base font-bold mb-4 pb-2 border-b border-white/50">
-              {toolsAndServices}
-            </h4>
-            {renderLinkList(toolsAndService)}
-          </div>
+          <div>{renderLinkList(toolsAndService, toolsAndServices)}</div>
 
           {/* Column 2: Usage Policy */}
 
-          <div>
-            <h4 className="text-base font-bold mb-4 pb-2 border-b border-white/50">
-              {usagePolicy}
-            </h4>
-            {renderLinkList(usagePolicies)}
-          </div>
+          <div>{renderLinkList(usagePolicies, usagePolicy)}</div>
 
           {/* Column 3: Contact Us */}
-          <div>
-            <h4 className="text-base font-bold mb-4 pb-2 border-b border-white/50">
-              {contactUs}
-            </h4>
-            {renderLinkList(contacts)}
-          </div>
+          <div>{renderLinkList(contacts, contactUs)}</div>
           {/* Column 4: Links */}
           <div>
             <h4 className="text-base font-bold mb-4 pb-2 border-b border-white/50">
