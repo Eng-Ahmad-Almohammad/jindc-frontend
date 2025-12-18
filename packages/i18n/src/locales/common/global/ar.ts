@@ -3,6 +3,9 @@ export const globalAr = {
     long: "English",
     short: "EN",
   },
+  empty: {
+    content: "لا يوجد محتوى متاح",
+  },
   search: {
     placeholder: "بحث",
     button: "ابحث",

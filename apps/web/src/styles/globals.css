@@ -17,6 +17,7 @@
   --color-gray-8: #262c2b;
   --color-gray-9: #e5e7eb;
   --color-gray-10: #f3f4f6;
+
   --color-black-1: #061210;
 }
 
@@ -35,6 +36,7 @@
   --color-gray-8: var(--color-gray-8);
   --color-gray-9: var(--color-gray-9);
   --color-gray-10: var(--color-gray-10);
+
   --color-black-1: var(--color-black-1);
 }
 

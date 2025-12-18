@@ -7,6 +7,8 @@ import { useI18n } from "@workspace/i18n";
 import { LogIn } from "lucide-react";
 import React from "react";
 
+import "../../styles/header.css";
+
 export function Header() {
   const { locale } = useI18n();
   const { isSmallDevice } = useWindowSize();

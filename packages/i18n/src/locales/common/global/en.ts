@@ -3,6 +3,9 @@ export const globalEn = {
     long: "العربية",
     short: "ع",
   },
+  empty: {
+    content: "No content available",
+  },
   search: {
     placeholder: "Search...",
     button: "Search",
