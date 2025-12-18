@@ -6,4 +6,9 @@ export const globalAr = {
   empty: {
     content: "لا يوجد محتوى متاح",
   },
+  search: {
+    placeholder: "بحث",
+    button: "ابحث",
+    filter: "نص",
+  },
 };

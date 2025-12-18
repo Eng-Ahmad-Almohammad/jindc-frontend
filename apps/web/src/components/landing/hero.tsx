@@ -1,20 +1,21 @@
 "use client";
 
 import { HeroTabs } from "@/components";
-import Image from "next/image";
+import { Banner } from "@/components";
+import { useI18n } from "@workspace/i18n";
 import React from "react";
 
 export function Hero() {
+  const { locale } = useI18n();
+  const { banner } = locale.web.landingPage;
   return (
-    <section className="relative w-full flex flex-col h-60">
-      <Image
-        src="/images/landing-page-hero.png"
-        alt="Landing page hero"
-        fill
-        className="object-cover"
-      />
-
+    <Banner
+      image="/images/DOS-white.svg"
+      backgroundImage="/images/landing-page-hero.png"
+      title={banner.title}
+      description={banner.description}
+    >
       <HeroTabs />
-    </section>
+    </Banner>
   );
 }

@@ -6,4 +6,9 @@ export const globalEn = {
   empty: {
     content: "No content available",
   },
+  search: {
+    placeholder: "Search...",
+    button: "Search",
+    filter: "Text",
+  },
 };
