@@ -1,4 +1,11 @@
 export const landingPageAr = {
   mainIndicators: "المؤشرات الرئيسية",
   mainTopics: "المواضيع الرئيسية",
+  tabs: {
+    main: "المواضيع الرئيسية",
+    modeling: "النمذجة",
+    platforms: "المنصات",
+    maps: "الخرائط",
+    statisticalServices: "الخدمات الإحصائية",
+  },
 };

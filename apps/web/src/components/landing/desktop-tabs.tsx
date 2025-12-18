@@ -1,0 +1,54 @@
+"use client";
+
+import { MainTopicsContent } from "@/components";
+import { tabsKeys, tabsMapping } from "@/constants";
+import { TabKey } from "@/types";
+import { useI18n } from "@workspace/i18n";
+import { cn } from "@workspace/ui";
+import React, { ReactNode, useState } from "react";
+
+export function DesktopTabs() {
+  const [selectedKey, setSelectedKey] = useState<TabKey | null>(null);
+  const { locale } = useI18n();
+  const { tabs } = locale.web.landingPage;
+
+  const { empty } = locale.common.global;
+
+  const tabsContentMapping: Record<TabKey, ReactNode> = {
+    main: <MainTopicsContent />,
+    modeling: empty?.content,
+    platforms: empty?.content,
+    maps: empty?.content,
+    statisticalServices: empty?.content,
+  };
+
+  return (
+    <section className="size-full grid-cols-5 hidden md:grid">
+      {tabsKeys?.map((key, index) => (
+        <div
+          key={key}
+          className={cn(
+            "flex items-center p-4 cursor-pointer",
+            "transition hover:bg-white/90 hover:text-gray-8",
+            tabsMapping[key],
+            index === 0 && "ltr:rounded-tl-2xl rtl:rounded-tr-2xl",
+            index === tabsKeys.length - 1 &&
+              "ltr:rounded-tr-2xl rtl:rounded-tl-2xl",
+          )}
+          onClick={() => setSelectedKey(selectedKey === key ? null : key)}
+        >
+          {tabs[key as keyof typeof tabs]}
+        </div>
+      ))}
+
+      <div
+        className={cn(
+          "absolute w-full h-fit min-h-72 z-10 p-8 top-full transition",
+          selectedKey && tabsMapping[selectedKey],
+        )}
+      >
+        {selectedKey && tabsContentMapping[selectedKey]}
+      </div>
+    </section>
+  );
+}

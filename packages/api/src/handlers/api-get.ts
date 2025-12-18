@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   ApiClientProps,
   CustomResponse,
@@ -21,22 +20,18 @@ export async function apiGet<ResType>(
       },
     } = await refineRequest(props);
 
-    const response = (
-      await fetch(refinedUrl, {
-        method: "GET",
-        headers: refinedHeaders,
-        cache,
-        //   next,
-      }).then(async (res) => {
-        const parsed = await res?.json();
-        return parsed;
-      })
-    ).catch((error: any) => {
-      console.error(error);
-    }) as CustomResponse<ResType>;
+    const response = await fetch(refinedUrl, {
+      method: "GET",
+      headers: refinedHeaders,
+      cache,
+      //   next,
+    });
+
+    const parsedResponse = (await response?.json()) as CustomResponse<ResType>;
 
     return await refineMessage<CustomResponse<ResType>>({
-      response: await responseInterceptor<CustomResponse<ResType>>(response),
+      response:
+        await responseInterceptor<CustomResponse<ResType>>(parsedResponse),
       locale,
     });
   } catch (error) {
