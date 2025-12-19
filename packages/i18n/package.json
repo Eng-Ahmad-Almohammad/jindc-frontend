@@ -1,12 +1,11 @@
 {
   "name": "@workspace/i18n",
-  "type": "module",
   "version": "1.0.0",
   "private": true,
   "exports": {
     ".": {
       "import": "./src/index.ts",
-      "types": "./dist/index.d.ts"
+      "types": "./src/index.ts"
     }
   },
   "scripts": {

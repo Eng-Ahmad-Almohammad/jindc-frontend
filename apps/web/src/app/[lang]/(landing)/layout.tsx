@@ -22,6 +22,7 @@ export default async function RootLayout({
           {children}
           {map}
         </section>
+
         <MainIndicators />
         <MainTopicsSlider />
         {topicsChart}
