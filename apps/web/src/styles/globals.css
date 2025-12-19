@@ -7,6 +7,8 @@
 :root {
   --color-green-1: #236962;
 
+  --color-orange-1: #c56a5a;
+
   --color-gray-1: #394140;
   --color-gray-2: #697170;
   --color-gray-3: #7f8a89;
@@ -25,6 +27,8 @@
   --color-primary: var(--color-green-1);
 
   --color-green-1: var(--color-green-1);
+
+  --color-orange-1: var(--color-orange-1);
 
   --color-gray-1: var(--color-gray-1);
   --color-gray-2: var(--color-gray-2);

@@ -1,10 +1,11 @@
+"use client"
+
 import {
     DateCountersProps,
-    DateSegmentCounterLabels,
     cn,
     DateSegmentCounter
 } from "@workspace/ui";
-import { LangKey, type Lang } from "@workspace/i18n";
+import { Lang, getLocales } from "@workspace/i18n";
 import React from "react";
 
 const weekdayLabels: Record<Lang, Intl.Locale> = {
@@ -20,7 +21,7 @@ const monthLabels: Record<Lang, Intl.Locale> = {
 const getWeekdayName = (date: Date, lang: Lang) => {
     const locale = weekdayLabels[lang] ?? weekdayLabels.en;
 
-    return date.toLocaleDateString(locale?.baseName, {
+    return date.toLocaleDateString(locale?.baseName ?? (lang === "ar" ? "ar-EG" : "en-US"), {
         weekday: "long",
     });
 };
@@ -28,62 +29,114 @@ const getWeekdayName = (date: Date, lang: Lang) => {
 const getMonthName = (date: Date, lang: Lang) => {
     const locale = monthLabels[lang] ?? monthLabels.en;
 
-    return date.toLocaleDateString(locale?.baseName, {
+    return date.toLocaleDateString(locale?.baseName ?? (lang === "ar" ? "ar-EG" : "en-US"), {
         month: "long",
     });
 };
 
-const baseLabels: Record<"day" | "month" | "year", DateSegmentCounterLabels> = {
-    day: { en: "Day", ar: "اليوم" },
-    month: { en: "Month", ar: "الشهر" },
-    year: { en: "Year", ar: "السنة" },
+// Convert number to Arabic-Indic numerals
+const toArabicNumerals = (num: number): string => {
+    const arabicNumerals = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+
+    return num.toString().replace(/\d/g, (digit) => {
+        const index = parseInt(digit, 10);
+        return arabicNumerals[index] ?? digit;
+    });
 };
 
-function DayCounter({ date, lang, className }: DateCountersProps) {
-    const labels: DateSegmentCounterLabels = {
-        en: getWeekdayName(date, LangKey.ENGLISH),
-        ar: getWeekdayName(date, LangKey.ARABIC),
-    };
+function DayCounter({ currentDate, lang, className, onIncrement, onDecrement }: Omit<DateCountersProps, "setCurrentDate"> & { onIncrement?: () => void; onDecrement?: () => void }) {
+    const locale = getLocales(lang)
+    const weekdayName = getWeekdayName(currentDate, lang);
+    const dayNumber = currentDate.getDate();
+    const dayNumberDisplay = lang === "ar" ? toArabicNumerals(dayNumber) : dayNumber.toString();
+    const dayValue = `${weekdayName} ${dayNumberDisplay}`;
 
     return (
         <DateSegmentCounter
-            value={date.getDate()}
-            label={labels}
+            value={dayValue}
+            label={locale?.common?.global?.dates?.day}
             lang={lang}
             className={className}
+            onIncrement={onIncrement}
+            onDecrement={onDecrement}
         />
     );
 }
 
-function MonthCounter({ date, lang, className }: DateCountersProps) {
-    const labels: DateSegmentCounterLabels = {
-        en: getMonthName(date, LangKey.ENGLISH),
-        ar: getMonthName(date, LangKey.ARABIC),
-    };
+function MonthCounter({ currentDate, lang, className, onIncrement, onDecrement }: Omit<DateCountersProps, "setCurrentDate"> & { onIncrement?: () => void; onDecrement?: () => void }) {
+    const locale = getLocales(lang)
+    const monthName = getMonthName(currentDate, lang);
 
     return (
         <DateSegmentCounter
-            value={date.getMonth() + 1}
-            label={labels}
+            value={monthName}
+            label={locale?.common?.global?.dates?.month}
             lang={lang}
             className={className}
+            onIncrement={onIncrement}
+            onDecrement={onDecrement}
         />
     );
 }
 
-function YearCounter({ date, lang, className }: DateCountersProps) {
+function YearCounter({ currentDate, lang, className, onIncrement, onDecrement }: Omit<DateCountersProps, "setCurrentDate"> & { onIncrement?: () => void; onDecrement?: () => void }) {
+    const locale = getLocales(lang)
+
     return (
         <DateSegmentCounter
-            value={date.getFullYear()}
-            label={baseLabels.year}
+            value={currentDate.getFullYear()}
+            label={locale?.common?.global?.dates?.year}
             lang={lang}
             className={className}
+            onIncrement={onIncrement}
+            onDecrement={onDecrement}
         />
     );
 }
 
-export function DateCountersRow({ date, lang, className }: DateCountersProps) {
+export function DateController({ currentDate, setCurrentDate, lang, className, onDateChange }: DateCountersProps) {
     const direction = lang === "ar" ? "rtl" : "ltr";
+
+    const updateDate = (newDate: Date) => {
+        setCurrentDate(newDate);
+        onDateChange?.(newDate);
+    };
+
+    const incrementDay = () => {
+        const newDate = new Date(currentDate);
+        newDate.setDate(newDate.getDate() + 1);
+        updateDate(newDate);
+    };
+
+    const decrementDay = () => {
+        const newDate = new Date(currentDate);
+        newDate.setDate(newDate.getDate() - 1);
+        updateDate(newDate);
+    };
+
+    const incrementMonth = () => {
+        const newDate = new Date(currentDate);
+        newDate.setMonth(newDate.getMonth() + 1);
+        updateDate(newDate);
+    };
+
+    const decrementMonth = () => {
+        const newDate = new Date(currentDate);
+        newDate.setMonth(newDate.getMonth() - 1);
+        updateDate(newDate);
+    };
+
+    const incrementYear = () => {
+        const newDate = new Date(currentDate);
+        newDate.setFullYear(newDate.getFullYear() + 1);
+        updateDate(newDate);
+    };
+
+    const decrementYear = () => {
+        const newDate = new Date(currentDate);
+        newDate.setFullYear(newDate.getFullYear() - 1);
+        updateDate(newDate);
+    };
 
     return (
         <div
@@ -93,9 +146,24 @@ export function DateCountersRow({ date, lang, className }: DateCountersProps) {
             )}
             dir={direction}
         >
-            <YearCounter date={date} lang={lang} />
-            <MonthCounter date={date} lang={lang} />
-            <DayCounter date={date} lang={lang} />
+            <DayCounter
+                currentDate={currentDate}
+                lang={lang}
+                onIncrement={incrementDay}
+                onDecrement={decrementDay}
+            />
+            <MonthCounter
+                currentDate={currentDate}
+                lang={lang}
+                onIncrement={incrementMonth}
+                onDecrement={decrementMonth}
+            />
+            <YearCounter
+                currentDate={currentDate}
+                lang={lang}
+                onIncrement={incrementYear}
+                onDecrement={decrementYear}
+            />
         </div>
     );
 }

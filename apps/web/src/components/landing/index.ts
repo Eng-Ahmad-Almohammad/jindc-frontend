@@ -6,3 +6,4 @@ export * from "./main-topics-content";
 export * from "./desktop-tabs";
 export * from "./mobile-tabs";
 export * from "./population-clock";
+export * from "./gender-chart";

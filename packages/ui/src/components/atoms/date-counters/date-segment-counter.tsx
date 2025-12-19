@@ -1,60 +1,46 @@
-import type { Lang } from "@workspace/i18n";
 import { DateSegmentCounterProps, cn } from "@workspace/ui";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import React from "react";
-
-const localeConfig: Record<Lang, { dir: "ltr" | "rtl"; font: string }> = {
-  en: {
-    dir: "ltr",
-    font: "font-sans",
-  },
-  ar: {
-    dir: "rtl",
-    font: "font-sans",
-  },
-};
 
 export function DateSegmentCounter({
   value,
   label,
   lang,
   className,
+  onIncrement,
+  onDecrement,
 }: DateSegmentCounterProps) {
-  const config = localeConfig[lang] ?? localeConfig.en;
-
   const formattedValue =
-    lang === "ar"
-      ? value.toLocaleString("ar-EG", { maximumFractionDigits: 0 })
-      : value.toLocaleString("en-US", { maximumFractionDigits: 0 });
+    typeof value === "string"
+      ? value
+      : lang === "ar"
+        ? value.toLocaleString("ar-EG", { maximumFractionDigits: 0, useGrouping: false })
+        : value.toLocaleString("en-US", { maximumFractionDigits: 0, useGrouping: false });
 
-  const displayLabel = label[lang] ?? label.en;
+  const displayLabel = label
 
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-2",
-        config?.font,
+        "flex flex-col items-center justify-center gap-3 font-sans",
         className,
       )}
-      dir={config?.dir}
+      dir={lang === "ar" ? "rtl" : "ltr"}
       aria-label={displayLabel}
     >
-      <button
-        type="button"
-        className="flex h-8 w-8 items-center justify-center rounded-full bg-green-1 text-white"
-        aria-hidden="true"
-      >
-        ˄
-      </button>
+      <ChevronUp
+        className="bg-green-1 text-white rounded-full p-1 size-5 cursor-pointer"
+        onClick={onIncrement}
+      />
 
-      <span className="text-2xl font-semibold text-black">{formattedValue}</span>
+      <p className="text-md font-semibold text-black whitespace-nowrap">
+        {formattedValue}
+      </p>
 
-      <button
-        type="button"
-        className="flex h-8 w-8 items-center justify-center rounded-full bg-green-1 text-white"
-        aria-hidden="true"
-      >
-        ˅
-      </button>
+      <ChevronDown
+        className="bg-green-1 text-white rounded-full p-1 size-5 cursor-pointer"
+        onClick={onDecrement}
+      />
     </div>
   );
 }

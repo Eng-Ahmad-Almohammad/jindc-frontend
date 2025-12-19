@@ -11,4 +11,13 @@ export const globalEn = {
     button: "Search",
     filter: "Text",
   },
+  dates: {
+    day: "Day",
+    month: "Month",
+    year: "Year",
+  },
+  gender: {
+    male: "Male",
+    female: "Female",
+  }
 };

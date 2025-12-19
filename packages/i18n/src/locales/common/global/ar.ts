@@ -11,4 +11,13 @@ export const globalAr = {
     button: "ابحث",
     filter: "نص",
   },
+  dates: {
+    day: "اليوم",
+    month: "الشهر",
+    year: "السنة",
+  },
+  gender: {
+    male: "الذكور",
+    female: "الإناث",
+  }
 };

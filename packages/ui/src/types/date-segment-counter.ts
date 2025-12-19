@@ -1,23 +1,23 @@
 import { Lang } from "@workspace/i18n"
+import { Dispatch } from "react";
 
 export type DateSegmentType = "day" | "month" | "year";
 
-export type DateSegmentCounterLabels = {
-  en: string;
-  ar: string;
-};
-
 export type DateSegmentCounterProps = {
-  value: number;
-  label: DateSegmentCounterLabels;
+  value: number | string;
+  label: string;
   lang: Lang;
   className?: string;
+  onIncrement?: () => void;
+  onDecrement?: () => void;
 };
 
 export type DateCountersProps = {
-  date: Date;
+  currentDate: Date;
+  setCurrentDate: Dispatch<React.SetStateAction<Date>>;
   lang: Lang;
   className?: string;
+  onDateChange?: (date: Date) => void;
 };
 
 
