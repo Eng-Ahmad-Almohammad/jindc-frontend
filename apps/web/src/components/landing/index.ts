@@ -7,3 +7,4 @@ export * from "./desktop-tabs";
 export * from "./mobile-tabs";
 export * from "./population-clock";
 export * from "./gender-chart";
+export * from "./jordan-map";

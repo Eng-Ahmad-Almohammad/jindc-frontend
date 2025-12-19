@@ -4,6 +4,7 @@ import { cn } from "@workspace/ui";
 import React, { useMemo, useRef, useEffect, useState } from "react";
 import { Chart } from '@highcharts/react';
 import type { Options } from 'highcharts';
+import { Accessibility } from '@highcharts/react/options/Accessibility';
 
 export function GenderChart({
     className,
@@ -124,7 +125,12 @@ export function GenderChart({
             className={cn(className, "w-full flex items-center justify-center")}
             style={{ maxHeight: '248px', maxWidth: '100%', overflow: 'hidden' }}
         >
-            {chartHeight && <Chart options={chartOptions} />}
+            {chartHeight &&
+                <>
+                    <Chart options={chartOptions} />
+                    <Accessibility />
+                </>
+            }
         </div>
     );
 }
