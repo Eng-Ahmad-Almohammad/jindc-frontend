@@ -13,4 +13,7 @@ export const landingPageEn = {
     description:
       "A unified government platform for managing data and digital services, enhancing efficiency of institutions and supporting the digital transformation in Jordan",
   },
+  populationClock: {
+    title: "Population Clock",
+  },
 };

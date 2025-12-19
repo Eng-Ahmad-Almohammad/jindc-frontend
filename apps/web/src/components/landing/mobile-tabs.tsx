@@ -20,10 +20,19 @@ export function MobileTabs() {
       classNames={{
         base: "h-full",
         trigger: cn(
-          "flex md:hidden transition text-white",
+          "flex transition text-white h-full cursor-pointer",
+          "md:hidden",
           tabsMapping[selectedKey as TabKey],
         ),
-        innerWrapper: "!text-white",
+        mainWrapper: "h-full",
+      }}
+      items={tabsKeys?.map((key) => ({ label: key }))}
+      renderValue={(items) => {
+        return items.map(({ key }) => (
+          <div key={key} className="text-white">
+            {tabs[key as TabKey]}
+          </div>
+        ));
       }}
     >
       {tabsKeys.map((key) => (

@@ -20,18 +20,18 @@ export async function apiGetPaginated<ResType>(
       },
     } = await refineRequest(props);
 
-    const response = (await fetch(refinedUrl, {
+    const response = await fetch(refinedUrl, {
       method: "GET",
       headers: refinedHeaders,
       cache,
       //   next,
-    }).then(
-      async (res) => await res.json(),
-    )) as CustomPaginatedResponse<ResType>;
+    })
+
+    const parsedResponse = (await response?.json()) as CustomPaginatedResponse<ResType>;
 
     return await refineMessage<CustomPaginatedResponse<ResType>>({
       response:
-        await responseInterceptor<CustomPaginatedResponse<ResType>>(response),
+        await responseInterceptor<CustomPaginatedResponse<ResType>>(parsedResponse),
       locale,
     });
   } catch (error) {

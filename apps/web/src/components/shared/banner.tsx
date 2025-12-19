@@ -36,7 +36,8 @@ export function Banner({
   return (
     <section
       className={cn(
-        "w-full relative flex flex-col min-h-60 justify-between gap-1 md:gap-0 pt-10",
+        "w-full relative flex flex-col min-h-[60vh] justify-between gap-1 pt-10 px-3",
+        "md:min-h-60 md:gap-0",
         className,
       )}
       style={{
@@ -47,12 +48,19 @@ export function Banner({
         backgroundRepeat: "no-repeat",
       }}
     >
-      <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-3 items-center px-4 md:px-0">
+      <div
+        className={cn(
+          "max-w-5xl mx-auto flex flex-col gap-6 items-center px-4",
+          "md:px-0 md:flex-row md:gap-3",
+        )}
+      >
         <Image src={image} alt={title} width={100} height={100} />
+
         <div className="w-full font-normal px-5">
           <h1 className="text-2xl font-bold text-white">{title}</h1>
           <p className="text-xl text-gray-9">{description}</p>
         </div>
+
         <div className="w-full md:w-[70%]">
           <SearchInput
             filterOptions={list.map((item) => ({ value: item, label: item }))}

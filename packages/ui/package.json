@@ -5,7 +5,7 @@
   "exports": {
     ".": {
       "import": "./src/index.ts",
-      "types": "./dist/src/index.d.ts"
+      "types": "./src/index.ts"
     },
     "./styles": "./src/styles/globals.css"
   },
@@ -27,6 +27,7 @@
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.18",
+    "@workspace/i18n": "workspace:*",
     "@workspace/types": "workspace:*",
     "clsx": "^2.1.1",
     "framer-motion": "^12.23.26",
