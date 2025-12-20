@@ -43,4 +43,4 @@ Commit message must follow the following format (exactly as the branch name exce
 
 `TYPE(SCOPE): SUBJECT`
 
-[🏠 Home Page](../README.md) ___ [Next Page ➡️](./code-structure.md)
+[🏠 Home Page](../README.md) \_\_\_ [Next Page ➡️](./code-structure.md)

@@ -1,10 +1,7 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
-import { Endpoints } from "@/enums";
 import { useQuery } from "@tanstack/react-query";
-import { CustomPaginatedResponse, apiGetPaginated } from "@workspace/api";
-import { useI18n } from "@workspace/i18n";
+import { CustomPaginatedResponse } from "@workspace/api";
 import { TopicTreeBranch } from "@workspace/types";
 
 const dummyTopicsTree: TopicTreeBranch[] = [
@@ -237,19 +234,19 @@ const dummyTopicsTree: TopicTreeBranch[] = [
 ];
 
 export const useGetTopicsTree = () => {
-  const { lang } = useI18n();
+  // const { lang } = useI18n();
 
   return useQuery<CustomPaginatedResponse<TopicTreeBranch>>({
     queryKey: ["GetTopicsTree"],
     queryFn: async () => {
-      const topicsTree = await apiGetPaginated<TopicTreeBranch>({
-        baseUrl: BASE_BACKEND_API,
-        endpoint: Endpoints.GET_TOPICS_TREE,
-        lang,
-      });
+      // const topicsTree = await apiGetPaginated<TopicTreeBranch>({
+      //   baseUrl: BASE_BACKEND_API,
+      //   endpoint: Endpoints.GET_TOPICS_TREE,
+      //   lang,
+      // });
 
       return {
-        payload: topicsTree || dummyTopicsTree,
+        payload: dummyTopicsTree,
       } as unknown as CustomPaginatedResponse<TopicTreeBranch>;
     },
   });

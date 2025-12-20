@@ -6,6 +6,7 @@
 
 :root {
   --color-green-1: #236962;
+  --color-green-2: #3aafa4;
 
   --color-orange-1: #c56a5a;
 
@@ -19,6 +20,8 @@
   --color-gray-8: #262c2b;
   --color-gray-9: #e5e7eb;
   --color-gray-10: #f3f4f6;
+  --color-gray-11: #c2c2c2;
+  --color-gray-12: #D2D6DB;
 
   --color-black-1: #061210;
 }
@@ -27,6 +30,7 @@
   --color-primary: var(--color-green-1);
 
   --color-green-1: var(--color-green-1);
+  --color-green-2: var(--color-green-2);
 
   --color-orange-1: var(--color-orange-1);
 
@@ -40,6 +44,8 @@
   --color-gray-8: var(--color-gray-8);
   --color-gray-9: var(--color-gray-9);
   --color-gray-10: var(--color-gray-10);
+  --color-gray-11: var(--color-gray-11);
+  --color-gray-12: var(--color-gray-12);
 
   --color-black-1: var(--color-black-1);
 }

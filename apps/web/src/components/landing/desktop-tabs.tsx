@@ -33,7 +33,7 @@ export function DesktopTabs() {
             tabsMapping[key],
             index === 0 && "ltr:rounded-tl-2xl rtl:rounded-tr-2xl",
             index === tabsKeys.length - 1 &&
-            "ltr:rounded-tr-2xl rtl:rounded-tl-2xl",
+              "ltr:rounded-tr-2xl rtl:rounded-tl-2xl",
           )}
           onClick={() => setSelectedKey(selectedKey === key ? null : key)}
         >
@@ -43,11 +43,9 @@ export function DesktopTabs() {
 
       <div
         className={cn(
-          "absolute w-full z-10 top-full overflow-hidden transition-all",
+          "absolute w-full z-50 top-full overflow-hidden transition-all",
           selectedKey && tabsMapping[selectedKey],
-          selectedKey
-            ? "grid grid-cols-1 max-h-[1000px] p-8"
-            : "max-h-0 p-0"
+          selectedKey ? "grid grid-cols-1 max-h-[1000px] p-8" : "max-h-0 p-0",
         )}
       >
         {selectedKey && tabsContentMapping[selectedKey]}

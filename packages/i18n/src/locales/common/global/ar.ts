@@ -19,5 +19,5 @@ export const globalAr = {
   gender: {
     male: "الذكور",
     female: "الإناث",
-  }
+  },
 };

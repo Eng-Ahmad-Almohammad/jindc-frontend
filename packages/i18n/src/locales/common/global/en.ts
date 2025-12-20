@@ -19,5 +19,5 @@ export const globalEn = {
   gender: {
     male: "Male",
     female: "Female",
-  }
+  },
 };

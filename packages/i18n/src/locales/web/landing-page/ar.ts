@@ -1,5 +1,9 @@
 export const landingPageAr = {
-  mainIndicators: "المؤشرات الرئيسية",
+  mainIndicators: {
+    title: "المؤشرات الرئيسية",
+    currentMonth: "الشهر الحالي",
+    prevMonth: "الشهر الماضي",
+  },
   mainTopics: "المواضيع الرئيسية",
   tabs: {
     main: "المواضيع الرئيسية",

@@ -1,0 +1,16 @@
+details {
+  display: none;
+}
+
+/* div[data-slot="carousel-slide"] {
+  transition: all;
+  background-image: white;
+  width: 100%;
+  margin: auto;
+}
+
+div[data-slot="carousel-slide"]:hover {
+  background-image: white;
+  width: 90%;
+  transform: translateY(-8px);
+} */

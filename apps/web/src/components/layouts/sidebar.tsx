@@ -61,7 +61,7 @@ export function Sidebar() {
                     key={id}
                     title={
                       <h3 className="font-bold">
-                        {localize({ object: topic, lang })}
+                        {localize({ object: topic, lang, key: "name" })}
                       </h3>
                     }
                   >
@@ -74,7 +74,11 @@ export function Sidebar() {
                       {(sections || [])?.map(({ id, folders, ...section }) => (
                         <AccordionItem
                           key={id}
-                          title={<h4>{localize({ object: section, lang })}</h4>}
+                          title={
+                            <h4>
+                              {localize({ object: section, lang, key: "name" })}
+                            </h4>
+                          }
                           classNames={{
                             base: (folders || [])?.length > 0 ? "" : "hidden",
                             content: "flex flex-col gap-2",
@@ -82,7 +86,7 @@ export function Sidebar() {
                         >
                           {(folders || [])?.map(({ id, ...folder }) => (
                             <Link key={id} href={"#"} className="ps-3">
-                              {localize({ object: folder, lang })}
+                              {localize({ object: folder, lang, key: "name" })}
                             </Link>
                           ))}
                         </AccordionItem>

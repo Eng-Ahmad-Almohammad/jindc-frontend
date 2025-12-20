@@ -1,24 +1,8 @@
-import { CarouselSlideProps, cn } from "@workspace/ui";
+import { ArrowProps, BaseArrowProps, cn } from "@workspace/ui";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import React from "react";
 
-export function CarouselSlide({ children, className, id }: CarouselSlideProps) {
-  return (
-    <div id={id} data-slot="carousel-slide" className={cn("", className)}>
-      {children}
-    </div>
-  );
-}
-
-export function ArrowBtn({
-  dir,
-  onClick,
-  disabled = false,
-}: {
-  dir: "left" | "right";
-  onClick: () => void;
-  disabled?: boolean;
-}) {
+export function ArrowBtn({ dir, onClick, disabled = false }: BaseArrowProps) {
   const Icon = dir === "left" ? ChevronLeft : ChevronRight;
 
   return (
@@ -34,27 +18,29 @@ export function ArrowBtn({
           : "cursor-pointer hover:opacity-60 transition",
       )}
     >
-      <Icon className="size-5" />
+      <Icon className="size-3" />
     </button>
   );
 }
 
-export function NextArrow({
-  onClick,
-  disabled,
-}: {
-  onClick: () => void;
-  disabled?: boolean;
-}) {
-  return <ArrowBtn dir="right" onClick={onClick} disabled={disabled} />;
+export function NextArrow({ onClick, className, disabled }: ArrowProps) {
+  return (
+    <ArrowBtn
+      dir="right"
+      onClick={onClick}
+      disabled={disabled}
+      className={className}
+    />
+  );
 }
 
-export function PrevArrow({
-  onClick,
-  disabled,
-}: {
-  onClick: () => void;
-  disabled?: boolean;
-}) {
-  return <ArrowBtn dir="left" onClick={onClick} disabled={disabled} />;
+export function PrevArrow({ onClick, className, disabled }: ArrowProps) {
+  return (
+    <ArrowBtn
+      dir="left"
+      onClick={onClick}
+      disabled={disabled}
+      className={className}
+    />
+  );
 }

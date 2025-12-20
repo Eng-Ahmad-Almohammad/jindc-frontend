@@ -1,5 +1,9 @@
 export const landingPageEn = {
-  mainIndicators: "Main Indicators",
+  mainIndicators: {
+    title: "Main Indicators",
+    currentMonth: "Current Month",
+    prevMonth: "Last Month",
+  },
   mainTopics: "Main Topics",
   tabs: {
     main: "Main Topics",

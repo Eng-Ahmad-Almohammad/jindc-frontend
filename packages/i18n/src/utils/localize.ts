@@ -3,11 +3,16 @@ import { Lang } from "@workspace/i18n";
 export const localize = ({
   object,
   lang,
+  key,
 }: {
   lang: Lang;
-  object: Partial<{ name_en: string; name_ar: string }>;
+  key: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  object: Record<string, any>;
 }): string | null =>
   ({
-    en: object?.name_en,
-    ar: object?.name_ar,
-  })[lang] || null;
+    ar: object?.[key + "_ar"],
+    en: object?.[key + "_en"],
+  })[lang] ||
+  key ||
+  null;
