@@ -2,6 +2,7 @@
 
 import { CarouselContextValue } from "@workspace/ui";
 import { ReactNode, createContext, useContext } from "react";
+import React from "react";
 
 const CarouselContext = createContext<CarouselContextValue | undefined>(
   undefined,
