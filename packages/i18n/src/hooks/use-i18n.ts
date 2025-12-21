@@ -16,6 +16,11 @@ export function useI18n() {
 
   const isRtl: boolean = useMemo(() => lang === "ar", [lang]);
 
+  const dir: "rtl" | "ltr" = useMemo(
+    () => (lang === "ar" ? "rtl" : "ltr"),
+    [lang],
+  );
+
   const toggleLang = () => {
     const parts = pathName.split("/");
     parts[1] = lang === "ar" ? "en" : "ar";
@@ -32,6 +37,7 @@ export function useI18n() {
     lang: ((lang as Lang) || "ar") as Lang,
     locale: (locale || ar) as Locale,
     isRtl,
+    dir,
     toggleLang,
     switchLang,
   };

@@ -2,6 +2,7 @@
 
 import {
   CarouselProps,
+  CarouselProvider,
   NextArrow,
   PrevArrow,
   cn,
@@ -36,7 +37,13 @@ const slideVariants = {
  * </Carousel>
  * ```
  */
-export function Carousel({ className, ...props }: CarouselProps) {
+export function Carousel({
+  className,
+  classNames,
+  selectedKey,
+  setSelectedKey,
+  ...props
+}: CarouselProps) {
   const {
     count,
     visibleSlidesCount,
@@ -56,49 +63,69 @@ export function Carousel({ className, ...props }: CarouselProps) {
   if (count === 0) return null;
 
   return (
-    <section
-      className={cn("relative w-full overflow-hidden my-5", className)}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-      onPointerDown={onPointerDown}
-      onPointerUp={onPointerUp}
-      data-slot="carousel"
-    >
-      {/* <div className={cn("absolute inset-0")} /> */}
-
-      <div className="relative mx-auto flex size-full items-center justify-center gap-6 px-4 text-center">
-        {count > visibleSlidesCount && (
-          <PrevArrow onClick={prev} disabled={!canGoPrev} />
+    <CarouselProvider selectedKey={selectedKey} setSelectedKey={setSelectedKey}>
+      <section
+        className={cn(
+          "relative w-full overflow-hidden my-5",
+          className,
+          classNames?.base,
         )}
-
-        <motion.div
-          key={index}
-          role="tabpanel"
-          aria-roledescription="slide"
-          aria-label={`Slides ${index + 1} to ${Math.min(index + visibleSlidesCount, count)} of ${count}`}
-          variants={slideVariants}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          transition={transition}
-          className="w-full"
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        data-slot="carousel"
+      >
+        <div
+          data-slot="outer-wrapper"
+          className={cn(
+            "relative mx-auto flex size-full items-center justify-center gap-6 px-4 text-center",
+            classNames?.outerWrapper,
+          )}
         >
-          <div
-            className="grid gap-4"
-            style={{
-              gridTemplateColumns: `repeat(${visibleSlidesCount}, 1fr)`,
-            }}
-          >
-            {currentSlides.map((slide, i) => (
-              <div key={getIdFromReactNode(slide) ?? index + i}>{slide}</div>
-            ))}
-          </div>
-        </motion.div>
+          {count > visibleSlidesCount && (
+            <PrevArrow
+              onClick={prev}
+              disabled={!canGoPrev}
+              className={classNames?.arrows}
+            />
+          )}
 
-        {count > visibleSlidesCount && (
-          <NextArrow onClick={next} disabled={!canGoNext} />
-        )}
-      </div>
-    </section>
+          <motion.div
+            key={index}
+            data-slot="motion-wrapper"
+            role="tabpanel"
+            aria-roledescription="slide"
+            aria-label={`Slides ${index + 1} to ${Math.min(index + visibleSlidesCount, count)} of ${count}`}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={transition}
+            className={cn("w-full", classNames?.motionWrapper)}
+          >
+            <div
+              data-slot="inner-wrapper"
+              className={cn("grid gap-4", classNames?.innerWrapper)}
+              style={{
+                gridTemplateColumns: `repeat(${visibleSlidesCount}, 1fr)`,
+              }}
+            >
+              {currentSlides.map((slide, i) => (
+                <div key={getIdFromReactNode(slide) ?? index + i}>{slide}</div>
+              ))}
+            </div>
+          </motion.div>
+
+          {count > visibleSlidesCount && (
+            <NextArrow
+              onClick={next}
+              disabled={!canGoNext}
+              className={classNames?.arrows}
+            />
+          )}
+        </div>
+      </section>
+    </CarouselProvider>
   );
 }

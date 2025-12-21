@@ -1,9 +1,7 @@
 // commitlint.config.js
 module.exports = {
   extends: ["@commitlint/config-conventional"],
-  ignores: [
-    (commit) => commit.startsWith("Merge"),
-  ],
+  ignores: [(commit) => commit.startsWith("Merge")],
   rules: {
     "type-enum": [
       2,

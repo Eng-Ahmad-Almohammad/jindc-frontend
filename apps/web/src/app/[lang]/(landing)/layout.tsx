@@ -1,7 +1,8 @@
-import { MainIndicators, MainTopicsSlider } from "@/components";
-import { Hero } from "@/components/landing/hero";
+import { Hero, MainIndicators, MainTopicsSlider } from "@/components";
 import { LayoutCustomProps } from "@workspace/types";
 import React from "react";
+
+import "../../../styles/landing-page.css";
 
 export default async function RootLayout({
   children,

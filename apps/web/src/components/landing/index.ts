@@ -8,3 +8,7 @@ export * from "./mobile-tabs";
 export * from "./population-clock";
 export * from "./gender-chart";
 export * from "./jordan-map";
+export * from "./banner";
+export * from "./indicators-charts";
+export * from "./indicator-chart";
+export * from "./indicator-chart-detailed-card";

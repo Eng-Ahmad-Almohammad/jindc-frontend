@@ -25,13 +25,16 @@ export async function apiGetPaginated<ResType>(
       headers: refinedHeaders,
       cache,
       //   next,
-    })
+    });
 
-    const parsedResponse = (await response?.json()) as CustomPaginatedResponse<ResType>;
+    const parsedResponse =
+      (await response?.json()) as CustomPaginatedResponse<ResType>;
 
     return await refineMessage<CustomPaginatedResponse<ResType>>({
       response:
-        await responseInterceptor<CustomPaginatedResponse<ResType>>(parsedResponse),
+        await responseInterceptor<CustomPaginatedResponse<ResType>>(
+          parsedResponse,
+        ),
       locale,
     });
   } catch (error) {

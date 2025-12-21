@@ -16,6 +16,7 @@ export function MainTopicsContent() {
             {localize({
               object: topic,
               lang,
+              key: "name",
             })}
           </h3>
 
@@ -26,6 +27,7 @@ export function MainTopicsContent() {
                   {localize({
                     object: section,
                     lang,
+                    key: "name",
                   })}
                 </a>
               </li>

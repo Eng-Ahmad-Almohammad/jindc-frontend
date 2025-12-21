@@ -85,86 +85,76 @@ export function SearchInput({
   };
 
   return (
-    <>
-      {/* Input Field with Search Icon */}
-      <div className="w-full    ">
-        <Input
-          type="text"
-          value={query}
-          onValueChange={setQuery}
-          onKeyDown={handleKeyPress}
-          placeholder={finalPlaceholder}
-          radius="sm"
-          startContent={
-            showFilter ? (
-              <div
-                className={cn("flex items-center", isRtl && "flex-row-reverse")}
-              >
-                {/* Filter Select */}
-                <Select
-                  selectedKeys={new Set([currentFilter])}
-                  onSelectionChange={handleFilterChange}
-                  aria-label="Filter options"
-                  classNames={{
-                    base: "min-w-[80px]",
-                    trigger: cn(
-                      "h-full border-r border-gray-200 shadow-none bg-gray-10 rounded-none",
-                      "data-[hover=true]:bg-gray-50",
-                      "px-3",
-                      isRtl && "border-r-0 border-l",
-                    ),
-                    value: "text-sm md:text-base text-gray-600",
-                    popoverContent: "min-w-[200px]",
-                    listbox: "min-w-[200px]",
-                  }}
-                  radius="none"
-                  variant="flat"
-                  disallowEmptySelection
-                >
-                  {validFilterOptions.map((option) => (
-                    <SelectItem key={option.value}>{option.label}</SelectItem>
-                  ))}
-                </Select>
-              </div>
-            ) : undefined
-          }
-          endContent={
-            <>
-              {/* Search Button */}
-              <Button
-                onPress={handleSearch}
-                variant="light"
-                isIconOnly
-                className={cn(
-                  "h-full rounded-none bg-gray-10",
-                  "min-w-fit px-4",
-                  "hover:bg-gray-50 border-l border-gray-200",
-                  "flex  p-3",
+    <Input
+      type="text"
+      value={query}
+      onValueChange={setQuery}
+      onKeyDown={handleKeyPress}
+      placeholder={finalPlaceholder}
+      radius="sm"
+      size="sm"
+      startContent={
+        showFilter && (
+          <div className={cn("flex items-center", isRtl && "flex-row-reverse")}>
+            <Select
+              selectedKeys={new Set([currentFilter])}
+              onSelectionChange={handleFilterChange}
+              aria-label="Filter options"
+              classNames={{
+                base: "min-w-[80px]",
+                trigger: cn(
+                  "h-full border-r border-gray-200 shadow-none bg-gray-10 rounded-none",
+                  "data-[hover=true]:bg-gray-50",
+                  "px-3",
+                  isRtl && "border-r-0 border-l",
+                ),
+                value: "text-sm md:text-base text-gray-600",
+                popoverContent: "min-w-[200px]",
+                listbox: "min-w-[200px]",
+              }}
+              radius="none"
+              variant="flat"
+              disallowEmptySelection
+            >
+              {validFilterOptions.map((option) => (
+                <SelectItem key={option.value}>{option.label}</SelectItem>
+              ))}
+            </Select>
+          </div>
+        )
+      }
+      endContent={
+        <Button
+          onPress={handleSearch}
+          variant="light"
+          isIconOnly
+          className={cn(
+            "h-full rounded-none bg-gray-10",
+            "min-w-fit px-4",
+            "hover:bg-gray-50 border-l border-gray-200",
+            "flex  p-3",
 
-                  isRtl && "order-1 border-l-0 border-r",
-                )}
-                aria-label={finalButtonText}
-              >
-                <Search className="w-5  " />
-              </Button>
-            </>
-          }
-          classNames={{
-            base: "w-full",
-            mainWrapper: "h-full",
-            input: "text-sm md:text-base",
-            inputWrapper: cn(
-              "h-full border-none !px-0 shadow-none bg-white overflow-hidden",
-              "data-[hover=true]:bg-bg-gray-4 shadow-sm  border border-gray-200",
-
-              "!cursor-text",
-              className,
-            ),
-          }}
-          variant="flat"
-          dir={isRtl ? "rtl" : "ltr"}
-        />
-      </div>
-    </>
+            isRtl && "order-1 border-l-0 border-r",
+          )}
+          aria-label={finalButtonText}
+        >
+          <Search className="size-4" />
+        </Button>
+      }
+      classNames={{
+        base: "w-full h-fit",
+        mainWrapper: "h-fit",
+        input: "text-sm h-fit md:text-base",
+        innerWrapper: "h-8",
+        inputWrapper: cn(
+          "h-fit border-none !px-0 shadow-none bg-white overflow-hidden",
+          "data-[hover=true]:bg-bg-gray-4 shadow-sm  border border-gray-200",
+          "!cursor-text",
+          className,
+        ),
+      }}
+      variant="flat"
+      dir={isRtl ? "rtl" : "ltr"}
+    />
   );
 }

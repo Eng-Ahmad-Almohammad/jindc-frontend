@@ -1,6 +1,6 @@
+import { footerAr, footerEn } from "./footer";
 import { headerAr, headerEn } from "./header";
 import { landingPageAr, landingPageEn } from "./landing-page";
-import { footerAr, footerEn } from "./footer";
 
 export const webAr = {
   header: headerAr,

@@ -33,6 +33,7 @@ export function Banner({
     "gluten-free",
     "non-GMO",
   ];
+
   return (
     <section
       className={cn(
@@ -57,16 +58,18 @@ export function Banner({
         <Image src={image} alt={title} width={100} height={100} />
 
         <div className="w-full font-normal px-5">
-          <h1 className="text-2xl font-bold text-white">{title}</h1>
-          <p className="text-xl text-gray-9">{description}</p>
+          <h1 className="text-medium md:text-2xl font-bold text-white">
+            {title}
+          </h1>
+
+          <p className="text-sm md:text-xl text-gray-9">{description}</p>
         </div>
 
-        <div className="w-full md:w-[70%]">
-          <SearchInput
-            filterOptions={list.map((item) => ({ value: item, label: item }))}
-            placeholder={placeholder}
-          />
-        </div>
+        <SearchInput
+          filterOptions={list.map((item) => ({ value: item, label: item }))}
+          placeholder={placeholder}
+          className="w-full md:w-[70%]"
+        />
       </div>
       {children}
     </section>

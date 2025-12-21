@@ -1,5 +1,9 @@
 export const landingPageAr = {
-  mainIndicators: "المؤشرات الرئيسية",
+  mainIndicators: {
+    title: "المؤشرات الرئيسية",
+    currentMonth: "الشهر الحالي",
+    prevMonth: "الشهر الماضي",
+  },
   mainTopics: "المواضيع الرئيسية",
   tabs: {
     main: "المواضيع الرئيسية",
@@ -15,5 +19,10 @@ export const landingPageAr = {
   },
   populationClock: {
     title: "الساعة السكانية",
+  },
+  chartIndicators: {
+    totalGDB: "اجمالي المبلغ للسنة الحالية:",
+    sourceOfIntel: "مصدر المعلومة",
+    year: "السنة",
   },
 };
