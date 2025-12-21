@@ -20,4 +20,9 @@ export const landingPageEn = {
   populationClock: {
     title: "Population Clock",
   },
+  chartIndicators: {
+    totalGDB: "Total GDB",
+    sourceOfIntel: "Source of intel",
+    year: "Year",
+  },
 };

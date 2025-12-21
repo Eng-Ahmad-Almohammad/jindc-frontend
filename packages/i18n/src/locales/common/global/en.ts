@@ -20,4 +20,10 @@ export const globalEn = {
     male: "Male",
     female: "Female",
   },
+  buttons: {
+    showMore: "Show more",
+  },
+  numbers: {
+    billion: "Billion",
+  },
 };

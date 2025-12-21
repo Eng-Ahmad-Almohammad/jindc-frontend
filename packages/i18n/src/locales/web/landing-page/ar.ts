@@ -20,4 +20,9 @@ export const landingPageAr = {
   populationClock: {
     title: "الساعة السكانية",
   },
+  chartIndicators: {
+    totalGDB: "اجمالي المبلغ للسنة الحالية:",
+    sourceOfIntel: "مصدر المعلومة",
+    year: "السنة",
+  },
 };

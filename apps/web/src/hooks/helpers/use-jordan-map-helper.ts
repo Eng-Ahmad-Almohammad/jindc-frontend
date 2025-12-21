@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { JordanMapProps } from "@/types";
@@ -6,8 +7,38 @@ import maplibregl from "maplibre-gl";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 
+const fetchGeoJsonData = async (geoJsonPaths: string[]) => {
+  let geojsonData: any = {};
+
+  await Promise.all(
+    (geoJsonPaths || [])?.map(async (path) => {
+      const response = await fetch(path);
+      const geojson = await response.json();
+
+      if (geojson) {
+        geojsonData = { ...geojsonData, ...geojson };
+      }
+    }),
+  );
+
+  return geojsonData;
+};
+
 export function useJordanMapHelper({
-  geoJsonPath = "/data/jo.geojson",
+  geoJsonPaths = [
+    "/data/JO-AJ.json",
+    "/data/JO-AM.json",
+    "/data/JO-AQ.json",
+    "/data/JO-AT.json",
+    "/data/JO-AZ.json",
+    "/data/JO-BA.json",
+    "/data/JO-IR.json",
+    "/data/JO-JA.json",
+    "/data/JO-KA.json",
+    "/data/JO-MA.json",
+    "/data/JO-MD.json",
+    "/data/JO-MN.json",
+  ],
   mapStylePath = "/map/carto/style-light.json",
   center = [37.0, 31.35],
   zoom = 5.8,
@@ -77,13 +108,11 @@ export function useJordanMapHelper({
     map.on("load", async () => {
       if (!mapRef.current) return;
 
-      const response = await fetch(geoJsonPath);
-      const geojson = await response.json();
+      const geojsonData = await fetchGeoJsonData(geoJsonPaths);
 
       // ---- Create world mask to hide everything except Jordan ----
       // Create an inverted mask: world polygon with Jordan cut out
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const maskFeatures = geojson.features.map((feature: any) => {
+      const maskFeatures = geojsonData.features.map((feature: any) => {
         return {
           type: "Feature",
           geometry: {
@@ -131,7 +160,10 @@ export function useJordanMapHelper({
       });
 
       // ---- Plain fill with shadow effect ----
-      mapRef.current.addSource("jordan", { type: "geojson", data: geojson });
+      mapRef.current.addSource("jordan", {
+        type: "geojson",
+        data: geojsonData,
+      });
 
       // Multi-layer shadow for smooth transition
       mapRef.current.addLayer({
@@ -203,8 +235,7 @@ export function useJordanMapHelper({
       // ---- Border lines ----
       if (animateBorders) {
         // Convert all polygons to LineString features for borders
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const borderFeatures = geojson.features.map((polygon: any) => {
+        const borderFeatures = geojsonData.features.map((polygon: any) => {
           return {
             type: "Feature",
             geometry: {
@@ -452,8 +483,7 @@ export function useJordanMapHelper({
   // 3D Fly-in function
   useEffect(() => {
     // Make the function globally available
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (window as any).flyIntoGovernorate = (code: string, name: string) => {
+    (window as any).flyIntoGovernorate = async (code: string, name: string) => {
       console.log("Flying into governorate:", code, name);
 
       // Add 3D container class to map
@@ -471,38 +501,35 @@ export function useJordanMapHelper({
 
       // Animate map to focus on the governorate
       if (mapRef.current) {
+        const geojsonData = await fetchGeoJsonData(geoJsonPaths);
+
         // Find the governorate bounds and fly to it
-        fetch(geoJsonPath)
-          .then((res) => res.json())
-          .then((geojson) => {
-            const governorate = geojson.features.find(
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              (feature: any) => feature.properties.shapeISO === code,
-            );
+        const governorate = geojsonData.features.find(
+          (feature: any) => feature.properties.shapeISO === code,
+        );
 
-            if (governorate) {
-              const bounds = new maplibregl.LngLatBounds();
-              governorate.geometry.coordinates[0].forEach((coord: number[]) => {
-                if (
-                  coord &&
-                  coord.length >= 2 &&
-                  coord[0] !== undefined &&
-                  coord[1] !== undefined
-                ) {
-                  bounds.extend([coord[0], coord[1]]);
-                }
-              });
-
-              // Fly to the governorate with smooth animation
-              mapRef.current!.flyTo({
-                center: bounds.getCenter(),
-                zoom: 5,
-                duration: 1200,
-                essential: true,
-                curve: 1.5,
-              });
+        if (governorate) {
+          const bounds = new maplibregl.LngLatBounds();
+          governorate.geometry.coordinates[0].forEach((coord: number[]) => {
+            if (
+              coord &&
+              coord.length >= 2 &&
+              coord[0] !== undefined &&
+              coord[1] !== undefined
+            ) {
+              bounds.extend([coord[0], coord[1]]);
             }
           });
+
+          // Fly to the governorate with smooth animation
+          mapRef.current!.flyTo({
+            center: bounds.getCenter(),
+            zoom: 5,
+            duration: 1200,
+            essential: true,
+            curve: 1.5,
+          });
+        }
       }
 
       // Navigate to detail page after animation
@@ -512,14 +539,13 @@ export function useJordanMapHelper({
     };
 
     // Add event listener for view more buttons
-    const handleViewMoreClick = (event: Event) => {
+    const handleViewMoreClick = async (event: Event) => {
       const target = event.target as HTMLElement;
       if (target.classList.contains("view-more-btn")) {
         const code = target.getAttribute("data-code");
         const name = target.getAttribute("data-name");
         if (code && name) {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          (window as any).flyIntoGovernorate(code, name);
+          await (window as any).flyIntoGovernorate(code, name);
         }
       }
     };
@@ -531,7 +557,7 @@ export function useJordanMapHelper({
     return () => {
       document.removeEventListener("click", handleViewMoreClick);
     };
-  }, [geoJsonPath]);
+  }, [geoJsonPaths]);
 
   return {
     mapReady,

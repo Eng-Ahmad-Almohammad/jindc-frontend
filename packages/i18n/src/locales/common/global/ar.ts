@@ -20,4 +20,10 @@ export const globalAr = {
     male: "الذكور",
     female: "الإناث",
   },
+  buttons: {
+    showMore: "عرض المزيد",
+  },
+  numbers: {
+    billion: "مليار",
+  },
 };

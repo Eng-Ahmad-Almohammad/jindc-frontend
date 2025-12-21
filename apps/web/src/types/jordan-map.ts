@@ -3,7 +3,7 @@ export interface JordanMapProps {
    * Path to the GeoJSON file for Jordan's governorates
    * @default '/data/jo.geojson'
    */
-  geoJsonPath?: string;
+  geoJsonPaths?: string[];
   /**
    * Path to the map style JSON
    * @default '/mapstyles/carto/style.json'

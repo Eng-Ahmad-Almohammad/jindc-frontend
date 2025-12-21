@@ -8,7 +8,7 @@ export const localize = ({
   lang: Lang;
   key: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  object: Record<string, any>;
+  object?: Record<string, any> | null;
 }): string | null =>
   ({
     ar: object?.[key + "_ar"],
