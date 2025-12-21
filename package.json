@@ -7,7 +7,7 @@
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md,json,js,mjs,css,scss,mdx}\"",
     "check-types": "turbo run check-types",
-    "clean": "turbo run clean && rm -rf node_modules .turbo && pnpm install",
+    "clean": "turbo run clean && rm -rf node_modules .turbo pnpm-lock.yaml && pnpm install",
     "reset": "pnpm clean && pnpm build",
     "prepare": "husky"
   },

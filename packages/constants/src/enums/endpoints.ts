@@ -1,5 +1,5 @@
 export enum BackendEndpoints {
-  SUPERSET_AVAILABLE_DASHBOARDS = "/superset/dashboards/available/",
-  SUPERSET_AVAILABLE_DASHBOARD = "/superset/available/DASHBOARD_ID/",
-  SUPERSET_PUBLISH = "/superset/publish/",
+  GET_TOPICS_TREE = "/content/tree/",
+  GET_MAIN_INDICATORS = "/indicators/main/",
+  GET_MAIN_TOPICS = "/topics/main/",
 }
