@@ -1,7 +1,7 @@
 "use client";
 
 import { BASE_BACKEND_API } from "@/constants/urls";
-import { Endpoints } from "@/enums";
+import { BackendEndpoints } from "@workspace/constants";
 import type { SearchParams, SearchResponse } from "@/types";
 import { useQuery } from "@tanstack/react-query";
 import { CustomResponse, apiGet } from "@workspace/api";
@@ -58,7 +58,7 @@ export const useGetSearch = (params: SearchParams) => {
 
       return await apiGet<SearchResponse>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: Endpoints.GET_SEARCH,
+        endpoint: BackendEndpoints.GET_SEARCH,
         lang,
         params: searchParams,
       });
