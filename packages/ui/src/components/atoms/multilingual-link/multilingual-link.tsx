@@ -1,7 +1,7 @@
+import { CustomLinkProps } from "@workspace/ui";
 import Link from "next/link";
 import { join } from "path";
 import { AnchorHTMLAttributes } from "react";
-import { CustomLinkProps } from "src/types";
 
 export function MultilingualLink({
   children,
