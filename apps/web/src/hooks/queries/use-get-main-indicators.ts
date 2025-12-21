@@ -53,11 +53,11 @@ export const useGetMainIndicators = () => {
   return useQuery<CustomPaginatedResponse<MainIndicator>>({
     queryKey: ["GetMainIndicators"],
     queryFn: async () => {
-      //   const mainIndicators = await apiGetPaginated<MainIndicator>({
-      //     baseUrl: BASE_BACKEND_API,
-      //     endpoint: Endpoints.GET_MAIN_INDICATORS,
-      //     lang,
-      //   });
+      // const mainIndicators = await apiGetPaginated<MainIndicator>({
+      //   baseUrl: BASE_BACKEND_API,
+      //   endpoint: BackendEndpoints.GET_MAIN_INDICATORS,
+      //   lang,
+      // });
 
       return {
         payload: [...dummyMainIndicators, ...dummyMainIndicators],

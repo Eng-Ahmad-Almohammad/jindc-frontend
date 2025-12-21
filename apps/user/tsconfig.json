@@ -2,6 +2,11 @@
   "extends": "@workspace/typescript-config/nextjs.json",
   "compilerOptions": {
     "jsx": "react",
+    "composite": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
     "plugins": [
       {
         "name": "next"
@@ -18,7 +23,6 @@
   "exclude": ["node_modules"],
   "references": [
     { "path": "../../packages/i18n" },
-    { "path": "../../packages/ui" },
-    { "path": "../../packages/types" }
+    { "path": "../../packages/ui" }
   ]
 }

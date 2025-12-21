@@ -1,5 +1,9 @@
-import { userAr } from "./header";
+import { headerAr, headerEn } from "./header";
 
-export const user = {
-  header: userAr,
+export const userAr = {
+  header: headerAr,
+};
+
+export const userEn = {
+  header: headerEn,
 };
