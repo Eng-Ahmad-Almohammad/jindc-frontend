@@ -13,9 +13,9 @@ export function ThemeSwitcher() {
       variant="light"
       startContent={
         theme === "light" ? (
-          <Moon className="size-5" />
+          <Moon className="size-4" />
         ) : (
-          <Sun className="size-5" />
+          <Sun className="size-4" />
         )
       }
       size="sm"

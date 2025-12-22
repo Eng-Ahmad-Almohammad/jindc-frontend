@@ -2,35 +2,40 @@
 
 import { Sidebar } from "@/components";
 import { Button } from "@heroui/react";
-import { useWindowSize } from "@workspace/hooks";
-import { useI18n } from "@workspace/i18n";
-import { HeaderWrapper, LangSwitcher, ThemeSwitcher } from "@workspace/ui";
+import {
+  GrayScale,
+  HeaderWrapper,
+  LangSwitcher,
+  Reset,
+  ResizeFont,
+  ThemeSwitcher,
+} from "@workspace/ui";
 import { LogIn } from "lucide-react";
 import React from "react";
 
 import "../../styles/header.css";
 
 export function Header() {
-  const { locale } = useI18n();
-  const { isSmallDevice } = useWindowSize();
 
   return (
     <HeaderWrapper>
       <Sidebar />
 
-      <section className="flex items-center gap-2">
+      <section className="flex items-center">
+        <ThemeSwitcher />
+        <ResizeFont />
+        <GrayScale />
+        <Reset />
+        <LangSwitcher />
+
         <Button
-          variant="ghost"
-          color="primary"
+          variant="light"
           endContent={<LogIn className="size-4" />}
           size="sm"
-          isIconOnly={isSmallDevice}
+          isIconOnly
         >
-          <p className="hidden md:flex">{locale?.web?.header?.login}</p>
+          {/* <p className="hidden md:flex">{locale?.web?.header?.login}</p> */}
         </Button>
-
-        <LangSwitcher />
-        <ThemeSwitcher />
       </section>
     </HeaderWrapper>
   );
