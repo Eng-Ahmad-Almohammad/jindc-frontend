@@ -1,4 +1,5 @@
 import type { SearchParams, SearchResponse, SearchResult } from "@/types";
+import { CustomResponse } from "@workspace/api";
 import { Lang, Locale, localize, useI18n } from "@workspace/i18n";
 import { useMemo } from "react";
 
@@ -61,7 +62,9 @@ export const getSourceLabel = (
   source: string,
   locale: Locale["common"]["global"]["search"]["searchPage"],
 ): string => {
-  return locale.sourceLabels[source as keyof typeof locale.sourceLabels] || source;
+  return (
+    locale.sourceLabels[source as keyof typeof locale.sourceLabels] || source
+  );
 };
 
 /**
@@ -94,14 +97,23 @@ export const filterSearchResults = (
  * Extract response data from API response (handles both wrapped and direct responses)
  */
 export const extractResponseData = (
-  data: any,
+  data: CustomResponse<SearchResponse> | SearchResponse | undefined,
 ): SearchResponse | undefined => {
-  return (
-    data?.payload ??
-    (data && "results" in data
-      ? (data as unknown as SearchResponse)
-      : undefined)
-  );
+  if (!data) {
+    return undefined;
+  }
+
+  // Check if it's a CustomResponse (has payload property)
+  if ("payload" in data) {
+    return data.payload ?? undefined;
+  }
+
+  // Otherwise, it's a direct SearchResponse (has results property)
+  if ("results" in data) {
+    return data;
+  }
+
+  return undefined;
 };
 
 /**
@@ -156,17 +168,15 @@ export const formatResultCount = (
     return `(${count} ${locale.resultCount.singular})`;
   }
   // English format: use singular for 1, plural otherwise
-  const word = count === 1 ? locale.resultCount.singular : locale.resultCount.plural;
+  const word =
+    count === 1 ? locale.resultCount.singular : locale.resultCount.plural;
   return `(${count} ${word})`;
 };
 
 /**
  * Get result title based on language using localize
  */
-export const getResultTitle = (
-  result: SearchResult,
-  lang: string,
-): string => {
+export const getResultTitle = (result: SearchResult, lang: string): string => {
   return (
     localize({
       object: result,
@@ -231,7 +241,8 @@ export function useSearchContentHelper() {
     filterOptions,
     getProviderFromFilter: (filterValue: string) =>
       getProviderFromFilter(filterValue, filterOptions),
-    getSourceLabel: (source: string) => getSourceLabel(source, searchPageLocale),
+    getSourceLabel: (source: string) =>
+      getSourceLabel(source, searchPageLocale),
     getTypeLabel,
     filterSearchResults: (
       allSearchResults: SearchResult[],
