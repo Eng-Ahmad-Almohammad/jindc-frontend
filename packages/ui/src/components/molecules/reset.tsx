@@ -2,7 +2,7 @@
 
 import { Button } from "@heroui/react";
 import { RotateCcw } from "lucide-react";
-import { useTheme } from "next-themes";
+import React, { useTheme } from "next-themes";
 
 const FONT_SCALE_STORAGE_KEY = "font-scale";
 const GRAYSCALE_STORAGE_KEY = "grayscale-enabled";
