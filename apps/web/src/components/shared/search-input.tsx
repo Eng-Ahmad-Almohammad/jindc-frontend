@@ -62,36 +62,6 @@ export function SearchInput({
       placeholder={finalPlaceholder}
       radius="sm"
       size="sm"
-      // startContent={
-      //   showFilter && (
-      //     <div className={cn("flex items-center", isRtl && "flex-row-reverse")}>
-      //       <Select
-      //         selectedKeys={new Set([currentFilter])}
-      //         onSelectionChange={handleFilterChange}
-      //         aria-label="Filter options"
-      //         classNames={{
-      //           base: "min-w-[80px]",
-      //           trigger: cn(
-      //             "h-full border-r border-gray-200 shadow-none bg-gray-10 rounded-none",
-      //             "data-[hover=true]:bg-gray-50",
-      //             "px-3",
-      //             isRtl && "border-r-0 border-l",
-      //           ),
-      //           value: "text-sm md:text-base text-gray-600",
-      //           popoverContent: "min-w-[200px]",
-      //           listbox: "min-w-[200px]",
-      //         }}
-      //         radius="none"
-      //         variant="flat"
-      //         disallowEmptySelection
-      //       >
-      //         {validFilterOptions.map((option) => (
-      //           <SelectItem key={option.value}>{option.label}</SelectItem>
-      //         ))}
-      //       </Select>
-      //     </div>
-      //   )
-      // }
       endContent={
         <Button
           onPress={handleSearch}

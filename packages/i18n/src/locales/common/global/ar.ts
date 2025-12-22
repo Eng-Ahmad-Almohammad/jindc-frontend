@@ -17,7 +17,23 @@ export const globalAr = {
       noResultsSuggestion: "يرجى التحقق من البحث أو التحقق من الإتصال.",
       noResultsSuggestionDescription: "يرجى التحقق من البحث أو التحقق من الإتصال.",
       loading: "جاري البحث...",
-    home: "الصفحة الرئيسية",
+      home: "الصفحة الرئيسية",
+      filters: {
+        all: "الكل",
+        topics: "المواضيع",
+        tables: "الجداول",
+        dashboards: "لوحات البيانات",
+        services: "الخدمات",
+      },
+      sourceLabels: {
+        content_nodes: "موضوع",
+        datasets: "قسم",
+        dashboards: "لوحة",
+      },
+      resultCount: {
+        singular: "نتيجة",
+        plural: "نتائج",
+      },
     }
   },
   dates: {

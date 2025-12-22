@@ -1,8 +1,9 @@
 "use client";
 
 import { SearchInput } from "@/components";
+import { useSearchContentHelper } from "@/hooks/helpers/use-search-content-helper";
 import { useGetSearch } from "@/hooks/queries/use-get-search";
-import type { SearchResponse, SearchResult } from "@/types";
+import type { SearchResult } from "@/types";
 import {
   BreadcrumbItem,
   Breadcrumbs,
@@ -16,15 +17,6 @@ import { cn } from "@workspace/ui";
 import { Search as SearchIcon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useMemo, useState } from "react";
-
-// Map filter to provider
-const getProviderFromFilter = (
-  filterValue: string,
-  filterOptions: Array<{ value: string; provider?: string }>,
-): string | undefined => {
-  const filter = filterOptions.find((f) => f.value === filterValue);
-  return filter?.provider;
-};
 
 function SearchContent() {
   const { locale, lang } = useI18n();
@@ -44,50 +36,27 @@ function SearchContent() {
   const [selectedFilter, setSelectedFilter] = useState<string>(
     searchParams.get("filter") || "all",
   );
+  const {
+    filterOptions,
+    getSourceLabel,
+    getTypeLabel,
+    filterSearchResults,
+    extractResponseData,
+    buildSearchParams,
+    formatResultCount,
+    getResultTitle,
+    getResultDescription,
+    handleFilterChange,
+    handleSearchQuery,
+  } = useSearchContentHelper();
 
-  const filterOptions = useMemo(
-    () => [
-      {
-        value: "all",
-        label: lang === "ar" ? "الكل" : "All",
-        provider: undefined,
-      },
-      {
-        value: "topics",
-        label: lang === "ar" ? "المواضيع" : "Topics",
-        provider: "content_nodes",
-      },
-      {
-        value: "tables",
-        label: lang === "ar" ? "الجداول" : "Tables",
-        provider: "datasets",
-      },
-      {
-        value: "dashboards",
-        label: lang === "ar" ? "لوحات البيانات" : "Dashboards",
-        provider: "dashboards",
-      },
-      {
-        value: "services",
-        label: lang === "ar" ? "الخدمات" : "Services",
-        provider: undefined, // You may need to adjust this based on your API
-      },
-    ],
-    [lang],
+  const searchParams_obj = useMemo(
+    () => buildSearchParams(query, selectedFilter),
+    [query, selectedFilter, buildSearchParams],
   );
 
-  const searchParams_obj = useMemo(() => {
-    const provider = getProviderFromFilter(selectedFilter, filterOptions);
-    return {
-      q: query,
-      limit: 10,
-      offset: 0,
-      ...(provider && { providers: provider }),
-    };
-  }, [query, selectedFilter, filterOptions]);
-
   const { data, isLoading, isError } = useGetSearch(searchParams_obj);
-
+  console.log(data);
   // Update state when URL params change
   useEffect(() => {
     setQuery(searchParams.get("q") || "");
@@ -95,52 +64,30 @@ function SearchContent() {
   }, [searchParams]);
 
   const handleSearch = (searchQuery: string) => {
-    const trimmedQuery = searchQuery.trim();
-
-    // Update URL params to trigger search
-    const params = new URLSearchParams();
-    if (trimmedQuery) {
-      params.set("q", trimmedQuery);
-    }
-
-    // Use replace to update URL without adding to history
-    const newUrl = params.toString()
-      ? `/${lang}/search?${params.toString()}`
-      : `/${lang}/search`;
-
+    const newUrl = handleSearchQuery(searchQuery, selectedFilter);
     router.replace(newUrl);
-
-    // Update local state
-    setQuery(trimmedQuery);
+    setQuery(searchQuery.trim());
   };
 
-  // Handle both wrapped (payload) and direct response structures
-  // The API may return SearchResponse directly or wrapped in payload
-  const responseData: SearchResponse | undefined =
-    data?.payload ??
-    (data && "results" in data
-      ? (data as unknown as SearchResponse)
-      : undefined);
-  // Filter results client-side based on selected filter (as fallback)
+  const handleFilterButtonPress = (filterValue: string) => {
+    const { url, filter: newFilter } = handleFilterChange(filterValue, query);
+    setSelectedFilter(newFilter);
+    router.replace(url);
+  };
+
+  // Extract and filter results
+  const responseData = extractResponseData(data);
   const filteredResults = useMemo(() => {
     const allSearchResults: SearchResult[] = responseData?.results ?? [];
-
-    if (selectedFilter === "all") {
-      return allSearchResults;
-    }
-    const provider = getProviderFromFilter(selectedFilter, filterOptions);
-    if (!provider) {
-      return allSearchResults;
-    }
-    return allSearchResults.filter((result) => result.source === provider);
-  }, [responseData, selectedFilter, filterOptions]);
+    return filterSearchResults(allSearchResults, selectedFilter);
+  }, [responseData, selectedFilter, filterSearchResults]);
 
   const searchResults: SearchResult[] = filteredResults;
   const resultCount = searchResults.length;
   const hasResults = resultCount > 0;
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-8">
+    <div className="w-full min-h-screen max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-8">
       {/* Breadcrumbs */}
       <Breadcrumbs className="mb-6" size="sm">
         <BreadcrumbItem
@@ -174,8 +121,7 @@ function SearchContent() {
                   {searchResultsFor} &quot;{query}&quot;
                   {!isLoading && !isError && hasResults && (
                     <span className="ml-2">
-                      ({resultCount} {lang === "ar" ? "نتيجة" : "result"}
-                      {resultCount !== 1 && lang !== "ar" ? "s" : ""})
+                      {formatResultCount(resultCount)}
                     </span>
                   )}
                 </h2>
@@ -186,38 +132,24 @@ function SearchContent() {
                 <div className="flex flex-wrap gap-2">
                   {filterOptions.map((filter) => (
                     <Button
-                      key={filter.value}
+                      key={filter?.value}
                       size="sm"
                       radius="sm"
                       variant={
-                        selectedFilter === filter.value ? "solid" : "bordered"
+                        selectedFilter === filter?.value ? "solid" : "bordered"
                       }
                       color={
-                        selectedFilter === filter.value ? "primary" : "default"
+                        selectedFilter === filter?.value ? "primary" : "default"
                       }
                       className={cn(
                         "min-w-fit",
-                        selectedFilter === filter.value
+                        selectedFilter === filter?.value
                           ? "bg-primary text-white"
                           : "bg-white text-gray-700 border-gray-300",
                       )}
-                      onPress={() => {
-                        setSelectedFilter(filter.value);
-                        // Update URL with filter
-                        const params = new URLSearchParams();
-                        if (query) {
-                          params.set("q", query);
-                        }
-                        if (filter.value !== "all") {
-                          params.set("filter", filter.value);
-                        }
-                        const newUrl = params.toString()
-                          ? `/${lang}/search?${params.toString()}`
-                          : `/${lang}/search`;
-                        router.replace(newUrl);
-                      }}
+                      onPress={() => handleFilterButtonPress(filter?.value)}
                     >
-                      {filter.label}
+                      {filter?.label}
                     </Button>
                   ))}
                 </div>
@@ -253,45 +185,8 @@ function SearchContent() {
                 {hasResults ? (
                   <div className="space-y-4 md:space-y-6">
                     {searchResults.map((result) => {
-                      const title =
-                        lang === "ar" ? result.title_ar : result.title_en;
-                      const description =
-                        lang === "ar"
-                          ? result.description_ar
-                          : result.description_en;
-
-                      // Map source to badge labels
-                      const getSourceLabel = (source: string) => {
-                        if (lang === "ar") {
-                          switch (source) {
-                            case "content_nodes":
-                              return "موضوع";
-                            case "datasets":
-                              return "قسم";
-                            case "dashboards":
-                              return "لوحة";
-                            default:
-                              return source;
-                          }
-                        } else {
-                          switch (source) {
-                            case "content_nodes":
-                              return "Topic";
-                            case "datasets":
-                              return "Section";
-                            case "dashboards":
-                              return "Dashboard";
-                            default:
-                              return source;
-                          }
-                        }
-                      };
-
-                      // Get type label for badge
-                      const getTypeLabel = (type: string) => {
-                        // You can customize this based on your type values
-                        return type;
-                      };
+                      const title = getResultTitle(result);
+                      const description = getResultDescription(result);
 
                       return (
                         <Card

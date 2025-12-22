@@ -21,18 +21,7 @@ export function Banner({
 }>) {
   const { locale } = useI18n();
   const { placeholder } = locale.common.global.search;
-  // const list = [
-  //   "all",
-  //   "econom",
-  //   "organic",
-  //   "local",
-  //   "fair-trade",
-  //   "sustainable",
-  //   "vegan",
-  //   "cruelty-free",
-  //   "gluten-free",
-  //   "non-GMO",
-  // ];
+  
   return (
     <section
       className={cn(
@@ -62,7 +51,6 @@ export function Banner({
         </div>
 
         <SearchInput
-          // filterOptions={list.map((item) => ({ value: item, label: item }))}
           placeholder={placeholder}
           className="w-full  md:w-[70%]"
         />

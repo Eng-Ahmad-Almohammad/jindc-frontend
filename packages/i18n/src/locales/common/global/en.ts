@@ -19,6 +19,22 @@ export const globalEn = {
         "Try adjusting your search terms or check the spelling",
       loading: "Loading...",
       home: "Home page",
+      filters: {
+        all: "All",
+        topics: "Topics",
+        tables: "Tables",
+        dashboards: "Dashboards",
+        services: "Services",
+      },
+      sourceLabels: {
+        content_nodes: "Topic",
+        datasets: "Section",
+        dashboards: "Dashboard",
+      },
+      resultCount: {
+        singular: "result",
+        plural: "results",
+      },
     },
   },
   dates: {
