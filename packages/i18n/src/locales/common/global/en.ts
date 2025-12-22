@@ -9,7 +9,33 @@ export const globalEn = {
   search: {
     placeholder: "Search...",
     button: "Search",
-    filter: "Text",
+    searchPage: {
+      title: "Search",
+      noResults: "No results",
+      searchResultsFor: "Search results for",
+      noResultsDescription: "Please check your search or connection.",
+      noResultsSuggestion: "Please check your search or connection.",
+      noResultsSuggestionDescription:
+        "Try adjusting your search terms or check the spelling",
+      loading: "Loading...",
+      home: "Home page",
+      filters: {
+        all: "All",
+        topics: "Topics",
+        tables: "Tables",
+        dashboards: "Dashboards",
+        services: "Services",
+      },
+      sourceLabels: {
+        content_nodes: "Topic",
+        datasets: "Section",
+        dashboards: "Dashboard",
+      },
+      resultCount: {
+        singular: "result",
+        plural: "results",
+      },
+    },
   },
   dates: {
     day: "Day",
