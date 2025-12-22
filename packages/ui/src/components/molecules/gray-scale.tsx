@@ -2,7 +2,7 @@
 
 import { Button } from "@heroui/react";
 import { Eye } from "lucide-react";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const GRAYSCALE_STORAGE_KEY = "grayscale-enabled";
 
