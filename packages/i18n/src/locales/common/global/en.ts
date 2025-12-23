@@ -1,4 +1,8 @@
 export const globalEn = {
+  lang: {
+    arabic: "Arabic",
+    english: "English",
+  },
   oppositeLang: {
     long: "العربية",
     short: "ع",
@@ -22,6 +26,10 @@ export const globalEn = {
   },
   buttons: {
     showMore: "Show more",
+    confirm: "Confirm",
+    decline: "Decline",
+    cancel: "Cancel",
+    save: "Save",
   },
   numbers: {
     billion: "Billion",

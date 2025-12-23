@@ -246,7 +246,7 @@ export const useGetTopicsTree = () => {
       // });
 
       return {
-        payload: dummyTopicsTree,
+        data: dummyTopicsTree,
       } as unknown as CustomPaginatedResponse<TopicTreeBranch>;
     },
   });

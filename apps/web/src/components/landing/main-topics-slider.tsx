@@ -7,7 +7,8 @@ import { Carousel, CarouselSlide, cn } from "@workspace/ui";
 import { DollarSign, Factory, Radio, Sprout, Trees } from "lucide-react";
 import React, { useState } from "react";
 
-const iconMap = {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const iconMap: Record<string, any> = {
   wifi: Radio,
   factory: Factory,
   trees: Trees,
@@ -22,7 +23,7 @@ export function MainTopicsSlider() {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
   const { mainTopics } = locale.web.landingPage;
-  const topics = data?.payload || [];
+  const topics = data?.data || [];
 
   const visibleSlides: Record<WindowSize, number> = {
     base: 1,
@@ -64,7 +65,7 @@ export function MainTopicsSlider() {
           }}
         >
           {topics.map(({ id, ...topic }, index) => {
-            const Icon = iconMap[topic.iconType];
+            const Icon = iconMap[topic.type];
 
             return (
               <CarouselSlide

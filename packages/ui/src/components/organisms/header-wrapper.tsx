@@ -1,20 +1,13 @@
 "use client";
 
-import { cn } from "@workspace/ui";
-import React, { ReactNode } from "react";
+import { HeaderWrapperProps, cn } from "@workspace/ui";
+import React from "react";
 
 export function HeaderWrapper({
   children,
   className,
   classNames,
-}: {
-  children?: ReactNode;
-  className?: string;
-  classNames?: {
-    base?: string;
-    innerWrapper?: string;
-  };
-}) {
+}: HeaderWrapperProps) {
   return (
     <header
       className={cn(

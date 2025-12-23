@@ -10,7 +10,7 @@ export function MainTopicsContent() {
 
   return (
     <section className="grid grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-9">
-      {(data?.payload || []).map(({ id, sections, ...topic }) => (
+      {(data?.data || []).map(({ id, sections, ...topic }) => (
         <div key={id} className="flex flex-col gap-3 text-lg">
           <h3 className="font-bold">
             {localize({

@@ -38,7 +38,7 @@ export function MainIndicators() {
   const { data, isLoading } = useGetMainIndicators();
 
   const { mainIndicators } = locale.web.landingPage;
-  const indicators = data?.payload || [];
+  const indicators = data?.data || [];
 
   const visibleSlides: Record<WindowSize, number> = {
     base: 1,

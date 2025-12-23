@@ -1,7 +1,6 @@
 import {
   ApiClientProps,
   CustomPaginatedResponse,
-  refineMessage,
   refineRequest,
   responseInterceptor,
 } from "@workspace/api";
@@ -27,22 +26,24 @@ export async function apiGetPaginated<ResType>(
       //   next,
     });
 
-    const parsedResponse =
-      (await response?.json()) as CustomPaginatedResponse<ResType>;
+    const parsedResponse = await response?.json();
 
-    return await refineMessage<CustomPaginatedResponse<ResType>>({
-      response:
-        await responseInterceptor<CustomPaginatedResponse<ResType>>(
-          parsedResponse,
-        ),
+    const refinedResponse = await responseInterceptor<ResType, null>({
+      response: parsedResponse,
+      request: {
+        withToast: false,
+        ...props,
+      },
       locale,
     });
+
+    return { ...refinedResponse } as CustomPaginatedResponse<ResType>;
   } catch (error) {
     console.error(error);
 
     return {
-      payload: [],
-      status: 500,
+      data: [],
+      success: false,
       message: "ERROR_OCCURRED",
       count: 0,
       pagesCount: 0,

@@ -2,7 +2,6 @@ import {
   ApiClientProps,
   CustomResponse,
   refineBody,
-  refineMessage,
   refineRequest,
   responseInterceptor,
 } from "@workspace/api";
@@ -22,24 +21,27 @@ export async function apiPut<ResType, ReqType>({
       },
     } = await refineRequest(props);
 
-    const response = (await fetch(refinedUrl, {
+    const response = await fetch(refinedUrl, {
       method: "PUT",
       headers: refinedHeaders,
       cache,
       // next,
       body: await refineBody<ReqType>({ body }),
-    }).then(async (res) => await res.json())) as CustomResponse<ResType>;
+    });
 
-    return await refineMessage<CustomResponse<ResType>>({
-      response: await responseInterceptor<CustomResponse<ResType>>(response),
+    const parsedResponse = await response?.json();
+
+    return await responseInterceptor<ResType, ReqType>({
+      response: parsedResponse,
+      request: props,
       locale,
     });
   } catch (error) {
     console.error(error);
 
     return {
-      payload: null,
-      status: 500,
+      data: null,
+      success: false,
       message: "ERROR_OCCURRED",
     };
   }

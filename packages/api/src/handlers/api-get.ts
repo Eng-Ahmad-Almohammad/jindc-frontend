@@ -1,7 +1,6 @@
 import {
   ApiClientProps,
   CustomResponse,
-  refineMessage,
   refineRequest,
   responseInterceptor,
 } from "@workspace/api";
@@ -27,19 +26,22 @@ export async function apiGet<ResType>(
       //   next,
     });
 
-    const parsedResponse = (await response?.json()) as CustomResponse<ResType>;
+    const parsedResponse = await response?.json();
 
-    return await refineMessage<CustomResponse<ResType>>({
-      response:
-        await responseInterceptor<CustomResponse<ResType>>(parsedResponse),
+    return await responseInterceptor<ResType, null>({
+      response: parsedResponse,
+      request: {
+        withToast: false,
+        ...props,
+      },
       locale,
     });
   } catch (error) {
     console.error(error);
 
     return {
-      payload: null,
-      status: 500,
+      data: null,
+      success: false,
       message: "ERROR_OCCURRED",
     };
   }

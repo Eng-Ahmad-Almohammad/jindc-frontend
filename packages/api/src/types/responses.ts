@@ -1,7 +1,14 @@
 export type CustomResponse<T> = {
-  message: string;
-  payload: T | null;
-  status: number;
+  message?: string;
+  data?: T | null;
+  success: boolean;
+  error?: {
+    errors?: {
+      code?: string;
+      attr?: string;
+      detail?: string;
+    }[];
+  };
 };
 
 export type CustomPaginatedResponse<T> = CustomResponse<T[]> & {
