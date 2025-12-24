@@ -30,6 +30,11 @@ export function SectionDetails({ section }: { section?: TopicSection | null }) {
   const { mainTopics, mainTopic, folders, addNewFolder, noFolders } =
     locale.user.topics;
 
+  const sectionName = localize({ key: "name", lang, object: section }) || "";
+
+  const sectionDescription =
+    localize({ key: "description", lang, object: section }) || "";
+
   const crumbs = [
     { route: UserRoutes.TOPICS_PAGE, title: mainTopics },
     {
@@ -40,17 +45,14 @@ export function SectionDetails({ section }: { section?: TopicSection | null }) {
       title: mainTopic,
     },
     {
-      route: UserRoutes.SECTION_DETAILS_PAGE?.replace(
-        "SECTION_ID",
-        section?.id || "",
-      ),
-      title: section?.id || "",
+      route: UserRoutes.SECTION_DETAILS_PAGE,
+      title: sectionName,
     },
   ];
 
   return (
     <div className="flex flex-col gap-4 p-5">
-      <BreadcrumbsComponent crumbs={crumbs} className="my-5" />
+      <BreadcrumbsComponent crumbs={crumbs} />
 
       <HeroCard
         endContent={
@@ -66,13 +68,11 @@ export function SectionDetails({ section }: { section?: TopicSection | null }) {
         }
       >
         <div className="flex items-center gap-2">
-          <h1 className="text-start">{section?.id}</h1>
+          <h1 className="text-start">{sectionName}</h1>
           <TopicChip type="section" />
         </div>
 
-        <p className="text-start opacity-60">
-          {localize({ key: "description", lang, object: section })}
-        </p>
+        <p className="text-start opacity-60">{sectionDescription}</p>
       </HeroCard>
 
       <h2 className="text-lg font-bold mt-5">{folders}</h2>

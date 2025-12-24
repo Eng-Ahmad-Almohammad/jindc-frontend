@@ -26,17 +26,25 @@ export function TopicDetails({ topic }: { topic?: Topic | null }) {
   const { push } = useCustomRouter();
   const createSectionDisclosure = useDisclosure();
 
+  const topicName = localize({ key: "name", lang, object: topic }) || "";
+
+  const topicDescription =
+    localize({ key: "description", lang, object: topic }) || "";
+
   const crumbs = [
     { route: UserRoutes.TOPICS_PAGE, title: mainTopics },
     {
-      route: UserRoutes.TOPIC_DETAILS_PAGE?.replace(":id", topic?.id || ""),
-      title: topic?.id || "",
+      route: UserRoutes.TOPIC_DETAILS_PAGE?.replace(
+        "TOPIC_ID",
+        topic?.id as string,
+      ),
+      title: topicName,
     },
   ];
 
   return (
     <div className="flex flex-col gap-4 p-5">
-      <BreadcrumbsComponent crumbs={crumbs} className="my-5" />
+      <BreadcrumbsComponent crumbs={crumbs} />
 
       <HeroCard
         endContent={
@@ -52,13 +60,11 @@ export function TopicDetails({ topic }: { topic?: Topic | null }) {
         }
       >
         <div className="flex items-center gap-2">
-          <h1 className="text-start">{topic?.id}</h1>
+          <h1 className="text-start">{topicName}</h1>
           <TopicChip type="topic" />
         </div>
 
-        <p className="text-start opacity-60">
-          {localize({ key: "description", lang, object: topic })}
-        </p>
+        <p className="text-start opacity-60">{topicDescription}</p>
       </HeroCard>
 
       <h2 className="text-lg font-bold mt-5">{subTopics}</h2>

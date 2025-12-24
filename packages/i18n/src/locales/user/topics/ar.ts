@@ -24,6 +24,7 @@ export const topicsAr = {
   addNewTopicForm: {
     name: "الاسم",
     description: "الوصف",
+    icon: "الأيقونة",
   },
   chips: {
     mainTopic: "موضوع رئيسي",

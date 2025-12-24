@@ -24,6 +24,7 @@ export const topicsEn = {
   addNewTopicForm: {
     name: "Name",
     description: "Description",
+    icon: "Icon",
   },
   chips: {
     mainTopic: "Main Topic",
