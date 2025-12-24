@@ -67,7 +67,7 @@ export const useGetIndicatorsChartsData = () => {
     queryKey: ["GetIndicatorsChartsData"],
     queryFn: async () => {
       return {
-        payload: [...dummyIndicatorsChartsData],
+        data: [...dummyIndicatorsChartsData],
       } as unknown as CustomPaginatedResponse<IndicatorChartType>;
     },
   });

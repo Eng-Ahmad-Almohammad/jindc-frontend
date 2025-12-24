@@ -1,7 +1,6 @@
 import {
   ApiClientProps,
   CustomResponse,
-  refineMessage,
   refineRequest,
   responseInterceptor,
 } from "@workspace/api";
@@ -20,22 +19,23 @@ export async function apiDelete<ResType>(
       },
     } = await refineRequest(props);
 
-    const response = (await fetch(refinedUrl, {
+    const response = await fetch(refinedUrl, {
       method: "DELETE",
       headers: refinedHeaders,
       cache,
       //   next,
-    }).then(async (res) => await res.json())) as CustomResponse<ResType>;
+    });
 
-    return await refineMessage<CustomResponse<ResType>>({
-      response: await responseInterceptor<CustomResponse<ResType>>(response),
+    return await responseInterceptor<ResType, null>({
+      response: response?.ok ? { success: true } : { success: false },
+      request: props,
       locale,
     });
   } catch (error) {
     console.error(error);
     return {
-      payload: null,
-      status: 500,
+      data: null,
+      success: false,
       message: "ERROR_OCCURRED",
     };
   }

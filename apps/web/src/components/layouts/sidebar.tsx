@@ -56,7 +56,7 @@ export function Sidebar() {
                   trigger: "py-2",
                 }}
               >
-                {(data?.payload || [])?.map(({ id, sections, ...topic }) => (
+                {(data?.data || [])?.map(({ id, sections, ...topic }) => (
                   <AccordionItem
                     key={id}
                     title={

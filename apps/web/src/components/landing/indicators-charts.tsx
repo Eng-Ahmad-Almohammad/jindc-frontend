@@ -25,7 +25,7 @@ export function IndicatorsCharts() {
 
   return (
     <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-      {chartData?.payload?.map((card, index) => {
+      {chartData?.data?.map((card, index) => {
         const isSelected = card?.id === selectedIndicator?.id;
 
         return (
@@ -95,7 +95,7 @@ export function IndicatorsCharts() {
       <IndicatorChartDetailedCard
         selectedIndicator={selectedIndicator}
         className="md:col-span-2"
-        dataLength={chartData?.payload?.length || 0}
+        dataLength={chartData?.data?.length || 0}
       />
 
       <Button
@@ -103,7 +103,7 @@ export function IndicatorsCharts() {
         className="ms-auto w-fit bg-white md:col-span-2"
         size="sm"
         style={{
-          order: (chartData?.payload?.length || 0) + 1,
+          order: (chartData?.data?.length || 0) + 1,
         }}
       >
         {buttons?.showMore}

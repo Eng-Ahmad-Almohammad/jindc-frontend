@@ -16,4 +16,5 @@ export type ApiClientProps<ReqType> = SharedProps & {
   cacheTime?: number;
   cacheTags?: string[];
   body?: ReqType;
+  withToast?: boolean;
 };

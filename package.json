@@ -24,8 +24,16 @@
   },
   "dependencies": {
     "@commitlint/config-conventional": "^20.2.0",
+    "@heroui/react": "^2.8.7",
+    "@heroui/theme": "^2.4.24",
+    "@hookform/resolvers": "^5.2.2",
+    "@lucide/lab": "^0.1.2",
+    "@tailwindcss/postcss": "^4.1.18",
     "husky": "^9.1.7",
-    "tailwindcss": "^4.1.17"
+    "postcss": "^8.5.3",
+    "react-hook-form": "^7.69.0",
+    "tailwindcss": "^4.1.18",
+    "zod": "^4.2.1"
   },
   "workspaces": [
     "apps/*",

@@ -1,0 +1,19 @@
+import { AccordionProps, InputProps, TextAreaProps } from "@heroui/react";
+import { Control } from "react-hook-form";
+
+export type MultilingualInputProps = Omit<AccordionProps, "children"> & {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  control: Control<any, any>;
+  nameAr: string;
+  nameEn: string;
+  label?: string;
+  className?: string;
+  classNames?: InputProps["classNames"] | TextAreaProps["classNames"];
+  defaultValueAr?: string | null | undefined;
+  defaultValueEn?: string | null | undefined;
+  description?: string;
+  isRequiredAr?: boolean;
+  isRequiredEn?: boolean;
+  errorMessage?: string;
+  inputType: "input" | "textarea";
+};

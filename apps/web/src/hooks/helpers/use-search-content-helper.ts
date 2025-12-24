@@ -103,9 +103,9 @@ export const extractResponseData = (
     return undefined;
   }
 
-  // Check if it's a CustomResponse (has payload property)
-  if ("payload" in data) {
-    return data.payload ?? undefined;
+  // Check if it's a CustomResponse (has data property)
+  if ("data" in data) {
+    return (data?.data as SearchResponse) ?? undefined;
   }
 
   // Otherwise, it's a direct SearchResponse (has results property)

@@ -1,7 +1,27 @@
+/* eslint-disable @typescript-eslint/no-duplicate-enum-values */
 export enum BackendEndpoints {
+  // tree
   GET_TOPICS_TREE = "/content/tree/",
   GET_MAIN_INDICATORS = "/indicators/main/",
-  GET_MAIN_TOPICS = "/topics/main/",
-  GET_SEARCH = "/search/",
 
+  // topics
+  GET_MAIN_TOPICS = "/content/topics",
+  GET_TOPIC_DETAILS = "",
+  CREATE_TOPIC = "/content/topics/",
+  UPDATE_TOPIC = "/content/topics/TOPIC_ID/",
+  DELETE_TOPIC = "/content/topics/TOPIC_ID/",
+
+  // sections
+  GET_TOPIC_SECTIONS = "/content/topics/TOPIC_ID/sections/",
+  UPDATE_SECTION = "/content/topics/TOPIC_ID/sections/SECTION_ID/",
+  CREATE_SECTION = "/content/topics/TOPIC_ID/sections/",
+  DELETE_SECTION = "/content/topics/TOPIC_ID/sections/SECTION_ID/",
+
+  // folders
+  GET_SECTION_FOLDERS = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/",
+  UPDATE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/",
+  CREATE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/",
+  DELETE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/",
+
+  GET_SEARCH = "/search/",
 }

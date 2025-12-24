@@ -60,7 +60,7 @@ export const useGetMainIndicators = () => {
       // });
 
       return {
-        payload: [...dummyMainIndicators, ...dummyMainIndicators],
+        data: [...dummyMainIndicators, ...dummyMainIndicators],
       } as unknown as CustomPaginatedResponse<MainIndicator>;
     },
   });
