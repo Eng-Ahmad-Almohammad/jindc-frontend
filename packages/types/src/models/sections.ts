@@ -1,0 +1,22 @@
+import { Folder } from "./folders";
+import { Dashboard } from "./dashboards";
+
+export type Section = {
+  id?: string;
+  type?: string;
+  name_en?: string;
+  name_ar?: string;
+  description_en?: string;
+  description_ar?: string;
+  topic_metadata?: SectionMetadata;
+  parent?: string;
+  metadata?: SectionMetadata;
+  children_hierarchy?: Folder[];
+  folders?: Folder[];
+  dashboards?: Dashboard[];
+};
+
+export type SectionMetadata = {
+  icon?: string;
+  quality_standards_file?: string;
+};

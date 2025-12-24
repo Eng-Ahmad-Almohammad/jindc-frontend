@@ -11,9 +11,11 @@ export function Hero() {
   return (
     <Banner
       image="/images/DOS-white.svg"
-      backgroundImage="/images/landing-page-hero.png"
+      
       title={banner.title}
       description={banner.description}
+      titleClass="font-bold text-white"
+      descriptionClass=" text-gray-300"
     >
       <HeroTabs />
     </Banner>

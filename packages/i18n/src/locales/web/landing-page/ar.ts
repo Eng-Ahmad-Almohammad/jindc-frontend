@@ -25,4 +25,8 @@ export const landingPageAr = {
     sourceOfIntel: "مصدر المعلومة",
     year: "السنة",
   },
+  overview: {
+    readMore: "اقرأ المزيد",
+    readLess: "اقرأ أقل",
+  },
 };

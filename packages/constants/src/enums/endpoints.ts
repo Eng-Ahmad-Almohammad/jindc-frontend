@@ -2,10 +2,8 @@
 export enum BackendEndpoints {
   // tree
   GET_TOPICS_TREE = "/content/tree/",
-  GET_MAIN_INDICATORS = "/indicators/main/",
 
   // topics
-  GET_MAIN_TOPICS = "/content/topics",
   GET_TOPIC_DETAILS = "/content/topics/TOPIC_ID/",
   CREATE_TOPIC = "/content/topics/",
   UPDATE_TOPIC = "/content/topics/TOPIC_ID/",
@@ -25,4 +23,10 @@ export enum BackendEndpoints {
   DELETE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/",
 
   GET_SEARCH = "/search/",
+  GET_TOPICS = "/api/v1/content/topics/",
+  GET_MAIN_INDICATORS = "/indicators/main/",
+  GET_MAIN_TOPICS = "/topics/main/",
+  GET_TOPIC_BY_ID = "/api/v1/content/topics/{id}/",
+  GET_SECTIONS = "/api/v1/content/topics/{id}/sections/",
+  GET_SECTIONS_BY_ID = "/api/v1/content/topics/{topicId}/sections/{sectionId}/",
 }

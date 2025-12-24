@@ -59,14 +59,13 @@ export function Carousel({
     transition,
     currentSlides,
   } = useCarouselHelper(props);
-
   if (count === 0) return null;
 
   return (
     <CarouselProvider selectedKey={selectedKey} setSelectedKey={setSelectedKey}>
       <section
         className={cn(
-          "relative w-full overflow-hidden my-5",
+          "relative w-full overflow-hidden ",
           className,
           classNames?.base,
         )}

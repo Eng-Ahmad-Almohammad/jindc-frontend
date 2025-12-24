@@ -10,7 +10,7 @@ export function MainTopicsContent() {
 
   return (
     <section className="grid grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-9">
-      {(data?.data || []).map(({ id, sections, ...topic }) => (
+      {(data || []).map(({ id, children_hierarchy, ...topic }) => (
         <div key={id} className="flex flex-col gap-3 text-lg">
           <h3 className="font-bold">
             {localize({
@@ -21,7 +21,7 @@ export function MainTopicsContent() {
           </h3>
 
           <ul className="flex flex-col gap-2">
-            {(sections || [])?.map(({ id, ...section }) => (
+            {(children_hierarchy || [])?.map(({ id, ...section }) => (
               <li key={id}>
                 <a href="#" className="opacity-80">
                   {localize({
