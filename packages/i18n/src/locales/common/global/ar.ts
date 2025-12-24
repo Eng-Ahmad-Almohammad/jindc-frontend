@@ -13,7 +13,32 @@ export const globalAr = {
   search: {
     placeholder: "بحث",
     button: "ابحث",
-    filter: "نص",
+    searchPage: {
+      title: "البحث",
+      noResults: "لا توجد نتائج للبحث",
+      searchResultsFor: "نتائج البحث ل",
+      noResultsDescription: "يرجى التحقق من البحث أو التحقق من الإتصال.",
+      noResultsSuggestion: "يرجى التحقق من البحث أو التحقق من الإتصال.",
+      noResultsSuggestionDescription: "يرجى التحقق من البحث أو التحقق من الإتصال.",
+      loading: "جاري البحث...",
+      home: "الصفحة الرئيسية",
+      filters: {
+        all: "الكل",
+        topics: "المواضيع",
+        tables: "الجداول",
+        dashboards: "لوحات البيانات",
+        services: "الخدمات",
+      },
+      sourceLabels: {
+        content_nodes: "موضوع",
+        datasets: "قسم",
+        dashboards: "لوحة",
+      },
+      resultCount: {
+        singular: "نتيجة",
+        plural: "نتائج",
+      },
+    }
   },
   dates: {
     day: "اليوم",

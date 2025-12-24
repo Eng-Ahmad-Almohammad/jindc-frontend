@@ -22,4 +22,6 @@ export enum BackendEndpoints {
   UPDATE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/",
   CREATE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/",
   DELETE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/",
+
+  GET_SEARCH = "/search/",
 }
