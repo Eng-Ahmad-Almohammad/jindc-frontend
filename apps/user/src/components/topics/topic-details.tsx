@@ -36,7 +36,7 @@ export function TopicDetails({ topic }: { topic?: Topic | null }) {
 
   return (
     <div className="flex flex-col gap-4 p-5">
-      <BreadcrumbsComponent crumbs={crumbs} />
+      <BreadcrumbsComponent crumbs={crumbs} className="my-5" />
 
       <HeroCard
         endContent={
@@ -75,7 +75,9 @@ export function TopicDetails({ topic }: { topic?: Topic | null }) {
         )}
 
         {data?.data?.length === 0 && (
-          <p className="text-center text-gray-500 col-span-full">{noSections}</p>
+          <p className="text-center text-gray-500 col-span-full">
+            {noSections}
+          </p>
         )}
 
         {data?.data?.map((section) => (

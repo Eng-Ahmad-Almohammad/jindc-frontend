@@ -113,6 +113,7 @@ export function TopicModal({
             isRequiredEn
             defaultExpandedKeys={["lang"]}
           />
+
           <MultilingualInput
             control={control}
             inputType="textarea"

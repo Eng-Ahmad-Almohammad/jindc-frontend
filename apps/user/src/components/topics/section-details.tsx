@@ -50,7 +50,7 @@ export function SectionDetails({ section }: { section?: TopicSection | null }) {
 
   return (
     <div className="flex flex-col gap-4 p-5">
-      <BreadcrumbsComponent crumbs={crumbs} />
+      <BreadcrumbsComponent crumbs={crumbs} className="my-5" />
 
       <HeroCard
         endContent={
