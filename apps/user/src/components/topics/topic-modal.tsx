@@ -16,7 +16,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { localize, useI18n } from "@workspace/i18n";
 import { SectionFolder, Topic, TopicSection } from "@workspace/types";
-import { MultilingualInput, TopicChip } from "@workspace/ui";
+import { IconPicker, MultilingualInput, TopicChip } from "@workspace/ui";
 import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
@@ -123,6 +123,13 @@ export function TopicModal({
             isRequiredAr
             isRequiredEn
             defaultExpandedKeys={["lang"]}
+          />
+
+          <IconPicker
+            control={control}
+            name="icon"
+            label={addNewTopicForm?.icon}
+            defaultIcon="smile"
           />
         </ModalBody>
 

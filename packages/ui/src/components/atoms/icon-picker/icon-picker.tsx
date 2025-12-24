@@ -2,9 +2,6 @@
 
 import {
   Button,
-  Card,
-  CardBody,
-  CardFooter,
   Input,
   Modal,
   ModalBody,
@@ -12,50 +9,51 @@ import {
   ModalHeader,
   useDisclosure,
 } from "@heroui/react";
-import { IconPickerProps, cn } from "@workspace/ui";
-import { AArrowDown, Search, Smile } from "lucide-react";
+import { useI18n } from "@workspace/i18n";
+import { IconPickerProps, cn, useIconPicker } from "@workspace/ui";
+import { getLucideIconComponent } from "@workspace/utils";
+import { Search } from "lucide-react";
 import React, { useState } from "react";
 import { Controller } from "react-hook-form";
 
 export function IconPicker({
   control,
   name,
-  defaultIcon = "Smile",
+  label,
+  defaultIcon = "a-arrow-down",
   className,
   classNames,
   triggerProps,
-  placeholder = "Select an icon",
-  searchPlaceholder = "Search icons...",
   ...modalProps
 }: IconPickerProps) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [searchTerm, setSearchTerm] = useState("");
-
-  const allIcons = [
-    {
-      name: "Smile",
-      icon: <Smile className="size-5" />,
-    },
-    {
-      name: "ArrowDown",
-      icon: <AArrowDown className="size-5" />,
-    },
-  ];
+  const { filteredIcons } = useIconPicker({
+    searchTerm,
+  });
+  const { locale } = useI18n();
 
   return (
     <Controller
       control={control}
       name={name}
-      render={({ field: { value } }) => {
+      render={({ field: { value, onChange } }) => {
         const selectedIconName = value || defaultIcon;
+        const LucideIcon = getLucideIconComponent(selectedIconName);
 
         return (
-          <>
+          <div className="h-fit gap-3 flex flex-col">
+            <p className="font-bold">{label}</p>
+
             <Button
               variant="flat"
-              className={cn("justify-start", classNames?.trigger, className)}
+              className={cn("w-fit", classNames?.trigger, className)}
               onPress={onOpen}
-              startContent={<Smile className="size-5" />}
+              startContent={
+                LucideIcon ? (
+                  <LucideIcon className="size-5 min-w-5 max-w-5" />
+                ) : null
+              }
               {...triggerProps}
             >
               {selectedIconName}
@@ -65,44 +63,48 @@ export function IconPicker({
               isOpen={isOpen}
               onOpenChange={onOpenChange}
               placement="center"
+              size="5xl"
               {...modalProps}
             >
               <ModalContent>
                 <ModalHeader className="flex flex-col gap-1">
-                  <h2 className="text-xl font-semibold">{placeholder}</h2>
+                  <h2 className="text-xl font-semibold">{label}</h2>
                 </ModalHeader>
 
-                <ModalBody className="gap-4">
+                <ModalBody className="gap-4 overflow-y-scroll min-h-[40vh] max-h-[70vh]">
                   <Input
-                    placeholder={searchPlaceholder}
+                    placeholder={locale?.common?.global?.search?.button}
                     value={searchTerm}
                     onValueChange={setSearchTerm}
                     variant="faded"
                     radius="sm"
                     size="sm"
                     classNames={classNames?.searchInput}
-                    startContent={<Search />}
+                    startContent={<Search className="size-4" />}
                     isClearable
                     onClear={() => setSearchTerm("")}
                   />
 
-                  <div className="grid grid-cols-3 gap-2 w-full">
-                    {allIcons.map((icon) => (
-                      <Card key={icon.name} className="w-full">
-                        <CardBody className="flex flex-col items-center justify-center">
-                          {icon.icon}
-                        </CardBody>
-
-                        <CardFooter>
-                          <span>{icon.name}</span>
-                        </CardFooter>
-                      </Card>
+                  <div className="grid grid-cols-4 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 gap-2 w-full">
+                    {filteredIcons.map(({ Icon, name }) => (
+                      <Button
+                        key={name}
+                        variant="flat"
+                        size="lg"
+                        className="m-auto"
+                        startContent={<Icon className="size-6" />}
+                        isIconOnly
+                        onPress={() => {
+                          onChange(name);
+                          onOpenChange();
+                        }}
+                      />
                     ))}
                   </div>
                 </ModalBody>
               </ModalContent>
             </Modal>
-          </>
+          </div>
         );
       }}
     />

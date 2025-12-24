@@ -1,9 +1,7 @@
-import { addToast } from "@heroui/react";
 import { ApiClientProps, CustomResponse } from "@workspace/api";
 import { Locale } from "@workspace/i18n";
 
 export async function responseInterceptor<ResType, ReqType>({
-  request: { withToast = true },
   response,
   locale,
 }: {
@@ -23,13 +21,6 @@ export async function responseInterceptor<ResType, ReqType>({
     const altMessage = response?.success
       ? messages.SUCCEEDED
       : messages.ERROR_OCCURRED;
-
-    if (withToast) {
-      addToast({
-        title: refinedMessage || altMessage,
-        color: response?.success ? "success" : "danger",
-      });
-    }
 
     return {
       ...response,

@@ -6,13 +6,14 @@ export enum BackendEndpoints {
 
   // topics
   GET_MAIN_TOPICS = "/content/topics",
-  GET_TOPIC_DETAILS = "",
+  GET_TOPIC_DETAILS = "/content/topics/TOPIC_ID/",
   CREATE_TOPIC = "/content/topics/",
   UPDATE_TOPIC = "/content/topics/TOPIC_ID/",
   DELETE_TOPIC = "/content/topics/TOPIC_ID/",
 
   // sections
   GET_TOPIC_SECTIONS = "/content/topics/TOPIC_ID/sections/",
+  GET_SECTION_DETAILS = "/content/topics/TOPIC_ID/sections/SECTION_ID/",
   UPDATE_SECTION = "/content/topics/TOPIC_ID/sections/SECTION_ID/",
   CREATE_SECTION = "/content/topics/TOPIC_ID/sections/",
   DELETE_SECTION = "/content/topics/TOPIC_ID/sections/SECTION_ID/",

@@ -23,6 +23,7 @@
     "@workspace/hooks": "workspace:*",
     "@workspace/i18n": "workspace:*",
     "@workspace/types": "workspace:*",
+    "@workspace/utils": "workspace:*",
     "@workspace/assets": "workspace:*",
     "clsx": "^2.1.1",
     "framer-motion": "^12.23.26",

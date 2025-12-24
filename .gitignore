@@ -26,7 +26,9 @@ coverage
 out/
 build
 dist
-tsconfig.tsbuildinfo
+
+# TypeScript
+**/tsconfig.tsbuildinfo
 
 # Debug
 npm-debug.log*
