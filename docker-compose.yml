@@ -1,0 +1,22 @@
+services:
+  web:
+    build:
+      context: .
+      target: web_runner
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    restart: unless-stopped
+
+  user:
+    build:
+      context: .
+      target: user_runner
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    restart: unless-stopped
