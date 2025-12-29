@@ -1,0 +1,106 @@
+# syntax=docker/dockerfile:1
+
+FROM node:20-alpine AS base
+WORKDIR /app
+RUN apk add --no-cache libc6-compat
+
+# -----------------------------
+# 1. Install dependencies
+# -----------------------------
+FROM base AS deps
+
+ENV NODE_ENV=development
+
+# Copy only dependency-related files first (cache layer)
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/web/package.json apps/web/
+COPY apps/user/package.json apps/user/
+# Copy any shared packages' package.json too
+COPY packages/api/package.json packages/api/
+COPY packages/assets/package.json packages/assets/
+COPY packages/constants/package.json packages/constants/
+COPY packages/eslint-config/package.json packages/eslint-config/
+COPY packages/hooks/package.json packages/hooks/
+COPY packages/i18n/package.json packages/i18n/
+COPY packages/tailwind-config/package.json packages/tailwind-config/
+COPY packages/types/package.json packages/types/
+COPY packages/typescript-config/package.json packages/typescript-config/
+COPY packages/ui/package.json packages/ui/
+COPY packages/utils/package.json packages/utils/
+
+
+# Install all deps including dev dependencies (workspace-aware)
+RUN corepack enable pnpm && pnpm install --frozen-lockfile
+
+# Now bring in the rest of the repo (source code)
+COPY . .
+
+# -----------------------------
+# 2. Build all packages & apps
+# -----------------------------
+FROM base AS builder
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV TURBO_TELEMETRY_DISABLED=1
+
+COPY --from=deps /app /app
+
+# Pre-create .turbo directories to avoid permission issues during build
+RUN mkdir -p \
+    /app/packages/api/.turbo \
+    /app/packages/assets/.turbo \
+    /app/packages/constants/.turbo \
+    /app/packages/eslint-config/.turbo \
+    /app/packages/hooks/.turbo \
+    /app/packages/i18n/.turbo \
+    /app/packages/tailwind-config/.turbo \
+    /app/packages/types/.turbo \
+    /app/packages/typescript-config/.turbo \
+    /app/packages/ui/.turbo \
+    /app/packages/utils/.turbo \
+    /app/apps/web/.turbo \
+    /app/apps/user/.turbo
+
+RUN corepack enable pnpm && pnpm run build
+
+# -----------------------------
+# 3. Create runner for Web
+# -----------------------------
+FROM base AS web_runner
+WORKDIR /app
+RUN addgroup -g 1001 -S nodejs && adduser -S nextjs -u 1001
+
+ENV NODE_ENV=production
+
+# Copy the entire standalone directory structure (preserves the correct structure)
+COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/static ./apps/web/.next/static
+COPY --from=builder /app/apps/web/public ./public
+
+
+USER nextjs
+EXPOSE 3000
+ENV HOST=0.0.0.0
+WORKDIR /app/apps/web
+CMD ["node", "server.js"]
+
+# -----------------------------
+# 4. Create runner for user
+# -----------------------------
+FROM base AS user_runner
+WORKDIR /app
+RUN addgroup -g 1001 -S nodejs && adduser -S nextjs -u 1001
+
+ENV NODE_ENV=production
+
+# Copy the entire standalone directory structure (preserves the correct structure)
+COPY --from=builder --chown=nextjs:nodejs /app/apps/user/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/apps/user/.next/static ./apps/user/.next/static
+COPY --from=builder /app/apps/user/public ./public
+
+USER nextjs
+EXPOSE 3001
+ENV HOST=0.0.0.0
+WORKDIR /app/apps/user
+CMD ["node", "server.js"]

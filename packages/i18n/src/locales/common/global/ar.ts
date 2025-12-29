@@ -68,4 +68,7 @@ export const globalAr = {
   numbers: {
     billion: "مليار",
   },
+  breadcrumbs: {
+    home: "الصفحة الرئيسية",
+  },
 };

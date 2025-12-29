@@ -5,7 +5,7 @@ import {
 } from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { SectionFolder } from "@workspace/types";
+import { Folder } from "@workspace/types";
 
 export function useGetContent({
   BASE_BACKEND_API,
@@ -20,10 +20,10 @@ export function useGetContent({
 }) {
   const { lang } = useI18n();
 
-  return useQuery<CustomPaginatedSupersetResponse<SectionFolder>>({
+  return useQuery<CustomPaginatedSupersetResponse<Folder>>({
     queryKey: ["GetContent", query, providers, type],
     queryFn: async () => {
-      const content = await apiGetPaginated<SectionFolder>({
+      const content = await apiGetPaginated<Folder>({
         baseUrl: BASE_BACKEND_API,
         endpoint: BackendEndpoints.GET_CONTENT,
         lang,
@@ -36,7 +36,7 @@ export function useGetContent({
         },
       });
 
-      return content as unknown as CustomPaginatedSupersetResponse<SectionFolder>;
+      return content as unknown as CustomPaginatedSupersetResponse<Folder>;
     },
   });
 }

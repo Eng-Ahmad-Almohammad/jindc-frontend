@@ -68,4 +68,7 @@ export const globalEn = {
   numbers: {
     billion: "Billion",
   },
+  breadcrumbs: {
+    home: "Home page",
+  },
 };

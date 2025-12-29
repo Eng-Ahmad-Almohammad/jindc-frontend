@@ -25,4 +25,8 @@ export const landingPageEn = {
     sourceOfIntel: "Source of intel",
     year: "Year",
   },
+  overview: {
+    readMore: "Read More",
+    readLess: "Read Less",
+  },
 };
