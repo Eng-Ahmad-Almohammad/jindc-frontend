@@ -25,7 +25,10 @@
     "typescript": "5.9.2"
   },
   "dependencies": {
+    "@workspace/api": "workspace:*",
+    "@workspace/constants": "workspace:*",
     "@workspace/i18n": "workspace:*",
+    "@workspace/types": "workspace:*",
     "next": "^16.0.7",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

@@ -38,7 +38,7 @@ export const getFilterOptions = (
       provider: "content_nodes",
     },
     {
-      value: "tables",
+      value: "datasets",
       label: locale.filters.tables,
       provider: "datasets",
     },
@@ -110,7 +110,7 @@ export const extractResponseData = (
 
   // Otherwise, it's a direct SearchResponse (has results property)
   if ("results" in data) {
-    return data;
+    return data as SearchResponse;
   }
 
   return undefined;

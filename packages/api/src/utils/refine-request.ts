@@ -44,7 +44,13 @@ export async function refineRequest({
 
   if (params)
     Object.entries(params)?.forEach(([key, value]) => {
-      if (!value) return;
+      if (
+        !value &&
+        typeof value !== "boolean" &&
+        typeof value !== "number" &&
+        typeof value !== "string"
+      )
+        return;
 
       refinedParams = { ...refinedParams, [key]: value?.toString() };
     });

@@ -101,7 +101,7 @@ export function TopicSlider({
             }}
           >
             {filteredTopics.map((topic, index) => {
-              const Icon = getIconComponent(topic.metadata?.icon);
+              const Icon = getIconComponent(topic.topic_metadata?.icon);
               const topicId = topic.id || `topic-${index}`;
 
               return (

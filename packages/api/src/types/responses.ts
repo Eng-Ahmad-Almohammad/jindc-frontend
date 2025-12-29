@@ -1,6 +1,8 @@
 export type CustomResponse<T> = {
   message?: string;
   data?: T | null;
+  results?: T | null; // TODO: Remove this after the new API
+  columns?: T | null; // TODO: Remove this after the new API
   success: boolean;
   error?: {
     errors?: {
@@ -16,6 +18,15 @@ export type CustomPaginatedResponse<T> = CustomResponse<T[]> & {
   next: number | null;
   pagesCount: number | null;
   previous: number | null;
+};
+
+export type CustomPaginatedSupersetResponse<T> = CustomResponse<T[]> & {
+  data: {
+    page: number;
+    page_size: number;
+    total: number;
+    results: T[];
+  };
 };
 
 export type PaginationParams = {

@@ -9,6 +9,11 @@ export enum UserRoutes {
   TOPICS_PAGE = "/topics",
   TOPIC_DETAILS_PAGE = "/topics/TOPIC_ID",
   SECTION_DETAILS_PAGE = "/topics/TOPIC_ID/SECTION_ID",
-  TABLES_PAGE = "/tables",
   CHARTS_PAGE = "/charts",
+  DATASETS_UNPUBLISHED_PAGE = "/datasets",
+  DATASETS_PUBLISHED_PAGE = "/datasets/published",
+  DATASETS_CREATE_PAGE_STEP_1 = "/datasets/create",
+  DATASETS_CREATE_PAGE_STEP_2 = "/datasets/create/columns",
+  DATASETS_CREATE_PAGE_STEP_3 = "/datasets/create/folder",
+  DATASETS_CREATE_PAGE_STEP_4 = "/datasets/create/name",
 }

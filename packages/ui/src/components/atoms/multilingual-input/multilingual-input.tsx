@@ -21,6 +21,8 @@ export function MultilingualInput({
   inputType,
   errorMessage,
   description,
+  onChangeAr,
+  onChangeEn,
   ...props
 }: MultilingualInputProps) {
   const { locale } = useI18n();
@@ -130,16 +132,17 @@ export function MultilingualInput({
             control={control}
             name={nameAr}
             render={({
-              field: { onChange, ...field },
+              field: { onChange: fieldOnChange, ...field },
               fieldState: { invalid },
             }) =>
               inputType === "input" ? (
                 <Input
                   type="text"
                   isInvalid={invalid}
-                  onValueChange={(value) =>
-                    handleArabicInputChange(value, onChange)
-                  }
+                  onValueChange={(value) => {
+                    handleArabicInputChange(value, fieldOnChange);
+                    onChangeAr?.(value);
+                  }}
                   {...field}
                   {...arSharedProps}
                 />
@@ -147,9 +150,10 @@ export function MultilingualInput({
                 <Textarea
                   isInvalid={invalid}
                   isClearable={false}
-                  onValueChange={(value) =>
-                    handleArabicInputChange(value, onChange)
-                  }
+                  onValueChange={(value) => {
+                    handleArabicInputChange(value, fieldOnChange);
+                    onChangeAr?.(value);
+                  }}
                   {...field}
                   {...arSharedProps}
                 />
@@ -161,16 +165,17 @@ export function MultilingualInput({
             control={control}
             name={nameEn}
             render={({
-              field: { onChange, ...field },
+              field: { onChange: fieldOnChange, ...field },
               fieldState: { invalid },
             }) =>
               inputType === "input" ? (
                 <Input
                   type="text"
                   isInvalid={invalid}
-                  onValueChange={(value) =>
-                    handleEnglishInputChange(value, onChange)
-                  }
+                  onValueChange={(value) => {
+                    handleEnglishInputChange(value, fieldOnChange);
+                    onChangeEn?.(value);
+                  }}
                   dir="ltr"
                   {...field}
                   {...enSharedProps}
@@ -179,9 +184,10 @@ export function MultilingualInput({
                 <Textarea
                   isInvalid={invalid}
                   isClearable={false}
-                  onValueChange={(value) =>
-                    handleEnglishInputChange(value, onChange)
-                  }
+                  onValueChange={(value) => {
+                    handleEnglishInputChange(value, fieldOnChange);
+                    onChangeEn?.(value);
+                  }}
                   dir="ltr"
                   {...field}
                   {...enSharedProps}

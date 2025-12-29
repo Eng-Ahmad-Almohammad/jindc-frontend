@@ -6,7 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiDelete, apiPatch, apiPost } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { Topic } from "@workspace/types";
+import { Topic, TopicMetadata } from "@workspace/types";
 import { useParams } from "next/navigation";
 
 export function useTopicProcess() {
@@ -17,11 +17,13 @@ export function useTopicProcess() {
     mutationFn: async ({
       data,
       resourceId,
+      resourceMetadataId,
       resourceType,
       processType,
     }: {
       data: Partial<TopicSchema>;
       resourceId?: string;
+      resourceMetadataId?: string;
       resourceType: "topic" | "section" | "folder";
       processType: "create" | "update" | "delete";
     }) => {
@@ -43,7 +45,24 @@ export function useTopicProcess() {
         },
       };
 
+      const endpointMetadataMapping = {
+        topic: {
+          create: BackendEndpoints.CREATE_TOPIC_METADATA,
+          update: BackendEndpoints.UPDATE_TOPIC_METADATA,
+        },
+        section: {
+          create: BackendEndpoints.CREATE_SECTION_METADATA,
+          update: BackendEndpoints.UPDATE_SECTION_METADATA,
+        },
+        folder: {
+          create: BackendEndpoints.CREATE_FOLDER_METADATA,
+          update: BackendEndpoints.UPDATE_FOLDER_METADATA,
+        },
+      };
+
       const endpoint = endpointMapping[resourceType][processType];
+
+      const endpointMetadata = endpointMetadataMapping[resourceType];
 
       const endpointReplacements = {
         TOPIC_ID: (topicId as string) || "",
@@ -51,15 +70,19 @@ export function useTopicProcess() {
         [resourceType.toUpperCase() + "_ID"]: resourceId || "",
       };
 
+      const endpointMetadataReplacements: Record<string, string> = {};
+
       if (processType === "delete") {
-        return await apiDelete<{ success: boolean }>({
+        const response = await apiDelete<{ success: boolean }>({
           baseUrl: BASE_BACKEND_API,
           endpoint,
           lang,
           endpointReplacements,
         });
+
+        return response;
       } else {
-        return await (processType === "update" ? apiPatch : apiPost)<
+        const response = await (processType === "update" ? apiPatch : apiPost)<
           Topic,
           Partial<TopicSchema>
         >({
@@ -69,6 +92,34 @@ export function useTopicProcess() {
           body: data,
           endpointReplacements,
         });
+
+        if (response?.success && data?.metadata) {
+          endpointMetadataReplacements[resourceType.toUpperCase() + "_ID"] =
+            response.data?.id || "";
+        }
+
+        if (data?.metadata) {
+          if (resourceMetadataId) {
+            endpointMetadataReplacements["METADATA_ID"] = resourceMetadataId;
+          }
+
+          await (resourceMetadataId ? apiPatch : apiPost)<
+            TopicMetadata,
+            TopicMetadata
+          >({
+            baseUrl: BASE_BACKEND_API,
+            endpoint:
+              endpointMetadata[resourceMetadataId ? "update" : "create"],
+            lang,
+            body: data.metadata,
+            endpointReplacements: {
+              ...endpointReplacements,
+              ...endpointMetadataReplacements,
+            },
+          });
+        }
+
+        return response;
       }
     },
   });

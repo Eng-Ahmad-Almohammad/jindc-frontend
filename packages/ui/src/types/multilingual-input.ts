@@ -16,4 +16,6 @@ export type MultilingualInputProps = Omit<AccordionProps, "children"> & {
   isRequiredEn?: boolean;
   errorMessage?: string;
   inputType: "input" | "textarea";
+  onChangeAr?: (value: string) => void;
+  onChangeEn?: (value: string) => void;
 };

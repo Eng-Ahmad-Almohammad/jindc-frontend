@@ -1,0 +1,70 @@
+import { CreateDatasetSchema } from "@/schemas";
+import { PreservedKeys } from "@workspace/constants";
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+
+export interface DatasetStoreState {
+  datasetDraft: Partial<CreateDatasetSchema>;
+  appendToDatasetDraft: (data: Partial<CreateDatasetSchema>) => void;
+  removeFromDatasetDraft: (id: string) => void;
+  clearDatasetDraft: () => void;
+  setDatasetDraft: (data: Partial<CreateDatasetSchema>) => void;
+  isSafeToNavigate: boolean;
+  setIsSafeToNavigate: (value: boolean) => void;
+  isHydrated: boolean;
+  setIsHydrated: (value: boolean) => void;
+}
+
+const getInitialState = (set: {
+  (
+    state:
+      | DatasetStoreState
+      | ((state: DatasetStoreState) => DatasetStoreState),
+  ): void;
+}): DatasetStoreState => ({
+  datasetDraft: {},
+  appendToDatasetDraft: (datasetDraft) => {
+    set((state) => ({
+      ...state,
+      datasetDraft: { ...state.datasetDraft, ...datasetDraft },
+    }));
+  },
+  removeFromDatasetDraft: (id) => {
+    set((state) => ({
+      ...state,
+      datasetDraft: { ...state.datasetDraft, [id]: undefined },
+    }));
+  },
+  clearDatasetDraft: () => {
+    set((state) => ({
+      ...state,
+      datasetDraft: {},
+    }));
+  },
+  setDatasetDraft: (datasetDraft) => {
+    set((state) => ({
+      ...state,
+      datasetDraft,
+    }));
+  },
+  isSafeToNavigate: false,
+  setIsSafeToNavigate: (isSafeToNavigate) => {
+    set((state) => ({ ...state, isSafeToNavigate }));
+  },
+  isHydrated: false,
+  setIsHydrated: (isHydrated) => {
+    set((state) => ({ ...state, isHydrated }));
+  },
+});
+
+export const useDatasetStore = create<DatasetStoreState>()(
+  persist((set) => getInitialState(set), {
+    name: PreservedKeys.DATASET_STORAGE_KEY,
+    storage: createJSONStorage(() => localStorage),
+    onRehydrateStorage: () => (state) => {
+      if (state) {
+        state.setIsHydrated(true); // This will be called when the persisted state is hydrated
+      }
+    },
+  }),
+);

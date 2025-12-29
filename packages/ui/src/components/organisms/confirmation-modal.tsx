@@ -27,11 +27,7 @@ export function ConfirmationModal({
 
   return (
     <Modal
-      className={cn(
-        "flex items-center justify-center w-full h-22 px-3 bg-white dark:bg-black-1 md:px-20",
-        className,
-        classNames?.base,
-      )}
+      className={cn(className, classNames?.base)}
       placement="center"
       size="xl"
       {...props}
