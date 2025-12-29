@@ -23,7 +23,7 @@ export function useGetAvailableDatasets({
         lang,
         params: {
           limit: paginationLimit?.datasets,
-          offset: 1,
+          offset: 0,
         },
       });
 

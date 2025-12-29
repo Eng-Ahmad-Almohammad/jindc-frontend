@@ -10,6 +10,7 @@ export const globalAr = {
   empty: {
     content: "لا يوجد محتوى متاح",
     datasets: "لا يوجد جداول إحصائية متاحة",
+    folders: "لا يوجد مجلدات متاحة",
   },
   search: {
     placeholder: "بحث",

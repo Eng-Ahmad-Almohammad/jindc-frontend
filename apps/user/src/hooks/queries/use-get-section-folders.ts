@@ -23,7 +23,7 @@ export function useGetSectionFolders({
         lang,
         params: {
           limit: paginationLimit?.sections,
-          offset: 1,
+          offset: 0,
         },
         endpointReplacements: {
           SECTION_ID: sectionId,

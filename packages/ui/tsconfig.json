@@ -10,6 +10,6 @@
       "@workspace/ui": ["./src"]
     }
   },
-  "include": ["src"],
+  "include": ["src", "src/types/atoms/.ts"],
   "exclude": ["node_modules", "dist"]
 }

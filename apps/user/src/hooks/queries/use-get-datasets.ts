@@ -1,6 +1,9 @@
 import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
-import { CustomPaginatedResponse, apiGetPaginated } from "@workspace/api";
+import {
+  CustomPaginatedSupersetResponse,
+  apiGetPaginated,
+} from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Dataset } from "@workspace/types";
@@ -12,7 +15,7 @@ export function useGetDatasets({
 }) {
   const { lang } = useI18n();
 
-  return useQuery<CustomPaginatedResponse<Dataset>>({
+  return useQuery<CustomPaginatedSupersetResponse<Dataset>>({
     queryKey: ["GetDatasets", type],
     queryFn: async () => {
       const datasets = await apiGetPaginated<Dataset>({
@@ -21,12 +24,12 @@ export function useGetDatasets({
         lang,
         params: {
           limit: paginationLimit?.datasets,
-          offset: 1,
+          offset: 0,
           is_published: type === "published",
         },
       });
 
-      return datasets;
+      return datasets as unknown as CustomPaginatedSupersetResponse<Dataset>;
     },
   });
 }

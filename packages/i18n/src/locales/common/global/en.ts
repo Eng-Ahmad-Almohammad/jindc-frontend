@@ -10,6 +10,7 @@ export const globalEn = {
   empty: {
     content: "No content available",
     datasets: "No statistical datasets available",
+    folders: "No folders available",
   },
   search: {
     placeholder: "Search...",

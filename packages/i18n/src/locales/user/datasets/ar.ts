@@ -11,9 +11,12 @@ export const datasetsAr = {
     addNewDataset: "إضافة جدول إحصائي",
     selectDataset: "اختر الجدول",
     selectColumns: "اختر الأعمدة",
-    selectCategory: "اختر التصنيف",
+    selectFolder: "اختر المجلد",
     enterDatasetName: "أدخل اسم الجدول",
     noSelectedColumns: "لم يتم اختيار أي عمود",
+    selectedDataset: "الجدول المختار",
+    selectedColumns: "الأعمدة المختارة",
+    selectedFolder: "المجلد المختار",
   },
   listings: {
     title: "الجداول المتاحة",

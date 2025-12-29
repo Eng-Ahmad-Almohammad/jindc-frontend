@@ -5,6 +5,7 @@ export enum BackendEndpoints {
   GET_AVAILABLE_DATASETS = "/superset/datasets/available/",
   GET_DATASET_DETAILS = "/superset/datasets/available/DATASET_ID/",
   CREATE_DATASET = "/superset/datasets/",
+  GET_CONTENT = "/search",
 
   // tree
   GET_TOPICS_TREE = "/content/tree/",

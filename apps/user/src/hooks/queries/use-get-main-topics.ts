@@ -17,7 +17,7 @@ export function useGetMainTopics() {
         lang,
         params: {
           limit: paginationLimit?.topics,
-          offset: 1,
+          offset: 0,
         },
       });
 

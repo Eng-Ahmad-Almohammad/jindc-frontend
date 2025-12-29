@@ -2,14 +2,31 @@
 
 import { useCreateDataset } from "@/hooks";
 import { useDatasetStore } from "@/stores";
-import { Button, addToast } from "@heroui/react";
+import { Button, Chip, addToast } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { HeroCard } from "@workspace/ui";
 import { ArrowLeft, ArrowRight, XIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
-import React, { useMemo } from "react";
+import React, { ReactNode, useMemo } from "react";
+
+const HeroContent = ({
+  title,
+  content,
+}: {
+  title: string;
+  content?: ReactNode | null;
+}) => {
+  if (!content) return null;
+
+  return (
+    <section className="w-full flex items-center gap-2">
+      <h3 className="text-sm font-bold">{title}</h3>
+      <p className="text-xs">{content}</p>
+    </section>
+  );
+};
 
 export function CreateDatasetHero() {
   const { locale, isRtl } = useI18n();
@@ -23,13 +40,15 @@ export function CreateDatasetHero() {
   } = useDatasetStore();
   const { mutateAsync: createDataset } = useCreateDataset();
 
+  console.log(datasetDraft);
+
   const { addNewDataset } = locale.user.datasets;
   const { buttons } = locale.common.global;
 
   const { isStep1, isStep2, isStep3, isStep4 } = useMemo(() => {
     const isStep1 = !pathname.includes("create/");
     const isStep2 = pathname.includes("create/columns");
-    const isStep3 = pathname.includes("create/category");
+    const isStep3 = pathname.includes("create/folder");
     const isStep4 = pathname.includes("create/name");
 
     return { isStep1, isStep2, isStep3, isStep4 };
@@ -149,6 +168,40 @@ export function CreateDatasetHero() {
       <h1 className="text-xl font-bold text-brand-steel">
         {addNewDataset.addNewDataset}
       </h1>
+
+      <HeroContent
+        title={addNewDataset.selectedDataset}
+        content={datasetDraft?.superset_id}
+      />
+
+      <HeroContent
+        title={addNewDataset.selectedColumns}
+        content={
+          datasetDraft?.selected_columns?.length &&
+          datasetDraft?.selected_columns?.length > 0 ? (
+            <div className="flex flex-wrap gap-2">
+              {datasetDraft?.selected_columns?.map((column) => (
+                <Chip
+                  key={column?.name}
+                  className="flex items-center gap-2"
+                  color="primary"
+                  size="sm"
+                  variant="bordered"
+                >
+                  <span className="font-bold">{column?.name}</span>
+                  <span>{":"}</span>
+                  <span>{column?.label}</span>
+                </Chip>
+              ))}
+            </div>
+          ) : null
+        }
+      />
+
+      <HeroContent
+        title={addNewDataset.selectedFolder}
+        content={datasetDraft?.node}
+      />
     </HeroCard>
   );
 }

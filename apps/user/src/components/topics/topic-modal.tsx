@@ -39,6 +39,9 @@ export function TopicModal({
   const { control, handleSubmit, reset, setValue } = useForm<TopicSchema>({
     mode: "all",
     resolver: zodResolver(topicSchema()),
+    defaultValues: {
+      icon: "smile",
+    },
   });
 
   useEffect(() => {
