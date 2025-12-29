@@ -1,19 +1,19 @@
 "use client";
 
 import { TopicCardActions, TopicModal } from "@/components";
-import { useGetMainTopics } from "@/hooks";
+import { useGetTopics } from "@/hooks";
 import { Button, Skeleton, useDisclosure } from "@heroui/react";
 import { UserRoutes, paginationLimit } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
-import { localize, useI18n } from "@workspace/i18n";
-import { HeroCard, TopicCard } from "@workspace/ui";
+import { useI18n } from "@workspace/i18n";
+import { ContentCard, HeroCard } from "@workspace/ui";
 import { Plus } from "lucide-react";
 import React from "react";
 
 export function TopicsListings() {
-  const { locale, lang } = useI18n();
+  const { locale } = useI18n();
   const { mainTopics, addNewTopic } = locale.user.topics;
-  const { data, isPending, isRefetching } = useGetMainTopics();
+  const { data, isPending, isRefetching } = useGetTopics();
   const createTopicDisclosure = useDisclosure();
   const { push } = useCustomRouter();
 
@@ -45,10 +45,10 @@ export function TopicsListings() {
         )}
 
         {data?.data?.map((topic) => (
-          <TopicCard
+          <ContentCard
             key={topic?.id}
-            title={localize({ key: "name", lang, object: topic }) || ""}
-            description={localize({ key: "description", lang, object: topic })}
+            resource={topic}
+            resourceType="topic"
             actions={<TopicCardActions resource={topic} resourceType="topic" />}
             isPressable
             className="min-h-32"

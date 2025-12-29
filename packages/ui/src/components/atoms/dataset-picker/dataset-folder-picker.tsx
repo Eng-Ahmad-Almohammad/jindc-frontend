@@ -2,8 +2,8 @@
 
 import { Input, Spinner } from "@heroui/react";
 import { useGetContent } from "@workspace/hooks";
-import { localize, useI18n } from "@workspace/i18n";
-import { DatasetFolderPickerProps, TopicCard, cn } from "@workspace/ui";
+import { useI18n } from "@workspace/i18n";
+import { ContentCard, DatasetFolderPickerProps, cn } from "@workspace/ui";
 import { Search } from "lucide-react";
 import React, { useState } from "react";
 import { Controller, FieldValues, Path } from "react-hook-form";
@@ -21,7 +21,7 @@ export function DatasetFolderPicker<T extends FieldValues>({
   providers,
   type,
 }: DatasetFolderPickerProps<T>) {
-  const { locale, lang } = useI18n();
+  const { locale } = useI18n();
   const [searchValue, setSearchValue] = useState(query || "");
   const [debouncedSearchValue] = useDebounce(searchValue, 700);
 
@@ -73,32 +73,20 @@ export function DatasetFolderPicker<T extends FieldValues>({
               const isSelected = fieldValue === folder.id;
 
               return (
-                <TopicCard
+                <ContentCard
                   key={folder.id}
+                  resource={folder}
+                  resourceType="folder"
+                  isPressable
                   onPress={() => {
                     const newValue = isSelected ? null : folder.id;
                     fieldOnChange(newValue);
                     if (onChange) onChange(newValue as T[Path<T>] | null);
                   }}
-                  isPressable
                   className={cn(
                     "border border-gray-200 transition-all duration-300 ease-out",
                     isSelected && "bg-success-100 border-success-400",
                   )}
-                  title={
-                    localize({
-                      object: folder,
-                      lang,
-                      key: "title",
-                    }) || undefined
-                  }
-                  description={
-                    localize({
-                      object: folder,
-                      lang,
-                      key: "description",
-                    }) || undefined
-                  }
                 />
               );
             })}

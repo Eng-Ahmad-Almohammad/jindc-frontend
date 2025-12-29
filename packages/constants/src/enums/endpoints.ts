@@ -12,9 +12,15 @@ export enum BackendEndpoints {
 
   // topics
   GET_TOPIC_DETAILS = "/content/topics/TOPIC_ID/",
+  GET_TOPICS = "/content/topics/",
   CREATE_TOPIC = "/content/topics/",
   UPDATE_TOPIC = "/content/topics/TOPIC_ID/",
   DELETE_TOPIC = "/content/topics/TOPIC_ID/",
+
+  GET_TOPIC_METADATA = "/content/topics/TOPIC_ID/metadata/",
+  UPDATE_TOPIC_METADATA = "/content/topics/TOPIC_ID/metadata/METADATA_ID/",
+  CREATE_TOPIC_METADATA = "/content/topics/TOPIC_ID/metadata/",
+  DELETE_TOPIC_METADATA = "/content/topics/TOPIC_ID/metadata/METADATA_ID/",
 
   // sections
   GET_TOPIC_SECTIONS = "/content/topics/TOPIC_ID/sections/",
@@ -23,17 +29,25 @@ export enum BackendEndpoints {
   CREATE_SECTION = "/content/topics/TOPIC_ID/sections/",
   DELETE_SECTION = "/content/topics/TOPIC_ID/sections/SECTION_ID/",
 
+  GET_SECTION_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/metadata/",
+  UPDATE_SECTION_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/metadata/METADATA_ID/",
+  CREATE_SECTION_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/metadata/",
+  DELETE_SECTION_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/metadata/METADATA_ID/",
+
   // folders
   GET_SECTION_FOLDERS = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/",
   UPDATE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/",
   CREATE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/",
   DELETE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/",
 
+  GET_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/",
+  UPDATE_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/METADATA_ID/",
+  CREATE_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/",
+  DELETE_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/METADATA_ID/",
+
   GET_SEARCH = "/search/",
-  GET_TOPICS = "/api/v1/content/topics/",
   GET_MAIN_INDICATORS = "/indicators/main/",
-  GET_MAIN_TOPICS = "/topics/main/",
-  GET_TOPIC_BY_ID = "/api/v1/content/topics/{id}/",
-  GET_SECTIONS = "/api/v1/content/topics/{id}/sections/",
-  GET_SECTIONS_BY_ID = "/api/v1/content/topics/{topicId}/sections/{sectionId}/",
+  GET_TOPIC_BY_ID = "/content/topics/{id}/",
+  GET_SECTIONS = "/content/topics/{id}/sections/",
+  GET_SECTIONS_BY_ID = "/content/topics/{topicId}/sections/{sectionId}/",
 }

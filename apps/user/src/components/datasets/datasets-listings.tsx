@@ -21,7 +21,7 @@ export function DatasetsListings({ type }: DatasetsListingsProps) {
   const { empty } = locale.common.global;
 
   return (
-    <menu className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+    <menu className="grid gap-4 p-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {(isPending || isRefetching) && (
         <>
           {Array.from({ length: paginationLimit.datasets }).map((_, index) => (

@@ -7,13 +7,14 @@ import { localize, useI18n } from "@workspace/i18n";
 import { Section } from "@workspace/types";
 import {
   BreadcrumbsComponent,
+  ContentCard,
   HeroCard,
-  TopicCard,
   TopicChip,
 } from "@workspace/ui";
+import { getLucideIconComponent } from "@workspace/utils";
 import { Plus } from "lucide-react";
 import { useParams } from "next/navigation";
-import React from "react";
+import React, { useMemo } from "react";
 
 import { TopicCardActions } from "./topic-card-actions";
 import { TopicModal } from "./topic-modal";
@@ -30,10 +31,15 @@ export function SectionDetails({ section }: { section?: Section | null }) {
   const { mainTopics, mainTopic, folders, addNewFolder, noFolders } =
     locale.user.topics;
 
-  const sectionName = localize({ key: "name", lang, object: section }) || "";
-
-  const sectionDescription =
-    localize({ key: "description", lang, object: section }) || "";
+  const { sectionName, sectionDescription, LucideIcon } = useMemo(() => {
+    return {
+      sectionName: localize({ key: "name", lang, object: section }) || "",
+      sectionDescription:
+        localize({ key: "description", lang, object: section }) || "",
+      LucideIcon:
+        getLucideIconComponent(section?.topic_metadata?.icon || "") || null,
+    };
+  }, [section, lang]);
 
   const crumbs = [
     { route: UserRoutes.TOPICS_PAGE, title: mainTopics },
@@ -68,7 +74,8 @@ export function SectionDetails({ section }: { section?: Section | null }) {
         }
       >
         <div className="flex items-center gap-2">
-          <h1 className="text-start">{sectionName}</h1>
+          {LucideIcon && <LucideIcon className="size-5" />}
+          <h1 className="text-start font-bold text-lg">{sectionName}</h1>
           <TopicChip type="section" />
         </div>
 
@@ -93,14 +100,10 @@ export function SectionDetails({ section }: { section?: Section | null }) {
         )}
 
         {data?.data?.map((folder) => (
-          <TopicCard
+          <ContentCard
             key={folder?.id}
-            title={localize({ key: "name", lang, object: folder }) || ""}
-            description={localize({
-              key: "description",
-              lang,
-              object: folder,
-            })}
+            resource={folder}
+            resourceType="folder"
             actions={
               <TopicCardActions resource={folder} resourceType="folder" />
             }

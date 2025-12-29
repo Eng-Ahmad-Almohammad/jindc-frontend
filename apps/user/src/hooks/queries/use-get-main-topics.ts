@@ -5,7 +5,7 @@ import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
 
-export function useGetMainTopics() {
+export function useGetTopics() {
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedResponse<Topic>>({
@@ -13,7 +13,7 @@ export function useGetMainTopics() {
     queryFn: async () => {
       const topics = await apiGetPaginated<Topic>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.GET_MAIN_TOPICS,
+        endpoint: BackendEndpoints.GET_TOPICS,
         lang,
         params: {
           limit: paginationLimit?.topics,

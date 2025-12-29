@@ -1,1 +1,1 @@
-export * from "./topic-card";
+export * from "./content-card";

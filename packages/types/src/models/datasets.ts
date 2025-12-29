@@ -1,3 +1,5 @@
+import { Folder } from "@workspace/types";
+
 export type Dataset = {
   id?: string;
   superset_dataset_id?: string;
@@ -5,20 +7,8 @@ export type Dataset = {
   name_ar?: string;
   is_published?: boolean;
   node?: string;
-  node_hierarchy?: {
-    id?: string;
-    type?: "folder";
-    title_en?: string;
-    title_ar?: string;
-    parent?: {
-      id?: string;
-      type?: "section";
-      title_en?: string;
-      title_ar?: string;
-      parent?: null;
-    };
-  };
-  selected_columns?: string[];
+  node_hierarchy?: Folder;
+  selected_columns?: DatasetColumn[];
   created_at?: string;
   updated_at?: string;
 };
@@ -31,4 +21,9 @@ export type AvailableDataset = {
 export type DatasetDetails = {
   superset_id: number;
   columns: string[];
+};
+
+export type DatasetColumn = {
+  name: string;
+  label: string;
 };

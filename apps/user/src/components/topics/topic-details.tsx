@@ -9,12 +9,13 @@ import { localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
 import {
   BreadcrumbsComponent,
+  ContentCard,
   HeroCard,
-  TopicCard,
   TopicChip,
 } from "@workspace/ui";
+import { getLucideIconComponent } from "@workspace/utils";
 import { Plus } from "lucide-react";
-import React from "react";
+import React, { useMemo } from "react";
 
 export function TopicDetails({ topic }: { topic?: Topic | null }) {
   const { locale, lang } = useI18n();
@@ -26,10 +27,15 @@ export function TopicDetails({ topic }: { topic?: Topic | null }) {
   const { push } = useCustomRouter();
   const createSectionDisclosure = useDisclosure();
 
-  const topicName = localize({ key: "name", lang, object: topic }) || "";
-
-  const topicDescription =
-    localize({ key: "description", lang, object: topic }) || "";
+  const { topicName, topicDescription, LucideIcon } = useMemo(() => {
+    return {
+      topicName: localize({ key: "name", lang, object: topic }) || "",
+      topicDescription:
+        localize({ key: "description", lang, object: topic }) || "",
+      LucideIcon:
+        getLucideIconComponent(topic?.topic_metadata?.icon || "") || null,
+    };
+  }, [topic, lang]);
 
   const crumbs = [
     { route: UserRoutes.TOPICS_PAGE, title: mainTopics },
@@ -60,7 +66,8 @@ export function TopicDetails({ topic }: { topic?: Topic | null }) {
         }
       >
         <div className="flex items-center gap-2">
-          <h1 className="text-start">{topicName}</h1>
+          {LucideIcon && <LucideIcon className="size-5" />}
+          <h1 className="text-start font-bold text-lg">{topicName}</h1>
           <TopicChip type="topic" />
         </div>
 
@@ -87,14 +94,10 @@ export function TopicDetails({ topic }: { topic?: Topic | null }) {
         )}
 
         {data?.data?.map((section) => (
-          <TopicCard
+          <ContentCard
             key={section?.id}
-            title={localize({ key: "name", lang, object: section }) || ""}
-            description={localize({
-              key: "description",
-              lang,
-              object: section,
-            })}
+            resource={section}
+            resourceType="section"
             actions={
               <TopicCardActions resource={section} resourceType="section" />
             }

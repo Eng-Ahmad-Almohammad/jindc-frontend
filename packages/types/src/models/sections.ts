@@ -17,6 +17,7 @@ export type Section = {
 };
 
 export type SectionMetadata = {
+  id?: string;
   icon?: string;
   quality_standards_file?: string;
 };

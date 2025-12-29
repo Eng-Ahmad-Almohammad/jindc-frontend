@@ -2,10 +2,10 @@
 
 import { TopicModal } from "@/components";
 import { useTopicProcess } from "@/hooks";
-import { Button, useDisclosure } from "@heroui/react";
+import { Button, Tooltip, useDisclosure } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
-import { Section, Topic, Folder } from "@workspace/types";
+import { Folder, Section, Topic } from "@workspace/types";
 import { ConfirmationModal } from "@workspace/ui";
 import { Edit2, Trash2 } from "lucide-react";
 import React from "react";
@@ -24,6 +24,7 @@ export function TopicCardActions({
   const queryClient = useQueryClient();
 
   const { deleteTopic, deleteSection, deleteFolder } = locale.user.topics;
+  const { buttons } = locale.common.global;
 
   const deleteMapping = {
     topic: deleteTopic,
@@ -37,6 +38,7 @@ export function TopicCardActions({
       resourceId: resource?.id || "",
       resourceType,
       processType: "delete",
+      resourceMetadataId: resource?.topic_metadata?.id || "",
     });
 
     if (response?.success) {
@@ -54,29 +56,33 @@ export function TopicCardActions({
 
   return (
     <>
-      <Button
-        isIconOnly
-        size="sm"
-        variant="flat"
-        color="warning"
-        startContent={<Edit2 className="size-4" />}
-        onClick={(e) => {
-          e.stopPropagation();
-        }}
-        onPress={editDisclosure?.onOpen}
-      />
+      <Tooltip content={buttons?.edit}>
+        <Button
+          isIconOnly
+          size="sm"
+          variant="flat"
+          color="warning"
+          startContent={<Edit2 className="size-4" />}
+          onClick={(e) => {
+            e.stopPropagation();
+          }}
+          onPress={editDisclosure?.onOpen}
+        />
+      </Tooltip>
 
-      <Button
-        isIconOnly
-        size="sm"
-        variant="flat"
-        color="danger"
-        startContent={<Trash2 className="size-4" />}
-        onClick={(e) => {
-          e.stopPropagation();
-        }}
-        onPress={deleteDisclosure?.onOpen}
-      />
+      <Tooltip content={buttons?.delete}>
+        <Button
+          isIconOnly
+          size="sm"
+          variant="flat"
+          color="danger"
+          startContent={<Trash2 className="size-4" />}
+          onClick={(e) => {
+            e.stopPropagation();
+          }}
+          onPress={deleteDisclosure?.onOpen}
+        />
+      </Tooltip>
 
       <TopicModal
         resource={resource}

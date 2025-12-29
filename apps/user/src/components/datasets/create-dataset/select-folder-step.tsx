@@ -50,11 +50,11 @@ export function SelectFolderStep() {
       enabled={true}
       className="my-5"
       query={search?.placeholder}
-      defaultValue={datasetDraft?.superset_id}
+      defaultValue={datasetDraft?.node}
       onChange={(value) => {
         if (value) {
           appendToDatasetDraft({
-            superset_id: value as string,
+            node: value as string,
           });
           setIsSafeToNavigate(true);
         } else {

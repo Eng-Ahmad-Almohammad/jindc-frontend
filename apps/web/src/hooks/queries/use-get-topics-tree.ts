@@ -15,7 +15,7 @@ const transformApiTopicToMainTopicTree = (
     name_ar: topic.name_ar,
     description_en: topic.description_en,
     description_ar: topic.description_ar,
-    metadata: topic.metadata,
+    topic_metadata: topic.topic_metadata,
     children_hierarchy: topic.children_hierarchy?.map((section) => ({
       id: section.id,
       name_en: section.name_en,

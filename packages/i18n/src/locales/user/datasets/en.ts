@@ -18,10 +18,15 @@ export const datasetsEn = {
     selectedDataset: "Selected Table",
     selectedColumns: "Selected Columns",
     selectedFolder: "Selected Folder",
+    enteredDatasetName: "Entered table name",
   },
   listings: {
     title: "Available Tables",
     show: "Show NUMBER results",
     columns: "Columns",
+  },
+  deleteDataset: {
+    title: "Delete Dataset",
+    content: "Are you sure you want to delete this dataset?",
   },
 };

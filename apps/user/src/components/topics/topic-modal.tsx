@@ -15,7 +15,7 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { localize, useI18n } from "@workspace/i18n";
-import { Section, Topic, Folder } from "@workspace/types";
+import { Folder, Section, Topic } from "@workspace/types";
 import { IconPicker, MultilingualInput, TopicChip } from "@workspace/ui";
 import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
@@ -40,7 +40,9 @@ export function TopicModal({
     mode: "all",
     resolver: zodResolver(topicSchema()),
     defaultValues: {
-      icon: "smile",
+      metadata: {
+        icon: "smile",
+      },
     },
   });
 
@@ -75,6 +77,7 @@ export function TopicModal({
       resourceId: resource?.id || undefined,
       resourceType,
       processType: resource?.id ? "update" : "create",
+      resourceMetadataId: resource?.topic_metadata?.id || undefined,
     });
 
     if (response?.success) {
@@ -130,7 +133,7 @@ export function TopicModal({
 
           <IconPicker
             control={control}
-            name="icon"
+            name="metadata.icon"
             label={addNewTopicForm?.icon}
             defaultIcon="smile"
           />

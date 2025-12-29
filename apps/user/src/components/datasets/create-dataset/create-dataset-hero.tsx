@@ -40,8 +40,6 @@ export function CreateDatasetHero() {
   } = useDatasetStore();
   const { mutateAsync: createDataset } = useCreateDataset();
 
-  console.log(datasetDraft);
-
   const { addNewDataset } = locale.user.datasets;
   const { buttons } = locale.common.global;
 
@@ -53,6 +51,8 @@ export function CreateDatasetHero() {
 
     return { isStep1, isStep2, isStep3, isStep4 };
   }, [pathname]);
+
+  console.log(datasetDraft);
 
   const handleCreateDataset = async () => {
     const response = await createDataset({ data: datasetDraft });
@@ -145,7 +145,7 @@ export function CreateDatasetHero() {
               )
             }
           >
-            <p>{buttons?.next}</p>
+            <p>{isStep4 ? buttons?.save : buttons?.next}</p>
           </Button>
 
           <Button
@@ -201,6 +201,19 @@ export function CreateDatasetHero() {
       <HeroContent
         title={addNewDataset.selectedFolder}
         content={datasetDraft?.node}
+      />
+
+      <HeroContent
+        title={addNewDataset.enteredDatasetName}
+        content={
+          datasetDraft?.name_en && datasetDraft?.name_ar ? (
+            <div className="flex flex-wrap gap-3">
+              <p>{datasetDraft?.name_en}</p>
+              <span>{"-"}</span>
+              <p>{datasetDraft?.name_ar}</p>
+            </div>
+          ) : null
+        }
       />
     </HeroCard>
   );

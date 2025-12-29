@@ -1,5 +1,5 @@
-import { PreservedKeys } from "@workspace/constants";
 import { CreateDatasetSchema } from "@/schemas";
+import { PreservedKeys } from "@workspace/constants";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -8,6 +8,7 @@ export interface DatasetStoreState {
   appendToDatasetDraft: (data: Partial<CreateDatasetSchema>) => void;
   removeFromDatasetDraft: (id: string) => void;
   clearDatasetDraft: () => void;
+  setDatasetDraft: (data: Partial<CreateDatasetSchema>) => void;
   isSafeToNavigate: boolean;
   setIsSafeToNavigate: (value: boolean) => void;
   isHydrated: boolean;
@@ -38,6 +39,12 @@ const getInitialState = (set: {
     set((state) => ({
       ...state,
       datasetDraft: {},
+    }));
+  },
+  setDatasetDraft: (datasetDraft) => {
+    set((state) => ({
+      ...state,
+      datasetDraft,
     }));
   },
   isSafeToNavigate: false,

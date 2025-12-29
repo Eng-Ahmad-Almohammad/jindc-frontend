@@ -1,3 +1,5 @@
+import { Section } from "@workspace/types";
+
 export type Folder = {
   id: string;
   name_en: string;
@@ -6,4 +8,11 @@ export type Folder = {
   description_ar?: string | null;
   create_at: string;
   updated_at: string;
+  topic_metadata?: FolderMetadata;
+  parent?: Section;
+};
+
+export type FolderMetadata = {
+  id?: string;
+  icon?: string;
 };

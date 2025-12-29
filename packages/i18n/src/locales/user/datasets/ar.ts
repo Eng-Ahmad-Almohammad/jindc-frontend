@@ -17,10 +17,15 @@ export const datasetsAr = {
     selectedDataset: "الجدول المختار",
     selectedColumns: "الأعمدة المختارة",
     selectedFolder: "المجلد المختار",
+    enteredDatasetName: "اسم الجدول المدخل",
   },
   listings: {
     title: "الجداول المتاحة",
     show: "عرض NUMBER نتائج",
     columns: "أعمدة",
+  },
+  deleteDataset: {
+    title: "حذف الجدول",
+    content: "هل أنت متأكد من حذف هذا الجدول؟",
   },
 };

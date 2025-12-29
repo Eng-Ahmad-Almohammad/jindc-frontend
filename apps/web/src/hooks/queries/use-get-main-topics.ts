@@ -22,16 +22,11 @@ const transformApiTopicToMainTopic = (topic: Topic): Topic => {
       ? {
           id: topic.topic_metadata.id || "",
           icon: topic.topic_metadata.icon || "",
-          logo: topic.topic_metadata.logo || null,
-          banner: topic.topic_metadata.banner || null,
           quality_standards_file:
             topic.topic_metadata.quality_standards_file || null,
         }
       : {
           id: "",
-          icon: "",
-          logo: null,
-          banner: null,
           quality_standards_file: null,
         },
     created_at: topic.created_at,
