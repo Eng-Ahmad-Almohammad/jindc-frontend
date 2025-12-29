@@ -9,6 +9,7 @@ export const globalEn = {
   },
   empty: {
     content: "No content available",
+    datasets: "No statistical datasets available",
   },
   search: {
     placeholder: "Search...",
@@ -56,6 +57,12 @@ export const globalEn = {
     decline: "Decline",
     cancel: "Cancel",
     save: "Save",
+    next: "Next",
+    previous: "Previous",
+    delete: "Delete",
+    edit: "Edit",
+    publish: "Publish",
+    selectAll: "Select all",
   },
   numbers: {
     billion: "Billion",

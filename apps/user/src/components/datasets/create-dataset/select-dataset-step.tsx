@@ -1,0 +1,62 @@
+"use client";
+
+import { BASE_BACKEND_API } from "@/constants";
+import { CreateDatasetSchema, createDatasetSchema } from "@/schemas";
+import { useDatasetStore } from "@/stores";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useI18n } from "@workspace/i18n";
+import { DatasetPicker } from "@workspace/ui";
+import React, { useEffect } from "react";
+import { useForm } from "react-hook-form";
+
+export function SelectDatasetStep() {
+  const { locale } = useI18n();
+  const {
+    appendToDatasetDraft,
+    datasetDraft,
+    setIsSafeToNavigate,
+    removeFromDatasetDraft,
+  } = useDatasetStore();
+
+  const { control, watch, setValue } = useForm<CreateDatasetSchema>({
+    mode: "all",
+    resolver: zodResolver(createDatasetSchema()),
+  });
+
+  const supersetId = watch("superset_id");
+
+  const { addNewDataset } = locale.user.datasets;
+
+  useEffect(() => {
+    if (datasetDraft?.superset_id && !supersetId) {
+      appendToDatasetDraft({
+        superset_id: datasetDraft.superset_id,
+      });
+      setValue("superset_id", datasetDraft.superset_id);
+      setIsSafeToNavigate(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [supersetId]);
+
+  return (
+    <DatasetPicker<CreateDatasetSchema>
+      control={control}
+      name="superset_id"
+      className="mt-5"
+      BASE_BACKEND_API={BASE_BACKEND_API}
+      label={addNewDataset.selectDataset}
+      defaultValue={datasetDraft?.superset_id}
+      onChange={(value) => {
+        if (value) {
+          appendToDatasetDraft({
+            superset_id: value as string,
+          });
+          setIsSafeToNavigate(true);
+        } else {
+          removeFromDatasetDraft("superset_id");
+          setIsSafeToNavigate(false);
+        }
+      }}
+    />
+  );
+}

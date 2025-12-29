@@ -1,5 +1,11 @@
 /* eslint-disable @typescript-eslint/no-duplicate-enum-values */
 export enum BackendEndpoints {
+  // datasets
+  GET_DATASETS = "/superset/datasets",
+  GET_AVAILABLE_DATASETS = "/superset/datasets/available/",
+  GET_DATASET_DETAILS = "/superset/datasets/available/DATASET_ID/",
+  CREATE_DATASET = "/superset/datasets/",
+
   // tree
   GET_TOPICS_TREE = "/content/tree/",
   GET_MAIN_INDICATORS = "/indicators/main/",

@@ -9,6 +9,7 @@ export const globalAr = {
   },
   empty: {
     content: "لا يوجد محتوى متاح",
+    datasets: "لا يوجد جداول إحصائية متاحة",
   },
   search: {
     placeholder: "بحث",
@@ -19,7 +20,8 @@ export const globalAr = {
       searchResultsFor: "نتائج البحث ل",
       noResultsDescription: "يرجى التحقق من البحث أو التحقق من الإتصال.",
       noResultsSuggestion: "يرجى التحقق من البحث أو التحقق من الإتصال.",
-      noResultsSuggestionDescription: "يرجى التحقق من البحث أو التحقق من الإتصال.",
+      noResultsSuggestionDescription:
+        "يرجى التحقق من البحث أو التحقق من الإتصال.",
       loading: "جاري البحث...",
       home: "الصفحة الرئيسية",
       filters: {
@@ -38,7 +40,7 @@ export const globalAr = {
         singular: "نتيجة",
         plural: "نتائج",
       },
-    }
+    },
   },
   dates: {
     day: "اليوم",
@@ -55,6 +57,12 @@ export const globalAr = {
     decline: "رفض",
     cancel: "إلغاء",
     save: "حفظ",
+    next: "التالي",
+    previous: "السابق",
+    delete: "حذف",
+    edit: "تعديل",
+    publish: "نشر",
+    selectAll: "اختيار الكل",
   },
   numbers: {
     billion: "مليار",

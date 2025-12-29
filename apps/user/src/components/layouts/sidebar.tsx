@@ -10,7 +10,15 @@ import {
 import { UserRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { MultilingualLink, cn } from "@workspace/ui";
-import { LayoutDashboard, Menu } from "lucide-react";
+import {
+  ChartNoAxesCombined,
+  ChartPie,
+  ClosedCaption,
+  Hash,
+  LayoutDashboard,
+  Menu,
+  Table,
+} from "lucide-react";
 import React, { Fragment, ReactNode } from "react";
 
 export function Sidebar() {
@@ -33,29 +41,29 @@ export function Sidebar() {
       icon: <LayoutDashboard className={iconsClassName} />,
     },
     {
+      label: topics,
+      href: UserRoutes.TOPICS_PAGE,
+      icon: <ClosedCaption className={iconsClassName} />,
+    },
+    {
       label: charts,
       href: UserRoutes.CHARTS_PAGE,
-      icon: <LayoutDashboard className={iconsClassName} />,
+      icon: <ChartNoAxesCombined className={iconsClassName} />,
     },
     {
       label: clock,
       href: UserRoutes.CLOCK_PAGE,
-      icon: <LayoutDashboard className={iconsClassName} />,
+      icon: <Hash className={iconsClassName} />,
     },
     {
       label: kpis,
       href: UserRoutes.KPIS_PAGE,
-      icon: <LayoutDashboard className={iconsClassName} />,
+      icon: <ChartPie className={iconsClassName} />,
     },
     {
       label: tables,
-      href: UserRoutes.TABLES_PAGE,
-      icon: <LayoutDashboard className={iconsClassName} />,
-    },
-    {
-      label: topics,
-      href: UserRoutes.TOPICS_PAGE,
-      icon: <LayoutDashboard className={iconsClassName} />,
+      href: UserRoutes.DATASETS_UNPUBLISHED_PAGE,
+      icon: <Table className={iconsClassName} />,
     },
   ];
 
@@ -83,6 +91,7 @@ export function Sidebar() {
                 <MultilingualLink
                   lang={lang}
                   href={href}
+                  onClick={onClose}
                   key={href}
                   className={cn(
                     "flex items-center gap-2 py-3 px-4 transition cursor-pointer",
