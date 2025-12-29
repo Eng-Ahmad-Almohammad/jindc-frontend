@@ -1,27 +1,45 @@
 import { SearchInput } from "@/components";
 import { useI18n } from "@workspace/i18n";
 import { cn } from "@workspace/ui";
+import * as LucideIcons from "lucide-react";
 import Image from "next/image";
 import React from "react";
 
 export function Banner({
   title,
   description,
-  backgroundImage,
+  icon,
   image,
   children,
   className,
+  titleClass,
+  descriptionClass,
 }: React.PropsWithChildren<{
   title: string;
   description: string;
-  backgroundImage: string;
-  image: string;
+  image?: string;
+  icon?: string;
   children?: React.ReactNode;
   className?: string;
+  titleClass?: string;
+  descriptionClass?: string;
 }>) {
   const { locale } = useI18n();
   const { placeholder } = locale.common.global.search;
-  
+  console.log("image", image);
+
+  const SelectedIcon = icon
+    ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ((LucideIcons as any)[toComponentName(icon)] as
+        | React.ComponentType<{ className?: string }>
+        | undefined)
+    : null;
+  function toComponentName(iconKey: string): string {
+    return iconKey
+      .split("-")
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join("");
+  }
   return (
     <section
       className={cn(
@@ -30,7 +48,7 @@ export function Banner({
         className,
       )}
       style={{
-        backgroundImage: `url(${backgroundImage})`,
+        backgroundImage: `url(/images/landing-page-hero.png)`,
         backgroundSize: "cover",
         backgroundPosition: "center",
 
@@ -39,21 +57,22 @@ export function Banner({
     >
       <div
         className={cn(
-          "max-w-5xl mx-auto flex flex-col gap-6 items-center px-4",
-          "md:px-0 md:flex-row md:gap-3",
+          "w-5xl mx-auto flex flex-col gap-6 items-center px-4",
+          "md:px-0 md:flex-row md:gap-3 text-blue",
         )}
       >
-        <Image src={image} alt={title} width={100} height={100} />
+        {SelectedIcon ? (
+          <SelectedIcon className="size-30 row-span-2 text-green-2" />
+        ) : image ? (
+          <Image src={image} alt={title} width={150} height={150} />
+        ) : null}
 
-        <div className="w-full font-normal px-5">
-          <h1 className="text-2xl font-bold text-white">{title}</h1>
-          <p className="text-xl text-gray-9">{description}</p>
+        <div className="w-full font-normal ">
+          <h1 className={cn("text-2xl font-bold pb-2", titleClass)}>{title}</h1>
+          <p className={cn("text-xl", descriptionClass)}>{description}</p>
         </div>
 
-        <SearchInput
-          placeholder={placeholder}
-          className="w-full  md:w-[70%]"
-        />
+        <SearchInput placeholder={placeholder} className="w-full  md:w-[70%]" />
       </div>
       {children}
     </section>

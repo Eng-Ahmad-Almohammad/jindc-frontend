@@ -5,7 +5,7 @@ import { useTopicProcess } from "@/hooks";
 import { Button, useDisclosure } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
-import { SectionFolder, Topic, TopicSection } from "@workspace/types";
+import { Section, Topic, Folder } from "@workspace/types";
 import { ConfirmationModal } from "@workspace/ui";
 import { Edit2, Trash2 } from "lucide-react";
 import React from "react";
@@ -14,7 +14,7 @@ export function TopicCardActions({
   resource,
   resourceType,
 }: {
-  resource: Topic | TopicSection | SectionFolder;
+  resource: Topic | Folder | Section;
   resourceType: "topic" | "section" | "folder";
 }) {
   const { locale } = useI18n();

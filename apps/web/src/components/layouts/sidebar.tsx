@@ -56,7 +56,7 @@ export function Sidebar() {
                   trigger: "py-2",
                 }}
               >
-                {(data?.data || [])?.map(({ id, sections, ...topic }) => (
+                {(data || [])?.map(({ id, children_hierarchy, ...topic }) => (
                   <AccordionItem
                     key={id}
                     title={
@@ -71,7 +71,7 @@ export function Sidebar() {
                         trigger: "py-2",
                       }}
                     >
-                      {(sections || [])?.map(({ id, folders, ...section }) => (
+                      {(children_hierarchy || [])?.map(({ id, folders, ...section }) => (
                         <AccordionItem
                           key={id}
                           title={

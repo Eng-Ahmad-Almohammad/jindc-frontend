@@ -15,7 +15,7 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { localize, useI18n } from "@workspace/i18n";
-import { SectionFolder, Topic, TopicSection } from "@workspace/types";
+import { Section, Topic, Folder } from "@workspace/types";
 import { IconPicker, MultilingualInput, TopicChip } from "@workspace/ui";
 import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
@@ -25,7 +25,7 @@ export function TopicModal({
   resource,
   ...props
 }: Omit<ModalProps, "children" | "resource"> & {
-  resource?: Topic | TopicSection | SectionFolder;
+  resource?: Topic | Folder | Section;
   resourceType: "topic" | "section" | "folder";
 }) {
   const { locale, lang } = useI18n();
