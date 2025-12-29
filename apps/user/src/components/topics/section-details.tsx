@@ -4,7 +4,7 @@ import { useGetSectionFolders } from "@/hooks";
 import { Button, Skeleton, useDisclosure } from "@heroui/react";
 import { UserRoutes, paginationLimit } from "@workspace/constants";
 import { localize, useI18n } from "@workspace/i18n";
-import { TopicSection } from "@workspace/types";
+import { Section } from "@workspace/types";
 import {
   BreadcrumbsComponent,
   HeroCard,
@@ -18,7 +18,7 @@ import React from "react";
 import { TopicCardActions } from "./topic-card-actions";
 import { TopicModal } from "./topic-modal";
 
-export function SectionDetails({ section }: { section?: TopicSection | null }) {
+export function SectionDetails({ section }: { section?: Section | null }) {
   const { locale, lang } = useI18n();
   const { topicId, sectionId } = useParams();
   const createFolderDisclosure = useDisclosure();
