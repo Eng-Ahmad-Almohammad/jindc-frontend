@@ -3,13 +3,27 @@ export enum WebRoutes {
 }
 
 export enum UserRoutes {
+  // dashboards
   DASHBOARDS_PAGE = "/",
+
+  // kpis
   KPIS_PAGE = "/kpis",
+  KPI_CREATE_PAGE_STEP_1 = "/kpis/create",
+  KPI_CREATE_PAGE_STEP_2 = "/kpis/create/info",
+  KPI_CREATE_PAGE_STEP_3 = "/kpis/create/placement",
+
+  // clock
   CLOCK_PAGE = "/clock",
+
+  // topics & contents
   TOPICS_PAGE = "/topics",
   TOPIC_DETAILS_PAGE = "/topics/TOPIC_ID",
   SECTION_DETAILS_PAGE = "/topics/TOPIC_ID/SECTION_ID",
+
+  // charts
   CHARTS_PAGE = "/charts",
+
+  // datasets
   DATASETS_UNPUBLISHED_PAGE = "/datasets",
   DATASETS_PUBLISHED_PAGE = "/datasets/published",
   DATASETS_CREATE_PAGE_STEP_1 = "/datasets/create",

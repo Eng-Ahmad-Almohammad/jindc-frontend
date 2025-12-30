@@ -10,9 +10,14 @@ import {
   useDisclosure,
 } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
-import { IconPickerProps, cn, useIconPicker } from "@workspace/ui";
+import {
+  IconPickerProps,
+  LucidIconKey,
+  cn,
+  useIconPicker,
+} from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
-import { Search } from "lucide-react";
+import { Search, SquareDashedMousePointer } from "lucide-react";
 import React, { useState } from "react";
 import { Controller } from "react-hook-form";
 
@@ -20,10 +25,11 @@ export function IconPicker({
   control,
   name,
   label,
-  defaultIcon = "a-arrow-down",
+  defaultIcon,
   className,
   classNames,
   triggerProps,
+  onChange,
   ...modalProps
 }: IconPickerProps) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
@@ -37,16 +43,19 @@ export function IconPicker({
     <Controller
       control={control}
       name={name}
-      render={({ field: { value, onChange } }) => {
+      render={({ field: { value, onChange: onChangeField } }) => {
         const selectedIconName = value || defaultIcon;
-        const LucideIcon = getLucideIconComponent(selectedIconName);
+        const LucideIcon = selectedIconName
+          ? getLucideIconComponent(selectedIconName)
+          : null;
 
         return (
           <div className="h-fit gap-3 flex flex-col">
             <p className="font-bold">{label}</p>
 
             <Button
-              variant="flat"
+              color="primary"
+              variant="ghost"
               className={cn("w-fit", classNames?.trigger, className)}
               onPress={onOpen}
               startContent={
@@ -56,7 +65,9 @@ export function IconPicker({
               }
               {...triggerProps}
             >
-              {selectedIconName}
+              {selectedIconName || (
+                <SquareDashedMousePointer className="size-5" />
+              )}
             </Button>
 
             <Modal
@@ -95,8 +106,9 @@ export function IconPicker({
                         startContent={<Icon className="size-6" />}
                         isIconOnly
                         onPress={() => {
-                          onChange(name);
+                          onChangeField(name);
                           onOpenChange();
+                          onChange?.(name as LucidIconKey);
                         }}
                       />
                     ))}

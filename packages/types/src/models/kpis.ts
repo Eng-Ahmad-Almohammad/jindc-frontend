@@ -1,0 +1,39 @@
+export type KPI = {
+  id?: string;
+  name_en?: string;
+  name_ar?: string;
+  description_en?: string;
+  description_ar?: string;
+  superset_chart_id?: string;
+  refresh_period?: "year" | "quarter";
+  positive_change_color?: string;
+  negative_change_color?: string;
+  current_value?: string;
+  previous_value?: string;
+  last_snapshot_date?: string;
+  icon?: string;
+  unit_en?: string;
+  unit_ar?: string;
+  placements_count?: number;
+  placements?: KPIPlacement[];
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type KPIPlacement = {
+  id?: string;
+  entity_type?: "main" | "gov";
+  entity_id?: string;
+  entity_info?: {
+    id?: string;
+    type?: "mainpage" | "govpage";
+  };
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type AvailableChart = {
+  id: number;
+  slice_name: string;
+  viz_type: "big_number_total";
+};

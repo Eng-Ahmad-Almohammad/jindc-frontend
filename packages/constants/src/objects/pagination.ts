@@ -4,4 +4,6 @@ export const paginationLimit = {
   datasets: 24,
   datasetColumns: 24,
   content: 24,
+  kpis: 24,
+  charts: 24,
 };

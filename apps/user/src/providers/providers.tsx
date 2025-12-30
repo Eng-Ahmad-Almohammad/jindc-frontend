@@ -1,6 +1,6 @@
 "use client";
 
-import { useDatasetStore } from "@/stores";
+import { useDatasetStore, useKPIsStore } from "@/stores";
 import { HeroUIProvider, ToastProvider } from "@heroui/react";
 import { TanStackProvider } from "@workspace/api";
 import { ZustandHydrateGate } from "@workspace/utils";
@@ -13,10 +13,11 @@ type ProvidersProps = {
 
 export function Providers({ children }: ProvidersProps) {
   const { isHydrated: datasetIsHydrated } = useDatasetStore();
+  const { isHydrated: kpiIsHydrated } = useKPIsStore();
 
   return (
     <Fragment>
-      <ZustandHydrateGate isHydrated={datasetIsHydrated}>
+      <ZustandHydrateGate isHydrated={datasetIsHydrated && kpiIsHydrated}>
         <HeroUIProvider>
           <NextThemesProvider attribute="class" defaultTheme="light">
             <TanStackProvider>

@@ -3,4 +3,10 @@ export const formsAr = {
     requiredField: "هذا الحقل مطلوب",
     optionalFiled: "اختياري",
   },
+  select: {
+    refreshPeriod: {
+      year: "سنة",
+      quarter: "ربع سنة",
+    },
+  },
 };
