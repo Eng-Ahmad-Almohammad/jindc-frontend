@@ -6,9 +6,7 @@ import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
 
-const transformApiTopicToMainTopicTree = (
-  topic: Topic,
-): Topic => {
+const transformApiTopicToMainTopicTree = (topic: Topic): Topic => {
   return {
     id: topic.id,
     name_en: topic.name_en,
@@ -36,7 +34,7 @@ export const useGetTopicsTree = () => {
     queryKey: ["topics-tree", lang],
     queryFn: async () => {
       try {
-        const url = `${BASE_BACKEND_API}${BackendEndpoints.GET_TOPICS_TREE}`;
+        const url = `${BASE_BACKEND_API}/api/v1${BackendEndpoints.GET_TOPICS}`;
         console.log("Fetching from URL:", url);
         console.log("BASE_BACKEND_API:", BASE_BACKEND_API);
 
