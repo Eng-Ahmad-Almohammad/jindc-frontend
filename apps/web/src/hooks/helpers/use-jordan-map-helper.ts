@@ -2,26 +2,120 @@
 "use client";
 
 import { JordanMapProps } from "@/types";
-import { useI18n } from "@workspace/i18n";
 import maplibregl from "maplibre-gl";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 
-const fetchGeoJsonData = async (geoJsonPaths: string[]) => {
-  let geojsonData: any = {};
+// Helper function to simplify coordinates (reduce precision to save memory)
+const simplifyCoordinates = (
+  coordinates: number[][],
+  precision: number = 5,
+): number[][] => {
+  return coordinates.map((coord) => {
+    if (!coord || coord.length < 2) return coord;
+    return [
+      Math.round(coord[0]! * Math.pow(10, precision)) / Math.pow(10, precision),
+      Math.round(coord[1]! * Math.pow(10, precision)) / Math.pow(10, precision),
+    ];
+  });
+};
+
+// Helper function to simplify geometry
+const simplifyGeometry = (geometry: any, precision: number = 5): any => {
+  if (geometry.type === "Polygon") {
+    return {
+      ...geometry,
+      coordinates: geometry.coordinates.map((ring: number[][]) =>
+        simplifyCoordinates(ring, precision),
+      ),
+    };
+  }
+  return geometry;
+};
+
+// Helper function to clean properties (remove non-serializable data)
+const cleanProperties = (properties: any): Record<string, any> => {
+  const clean: Record<string, any> = {};
+  if (!properties) return clean;
+
+  Object.keys(properties).forEach((key) => {
+    const value = properties[key];
+    // Only keep primitive values (string, number, boolean, null, undefined)
+    if (
+      typeof value === "string" ||
+      typeof value === "number" ||
+      typeof value === "boolean" ||
+      value === null ||
+      value === undefined
+    ) {
+      clean[key] = value;
+    }
+  });
+
+  return clean;
+};
+
+const fetchGeoJsonData = async (
+  geoJsonPaths: string[],
+  simplify: boolean = true,
+) => {
+  const allFeatures: any[] = [];
+
+  // Log memory before loading
+  if (
+    typeof performance !== "undefined" &&
+    (performance as any).memory &&
+    (performance as any).memory.usedJSHeapSize
+  ) {
+    const memory = (performance as any).memory;
+    console.log("Memory before loading:", {
+      used: `${(memory.usedJSHeapSize / 1048576).toFixed(2)} MB`,
+      total: `${(memory.totalJSHeapSize / 1048576).toFixed(2)} MB`,
+      limit: `${(memory.jsHeapSizeLimit / 1048576).toFixed(2)} MB`,
+    });
+  }
 
   await Promise.all(
     (geoJsonPaths || [])?.map(async (path) => {
       const response = await fetch(path);
       const geojson = await response.json();
 
-      if (geojson) {
-        geojsonData = { ...geojsonData, ...geojson };
+      if (geojson && geojson.features && Array.isArray(geojson.features)) {
+        // Simplify geometries to reduce memory usage
+        const simplifiedFeatures = geojson.features.map((feature: any) => {
+          return {
+            type: "Feature" as const,
+            geometry: simplify
+              ? simplifyGeometry(feature.geometry, 5)
+              : feature.geometry,
+            properties: cleanProperties(feature.properties),
+          };
+        });
+        allFeatures.push(...simplifiedFeatures);
       }
     }),
   );
 
-  return geojsonData;
+  // Log memory after loading
+  if (
+    typeof performance !== "undefined" &&
+    (performance as any).memory &&
+    (performance as any).memory.usedJSHeapSize
+  ) {
+    const memory = (performance as any).memory;
+    console.log("Memory after loading:", {
+      used: `${(memory.usedJSHeapSize / 1048576).toFixed(2)} MB`,
+      total: `${(memory.totalJSHeapSize / 1048576).toFixed(2)} MB`,
+      limit: `${(memory.jsHeapSizeLimit / 1048576).toFixed(2)} MB`,
+      features: allFeatures.length,
+    });
+  }
+
+  // Return a proper FeatureCollection with all merged features
+  return {
+    type: "FeatureCollection" as const,
+    features: allFeatures,
+  };
 };
 
 export function useJordanMapHelper({
@@ -40,13 +134,13 @@ export function useJordanMapHelper({
     "/data/JO-MN.json",
   ],
   mapStylePath = "/map/carto/style-light.json",
-  center = [37.0, 31.35],
-  zoom = 5.8,
+  center = [37.0, 31.3],
+  zoom = 6.4,
   maxBounds = [
     [31.5, 26.5],
     [43.5, 36.5],
   ],
-  fillColor = "#F8F8F8",
+  fillColor = "#AF999530",
   fillOpacity = 0.8,
   showNavigation = false,
   animateBorders = true,
@@ -59,7 +153,6 @@ export function useJordanMapHelper({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const mapInitialized = useRef(false);
   const [mapReady, setMapReady] = useState(false);
-  const { lang } = useI18n();
   const { theme } = useTheme();
 
   const isDark = theme === "dark";
@@ -68,8 +161,7 @@ export function useJordanMapHelper({
   const colors = {
     background: isDark ? "#262b2a" : "#ffffff", // Dark gray vs light gray
     jordanFill: isDark ? "#0077B60D" : fillColor, // Lighter blue for dark mode
-    borderColor: isDark ? "#00bfff" : "#000000", // Dark gray vs black
-    shadowColor: isDark ? "#00bfff" : "#000000", // Black for both
+    borderColor: isDark ? "#00bfff" : "#236962", // Dark gray vs black
     textColor: isDark ? "#F9FAFB" : "#1f2937", // Light vs dark text
     textHalo: isDark ? "#1F2937" : "#ffffff", // Dark vs light halo
     hoverFill: isDark ? "#DBEAFE" : "#DBEAFE", // Darker blue vs light blue
@@ -97,6 +189,13 @@ export function useJordanMapHelper({
       center: center,
       zoom: zoom,
       maxBounds: maxBounds,
+      // Disable all zoom interactions
+      scrollZoom: false,
+      boxZoom: false,
+      doubleClickZoom: false,
+      touchZoomRotate: false,
+      touchPitch: false,
+      dragRotate: false,
     });
 
     mapRef.current = map;
@@ -108,30 +207,50 @@ export function useJordanMapHelper({
     map.on("load", async () => {
       if (!mapRef.current) return;
 
-      const geojsonData = await fetchGeoJsonData(geoJsonPaths);
+      // Fetch district data (12 files) for districts and fill
+      // Simplify geometries to reduce memory usage on small devices
+      const districtData = await fetchGeoJsonData(geoJsonPaths, true);
+
+      // Fetch governorate data (single file) for outer borders
+      const governorateResponse = await fetch("/data/governorates.json");
+      const governorateData = await governorateResponse.json();
+
+      // Simplify governorate data as well
+      if (governorateData.features) {
+        governorateData.features = governorateData.features.map(
+          (feature: any) => ({
+            type: "Feature" as const,
+            geometry: simplifyGeometry(feature.geometry, 5),
+            properties: cleanProperties(feature.properties),
+          }),
+        );
+      }
 
       // ---- Create world mask to hide everything except Jordan ----
-      // Create an inverted mask: world polygon with Jordan cut out
-      const maskFeatures = geojsonData.features.map((feature: any) => {
-        return {
-          type: "Feature",
-          geometry: {
-            type: "Polygon",
-            coordinates: [
-              // Outer ring (world bounds)
-              [
-                [-180, -90],
-                [180, -90],
-                [180, 90],
-                [-180, 90],
-                [-180, -90],
+      // Use governorate data for mask (cleaner outer boundary)
+      const maskFeatures = (governorateData.features || []).map(
+        (feature: any) => {
+          return {
+            type: "Feature" as const,
+            properties: feature.properties || {},
+            geometry: {
+              type: "Polygon" as const,
+              coordinates: [
+                // Outer ring (world bounds)
+                [
+                  [-180, -90],
+                  [180, -90],
+                  [180, 90],
+                  [-180, 90],
+                  [-180, -90],
+                ],
+                // Inner ring (Jordan - this creates a hole)
+                ...feature.geometry.coordinates,
               ],
-              // Inner ring (Jordan - this creates a hole)
-              ...feature.geometry.coordinates,
-            ],
-          },
-        };
-      });
+            },
+          };
+        },
+      );
 
       // Add white mask layer to hide everything except Jordan
       mapRef.current.addSource("world-mask", {
@@ -159,34 +278,11 @@ export function useJordanMapHelper({
         setMapReady(true);
       });
 
-      // ---- Plain fill with shadow effect ----
+      // ---- Plain fill ----
+      // Use district data for fill (shows all districts)
       mapRef.current.addSource("jordan", {
         type: "geojson",
-        data: geojsonData,
-      });
-
-      // Multi-layer shadow for smooth transition
-      mapRef.current.addLayer({
-        id: "jordan-shadow-1",
-        type: "fill",
-        source: "jordan",
-        paint: {
-          "fill-color": colors.shadowColor,
-          "fill-opacity": isDark ? 0.03 : 0.03,
-          "fill-translate": [5.5, 5.5],
-          "fill-translate-anchor": "viewport",
-        },
-      });
-      mapRef.current.addLayer({
-        id: "jordan-shadow-2",
-        type: "fill",
-        source: "jordan",
-        paint: {
-          "fill-color": colors.shadowColor,
-          "fill-opacity": isDark ? 0.02 : 0.02,
-          "fill-translate": [2.75, 2.75],
-          "fill-translate-anchor": "viewport",
-        },
+        data: governorateData,
       });
 
       // Main Jordan fill layer
@@ -200,69 +296,81 @@ export function useJordanMapHelper({
         },
       });
 
-      // Governorate labels (only showing 5 major governorates)
-      // Use shapeNameEn for English, shapeNameAr for Arabic
-      const labelField = lang === "ar" ? "shapeNameAr" : "shapeNameEn";
-
-      // Use appropriate fonts based on language
-      const textFont = lang === "ar" ? ["GE SS Two Medium"] : ["Gotham Book"];
-
-      mapRef.current.addLayer({
-        id: "jordan-labels",
-        type: "symbol",
-        source: "jordan",
-        filter: [
-          "in",
-          ["get", "shapeISO"],
-          ["literal", ["JO-IR", "JO-MA", "JO-AM", "JO-MN", "JO-AQ"]],
-        ],
-        layout: {
-          "text-field": ["get", labelField],
-          "text-font": textFont,
-          "text-size": 14,
-          "text-anchor": "center",
-          "text-justify": "center",
-          "text-offset": [0, 0],
-        },
-        paint: {
-          "text-color": colors.textColor,
-          "text-halo-color": colors.textHalo,
-          "text-halo-width": 2,
-          "text-halo-blur": 1,
-        },
-      });
+      // Governorate labels removed - no labels displayed
 
       // ---- Border lines ----
       if (animateBorders) {
-        // Convert all polygons to LineString features for borders
-        const borderFeatures = geojsonData.features.map((polygon: any) => {
-          return {
-            type: "Feature",
-            geometry: {
-              type: "LineString",
-              coordinates: polygon.geometry.coordinates[0],
-            },
-            properties: polygon.properties,
-          };
-        });
+        // 1. District borders (thin lines) - from the 12 district files
+        const districtBorderFeatures = districtData.features.map(
+          (polygon: any) => {
+            return {
+              type: "Feature" as const,
+              geometry: {
+                type: "LineString" as const,
+                coordinates: polygon.geometry.coordinates[0],
+              },
+              properties: polygon.properties || {},
+            };
+          },
+        );
 
-        mapRef.current.addSource("jordan-outline", {
+        mapRef.current.addSource("district-outlines", {
           type: "geojson",
           data: {
-            type: "FeatureCollection",
-            features: borderFeatures,
+            type: "FeatureCollection" as const,
+            features: districtBorderFeatures,
           },
         });
 
         if (!mapRef.current) return;
 
+        // Add district borders layer (thin) - draw first (bottom layer)
         mapRef.current.addLayer({
-          id: "jordan-outline",
+          id: "district-outlines",
           type: "line",
-          source: "jordan-outline",
+          source: "district-outlines",
           paint: {
             "line-color": colors.borderColor,
-            "line-width": 0.8,
+            "line-width": 0.2, // Thin lines for districts
+            "line-opacity": 0.4,
+          },
+        });
+
+        // 2. Governorate outer borders (thick lines) - from governorates.json
+        const governorateBorderFeatures = (governorateData.features || []).map(
+          (polygon: any) => {
+            return {
+              type: "Feature" as const,
+              geometry: {
+                type: "LineString" as const,
+                coordinates: polygon.geometry.coordinates[0],
+              },
+              properties: polygon.properties || {},
+            };
+          },
+        );
+
+        // Create governorate outline source
+        mapRef.current.addSource("governorate-outlines", {
+          type: "geojson",
+          data: {
+            type: "FeatureCollection" as const,
+            features: governorateBorderFeatures,
+          },
+        });
+
+        if (!mapRef.current) return;
+
+        // Add governorate borders layer (thick) - draw on top of district borders
+        // This creates a visual hierarchy: thin district borders, thick governorate borders on top
+        mapRef.current.addLayer({
+          id: "governorate-outlines",
+          type: "line",
+          source: "governorate-outlines",
+          paint: {
+            "line-color": colors.borderColor,
+            "line-width": 1.2, // Thick lines for governorate borders
+            "line-opacity": 1,
           },
         });
       }
@@ -296,6 +404,13 @@ export function useJordanMapHelper({
             const polygon = e.features[0];
             if (!polygon) return;
 
+            // Create a clean, serializable copy of the feature
+            const cleanFeature = {
+              type: "Feature" as const,
+              geometry: polygon.geometry,
+              properties: cleanProperties(polygon.properties),
+            };
+
             // Update fill layer
             const hoverFillSource = mapRef.current.getSource(
               "hover-governorate",
@@ -303,7 +418,7 @@ export function useJordanMapHelper({
             if (hoverFillSource && "setData" in hoverFillSource) {
               hoverFillSource.setData({
                 type: "FeatureCollection",
-                features: [polygon],
+                features: [cleanFeature],
               });
             }
           }
@@ -337,7 +452,11 @@ export function useJordanMapHelper({
             const isoCode = feature?.properties?.shapeISO;
 
             if (isoCode && onGovernorateClick) {
-              onGovernorateClick(isoCode);
+              // Extract governorate code from district code (e.g., "JO-AM-001" -> "JO-AM")
+              const parts = isoCode.split("-");
+              const govCode =
+                parts.length >= 2 ? `${parts[0]}-${parts[1]}` : isoCode;
+              onGovernorateClick(govCode);
             }
           }
         });
@@ -359,11 +478,30 @@ export function useJordanMapHelper({
 
     return () => {
       if (mapRef.current) {
+        // Clean up map to free memory
         mapRef.current.remove();
         mapRef.current = null;
       }
       mapInitialized.current = false;
       setMapReady(false);
+
+      // Force garbage collection hint (if available)
+      if (typeof window !== "undefined" && (window as any).gc) {
+        (window as any).gc();
+      }
+
+      // Log memory after cleanup
+      if (
+        typeof performance !== "undefined" &&
+        (performance as any).memory &&
+        (performance as any).memory.usedJSHeapSize
+      ) {
+        const memory = (performance as any).memory;
+        console.log("Memory after cleanup:", {
+          used: `${(memory.usedJSHeapSize / 1048576).toFixed(2)} MB`,
+          total: `${(memory.totalJSHeapSize / 1048576).toFixed(2)} MB`,
+        });
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -377,11 +515,10 @@ export function useJordanMapHelper({
     const currentTheme = {
       background: isDark ? "#262b2a" : "#ffffff",
       jordanFill: isDark ? "#0077B60D" : fillColor,
-      borderColor: isDark ? "#00bfff" : "#000000",
-      shadowColor: isDark ? "#00bfff" : "#000000",
+      borderColor: isDark ? "#00bfff" : "#236962",
       textColor: isDark ? "#F9FAFB" : "#1f2937",
       textHalo: isDark ? "#1F2937" : "#ffffff",
-      hoverFill: isDark ? "#DBEAFE" : "#DBEAFE",
+      hoverFill: isDark ? "#DBEAFE" : "#7F8A89",
     };
 
     // Update world mask layer
@@ -391,34 +528,6 @@ export function useJordanMapHelper({
         "fill-color",
 
         currentTheme.background,
-      );
-    }
-
-    // Update shadow layers
-    if (map.getLayer("jordan-shadow-1")) {
-      map.setPaintProperty(
-        "jordan-shadow-1",
-        "fill-color",
-
-        currentTheme.shadowColor,
-      );
-      map.setPaintProperty(
-        "jordan-shadow-1",
-        "fill-opacity",
-        isDark ? 0.03 : 0.03,
-      );
-    }
-    if (map.getLayer("jordan-shadow-2")) {
-      map.setPaintProperty(
-        "jordan-shadow-2",
-        "fill-color",
-
-        currentTheme.shadowColor,
-      );
-      map.setPaintProperty(
-        "jordan-shadow-2",
-        "fill-opacity",
-        isDark ? 0.02 : 0.02,
       );
     }
 
@@ -432,31 +541,25 @@ export function useJordanMapHelper({
       );
     }
 
-    // Update border/outline layer
-    if (map.getLayer("jordan-outline")) {
+    // Update district border layer
+    if (map.getLayer("district-outlines")) {
       map.setPaintProperty(
-        "jordan-outline",
+        "district-outlines",
         "line-color",
-
         currentTheme.borderColor,
       );
     }
 
-    // Update text labels
-    if (map.getLayer("jordan-labels")) {
+    // Update governorate border layer
+    if (map.getLayer("governorate-outlines")) {
       map.setPaintProperty(
-        "jordan-labels",
-        "text-color",
-
-        currentTheme.textColor,
-      );
-      map.setPaintProperty(
-        "jordan-labels",
-        "text-halo-color",
-
-        currentTheme.textHalo,
+        "governorate-outlines",
+        "line-color",
+        currentTheme.borderColor,
       );
     }
+
+    // Text labels removed - no update needed
 
     // Update hover layer
     if (map.getLayer("hover-governorate-layer")) {
@@ -479,85 +582,6 @@ export function useJordanMapHelper({
       mapContainer.current.style.backgroundColor = currentTheme.background;
     }
   }, [isDark, mapReady, fillColor]);
-
-  // 3D Fly-in function
-  useEffect(() => {
-    // Make the function globally available
-    (window as any).flyIntoGovernorate = async (code: string, name: string) => {
-      console.log("Flying into governorate:", code, name);
-
-      // Add 3D container class to map
-      if (mapContainer.current) {
-        (mapContainer.current as HTMLElement).classList.add("map-3d-container");
-        (mapContainer.current as HTMLElement).classList.add(
-          "fly-into-governorate",
-        );
-      }
-
-      // Create fade overlay
-      const overlay = document.createElement("div");
-      overlay.className = "map-fade-overlay";
-      document.body.appendChild(overlay);
-
-      // Animate map to focus on the governorate
-      if (mapRef.current) {
-        const geojsonData = await fetchGeoJsonData(geoJsonPaths);
-
-        // Find the governorate bounds and fly to it
-        const governorate = geojsonData.features.find(
-          (feature: any) => feature.properties.shapeISO === code,
-        );
-
-        if (governorate) {
-          const bounds = new maplibregl.LngLatBounds();
-          governorate.geometry.coordinates[0].forEach((coord: number[]) => {
-            if (
-              coord &&
-              coord.length >= 2 &&
-              coord[0] !== undefined &&
-              coord[1] !== undefined
-            ) {
-              bounds.extend([coord[0], coord[1]]);
-            }
-          });
-
-          // Fly to the governorate with smooth animation
-          mapRef.current!.flyTo({
-            center: bounds.getCenter(),
-            zoom: 5,
-            duration: 1200,
-            essential: true,
-            curve: 1.5,
-          });
-        }
-      }
-
-      // Navigate to detail page after animation
-      setTimeout(() => {
-        window.location.href = `/governorate/${code}`;
-      }, 1200);
-    };
-
-    // Add event listener for view more buttons
-    const handleViewMoreClick = async (event: Event) => {
-      const target = event.target as HTMLElement;
-      if (target.classList.contains("view-more-btn")) {
-        const code = target.getAttribute("data-code");
-        const name = target.getAttribute("data-name");
-        if (code && name) {
-          await (window as any).flyIntoGovernorate(code, name);
-        }
-      }
-    };
-
-    // Add event listener to document
-    document.addEventListener("click", handleViewMoreClick);
-
-    // Cleanup function
-    return () => {
-      document.removeEventListener("click", handleViewMoreClick);
-    };
-  }, [geoJsonPaths]);
 
   return {
     mapReady,
