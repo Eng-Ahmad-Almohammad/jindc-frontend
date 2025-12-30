@@ -3,7 +3,7 @@ import { Control } from "react-hook-form";
 
 export type IconPickerProps = Omit<
   ModalProps,
-  "children" | "isOpen" | "onOpenChange"
+  "children" | "isOpen" | "onOpenChange" | "onChange"
 > & {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   control: Control<any, any>;
@@ -19,6 +19,7 @@ export type IconPickerProps = Omit<
     iconCard?: string;
   };
   triggerProps?: ButtonProps;
+  onChange?: (value: LucidIconKey) => void;
 };
 
 export type LucidIconKey =

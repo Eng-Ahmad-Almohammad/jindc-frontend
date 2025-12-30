@@ -4,34 +4,15 @@ import { useCreateDataset } from "@/hooks";
 import { useDatasetStore } from "@/stores";
 import { Button, Chip, addToast } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
-import { useCustomRouter } from "@workspace/hooks";
+import { useCustomRouter, useStepsHelper } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { HeroCard } from "@workspace/ui";
+import { HeroCard, PreviewBox } from "@workspace/ui";
 import { ArrowLeft, ArrowRight, XIcon } from "lucide-react";
-import { usePathname } from "next/navigation";
-import React, { ReactNode, useMemo } from "react";
-
-const HeroContent = ({
-  title,
-  content,
-}: {
-  title: string;
-  content?: ReactNode | null;
-}) => {
-  if (!content) return null;
-
-  return (
-    <section className="w-full flex items-center gap-2">
-      <h3 className="text-sm font-bold">{title}</h3>
-      <p className="text-xs">{content}</p>
-    </section>
-  );
-};
+import React from "react";
 
 export function CreateDatasetHero() {
   const { locale, isRtl } = useI18n();
   const { push } = useCustomRouter();
-  const pathname = usePathname();
   const {
     isSafeToNavigate,
     clearDatasetDraft,
@@ -42,17 +23,6 @@ export function CreateDatasetHero() {
 
   const { addNewDataset } = locale.user.datasets;
   const { buttons } = locale.common.global;
-
-  const { isStep1, isStep2, isStep3, isStep4 } = useMemo(() => {
-    const isStep1 = !pathname.includes("create/");
-    const isStep2 = pathname.includes("create/columns");
-    const isStep3 = pathname.includes("create/folder");
-    const isStep4 = pathname.includes("create/name");
-
-    return { isStep1, isStep2, isStep3, isStep4 };
-  }, [pathname]);
-
-  console.log(datasetDraft);
 
   const handleCreateDataset = async () => {
     const response = await createDataset({ data: datasetDraft });
@@ -75,39 +45,82 @@ export function CreateDatasetHero() {
     }
   };
 
-  const handlePrevious = async () => {
-    if (isStep1) {
-      push({ href: UserRoutes.DATASETS_UNPUBLISHED_PAGE });
-    } else if (isStep2) {
-      push({ href: UserRoutes.DATASETS_CREATE_PAGE_STEP_1 });
-    } else if (isStep3) {
-      push({ href: UserRoutes.DATASETS_CREATE_PAGE_STEP_2 });
-    } else if (isStep4) {
-      push({ href: UserRoutes.DATASETS_CREATE_PAGE_STEP_3 });
-    }
-  };
+  const previewBoxes = [
+    {
+      title: addNewDataset.selectedDataset,
+      content: datasetDraft?.superset_id,
+    },
+    {
+      title: addNewDataset.selectedColumns,
+      content:
+        datasetDraft?.selected_columns?.length &&
+        datasetDraft?.selected_columns?.length > 0 ? (
+          <div className="flex flex-wrap gap-2">
+            {datasetDraft?.selected_columns?.map((column) => (
+              <Chip
+                key={column?.name}
+                className="flex items-center gap-2"
+                color="primary"
+                size="sm"
+                variant="bordered"
+              >
+                <span className="font-bold">{column?.name}</span>
+                <span>{":"}</span>
+                <span>{column?.label}</span>
+              </Chip>
+            ))}
+          </div>
+        ) : null,
+    },
+    {
+      title: addNewDataset.selectedFolder,
+      content: datasetDraft?.node,
+    },
+    {
+      title: addNewDataset.enteredDatasetName,
+      content:
+        datasetDraft?.name_en && datasetDraft?.name_ar ? (
+          <div className="flex flex-wrap gap-3">
+            <p>{datasetDraft?.name_en}</p>
+            <span>{"-"}</span>
+            <p>{datasetDraft?.name_ar}</p>
+          </div>
+        ) : null,
+    },
+  ];
 
-  const handleNext = async () => {
-    if (isSafeToNavigate) {
-      setIsSafeToNavigate(false);
-
-      if (isStep1) {
-        push({ href: UserRoutes.DATASETS_CREATE_PAGE_STEP_2 });
-      } else if (isStep2) {
-        push({ href: UserRoutes.DATASETS_CREATE_PAGE_STEP_3 });
-      } else if (isStep3) {
-        push({ href: UserRoutes.DATASETS_CREATE_PAGE_STEP_4 });
-      } else if (isStep4) {
-        await handleCreateDataset();
-      }
-    }
-  };
+  const { prev, next, stepIndex } = useStepsHelper({
+    isSafeToNavigate,
+    setIsSafeToNavigate,
+    steps: [
+      {
+        previousRoute: UserRoutes.DATASETS_UNPUBLISHED_PAGE,
+        route: UserRoutes.DATASETS_CREATE_PAGE_STEP_1,
+        nextRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
+      },
+      {
+        previousRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_1,
+        route: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
+        nextRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_3,
+      },
+      {
+        previousRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
+        route: UserRoutes.DATASETS_CREATE_PAGE_STEP_3,
+        nextRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_4,
+      },
+      {
+        previousRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_3,
+        route: UserRoutes.DATASETS_CREATE_PAGE_STEP_4,
+        handleNext: handleCreateDataset,
+      },
+    ],
+  });
 
   return (
     <HeroCard
       endContent={
         <section className="w-full flex items-center gap-2 flex-wrap">
-          {!isStep1 && (
+          {stepIndex > 0 && (
             <Button
               size="sm"
               variant="ghost"
@@ -121,7 +134,7 @@ export function CreateDatasetHero() {
               color="primary"
               onPress={() => {
                 setIsSafeToNavigate(false);
-                handlePrevious();
+                prev();
               }}
             >
               <p>{buttons?.previous}</p>
@@ -135,7 +148,7 @@ export function CreateDatasetHero() {
             color="primary"
             onPress={() => {
               setIsSafeToNavigate(false);
-              handleNext();
+              next();
             }}
             endContent={
               isRtl ? (
@@ -145,7 +158,7 @@ export function CreateDatasetHero() {
               )
             }
           >
-            <p>{isStep4 ? buttons?.save : buttons?.next}</p>
+            <p>{stepIndex === 3 ? buttons?.save : buttons?.next}</p>
           </Button>
 
           <Button
@@ -169,52 +182,9 @@ export function CreateDatasetHero() {
         {addNewDataset.addNewDataset}
       </h1>
 
-      <HeroContent
-        title={addNewDataset.selectedDataset}
-        content={datasetDraft?.superset_id}
-      />
-
-      <HeroContent
-        title={addNewDataset.selectedColumns}
-        content={
-          datasetDraft?.selected_columns?.length &&
-          datasetDraft?.selected_columns?.length > 0 ? (
-            <div className="flex flex-wrap gap-2">
-              {datasetDraft?.selected_columns?.map((column) => (
-                <Chip
-                  key={column?.name}
-                  className="flex items-center gap-2"
-                  color="primary"
-                  size="sm"
-                  variant="bordered"
-                >
-                  <span className="font-bold">{column?.name}</span>
-                  <span>{":"}</span>
-                  <span>{column?.label}</span>
-                </Chip>
-              ))}
-            </div>
-          ) : null
-        }
-      />
-
-      <HeroContent
-        title={addNewDataset.selectedFolder}
-        content={datasetDraft?.node}
-      />
-
-      <HeroContent
-        title={addNewDataset.enteredDatasetName}
-        content={
-          datasetDraft?.name_en && datasetDraft?.name_ar ? (
-            <div className="flex flex-wrap gap-3">
-              <p>{datasetDraft?.name_en}</p>
-              <span>{"-"}</span>
-              <p>{datasetDraft?.name_ar}</p>
-            </div>
-          ) : null
-        }
-      />
+      {previewBoxes.map((box) => (
+        <PreviewBox key={box.title} title={box.title} content={box.content} />
+      ))}
     </HeroCard>
   );
 }

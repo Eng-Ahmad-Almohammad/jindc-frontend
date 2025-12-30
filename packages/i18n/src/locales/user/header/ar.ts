@@ -1,8 +1,8 @@
 export const headerAr = {
   dashboards: "لوحات التحكم",
   kpis: "مؤشرات الأداء الرئيسية",
-  topics: "المواضيع",
-  tables: "الجداول",
+  topics: "المواضيع والمحتويات",
+  tables: "الجداول الاحصائية",
   charts: "الرسوم البيانية",
   clock: "ساعة السكان",
 };

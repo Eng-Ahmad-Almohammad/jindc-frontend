@@ -1,0 +1,54 @@
+"use client";
+
+import { SharedSelection, cn } from "@heroui/react";
+import { Select, SelectItem, SelectProps } from "@heroui/react";
+import React from "react";
+import { Control, Controller } from "react-hook-form";
+
+type CustomSelectProps = Omit<SelectProps, "children" | "onChange"> & {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  control: Control<any, any>;
+  name: string;
+  options: {
+    id: string;
+    label: string;
+  }[];
+  onChange?: (value: string) => void;
+};
+
+export function CustomSelect({
+  control,
+  name,
+  className,
+  classNames,
+  options,
+  onChange,
+  ...props
+}: CustomSelectProps) {
+  return (
+    <Controller
+      control={control}
+      name={name}
+      render={({ field: { onChange: onChangeField, value, ...field } }) => (
+        <Select
+          className={cn(className)}
+          classNames={{ label: "font-bold text-sm", ...classNames }}
+          selectedKeys={[value]}
+          onSelectionChange={(keys: SharedSelection) => {
+            if ([...keys]?.length > 0) {
+              onChangeField([...keys][0] as string);
+              onChange?.([...keys][0] as string);
+            }
+          }}
+          variant="flat"
+          {...field}
+          {...props}
+        >
+          {options?.map((option) => (
+            <SelectItem key={option?.id}>{option?.label}</SelectItem>
+          ))}
+        </Select>
+      )}
+    />
+  );
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useDeleteDataset, useUpdateDataset } from "@/hooks";
 import { useDatasetStore } from "@/stores";
 import {
   Button,
@@ -11,14 +12,16 @@ import {
   Chip,
   Divider,
   Tooltip,
+  addToast,
   useDisclosure,
 } from "@heroui/react";
+import { useQueryClient } from "@tanstack/react-query";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Dataset } from "@workspace/types";
 import { ConfirmationModal, cn } from "@workspace/ui";
-import { Edit2, Send, Trash2 } from "lucide-react";
+import { Ban, Edit2, Send, Trash2 } from "lucide-react";
 import React, { useMemo } from "react";
 
 export function DatasetCard({
@@ -33,6 +36,11 @@ export function DatasetCard({
   const { onOpen, onOpenChange, isOpen, onClose } = useDisclosure();
   const { clearDatasetDraft, setDatasetDraft } = useDatasetStore();
   const { push } = useCustomRouter();
+  const { mutateAsync: deleteDatasetAction, isPending: isDeleting } =
+    useDeleteDataset();
+  const queryClient = useQueryClient();
+  const { mutateAsync: updateDataset, isPending: isUpdating } =
+    useUpdateDataset();
 
   const { deleteDataset } = locale.user.datasets;
   const { buttons } = locale.common.global;
@@ -47,7 +55,25 @@ export function DatasetCard({
     ];
   }, [dataset, lang]);
 
-  const handlePublish = async () => {};
+  const handleTogglePublish = async () => {
+    const response = await updateDataset({
+      datasetId: dataset?.id || "",
+      data: {
+        is_published: !dataset?.is_published,
+      },
+    });
+
+    addToast({
+      title: response?.message,
+      color: response?.success ? "success" : "danger",
+    });
+
+    push({
+      href: dataset?.is_published
+        ? UserRoutes.DATASETS_UNPUBLISHED_PAGE
+        : UserRoutes.DATASETS_PUBLISHED_PAGE,
+    });
+  };
 
   const handleEdit = () => {
     clearDatasetDraft();
@@ -59,9 +85,39 @@ export function DatasetCard({
     setTimeout(() => {
       push({ href: UserRoutes.DATASETS_CREATE_PAGE_STEP_1 });
     }, 300);
+
+    setTimeout(async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["GetDatasets"],
+      });
+    }, 600);
   };
 
-  const handleDelete = async () => {};
+  const handleDelete = async () => {
+    const response = await deleteDatasetAction({
+      datasetId: dataset?.id || "",
+    });
+
+    if (response?.success) {
+      addToast({
+        title: response?.message,
+        color: "success",
+      });
+
+      onClose();
+
+      setTimeout(async () => {
+        await queryClient.invalidateQueries({
+          queryKey: ["GetDatasets"],
+        });
+      }, 500);
+    } else {
+      addToast({
+        title: response?.message,
+        color: "danger",
+      });
+    }
+  };
 
   return (
     <Card shadow="none" className={cn("min-h-32 px-2", className)} {...props}>
@@ -102,14 +158,25 @@ export function DatasetCard({
       <Divider />
 
       <CardFooter className="flex items-center justify-end gap-2">
-        <Tooltip content={buttons?.publish}>
+        <Tooltip
+          content={
+            dataset?.is_published ? buttons?.unpublish : buttons?.publish
+          }
+        >
           <Button
             isIconOnly
             size="sm"
-            variant="flat"
-            color="primary"
-            startContent={<Send className="size-4" />}
-            onPress={handlePublish}
+            variant={dataset?.is_published ? "flat" : "solid"}
+            color={dataset?.is_published ? "danger" : "primary"}
+            startContent={
+              dataset?.is_published ? (
+                <Ban className="size-4" />
+              ) : (
+                <Send className="size-4 " />
+              )
+            }
+            onPress={handleTogglePublish}
+            isLoading={isUpdating}
           />
         </Tooltip>
 
@@ -141,9 +208,12 @@ export function DatasetCard({
           isOpen={isOpen}
           onOpenChange={onOpenChange}
           confirmBtn={{
+            isLoading: isDeleting,
             onPress: handleDelete,
           }}
           declineBtn={{
+            isDisabled: isDeleting,
+            disabled: isDeleting,
             onPress: onClose,
           }}
         />

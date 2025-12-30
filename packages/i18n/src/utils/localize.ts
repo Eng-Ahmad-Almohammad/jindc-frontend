@@ -13,6 +13,4 @@ export const localize = ({
   ({
     ar: object?.[key + "_ar"],
     en: object?.[key + "_en"],
-  })[lang] ||
-  key ||
-  null;
+  })[lang] || null;

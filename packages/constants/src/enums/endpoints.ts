@@ -6,6 +6,8 @@ export enum BackendEndpoints {
   GET_DATASET_DETAILS = "/superset/datasets/available/DATASET_ID/",
   CREATE_DATASET = "/superset/datasets/",
   GET_CONTENT = "/search",
+  DELETE_DATASET = "/superset/datasets/DATASET_ID/",
+  UPDATE_DATASET = "/superset/datasets/DATASET_ID/",
 
   // tree
   GET_TOPICS_TREE = "/content/tree/",
@@ -50,4 +52,11 @@ export enum BackendEndpoints {
   GET_TOPIC_BY_ID = "/content/topics/{id}/",
   GET_SECTIONS = "/content/topics/{id}/sections/",
   GET_SECTIONS_BY_ID = "/content/topics/{topicId}/sections/{sectionId}/",
+
+  // kpis
+  GET_KPIS = "/kpis/admin/",
+  CREATE_KPI = "/kpis/admin/",
+  GET_AVAILABLE_CHARTS = "/superset/chart/",
+  GET_AVAILABLE_PLACEMENTS = "/kpis/admin/available-placements/",
+  REFRESH_KPI_VALUE = "/kpis/admin/KPI_ID/refresh/",
 }

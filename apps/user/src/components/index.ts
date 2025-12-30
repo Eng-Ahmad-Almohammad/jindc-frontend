@@ -1,3 +1,4 @@
 export * from "./layouts";
-export * from "./topics";
+export * from "./content";
 export * from "./datasets";
+export * from "./kpis";

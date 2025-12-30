@@ -46,6 +46,16 @@ export function Sidebar() {
       icon: <ClosedCaption className={iconsClassName} />,
     },
     {
+      label: tables,
+      href: UserRoutes.DATASETS_UNPUBLISHED_PAGE,
+      icon: <Table className={iconsClassName} />,
+    },
+    {
+      label: kpis,
+      href: UserRoutes.KPIS_PAGE,
+      icon: <ChartPie className={iconsClassName} />,
+    },
+    {
       label: charts,
       href: UserRoutes.CHARTS_PAGE,
       icon: <ChartNoAxesCombined className={iconsClassName} />,
@@ -54,16 +64,6 @@ export function Sidebar() {
       label: clock,
       href: UserRoutes.CLOCK_PAGE,
       icon: <Hash className={iconsClassName} />,
-    },
-    {
-      label: kpis,
-      href: UserRoutes.KPIS_PAGE,
-      icon: <ChartPie className={iconsClassName} />,
-    },
-    {
-      label: tables,
-      href: UserRoutes.DATASETS_UNPUBLISHED_PAGE,
-      icon: <Table className={iconsClassName} />,
     },
   ];
 

@@ -11,6 +11,7 @@ export const globalAr = {
     content: "لا يوجد محتوى متاح",
     datasets: "لا يوجد جداول إحصائية متاحة",
     folders: "لا يوجد مجلدات متاحة",
+    kpis: "لا يوجد مؤشرات أداء رئيسية متاحة",
   },
   search: {
     placeholder: "بحث",
@@ -63,7 +64,9 @@ export const globalAr = {
     delete: "حذف",
     edit: "تعديل",
     publish: "نشر",
+    unpublish: "الغاء النشر",
     selectAll: "اختيار الكل",
+    refresh: "تحديث",
   },
   numbers: {
     billion: "مليار",

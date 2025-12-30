@@ -69,3 +69,20 @@ body {
 * {
   box-sizing: border-box;
 }
+
+.color-swatch {
+  border: 1px solid #959595;
+  border-radius: 4px;
+  padding: 0px;
+  cursor: pointer;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: 1px solid #959595;
+  padding: 0px;
+}
+
+input[type="color"]::-moz-color-swatch {
+  border: 1px solid #959595;
+  padding: 0px;
+}

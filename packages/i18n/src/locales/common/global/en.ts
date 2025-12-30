@@ -11,6 +11,7 @@ export const globalEn = {
     content: "No content available",
     datasets: "No statistical datasets available",
     folders: "No folders available",
+    kpis: "No KPIs available",
   },
   search: {
     placeholder: "Search...",
@@ -63,7 +64,9 @@ export const globalEn = {
     delete: "Delete",
     edit: "Edit",
     publish: "Publish",
+    unpublish: "Unpublish",
     selectAll: "Select all",
+    refresh: "Refresh",
   },
   numbers: {
     billion: "Billion",

@@ -5,3 +5,5 @@ export * from "./indicator-chart";
 export * from "./datasets";
 export * from "./sections";
 export * from "./folders";
+export * from "./kpis";
+export * from "./placement";
