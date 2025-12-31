@@ -19,6 +19,21 @@ export const landingPageAr = {
   },
   populationClock: {
     title: "الساعة السكانية",
+    populationData: {
+      space: "المساحة",
+      actualPopulation: "عدد السكان الفعلي",
+      populationDensity: "الكثافة السكانية",
+      unemploymentRate: "معدل البطالة",
+      waterSupplyShare: "حصة الفرد من التزويد المائي",
+      goToDetailedData: "الذهاب للبيانات التفصيلية",
+      units: {
+        km2: "كم²",
+        people: "نسمة",
+        peoplePerKm2: "نسمة/كم²",
+        percent: "%",
+        literPerDay: "لتر/يوم",
+      },
+    },
   },
   chartIndicators: {
     totalGDB: "اجمالي المبلغ للسنة الحالية:",

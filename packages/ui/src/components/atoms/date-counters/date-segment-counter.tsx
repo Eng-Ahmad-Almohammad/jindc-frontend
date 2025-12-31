@@ -13,15 +13,10 @@ export function DateSegmentCounter({
   const formattedValue =
     typeof value === "string"
       ? value
-      : lang === "ar"
-        ? value.toLocaleString("ar-EG", {
-            maximumFractionDigits: 0,
-            useGrouping: false,
-          })
-        : value.toLocaleString("en-US", {
-            maximumFractionDigits: 0,
-            useGrouping: false,
-          });
+      : value.toLocaleString("en-US", {
+          maximumFractionDigits: 0,
+          useGrouping: false,
+        });
 
   const displayLabel = label;
 

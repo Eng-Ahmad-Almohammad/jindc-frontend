@@ -36,15 +36,15 @@ const getMonthName = (date: Date, lang: Lang) => {
   );
 };
 
-// Convert number to Arabic-Indic numerals
-const toArabicNumerals = (num: number): string => {
-  const arabicNumerals = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+// // Convert number to Arabic-Indic numerals
+// const toArabicNumerals = (num: number): string => {
+//   const arabicNumerals = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 
-  return num.toString().replace(/\d/g, (digit) => {
-    const index = parseInt(digit, 10);
-    return arabicNumerals[index] ?? digit;
-  });
-};
+//   return num.toString().replace(/\d/g, (digit) => {
+//     const index = parseInt(digit, 10);
+//     return arabicNumerals[index] ?? digit;
+//   });
+// };
 
 function DayCounter({
   currentDate,
@@ -59,8 +59,7 @@ function DayCounter({
   const locale = getLocales(lang);
   const weekdayName = getWeekdayName(currentDate, lang);
   const dayNumber = currentDate.getDate();
-  const dayNumberDisplay =
-    lang === "ar" ? toArabicNumerals(dayNumber) : dayNumber.toString();
+  const dayNumberDisplay = dayNumber.toString();
   const dayValue = `${weekdayName} ${dayNumberDisplay}`;
 
   return (

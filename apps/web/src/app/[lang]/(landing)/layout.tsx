@@ -1,4 +1,9 @@
-import { Hero, MainIndicators, MainTopicsSlider } from "@/components";
+import {
+  Hero,
+  JordanMap,
+  MainIndicators,
+  MainTopicsSlider,
+} from "@/components";
 import { LayoutCustomProps } from "@workspace/types";
 import React from "react";
 
@@ -6,12 +11,7 @@ import "../../../styles/landing-page.css";
 
 export default async function RootLayout({
   children,
-  map,
-}: Readonly<
-  LayoutCustomProps & {
-    map: React.ReactNode;
-  }
->) {
+}: Readonly<LayoutCustomProps>) {
   return (
     <main className="w-full flex flex-col items-center">
       <Hero />
@@ -19,7 +19,10 @@ export default async function RootLayout({
       <section className="w-full flex flex-col max-w-7xl p-4">
         <section className="w-full gap-4 min-h-130 py-6 grid md:grid-cols-[40%_auto]">
           {children}
-          {map}
+
+          <section className="w-full flex justify-center items-center rounded-2xl p-3 bg-white dark:bg-gray-8">
+            <JordanMap />
+          </section>
         </section>
 
         <MainIndicators />

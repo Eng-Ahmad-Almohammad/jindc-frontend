@@ -135,7 +135,7 @@ export function useJordanMapHelper({
   ],
   mapStylePath = "/map/carto/style-light.json",
   center = [37.0, 31.3],
-  zoom = 6.4,
+  zoom = 6.0,
   maxBounds = [
     [31.5, 26.5],
     [43.5, 36.5],
@@ -443,37 +443,38 @@ export function useJordanMapHelper({
       }
 
       // ---- Click handler to return ISO code ----
-      if (onGovernorateClick) {
-        if (!mapRef.current) return;
+      if (!mapRef.current) return;
 
-        mapRef.current.on("click", "jordan-fill", (e) => {
-          if (e.features && e.features.length > 0) {
-            const feature = e.features[0];
-            const isoCode = feature?.properties?.shapeISO;
+      mapRef.current.on("click", "jordan-fill", (e) => {
+        if (e.features && e.features.length > 0) {
+          const feature = e.features[0];
+          const isoCode = feature?.properties?.shapeISO;
 
-            if (isoCode && onGovernorateClick) {
-              // Extract governorate code from district code (e.g., "JO-AM-001" -> "JO-AM")
-              const parts = isoCode.split("-");
-              const govCode =
-                parts.length >= 2 ? `${parts[0]}-${parts[1]}` : isoCode;
+          if (isoCode) {
+            // Extract governorate code from district code (e.g., "JO-AM-001" -> "JO-AM")
+            const parts = isoCode.split("-");
+            const govCode =
+              parts.length >= 2 ? `${parts[0]}-${parts[1]}` : isoCode;
+
+            if (onGovernorateClick) {
               onGovernorateClick(govCode);
             }
           }
-        });
+        }
+      });
 
-        // Change cursor to pointer on hover
-        mapRef.current.on("mouseenter", "jordan-fill", () => {
-          if (mapRef.current) {
-            mapRef.current.getCanvas().style.cursor = "pointer";
-          }
-        });
+      // Change cursor to pointer on hover
+      mapRef.current.on("mouseenter", "jordan-fill", () => {
+        if (mapRef.current) {
+          mapRef.current.getCanvas().style.cursor = "pointer";
+        }
+      });
 
-        mapRef.current.on("mouseleave", "jordan-fill", () => {
-          if (mapRef.current) {
-            mapRef.current.getCanvas().style.cursor = "";
-          }
-        });
-      }
+      mapRef.current.on("mouseleave", "jordan-fill", () => {
+        if (mapRef.current) {
+          mapRef.current.getCanvas().style.cursor = "";
+        }
+      });
     });
 
     return () => {

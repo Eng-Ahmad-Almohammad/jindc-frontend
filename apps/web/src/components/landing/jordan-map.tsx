@@ -3,10 +3,21 @@
 import { useJordanMapHelper } from "@/hooks";
 import { JordanMapProps } from "@/types";
 import { Spinner } from "@heroui/react";
+import { WebRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import React from "react";
 
 export function JordanMap({ className = "", ...props }: JordanMapProps) {
-  const { mapReady, mapContainer, theme } = useJordanMapHelper(props);
+  const { push } = useCustomRouter();
+
+  const { mapReady, mapContainer, theme } = useJordanMapHelper({
+    onGovernorateClick: (isoCode: string) => {
+      push({
+        href: WebRoutes.CITY_PAGE?.replace("CITY_ID", isoCode),
+      });
+    },
+    ...props,
+  });
 
   return (
     <div className="relative w-full min-h-[65vh] flex flex-col justify-center items-center p-5">

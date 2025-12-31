@@ -19,6 +19,21 @@ export const landingPageEn = {
   },
   populationClock: {
     title: "Population Clock",
+    populationData: {
+      space: "Space",
+      actualPopulation: "Actual Population",
+      populationDensity: "Population Density",
+      unemploymentRate: "Unemployment Rate",
+      waterSupplyShare: "Water Supply Share",
+      goToDetailedData: "Go to Detailed Data",
+      units: {
+        km2: "km²",
+        people: "people",
+        peoplePerKm2: "people/km²",
+        percent: "%",
+        literPerDay: "liter/day",
+      },
+    },
   },
   chartIndicators: {
     totalGDB: "Total GDB",

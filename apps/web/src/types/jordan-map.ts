@@ -1,3 +1,17 @@
+export type CityCode =
+  | "JO-AJ"
+  | "JO-AM"
+  | "JO-AQ"
+  | "JO-AT"
+  | "JO-AZ"
+  | "JO-BA"
+  | "JO-IR"
+  | "JO-JA"
+  | "JO-KA"
+  | "JO-MA"
+  | "JO-MD"
+  | "JO-MN";
+
 export interface JordanMapProps {
   /**
    * Path to the GeoJSON file for Jordan's governorates

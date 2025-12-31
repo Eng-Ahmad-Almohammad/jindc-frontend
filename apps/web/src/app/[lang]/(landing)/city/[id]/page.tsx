@@ -1,3 +1,4 @@
+import { PopulationClock } from "@/components";
 import { PageCustomProps } from "@workspace/types";
 import React from "react";
 
@@ -6,5 +7,5 @@ export default async function Page({
 }: PageCustomProps<{ id: string }>) {
   const { id } = await params;
 
-  return <section className="w-full flex flex-col">clock for: {id}</section>;
+  return <PopulationClock cityId={id} />;
 }
