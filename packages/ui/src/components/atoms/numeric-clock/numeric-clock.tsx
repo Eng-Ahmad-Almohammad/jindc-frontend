@@ -5,6 +5,7 @@ export function NumericClock({
   className,
   total,
   minDigits = 1,
+  classNames,
 }: NumericClockProps) {
   const totalString = total.toLocaleString("en-US", {
     maximumFractionDigits: 0,
@@ -13,8 +14,16 @@ export function NumericClock({
   const digits = totalString.split("");
 
   return (
-    <div className={cn("flex justify-end", className)} dir="ltr">
-      <div className="flex w-full justify-center gap-1 rounded-2xl px-4 py-2">
+    <div
+      className={cn("flex justify-end", classNames?.base, className)}
+      dir="ltr"
+    >
+      <div
+        className={cn(
+          "flex w-full justify-center gap-1 rounded-2xl px-4 py-2",
+          classNames?.innerWrapper,
+        )}
+      >
         {Array.from({ length: Math.max(minDigits, digits.length) })
           .map((_, index) => {
             const digit = digits[digits.length - 1 - index];
@@ -25,8 +34,11 @@ export function NumericClock({
               <div
                 key={`${index}-${displayChar}`}
                 className={cn(
-                  "flex flex-1 max-w-9 h-12 items-center justify-center rounded-lg bg-green-1 text-xl font-semibold text-white",
-                  isComma && "w-4 border-none bg-transparent text-emerald-800",
+                  "flex h-12 items-center justify-center rounded-lg bg-green-1 text-xl font-semibold text-white",
+                  isComma
+                    ? "border-none bg-transparent text-emerald-800"
+                    : "min-w-8",
+                  isComma ? classNames?.comma : classNames?.digit,
                 )}
               >
                 {displayChar}

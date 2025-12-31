@@ -1,5 +1,6 @@
 export enum WebRoutes {
   HOME_PAGE = "/",
+  CITY_PAGE = "/city/CITY_ID",
 }
 
 export enum UserRoutes {
