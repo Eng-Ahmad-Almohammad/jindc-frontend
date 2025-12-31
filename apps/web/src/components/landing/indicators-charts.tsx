@@ -25,8 +25,6 @@ export function IndicatorsCharts({
   const { data: chartData } = useGetIndicatorsChartsData();
   const router = useRouter();
   const pathname = usePathname();
-  console.log("sectionpath", sectionpath);
-  console.log("selectedTopicId", selectedTopicId);
   const [selectedIndicator, setSelectedIndicator] = useState<
     | (IndicatorChartType & {
         index: number;
@@ -127,14 +125,10 @@ export function IndicatorsCharts({
           order: (chartData?.data?.length || 0) + 1,
         }}
         onPress={() => {
-          // Navigate to topic page using the selected topic ID from the main topics slider
-          console.log("Show More clicked, selectedTopicId:", selectedTopicId);
           if (selectedTopicId) {
             const path = sectionpath
               ? `/${lang}/topic/${mainTopicId}/${sectionpath}`
               : `/${lang}/topic/${selectedTopicId}`;
-            console.log("Navigating to:", path);
-            // Use router.push with scroll option to ensure navigation happens
             router.push(path);
           } else {
             console.warn(

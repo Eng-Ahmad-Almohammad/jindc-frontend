@@ -96,6 +96,9 @@ export function PopulationClock({ cityId }: { cityId?: string }) {
           endContent={
             <ArrowRightIcon className={cn("size-5", isRtl && "rotate-180")} />
           }
+          onPress={() =>
+            push({ href: WebRoutes.GOV_PAGE.replace("GOV_ID", cityId) })
+          }
         >
           {populationClock?.populationData?.goToDetailedData}
         </Button>
