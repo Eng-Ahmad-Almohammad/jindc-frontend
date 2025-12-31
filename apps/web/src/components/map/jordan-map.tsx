@@ -1,13 +1,13 @@
 "use client";
 
 import { useJordanMapHelper } from "@/hooks";
-import { JordanMapProps } from "@/types";
+import { MapProps } from "@/types";
 import { Spinner } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import React from "react";
 
-export function JordanMap({ className = "", ...props }: JordanMapProps) {
+export function JordanMap({ className = "", ...props }: MapProps) {
   const { push } = useCustomRouter();
 
   const { mapReady, mapContainer, theme } = useJordanMapHelper({
@@ -16,12 +16,27 @@ export function JordanMap({ className = "", ...props }: JordanMapProps) {
         href: WebRoutes.CITY_PAGE?.replace("CITY_ID", isoCode),
       });
     },
+    geoJsonPaths: [
+      "/data/JO-AJ.json",
+      "/data/JO-AM.json",
+      "/data/JO-AQ.json",
+      "/data/JO-AT.json",
+      "/data/JO-AZ.json",
+      "/data/JO-BA.json",
+      "/data/JO-IR.json",
+      "/data/JO-JA.json",
+      "/data/JO-KA.json",
+      "/data/JO-MA.json",
+      "/data/JO-MD.json",
+      "/data/JO-MN.json",
+    ],
+    geoJsonBorderedPaths: ["/data/governorates.json"],
     ...props,
   });
 
   return (
     <div className="relative w-full min-h-[65vh] flex flex-col justify-center items-center p-5">
-      {!mapReady && <Spinner size="lg" />}
+      {!mapReady && <Spinner size="lg" className="" />}
 
       <div
         ref={mapContainer}

@@ -22,6 +22,7 @@
     "@workspace/i18n": "workspace:*",
     "@workspace/types": "workspace:*",
     "@workspace/ui": "workspace:*",
+    "@workspace/utils": "workspace:*",
     "decimal.js": "^10.6.0",
     "framer-motion": "^12.23.26",
     "highcharts": "^12.4.0",

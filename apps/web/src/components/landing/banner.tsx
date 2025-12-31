@@ -26,7 +26,6 @@ export function Banner({
 }>) {
   const { locale } = useI18n();
   const { placeholder } = locale.common.global.search;
-  console.log("image", image);
 
   const SelectedIcon = icon
     ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -34,14 +33,17 @@ export function Banner({
         | React.ComponentType<{ className?: string }>
         | undefined)
     : null;
+
   function toComponentName(iconKey: string): string {
     return iconKey
       .split("-")
       .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
       .join("");
   }
+
   return (
     <section
+      data-slot="hero-banner"
       className={cn(
         "w-full relative flex flex-col min-h-[60vh] justify-between gap-1 pt-10 px-3",
         "md:min-h-60 md:gap-0",
@@ -74,6 +76,7 @@ export function Banner({
 
         <SearchInput placeholder={placeholder} className="w-full  md:w-[70%]" />
       </div>
+
       {children}
     </section>
   );

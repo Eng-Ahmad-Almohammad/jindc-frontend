@@ -3,6 +3,7 @@
 import { tabsKeys, tabsMapping } from "@/constants";
 import { TabKey } from "@/types";
 import { Select, SelectItem } from "@heroui/react";
+import { useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { cn } from "@workspace/ui";
 import React, { useState } from "react";
@@ -10,7 +11,11 @@ import React, { useState } from "react";
 export function MobileTabs() {
   const [selectedKey, setSelectedKey] = useState<TabKey>("main");
   const { locale } = useI18n();
+  const { isSmallDevice } = useWindowSize();
+
   const { tabs } = locale.web.landingPage;
+
+  if (!isSmallDevice) return null;
 
   return (
     <Select
