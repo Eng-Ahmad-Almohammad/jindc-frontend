@@ -75,5 +75,7 @@ export const globalEn = {
   },
   breadcrumbs: {
     home: "Home page",
+    governorates: "Governorates",
+    governorate: "Governorate",
   },
 };

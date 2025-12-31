@@ -27,9 +27,15 @@ export function IndicatorChart({
     const updateSize = () => {
       if (containerRef.current) {
         const width = containerRef.current.offsetWidth;
-        const maxHeight = 90;
+        const maxHeight = 500;
+        const minHeight = 60;
 
-        setChartHeight(Math.min(width, maxHeight));
+        // Use a fixed height that works well for the chart, but respect max constraints
+        const calculatedHeight = Math.max(
+          minHeight,
+          Math.min(width * 0.6, maxHeight),
+        );
+        setChartHeight(calculatedHeight);
       }
     };
 
@@ -39,23 +45,18 @@ export function IndicatorChart({
   }, []);
 
   const chartOptions = useMemo(() => {
-    // const total = data.reduce((sum, item) => sum + item.y, 0);
+    const seriesData = (data || [])?.map((item) => item.y);
 
-    const seriesData = (data || [])?.map((item) => ({
-      name: item.name,
-      y: item.y,
-      color: item.color,
-      // custom: {
-      //   value: item.value,
-      //   percentage: ((item.y / total) * 100).toFixed(2),
-      // },
-    }));
+    // Create a lighter version of the chart color for the area fill
+    const chartColor = "#236962";
+    const shadowColor = "#ebf8f7"; // Lighter version with opacity
 
     return {
       chart: {
-        type: "line",
+        type: "area",
         backgroundColor: "transparent",
         height: chartHeight,
+        spacing: [0, 0, 0, 0],
       },
       title: {
         text: undefined,
@@ -66,21 +67,46 @@ export function IndicatorChart({
       tooltip: {
         enabled: false,
       },
+      legend: {
+        enabled: false,
+      },
+      xAxis: {
+        visible: false,
+        labels: {
+          enabled: false,
+        },
+        lineWidth: 0,
+        tickLength: 0,
+        gridLineWidth: 0,
+      },
+      yAxis: {
+        visible: false,
+        labels: {
+          enabled: false,
+        },
+        lineWidth: 0,
+        tickLength: 0,
+        gridLineWidth: 0,
+      },
+      plotOptions: {
+        area: {
+          fillColor: shadowColor,
+          lineColor: chartColor,
+          lineWidth: 1,
+          threshold: 0,
+          marker: {
+            enabled: false,
+          },
+          enableMouseTracking: false,
+        },
+      },
       series: [
         {
-          type: "line",
+          type: "area",
           data: seriesData,
+          color: chartColor,
         },
       ],
-      responsive: {
-        rules: [
-          {
-            condition: {
-              maxWidth: 170,
-            },
-          },
-        ],
-      },
     } as unknown as Options;
   }, [data, chartHeight]);
 
@@ -91,7 +117,13 @@ export function IndicatorChart({
         className,
         "w-full flex items-center justify-center overflow-hidden",
       )}
-      style={{ maxHeight: "9ppx", maxWidth: "100%", overflow: "hidden" }}
+      style={{
+        height: chartHeight ? `${chartHeight}px` : "500px",
+        maxHeight: "500px",
+        maxWidth: "100%",
+        overflow: "hidden",
+        minHeight: "60px",
+      }}
     >
       {chartHeight && (
         <>
