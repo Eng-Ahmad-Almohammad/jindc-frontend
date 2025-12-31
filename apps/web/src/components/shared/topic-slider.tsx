@@ -101,7 +101,7 @@ export function TopicSlider({
             }}
           >
             {filteredTopics.map((topic, index) => {
-              const Icon = getIconComponent(topic.topic_metadata?.icon);
+              const Icon = getIconComponent(topic.metadata?.icon);
               const topicId = topic.id || `topic-${index}`;
 
               return (
@@ -136,7 +136,7 @@ export function TopicSlider({
                           object: section,
                           key: "name",
                         })}
-                        {idx < (topic?.children_hierarchy?.length || 0) - 1 && ", "}
+                        {idx < (topic?.sections?.length || 0) - 1 && ", "}
                       </span>
                     ))}
                   </p>
