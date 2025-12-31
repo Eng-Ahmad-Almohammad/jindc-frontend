@@ -1,4 +1,4 @@
-import { Hero, MainIndicators, MainTopicsSlider } from "@/components";
+import { LandingHero, MainIndicators, MainTopicsSlider } from "@/components";
 import { LayoutCustomProps } from "@workspace/types";
 import React from "react";
 
@@ -9,7 +9,7 @@ export default async function RootLayout({
 }: Readonly<LayoutCustomProps>) {
   return (
     <main className="w-full flex flex-col items-center">
-      <Hero />
+      <LandingHero />
 
       {children}
 

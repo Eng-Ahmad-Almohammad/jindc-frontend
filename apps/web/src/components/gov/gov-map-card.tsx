@@ -1,12 +1,33 @@
 "use client";
 
-import { Card, CardBody, cn } from "@heroui/react";
+import { GovMap } from "@/components";
+import { GOVERNORATE } from "@/constants";
+import { CityCode } from "@/types";
+import { Card, CardBody, CardFooter, cn } from "@heroui/react";
+import { useI18n } from "@workspace/i18n";
+import { useParams } from "next/navigation";
 import React from "react";
 
 export function GovMapCard({ className }: { className?: string }) {
+  const { locale, lang } = useI18n();
+  const { id } = useParams();
+
+  const { gov } = locale.web;
+
   return (
     <Card className={cn("size-full", className)}>
-      <CardBody>GovMapCard</CardBody>
+      <CardBody>
+        <GovMap />
+      </CardBody>
+
+      <CardFooter className="justify-center">
+        <p className="text-lg flex">
+          <span>{gov.governorateBoundaries}</span>
+          <span className="ms-2">
+            {`(${GOVERNORATE[id as CityCode]?.[lang]})`}
+          </span>
+        </p>
+      </CardFooter>
     </Card>
   );
 }

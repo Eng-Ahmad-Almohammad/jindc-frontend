@@ -196,6 +196,9 @@ importers:
       '@workspace/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@workspace/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
       decimal.js:
         specifier: ^10.6.0
         version: 10.6.0

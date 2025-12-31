@@ -1,7 +1,7 @@
 "use client";
 
 import { GenderChart } from "@/components";
-import { cityNameMapping } from "@/constants";
+import { GOVERNORATE } from "@/constants";
 import { useGenderChartHelper } from "@/hooks";
 import { CityCode } from "@/types";
 import { Button, Divider } from "@heroui/react";
@@ -56,7 +56,7 @@ export function PopulationClock({ cityId }: { cityId?: string }) {
       <section className="w-full flex flex-col gap-5 bg-white rounded-2xl px-4 py-7 dark:bg-gray-8">
         <div className="w-full flex items-center justify-between">
           <h2 className="text-2xl font-bold text-black-1 dark:text-gray-6">
-            {cityNameMapping[cityId as CityCode][lang]}
+            {GOVERNORATE[cityId as CityCode][lang]}
           </h2>
 
           <Button

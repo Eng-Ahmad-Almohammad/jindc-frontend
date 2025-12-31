@@ -1,16 +1,345 @@
-import { CityCode } from "@/types";
+import { CityCode, MapColors } from "@/types";
 
-export const cityNameMapping: Record<CityCode, { ar: string; en: string }> = {
-  "JO-AJ": { ar: "عجلون", en: "Ajloun" },
-  "JO-AM": { ar: "عمان", en: "Amman" },
-  "JO-AQ": { ar: "العقبة", en: "Al-Aqaba" },
-  "JO-AT": { ar: "الطفيلة", en: "At-Tafilah" },
-  "JO-AZ": { ar: "الزرقاء", en: "Az-Zarqa" },
-  "JO-BA": { ar: "البلقاء", en: "Al-Balqa" },
-  "JO-IR": { ar: "إربد", en: "Irbid" },
-  "JO-JA": { ar: "جرش", en: "Jerash" },
-  "JO-KA": { ar: "الكرك", en: "Al-Karak" },
-  "JO-MA": { ar: "معان", en: "Ma'an" },
-  "JO-MD": { ar: "مادبا", en: "Madaba" },
-  "JO-MN": { ar: "المفرق", en: "Al-Mafraq" },
+export const GOVERNORATE: Record<
+  CityCode,
+  {
+    ar: string;
+    en: string;
+    code: CityCode;
+    coords: [number, number]; // [lng, lat]
+    zoom: number;
+  }
+> = {
+  "JO-AJ": {
+    ar: "عجلون",
+    en: "Ajloun",
+    code: "JO-AJ",
+    coords: [35.7371, 32.3225],
+    zoom: 9.0,
+  },
+  "JO-AM": {
+    ar: "عمان",
+    en: "Amman",
+    code: "JO-AM",
+    coords: [36.4467, 31.5571],
+    zoom: 7.0,
+  },
+  "JO-AQ": {
+    ar: "العقبة",
+    en: "Aqaba",
+    code: "JO-AQ",
+    coords: [35.4405, 29.9355],
+    zoom: 6.2,
+  },
+  "JO-AT": {
+    ar: "الطفيلة",
+    en: "Tafilah",
+    code: "JO-AT",
+    coords: [35.7081, 30.7808],
+    zoom: 8.0,
+  },
+  "JO-AZ": {
+    ar: "الزرقاء",
+    en: "Zarqa",
+    code: "JO-AZ",
+    coords: [36.7514, 31.9178],
+    zoom: 6.7,
+  },
+  "JO-BA": {
+    ar: "البلقاء",
+    en: "Balqa",
+    code: "JO-BA",
+    coords: [35.6115, 31.9592],
+    zoom: 7.5,
+  },
+  "JO-IR": {
+    ar: "إربد",
+    en: "Irbid",
+    code: "JO-IR",
+    coords: [35.7971, 32.4869],
+    zoom: 8.0,
+  },
+  "JO-JA": {
+    ar: "جرش",
+    en: "Jerash",
+    code: "JO-JA",
+    coords: [35.8348, 32.2723],
+    zoom: 8.7,
+  },
+  "JO-KA": {
+    ar: "الكرك",
+    en: "Karak",
+    code: "JO-KA",
+    coords: [35.8526, 31.0871],
+    zoom: 7.3,
+  },
+  "JO-MA": {
+    ar: "المفرق",
+    en: "Mafraq",
+    code: "JO-MA",
+    coords: [37.6031, 32.3164],
+    zoom: 6.0,
+  },
+  "JO-MD": {
+    ar: "مادبا",
+    en: "Madaba",
+    code: "JO-MD",
+    coords: [35.6811, 31.6535],
+    zoom: 8.0,
+  },
+  "JO-MN": {
+    ar: "معان",
+    en: "Maan",
+    code: "JO-MN",
+    coords: [36.5682, 30.2933],
+    zoom: 6.0,
+  },
+};
+
+// Theme colors
+export const getMapColors = ({
+  fillColor,
+  isDark,
+}: {
+  isDark: boolean;
+  fillColor: string;
+}): MapColors => ({
+  background: isDark ? "#262b2a" : "#ffffff", // Dark gray vs light gray
+  jordanFill: isDark ? "#0077B60D" : fillColor, // Lighter blue for dark mode
+  borderColor: isDark ? "#00bfff" : "#236962", // Dark gray vs black
+  textColor: isDark ? "#F9FAFB" : "#1f2937", // Light vs dark text
+  textHalo: isDark ? "#1F2937" : "#ffffff", // Dark vs light halo
+  hoverFill: isDark ? "#DBEAFE" : "#DBEAFE", // Darker blue vs light blue
+});
+
+export const governorateNeighborsMapping: Record<
+  CityCode,
+  { ar: string; en: string; code: CityCode }[]
+> = {
+  "JO-AJ": [
+    GOVERNORATE["JO-IR"],
+    GOVERNORATE["JO-JA"],
+    GOVERNORATE["JO-BA"],
+    GOVERNORATE["JO-AM"],
+  ],
+  "JO-AM": [
+    GOVERNORATE["JO-BA"],
+    GOVERNORATE["JO-MD"],
+    GOVERNORATE["JO-AZ"],
+    GOVERNORATE["JO-MA"],
+    GOVERNORATE["JO-AQ"],
+    GOVERNORATE["JO-MN"],
+    GOVERNORATE["JO-AT"],
+    GOVERNORATE["JO-JA"],
+    GOVERNORATE["JO-AJ"],
+    GOVERNORATE["JO-KA"],
+  ],
+  "JO-AQ": [GOVERNORATE["JO-MN"]],
+  "JO-AT": [GOVERNORATE["JO-KA"], GOVERNORATE["JO-MN"]],
+  "JO-AZ": [
+    GOVERNORATE["JO-AM"],
+    GOVERNORATE["JO-MA"],
+    GOVERNORATE["JO-BA"],
+    GOVERNORATE["JO-JA"],
+  ],
+  "JO-BA": [
+    GOVERNORATE["JO-AM"],
+    GOVERNORATE["JO-MD"],
+    GOVERNORATE["JO-BA"],
+    GOVERNORATE["JO-JA"],
+    GOVERNORATE["JO-KA"],
+    GOVERNORATE["JO-AT"],
+    GOVERNORATE["JO-AZ"],
+  ],
+  "JO-IR": [GOVERNORATE["JO-JA"], GOVERNORATE["JO-AJ"], GOVERNORATE["JO-MA"]],
+  "JO-JA": [GOVERNORATE["JO-AJ"], GOVERNORATE["JO-IR"]],
+  "JO-KA": [
+    GOVERNORATE["JO-AT"],
+    GOVERNORATE["JO-MN"],
+    GOVERNORATE["JO-AT"],
+    GOVERNORATE["JO-AM"],
+    GOVERNORATE["JO-MD"],
+    GOVERNORATE["JO-BA"],
+  ],
+  "JO-MA": [GOVERNORATE["JO-AQ"], GOVERNORATE["JO-KA"], GOVERNORATE["JO-AT"]],
+  "JO-MD": [GOVERNORATE["JO-AM"], GOVERNORATE["JO-KA"]],
+  "JO-MN": [GOVERNORATE["JO-AM"], GOVERNORATE["JO-IR"], GOVERNORATE["JO-AZ"]],
+};
+
+export const GOVERNORATE_MAIN_WARD: Record<
+  string,
+  {
+    ar: string;
+    en: string;
+  }
+> = {
+  // Ajloun (JO-AJ)
+  "JO-AJ-QASABET": { ar: "قصبة عجلون", en: "Qasabet Ajloun" },
+  "JO-AJ-KOFRANJAH": { ar: "كفرنجة", en: "Kofranjah" },
+
+  // Amman (JO-AM)
+  "JO-AM-QASABET": { ar: "قصبة عمان", en: "Qasabet Amman" },
+  "JO-AM-MARKA": { ar: "ماركا", en: "Marka" },
+  "JO-AM-JAMIAH": { ar: "الجامعة", en: "Jami'ah" },
+  "JO-AM-QUAISMEH": { ar: "القويسمة", en: "Quaismeh" },
+  "JO-AM-WADI_ESSIER": { ar: "وادي السير", en: "Wadi Essier" },
+  "JO-AM-NAOOR": { ar: "ناعور", en: "Na'oor" },
+  "JO-AM-SAHEB": { ar: "سحاب", en: "Sahab" },
+  "JO-AM-JIZEH": { ar: "الجِيزة", en: "Jizeh" },
+  "JO-AM-MOWAQQAR": { ar: "الموقر", en: "Mowaqqar" },
+
+  // Aqaba (JO-AQ)
+  "JO-AQ-QASABET": { ar: "قصبة العقبة", en: "Qasabet Aqaba" },
+  "JO-AQ-QUWAYRA": { ar: "القويرة", en: "Al-Quwayra" },
+
+  // Tafilah (JO-AT)
+  "JO-AT-QASABET": { ar: "قصبة الطفيلة", en: "Qasabet Tafilah" },
+  "JO-AT-HASA": { ar: "الحسا", en: "Al-Hasa" },
+  "JO-AT-BIRSAYRA": { ar: "بصيرا", en: "Birsayra" },
+
+  // Zarqa (JO-AZ)
+  "JO-AZ-QASABET": { ar: "قصبة الزرقاء", en: "Qasabet Zarqa" },
+  "JO-AZ-RUSSEIFA": { ar: "الرصيفة", en: "Russeifa" },
+  "JO-AZ-HASHEMIYAH": { ar: "الهاشمية", en: "Al-Hashemiyah" },
+
+  // Balqa (JO-BA)
+  "JO-BA-QASABET": { ar: "قصبة السلط", en: "Qasabet Salt" },
+  "JO-BA-AIN_BASHA": { ar: "عين الباشا", en: "Ain Al-Basha" },
+  "JO-BA-DAIR_ALLA": { ar: "دير علا", en: "Dair Alla" },
+  "JO-BA-SHUNAH_JANOUBIYAH": {
+    ar: "الشونة الجنوبية",
+    en: "Ash-Shunah al-Janubiyah",
+  },
+  "JO-BA-MAHES_FUHAIS": { ar: "ماحص والفحيص", en: "Mahes and Fuhais" },
+
+  // Irbid (JO-IR)
+  "JO-IR-QASABET": { ar: "قصبة إربد", en: "Qasabet Irbid" },
+  "JO-IR-RAMTHA": { ar: "الرمثا", en: "Al-Ramtha" },
+  "JO-IR-AGHWAR_SHAMALIYYEH": {
+    ar: "الأغوار الشمالية",
+    en: "Al-Aghwar Shamaliyyeh",
+  },
+  "JO-IR-BANI_KINANAH": { ar: "بني كنانة", en: "Bani Kinanah" },
+  "JO-IR-BANI_OBEID": { ar: "بني عبيد", en: "Bani Obeid" },
+  "JO-IR-KOURAH": { ar: "الكورة", en: "Kourah" },
+  "JO-IR-MAZAR_SHAMALIY": { ar: "المزار الشمالي", en: "Mazar Shamaliyyeh" },
+  "JO-IR-TAYYBEH": { ar: "الطيبة", en: "Tayybeh" },
+  "JO-IR-WASTIYYEH": { ar: "الوسطية", en: "Wastiyyeh" },
+
+  // Jerash (JO-JA)
+  "JO-JA-QASABET": { ar: "قصبة جرش", en: "Qasabet Jerash" },
+
+  // Karak (JO-KA)
+  "JO-KA-QASABET": { ar: "قصبة الكرك", en: "Qasabet Karak" },
+  "JO-KA-QASR": { ar: "القصر", en: "Al-Qasr" },
+  "JO-KA-MAZAR_JANOUBIY": { ar: "المزار الجنوبي", en: "Al-Mazar al-Janubiyya" },
+  "JO-KA-QATRANEH": { ar: "القطرانة", en: "Qatraneh" },
+  "JO-KA-AYY": { ar: "عي", en: "Ayy'" },
+  "JO-KA-FAQU": { ar: "فقوع", en: "Faqqu'" },
+  "JO-KA-AGHWAR_JANOUBIYAH": {
+    ar: "الأغوار الجنوبية",
+    en: "Aghwar Janoobiyah",
+  },
+
+  // Mafraq (JO-MA)
+  "JO-MA-QASABET": { ar: "قصبة المفرق", en: "Qasabet Mafraq" },
+  "JO-MA-RUWAYSHEED": { ar: "الرويشد", en: "Ar-Ruwayshid" },
+  "JO-MA-BADIYAH_GHARBIYAH": { ar: "البادية الغربية", en: "Badiah Gharbiyah" },
+  "JO-MA-BADIYAH_SHAMALIYAH": {
+    ar: "البادية الشمالية",
+    en: "Badiah Shamaliyah",
+  },
+
+  // Madaba (JO-MD)
+  "JO-MD-QASABET": { ar: "قصبة مادبا", en: "Qasabet Madaba" },
+  "JO-MD-DHIBAN": { ar: "ذيبان", en: "Dhiban" },
+
+  // Ma'an (JO-MN)
+  "JO-MN-QASABET": { ar: "قصبة معان", en: "Qasabet Ma'an" },
+  "JO-MN-HASA": { ar: "الحسا", en: "Al-Hasa" },
+  "JO-MN-JAFR": { ar: "الجفر", en: "Al-Jafr" },
+  "JO-MN-PETRA": { ar: "البتراء", en: "Petra" },
+  "JO-MN-HUSAYNIYYA": { ar: "الحسينية", en: "Al-Husayniyya" },
+  "JO-MN-SHOUBAK": { ar: "الشوبك", en: "Shoubak" },
+};
+
+export const governorateMainWardsMapping: Record<
+  CityCode,
+  { ar: string; en: string }[]
+> = {
+  "JO-AJ": [
+    GOVERNORATE_MAIN_WARD["JO-AJ-QASABET"]!,
+    GOVERNORATE_MAIN_WARD["JO-AJ-KOFRANJAH"]!,
+  ],
+  "JO-AM": [
+    GOVERNORATE_MAIN_WARD["JO-AM-QASABET"]!,
+    GOVERNORATE_MAIN_WARD["JO-AM-MARKA"]!,
+    GOVERNORATE_MAIN_WARD["JO-AM-JAMIAH"]!,
+    GOVERNORATE_MAIN_WARD["JO-AM-QUAISMEH"]!,
+    GOVERNORATE_MAIN_WARD["JO-AM-WADI_ESSIER"]!,
+    GOVERNORATE_MAIN_WARD["JO-AM-NAOOR"]!,
+    GOVERNORATE_MAIN_WARD["JO-AM-SAHEB"]!,
+    GOVERNORATE_MAIN_WARD["JO-AM-JIZEH"]!,
+    GOVERNORATE_MAIN_WARD["JO-AM-MOWAQQAR"]!,
+  ],
+  "JO-AQ": [
+    GOVERNORATE_MAIN_WARD["JO-AQ-QASABET"]!,
+    GOVERNORATE_MAIN_WARD["JO-AQ-QUWAYRA"]!,
+  ],
+  "JO-AT": [
+    GOVERNORATE_MAIN_WARD["JO-AT-QASABET"]!,
+    GOVERNORATE_MAIN_WARD["JO-AT-HASA"]!,
+    GOVERNORATE_MAIN_WARD["JO-AT-BIRSAYRA"]!,
+  ],
+  "JO-AZ": [
+    GOVERNORATE_MAIN_WARD["JO-AZ-QASABET"]!,
+    GOVERNORATE_MAIN_WARD["JO-AZ-RUSSEIFA"]!,
+    GOVERNORATE_MAIN_WARD["JO-AZ-HASHEMIYAH"]!,
+  ],
+  "JO-BA": [
+    GOVERNORATE_MAIN_WARD["JO-BA-QASABET"]!,
+    GOVERNORATE_MAIN_WARD["JO-BA-AIN_BASHA"]!,
+    GOVERNORATE_MAIN_WARD["JO-BA-DAIR_ALLA"]!,
+    GOVERNORATE_MAIN_WARD["JO-BA-SHUNAH_JANOUBIYAH"]!,
+    GOVERNORATE_MAIN_WARD["JO-BA-MAHES_FUHAIS"]!,
+  ],
+  "JO-IR": [
+    GOVERNORATE_MAIN_WARD["JO-IR-QASABET"]!,
+    GOVERNORATE_MAIN_WARD["JO-IR-RAMTHA"]!,
+    GOVERNORATE_MAIN_WARD["JO-IR-AGHWAR_SHAMALIYYEH"]!,
+    GOVERNORATE_MAIN_WARD["JO-IR-BANI_KINANAH"]!,
+    GOVERNORATE_MAIN_WARD["JO-IR-BANI_OBEID"]!,
+    GOVERNORATE_MAIN_WARD["JO-IR-KOURAH"]!,
+    GOVERNORATE_MAIN_WARD["JO-IR-MAZAR_SHAMALIY"]!,
+    GOVERNORATE_MAIN_WARD["JO-IR-TAYYBEH"]!,
+    GOVERNORATE_MAIN_WARD["JO-IR-WASTIYYEH"]!,
+  ],
+  "JO-JA": [GOVERNORATE_MAIN_WARD["JO-JA-QASABET"]!],
+  "JO-KA": [
+    GOVERNORATE_MAIN_WARD["JO-KA-QASABET"]!,
+    GOVERNORATE_MAIN_WARD["JO-KA-QASR"]!,
+    GOVERNORATE_MAIN_WARD["JO-KA-MAZAR_JANOUBIY"]!,
+    GOVERNORATE_MAIN_WARD["JO-KA-QATRANEH"]!,
+    GOVERNORATE_MAIN_WARD["JO-KA-AYY"]!,
+    GOVERNORATE_MAIN_WARD["JO-KA-FAQU"]!,
+    GOVERNORATE_MAIN_WARD["JO-KA-AGHWAR_JANOUBIYAH"]!,
+  ],
+  "JO-MA": [
+    GOVERNORATE_MAIN_WARD["JO-MA-QASABET"]!,
+    GOVERNORATE_MAIN_WARD["JO-MA-RUWAYSHEED"]!,
+    GOVERNORATE_MAIN_WARD["JO-MA-BADIYAH_GHARBIYAH"]!,
+    GOVERNORATE_MAIN_WARD["JO-MA-BADIYAH_SHAMALIYAH"]!,
+  ],
+  "JO-MD": [
+    GOVERNORATE_MAIN_WARD["JO-MD-QASABET"]!,
+    GOVERNORATE_MAIN_WARD["JO-MD-DHIBAN"]!,
+  ],
+  "JO-MN": [
+    GOVERNORATE_MAIN_WARD["JO-MN-QASABET"]!,
+    GOVERNORATE_MAIN_WARD["JO-MN-HASA"]!,
+    GOVERNORATE_MAIN_WARD["JO-MN-JAFR"]!,
+    GOVERNORATE_MAIN_WARD["JO-MN-PETRA"]!,
+    GOVERNORATE_MAIN_WARD["JO-MN-HUSAYNIYYA"]!,
+    GOVERNORATE_MAIN_WARD["JO-MN-SHOUBAK"]!,
+  ],
 };

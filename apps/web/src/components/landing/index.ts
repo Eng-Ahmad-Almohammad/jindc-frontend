@@ -1,4 +1,4 @@
-export * from "./hero";
+export * from "./landing-hero";
 export * from "./hero-tabs";
 export * from "./main-indicators";
 export * from "./main-topics-slider";
@@ -7,7 +7,6 @@ export * from "./desktop-tabs";
 export * from "./mobile-tabs";
 export * from "./population-clock";
 export * from "./gender-chart";
-export * from "./jordan-map";
 export * from "./banner";
 export * from "./indicators-charts";
 export * from "./indicator-chart";
