@@ -18,11 +18,12 @@ export function BreadcrumbsComponent({
       className={cn("me-auto my-5 flex w-full", className)}
       {...props}
     >
-      {crumbs?.map(({ route, title }) => (
+      {crumbs?.map(({ route, title, isDisabled }) => (
         <BreadcrumbItem
           key={title}
           href={`/${lang}${route}`}
           className="font-bold"
+          isDisabled={isDisabled}
         >
           {title}
         </BreadcrumbItem>

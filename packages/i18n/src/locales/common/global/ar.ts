@@ -73,5 +73,7 @@ export const globalAr = {
   },
   breadcrumbs: {
     home: "الصفحة الرئيسية",
+    governorates: "المحافظات",
+    governorate: "محافظة",
   },
 };
