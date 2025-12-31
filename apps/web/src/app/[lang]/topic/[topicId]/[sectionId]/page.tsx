@@ -3,6 +3,7 @@ import { BASE_BACKEND_API } from "@/constants";
 import { BackendEndpoints } from "@workspace/constants";
 import { PageCustomProps, Section } from "@workspace/types";
 import React from "react";
+import { apiGet } from "@workspace/api";
 
 
 export default async function Page({
@@ -10,23 +11,16 @@ export default async function Page({
 }: PageCustomProps<{ sectionId: string, topicId: string }>) {
   const { sectionId, topicId, lang } = await params;
   
-  const response = await fetch(
-    `${BASE_BACKEND_API}${BackendEndpoints.GET_SECTIONS_BY_ID.replace("{topicId}", topicId).replace("{sectionId}", sectionId)}`,
-    {
-      headers: {
-        "Content-Type": "application/json",
-        "Accept-Language": lang,
-      },
+  const response = await apiGet<Section>({
+    baseUrl: BASE_BACKEND_API,
+    endpoint: BackendEndpoints.GET_SECTIONS_BY_ID,
+    lang,
+    endpointReplacements: {
+      TOPIC_ID: topicId,
+      SECTION_ID: sectionId,
     },
-  );
-  if (!response.ok) {
-    return null;
-  }
-   const result = await response.json();
-  const data = result.data as Section;
- if (!data) {
-    return null;
-  }
+  });
+  
 
-  return <SectionContent data={data} />;
+  return <SectionContent data={response?.data} />;
 }

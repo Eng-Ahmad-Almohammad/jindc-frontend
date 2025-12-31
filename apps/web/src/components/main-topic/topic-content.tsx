@@ -9,25 +9,17 @@ import React from "react";
 
 
 
-
-
-
-
-
-
-
-
-export function LandingTopic({ topics }: { topics: Topic }) {
+export function LandingTopic({ topic }: { topic?: Topic | null }) {
   const { lang } = useI18n();
   const locale = getLocales(lang as Lang);
   const { home } = locale.common.global.breadcrumbs;
   const bannerTitle =
     localize({
       lang: lang as Lang,
-      object: topics,
+      object: topic,
       key: "name",
     }) ?? "";
-  const bannerDescription = topics.children_hierarchy?.map((child) =>
+  const bannerDescription = topic?.children_hierarchy?.map((child) =>
       localize({
         lang: lang as Lang,
         object: child,
@@ -38,7 +30,7 @@ export function LandingTopic({ topics }: { topics: Topic }) {
   return (
     <div className="w-full">
       <TopicHeader
-        icon={topics.topic_metadata?.icon}
+        icon={topic?.topic_metadata?.icon}
         title={bannerTitle}
         description={bannerDescription}
       />
@@ -54,7 +46,7 @@ export function LandingTopic({ topics }: { topics: Topic }) {
           <BreadcrumbItem className="text-gray-600">
             {localize({
               lang: lang as Lang,
-              object: topics,
+              object: topic,
               key: "name",
             })}
           </BreadcrumbItem>
@@ -63,13 +55,13 @@ export function LandingTopic({ topics }: { topics: Topic }) {
           description={
             localize({
               lang: lang as Lang,
-              object: topics,
+              object: topic,
               key: "description",
             }) ?? undefined
           }
         />
         <MainIndicators />
-        <SubTopicsSlider mainTopicId={topics.id} sections={topics.children_hierarchy} />
+        <SubTopicsSlider mainTopicId={topic?.id} sections={topic?.children_hierarchy} />
       </section>
     </div>
   );
