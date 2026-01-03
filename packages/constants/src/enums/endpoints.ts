@@ -69,4 +69,6 @@ export enum BackendEndpoints {
   DELETE_DASHBOARD = "/superset/dashboards/DASHBOARD_ID/",
   UPDATE_DASHBOARD = "/superset/dashboards/DASHBOARD_ID/",
   CREATE_DASHBOARD = "/superset/dashboards/",
+  // config
+  GET_POPULATION_GLOBAL_VARIABLES = "/config/population-global-variables/",
 }
