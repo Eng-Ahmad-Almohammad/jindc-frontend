@@ -19,7 +19,7 @@
     "next-env.d.ts",
     "next.config.js",
     ".next/types/**/*.ts"
-  ],
+, "../../packages/hooks/src/data/use-get-topics.ts"  ],
   "exclude": ["node_modules"],
   "references": [
     { "path": "../../packages/i18n" },

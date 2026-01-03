@@ -10,8 +10,10 @@ export const globalEn = {
   empty: {
     content: "No content available",
     datasets: "No statistical datasets available",
+    dashboards: "No dashboards available",
     folders: "No folders available",
     kpis: "No KPIs available",
+    placements: "No placements available",
   },
   search: {
     placeholder: "Search...",
@@ -77,5 +79,9 @@ export const globalEn = {
     home: "Home page",
     governorates: "Governorates",
     governorate: "Governorate",
+  },
+  content: {
+    topics: "Topics",
+    governorates: "Governorates",
   },
 };

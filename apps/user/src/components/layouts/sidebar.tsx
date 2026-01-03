@@ -37,7 +37,7 @@ export function Sidebar() {
   }[] = [
     {
       label: dashboards,
-      href: UserRoutes.DASHBOARDS_PAGE,
+      href: UserRoutes.DASHBOARDS_UNPUBLISHED_PAGE,
       icon: <LayoutDashboard className={iconsClassName} />,
     },
     {

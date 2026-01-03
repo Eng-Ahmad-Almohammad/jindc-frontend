@@ -3,3 +3,7 @@ export * from "./use-get-dataset-details";
 export * from "./use-get-content";
 export * from "./use-get-available-charts";
 export * from "./use-get-available-placements";
+export * from "./use-get-available-dashboards";
+export * from "./use-get-topics";
+export * from "./use-get-governorates";
+export * from "./use-get-available-sections";

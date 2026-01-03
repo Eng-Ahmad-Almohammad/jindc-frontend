@@ -1,9 +1,10 @@
 "use client";
 
 import { TopicCardActions, TopicModal } from "@/components";
-import { useGetTopics } from "@/hooks";
+import { BASE_BACKEND_API } from "@/constants";
 import { Button, Skeleton, useDisclosure } from "@heroui/react";
 import { UserRoutes, paginationLimit } from "@workspace/constants";
+import { useGetTopics } from "@workspace/hooks";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { ContentCard, HeroCard } from "@workspace/ui";
@@ -13,7 +14,9 @@ import React from "react";
 export function TopicsListings() {
   const { locale } = useI18n();
   const { mainTopics, addNewTopic } = locale.user.topics;
-  const { data, isPending, isRefetching } = useGetTopics();
+  const { data, isPending, isRefetching } = useGetTopics({
+    BASE_BACKEND_API,
+  });
   const createTopicDisclosure = useDisclosure();
   const { push } = useCustomRouter();
 

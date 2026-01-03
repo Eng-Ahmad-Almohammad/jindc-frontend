@@ -12,6 +12,8 @@ export const globalAr = {
     datasets: "لا يوجد جداول إحصائية متاحة",
     folders: "لا يوجد مجلدات متاحة",
     kpis: "لا يوجد مؤشرات أداء رئيسية متاحة",
+    dashboards: "لا يوجد لوحات بيانية متاحة",
+    placements: "لا يوجد مواقع متاحة",
   },
   search: {
     placeholder: "بحث",
@@ -77,5 +79,9 @@ export const globalAr = {
     home: "الصفحة الرئيسية",
     governorates: "المحافظات",
     governorate: "محافظة",
+  },
+  content: {
+    topics: "المواضيع",
+    governorates: "المحافظات",
   },
 };
