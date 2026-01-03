@@ -69,6 +69,8 @@ export const globalEn = {
     unpublish: "Unpublish",
     selectAll: "Select all",
     refresh: "Refresh",
+    create: "Create",
+    copy: "Copy",
   },
   numbers: {
     billion: "Billion",

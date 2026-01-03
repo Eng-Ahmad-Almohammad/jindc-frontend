@@ -69,6 +69,8 @@ export const globalAr = {
     unpublish: "الغاء النشر",
     selectAll: "اختيار الكل",
     refresh: "تحديث",
+    create: "إنشاء",
+    copy: "نسخ",
   },
   numbers: {
     billion: "مليار",

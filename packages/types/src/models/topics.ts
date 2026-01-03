@@ -16,6 +16,7 @@ export type Topic = {
   topic_metadata?: TopicMetadata;
   children_hierarchy?: Section[];
   sections?: Section[];
+  metadata?: TopicMetadata;
 };
 
 export type TopicMetadata = {

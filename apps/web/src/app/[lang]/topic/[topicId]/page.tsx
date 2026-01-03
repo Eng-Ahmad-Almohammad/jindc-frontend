@@ -1,5 +1,6 @@
 import { LandingTopic } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
+import { apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { PageCustomProps, Topic } from "@workspace/types";
 import React from "react";
@@ -9,26 +10,15 @@ export default async function Page({
 }: PageCustomProps<{ topicId: string }>) {
   const { topicId, lang } = await params;
 
-  const response = await fetch(
-    `${BASE_BACKEND_API}${BackendEndpoints.GET_TOPIC_BY_ID.replace("{id}", topicId)}`,
-    {
-      headers: {
-        "Content-Type": "application/json",
-        "Accept-Language": lang,
-      },
+  const response = await apiGet<Topic>({
+    baseUrl: BASE_BACKEND_API,
+    endpoint: BackendEndpoints.GET_TOPIC_BY_ID,
+    lang,
+    endpointReplacements: {
+      TOPIC_ID: topicId,
     },
-  );
-
-  if (!response.ok) {
-    return null;
-  }
-
-  const result = await response.json();
-  const data = result.data as Topic;
-
-  if (!data) {
-    return null;
-  }
-
-  return <LandingTopic topics={data} />;
+  });
+console.log('response',response)
+ 
+  return <LandingTopic topic={response?.data} />;
 }

@@ -14,7 +14,8 @@ export function MainTopicsSlider() {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const { mainTopics } = locale.web.landingPage;
   const topics = data || [];
-
+  console.log('data',data)
+  console.log('topics',topics)
   const visibleSlides: Record<WindowSize, number> = {
     base: 1,
     sm: 2,

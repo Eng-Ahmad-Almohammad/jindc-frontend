@@ -47,12 +47,13 @@ export enum BackendEndpoints {
   UPDATE_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/METADATA_ID/",
   CREATE_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/",
   DELETE_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/METADATA_ID/",
+  CREATE_FOLDER_API = "/superset/dataset-configurations/",
 
   GET_SEARCH = "/search/",
   GET_MAIN_INDICATORS = "/indicators/main/",
-  GET_TOPIC_BY_ID = "/content/topics/{id}/",
-  GET_SECTIONS = "/content/topics/{id}/sections/",
-  GET_SECTIONS_BY_ID = "/content/topics/{topicId}/sections/{sectionId}/",
+  GET_TOPIC_BY_ID = "/content/topics/TOPIC_ID/",
+  GET_SECTIONS = "/content/topics/TOPIC_ID/sections/",
+  GET_SECTIONS_BY_ID = "/content/topics/TOPIC_ID/sections/SECTION_ID/",
 
   // kpis
   GET_KPIS = "/kpis/admin/",

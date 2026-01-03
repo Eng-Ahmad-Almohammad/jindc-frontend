@@ -6,21 +6,23 @@ import {
 } from "@/components";
 import { BreadcrumbItem, Breadcrumbs } from "@heroui/react";
 import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
-import { Section } from "@workspace/types";
+import { Folder, Section } from "@workspace/types";
 import Link from "next/link";
 import React from "react";
+import { FolderAccordion } from "@/components";
 
-export function SectionContent({ data }: { data: Section }) {
+export function SectionContent({ data }: { data?: Section | null }) {
   const { lang } = useI18n();
   const locale = getLocales(lang as Lang);
   const { home } = locale.common.global.breadcrumbs;
+  console.log('data',data)
   const bannerTitle =
     localize({
       lang: lang as Lang,
       object: data,
       key: "name",
     }) ?? "";
-  const bannerDescription = data.children_hierarchy?.map((child) =>
+  const bannerDescription = data?.children_hierarchy?.map((child) =>
     localize({
       lang: lang as Lang,
       object: child,
@@ -30,7 +32,7 @@ export function SectionContent({ data }: { data: Section }) {
   return (
     <div className="w-full">
       <TopicHeader
-        icon={data.topic_metadata?.icon}
+        icon={data?.topic_metadata?.icon}
         title={bannerTitle}
         description={bannerDescription?.join(", ") ?? ""}
       />
@@ -61,6 +63,7 @@ export function SectionContent({ data }: { data: Section }) {
           }
         />
         <MainIndicators />
+       <FolderAccordion data={data?.children_hierarchy || [] as Folder[]} />
       </section>
     </div>
   );
