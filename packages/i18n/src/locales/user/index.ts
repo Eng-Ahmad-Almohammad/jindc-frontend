@@ -1,3 +1,4 @@
+import { dashboardsAr, dashboardsEn } from "./dashboards";
 import { datasetsAr, datasetsEn } from "./datasets";
 import { headerAr, headerEn } from "./header";
 import { kpisAr, kpisEn } from "./kpis";
@@ -8,6 +9,7 @@ export const userAr = {
   topics: topicsAr,
   datasets: datasetsAr,
   kpis: kpisAr,
+  dashboards: dashboardsAr,
 };
 
 export const userEn = {
@@ -15,4 +17,5 @@ export const userEn = {
   topics: topicsEn,
   datasets: datasetsEn,
   kpis: kpisEn,
+  dashboards: dashboardsEn,
 };

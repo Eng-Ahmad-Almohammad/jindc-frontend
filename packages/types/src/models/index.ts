@@ -7,3 +7,5 @@ export * from "./sections";
 export * from "./folders";
 export * from "./kpis";
 export * from "./placement";
+export * from "./governorate";
+export * from "./content";

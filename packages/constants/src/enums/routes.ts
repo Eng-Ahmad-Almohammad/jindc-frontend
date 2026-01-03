@@ -6,7 +6,11 @@ export enum WebRoutes {
 
 export enum UserRoutes {
   // dashboards
-  DASHBOARDS_PAGE = "/",
+  DASHBOARDS_UNPUBLISHED_PAGE = "/",
+  DASHBOARDS_PUBLISHED_PAGE = "/published",
+  DASHBOARDS_CREATE_PAGE_STEP_1 = "/create",
+  DASHBOARDS_CREATE_PAGE_STEP_2 = "/create/place",
+  DASHBOARDS_CREATE_PAGE_STEP_3 = "/create/info",
 
   // kpis
   KPIS_PAGE = "/kpis",

@@ -1,12 +1,11 @@
 "use client";
 
-import { DatasetCard, DatasetModal } from "@/components";
+import { DatasetCard } from "@/components";
 import { useGetDatasets } from "@/hooks";
-import { Skeleton, useDisclosure } from "@heroui/react";
+import { Skeleton } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { Dataset } from "@workspace/types";
-import React, { useState } from "react";
+import React from "react";
 
 interface DatasetsListingsProps {
   type: "published" | "unpublished";
@@ -15,8 +14,6 @@ interface DatasetsListingsProps {
 export function DatasetsListings({ type }: DatasetsListingsProps) {
   const { locale } = useI18n();
   const { isPending, isRefetching, data } = useGetDatasets({ type });
-  const { onOpenChange, onClose, isOpen } = useDisclosure();
-  const [selectedDataset, setSelectedDataset] = useState<Dataset | null>(null);
 
   const { empty } = locale.common.global;
 
@@ -35,19 +32,8 @@ export function DatasetsListings({ type }: DatasetsListingsProps) {
       )}
 
       {data?.data?.results?.map((dataset) => (
-        <DatasetCard
-          key={dataset?.id}
-          dataset={dataset}
-          onPress={() => setSelectedDataset(dataset)}
-        />
+        <DatasetCard key={dataset?.id} dataset={dataset} />
       ))}
-
-      <DatasetModal
-        isOpen={isOpen}
-        onOpenChange={onOpenChange}
-        onClose={onClose}
-        dataset={selectedDataset}
-      />
     </menu>
   );
 }

@@ -5,12 +5,13 @@ export enum BackendEndpoints {
   GET_AVAILABLE_DATASETS = "/superset/datasets/available/",
   GET_DATASET_DETAILS = "/superset/datasets/available/DATASET_ID/",
   CREATE_DATASET = "/superset/datasets/",
-  GET_CONTENT = "/search",
   DELETE_DATASET = "/superset/datasets/DATASET_ID/",
   UPDATE_DATASET = "/superset/datasets/DATASET_ID/",
-
-  // tree
+  
+  // content
+  GET_CONTENT = "/search",
   GET_TOPICS_TREE = "/content/tree/",
+  GET_GOVERNORATES = "/content/governorate",
 
   // topics
   GET_TOPIC_DETAILS = "/content/topics/TOPIC_ID/",
@@ -59,4 +60,12 @@ export enum BackendEndpoints {
   GET_AVAILABLE_CHARTS = "/superset/chart/",
   GET_AVAILABLE_PLACEMENTS = "/kpis/admin/available-placements/",
   REFRESH_KPI_VALUE = "/kpis/admin/KPI_ID/refresh/",
+
+  // dashboards
+  GET_DASHBOARDS = "/superset/dashboards/",
+  GET_AVAILABLE_DASHBOARDS = "/superset/dashboards/available/",
+  GET_AVAILABLE_SECTIONS = "/superset/dashboards/available-sections/",
+  DELETE_DASHBOARD = "/superset/dashboards/DASHBOARD_ID/",
+  UPDATE_DASHBOARD = "/superset/dashboards/DASHBOARD_ID/",
+  CREATE_DASHBOARD = "/superset/dashboards/",
 }

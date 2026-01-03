@@ -89,7 +89,7 @@ export function CreateDatasetHero() {
     },
   ];
 
-  const { prev, next, stepIndex } = useStepsHelper({
+  const { prev, next, isFirstStep, isLastStep } = useStepsHelper({
     isSafeToNavigate,
     setIsSafeToNavigate,
     steps: [
@@ -120,7 +120,7 @@ export function CreateDatasetHero() {
     <HeroCard
       endContent={
         <section className="w-full flex items-center gap-2 flex-wrap">
-          {stepIndex > 0 && (
+          {!isFirstStep && (
             <Button
               size="sm"
               variant="ghost"
@@ -158,7 +158,7 @@ export function CreateDatasetHero() {
               )
             }
           >
-            <p>{stepIndex === 3 ? buttons?.save : buttons?.next}</p>
+            <p>{isLastStep ? buttons?.save : buttons?.next}</p>
           </Button>
 
           <Button
