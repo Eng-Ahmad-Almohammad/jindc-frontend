@@ -12,6 +12,7 @@ export type KPI = {
   previous_value?: string;
   last_snapshot_date?: string;
   icon?: string;
+  icon_color?: string;
   unit_en?: string;
   unit_ar?: string;
   placements_count?: number;

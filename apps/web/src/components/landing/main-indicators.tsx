@@ -1,44 +1,21 @@
 "use client";
 
 import { useGetMainIndicators } from "@/hooks";
-import { Card, CardBody, CardFooter, CardHeader } from "@heroui/react";
+import { Card, CardBody, CardFooter, CardHeader, Divider } from "@heroui/react";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Carousel, CarouselSlide, cn } from "@workspace/ui";
-import { ArrowUp, DollarSign, TrendingUp } from "lucide-react";
+import { getLucideIconComponent } from "@workspace/utils";
+import { ArrowUp, Circle } from "lucide-react";
 import React from "react";
-
-const iconColorMap = {
-  green: "bg-green-500",
-  red: "bg-red-500",
-  gray: "bg-gray-500",
-};
-
-const borderColorMap = {
-  green: "border-green-500",
-  red: "border-red-500",
-  gray: "border-gray-500",
-};
-
-const bgColorMap = {
-  green: "bg-green-50",
-  red: "bg-red-50",
-  gray: "bg-gray-50",
-};
-
-const textColorMap = {
-  green: "text-green-500",
-  red: "text-red-500",
-  gray: "text-gray-500",
-};
 
 export function MainIndicators() {
   const { locale, lang } = useI18n();
   const { currentScreen } = useWindowSize();
-  const { data, isLoading } = useGetMainIndicators();
+  const { data, isLoading } = useGetMainIndicators({ place: "main" });
 
   const { mainIndicators } = locale.web.landingPage;
-  const indicators = data?.data || [];
+  const indicators = data || [];
 
   const visibleSlides: Record<WindowSize, number> = {
     base: 1,
@@ -73,10 +50,11 @@ export function MainIndicators() {
           className="w-full py-3"
         >
           {indicators.map((indicator) => {
-            const Icon =
-              indicator.iconType === "money" ? DollarSign : TrendingUp;
+            const Icon = getLucideIconComponent(indicator.icon) || Circle;
 
-            const isPositive = indicator.changePercentage >= 0;
+            // Determine if change is positive (for arrow direction)
+            const isPositive =
+              indicator.change !== null && indicator.change >= 0;
 
             return (
               <CarouselSlide
@@ -93,10 +71,11 @@ export function MainIndicators() {
                 >
                   <CardHeader className="flex items-start justify-between gap-2 p-0">
                     <Icon
-                      className={`${iconColorMap[indicator.iconColor]} size-6 text-white rounded-full p-1 shrink-0`}
+                      className="size-6 text-white rounded-full p-1 shrink-0"
+                      style={{ backgroundColor: indicator.iconColor }}
                     />
 
-                    <h3 className="text-start text-sm font-medium text-gray-700 dark:text-gray-300 flex-1 line-clamp-2">
+                    <h3 className="text-start text-sm font-medium text-black-1 dark:text-gray-6 flex-1 line-clamp-2">
                       {localize({
                         lang,
                         object: indicator,
@@ -106,35 +85,62 @@ export function MainIndicators() {
                   </CardHeader>
 
                   <CardBody className="grid grid-cols-2 p-0 items-center">
-                    <p className="text-start text-2xl font-bold text-black-1 col-span-2 dark:text-gray-6">
-                      {indicator.currentValue.toLocaleString()}
-                    </p>
-
-                    <p className="text-start text-xs text-gray-500 dark:text-gray-400">
-                      {mainIndicators?.currentMonth}
-                    </p>
-
-                    <div
-                      className={cn(
-                        "flex items-center gap-1 p-1 rounded-full text-xs h-fit",
-                        bgColorMap[indicator.iconColor],
-                        borderColorMap[indicator.iconColor],
-                        textColorMap[indicator.iconColor],
-                        "border",
-                      )}
-                    >
-                      <ArrowUp className={cn("size-3")} />
-
-                      <span className={cn()}>
-                        {isPositive ? "+" : ""}
-                        {indicator.changePercentage.toFixed(1)}%
-                      </span>
+                    <div className="flex items-baseline gap-2 col-span-2 text-2xl font-bold text-black-1 dark:text-gray-6">
+                      <p className="text-start">
+                        {indicator.currentValue.toLocaleString()}
+                      </p>
+                      <p className="text-start">
+                        {localize({
+                          lang,
+                          object: indicator,
+                          key: "unit",
+                        })}
+                      </p>
                     </div>
-                  </CardBody>
+                    <p className="text-start text-xs text-gray-500 dark:text-gray-400">
+                      {indicator.refreshPeriod === "year"
+                        ? mainIndicators.currentYear
+                        : indicator.refreshPeriod === "quarter"
+                          ? mainIndicators.currentQuarter
+                          : mainIndicators?.currentMonth}
+                    </p>
 
+                    {indicator.change !== null && indicator.changeColor && (
+                      <div
+                        className={cn(
+                          "flex items-center gap-1 p-1 rounded-full text-xs h-fit border",
+                        )}
+                        style={{
+                          backgroundColor: `${indicator.changeColor}20`, // 20 = ~12% opacity
+                          borderColor: indicator.changeColor,
+                          color: indicator.changeColor,
+                        }}
+                      >
+                        <ArrowUp
+                          className={cn("size-3", !isPositive && "rotate-180")}
+                        />
+
+                        <span>
+                          {isPositive ? "+" : ""}
+                          {indicator.change.toLocaleString()}
+                        </span>
+                      </div>
+                    )}
+                  </CardBody>
+                  <Divider className="my-2 bg-black" />
                   <CardFooter className="p-1 text-gray-500 text-xs dark:text-gray-400 flex justify-between items-center">
-                    <p>{mainIndicators?.prevMonth}</p>
-                    <p>{indicator.previousValue.toLocaleString()}</p>
+                    <p>
+                      {indicator.refreshPeriod === "year"
+                        ? mainIndicators.prevYear
+                        : indicator.refreshPeriod === "quarter"
+                          ? mainIndicators.prevQuarter
+                          : mainIndicators?.prevMonth}
+                    </p>
+                    <p>
+                      {indicator.previousValue !== null
+                        ? indicator.previousValue.toLocaleString()
+                        : "-"}
+                    </p>
                   </CardFooter>
                 </Card>
               </CarouselSlide>
