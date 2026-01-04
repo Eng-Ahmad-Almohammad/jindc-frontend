@@ -6,3 +6,4 @@ export * from "./use-get-search";
 export * from "./use-get-topic-by-Id";
 export * from "./use-get-sub-topics";
 export * from "./use-get-population-global-variables";
+export * from "./use-get-governorate-by-code";
