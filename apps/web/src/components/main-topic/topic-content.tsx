@@ -1,25 +1,31 @@
 "use client";
 
-import { MainIndicators, Overview, SubTopicsSlider, TopicHeader } from "@/components";
-import { BreadcrumbItem, Breadcrumbs } from "@heroui/react";
+import {
+  MainIndicators,
+  Overview,
+  SubTopicsSlider,
+  TopicHeader,
+} from "@/components";
+import { WebRoutes } from "@workspace/constants";
 import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
-import Link from "next/link";
+import { Breadcrumb, BreadcrumbsComponent } from "@workspace/ui";
 import React from "react";
-
-
 
 export function LandingTopic({ topic }: { topic?: Topic | null }) {
   const { lang } = useI18n();
   const locale = getLocales(lang as Lang);
   const { home } = locale.common.global.breadcrumbs;
+
   const bannerTitle =
     localize({
       lang: lang as Lang,
       object: topic,
       key: "name",
     }) ?? "";
-  const bannerDescription = topic?.children_hierarchy?.map((child) =>
+
+  const bannerDescription = topic?.children_hierarchy
+    ?.map((child) =>
       localize({
         lang: lang as Lang,
         object: child,
@@ -27,6 +33,18 @@ export function LandingTopic({ topic }: { topic?: Topic | null }) {
       }),
     )
     .join(", ");
+
+  const crumbs: Breadcrumb[] = [
+    {
+      title: home,
+      route: WebRoutes.HOME_PAGE,
+    },
+    {
+      title: bannerTitle,
+      route: WebRoutes.TOPIC_PAGE?.replace("TOPIC_ID", topic?.id || ""),
+    },
+  ];
+
   return (
     <div className="w-full">
       <TopicHeader
@@ -35,22 +53,8 @@ export function LandingTopic({ topic }: { topic?: Topic | null }) {
         description={bannerDescription}
       />
       <section className="w-full max-w-7xl mx-auto gap-2 justify-between h-full  flex flex-col">
-        <Breadcrumbs className="my-6" size="lg">
-          <BreadcrumbItem
-            as={Link}
-            href={`/${lang}`}
-            className="cursor-pointer hover:text-primary transition-colors"
-          >
-            {home}
-          </BreadcrumbItem>
-          <BreadcrumbItem className="text-gray-600">
-            {localize({
-              lang: lang as Lang,
-              object: topic,
-              key: "name",
-            })}
-          </BreadcrumbItem>
-        </Breadcrumbs>
+        <BreadcrumbsComponent crumbs={crumbs} className="my-6" />
+
         <Overview
           description={
             localize({
@@ -61,7 +65,10 @@ export function LandingTopic({ topic }: { topic?: Topic | null }) {
           }
         />
         <MainIndicators />
-        <SubTopicsSlider mainTopicId={topic?.id} sections={topic?.children_hierarchy} />
+        <SubTopicsSlider
+          mainTopicId={topic?.id}
+          sections={topic?.children_hierarchy}
+        />
       </section>
     </div>
   );

@@ -11,3 +11,4 @@ export * from "./banner";
 export * from "./indicators-charts";
 export * from "./indicator-chart";
 export * from "./indicator-chart-detailed-card";
+export * from "./indicator-chart-card";

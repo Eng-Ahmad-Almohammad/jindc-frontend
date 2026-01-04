@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -44,7 +45,6 @@ export function useJordanMapHelper({
   useEffect(() => {
     if (mapReady && mapRef.current) {
       const currentCenter = mapRef.current.getCenter();
-      console.log("Map center (current):", currentCenter);
     }
   }, [mapReady]);
 
@@ -84,7 +84,6 @@ export function useJordanMapHelper({
     const handleMoveEnd = () => {
       if (mapRef.current) {
         const currentCenter = mapRef.current.getCenter();
-        console.log("Map center changed:", currentCenter);
       }
     };
     map.on("moveend", handleMoveEnd);
@@ -96,7 +95,6 @@ export function useJordanMapHelper({
     map.on("load", () => {
       // Log initial center
       const currentCenter = map.getCenter();
-      console.log("Map center on load:", currentCenter);
 
       mapLoader({
         geoJsonPaths,
@@ -142,10 +140,6 @@ export function useJordanMapHelper({
         (performance as any).memory.usedJSHeapSize
       ) {
         const memory = (performance as any).memory;
-        console.log("Memory after cleanup:", {
-          used: `${(memory.usedJSHeapSize / 1048576).toFixed(2)} MB`,
-          total: `${(memory.totalJSHeapSize / 1048576).toFixed(2)} MB`,
-        });
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -18,7 +18,6 @@ export default async function Page({
       TOPIC_ID: topicId,
     },
   });
-console.log('response',response)
  
   return <LandingTopic topic={response?.data} />;
 }

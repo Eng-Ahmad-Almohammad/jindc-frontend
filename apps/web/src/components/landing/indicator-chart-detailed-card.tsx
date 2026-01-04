@@ -5,8 +5,9 @@ import { useWindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { IndicatorChartType } from "@workspace/types";
 import { cn } from "@workspace/ui";
-import { DollarSign, TrendingUp } from "lucide-react";
-import React from "react";
+import { getLucideIconComponent } from "@workspace/utils";
+import { DollarSign } from "lucide-react";
+import React, { useMemo } from "react";
 
 import { IndicatorChart } from "./indicator-chart";
 
@@ -32,6 +33,45 @@ export function IndicatorChartDetailedCard({
   const { totalGDB, year, sourceOfIntel } =
     locale.web.landingPage.chartIndicators;
 
+  const LucideIcon = selectedIndicator?.icon
+    ? getLucideIconComponent(selectedIndicator?.icon)
+    : null;
+
+  const { name, source } = useMemo(() => {
+    return {
+      name: localize({
+        key: "name",
+        lang,
+        object: selectedIndicator,
+      }),
+      source: localize({
+        key: "source",
+        lang,
+        object: selectedIndicator,
+      }),
+      unit: localize({
+        key: "unit",
+        lang,
+        object: selectedIndicator,
+      }),
+      description: localize({
+        key: "description",
+        lang,
+        object: selectedIndicator,
+      }),
+      xAxisLabel: localize({
+        key: "xAxisLabel",
+        lang,
+        object: selectedIndicator,
+      }),
+      yAxisLabel: localize({
+        key: "yAxisLabel",
+        lang,
+        object: selectedIndicator,
+      }),
+    };
+  }, [lang, selectedIndicator]);
+
   return (
     <Card
       className={cn(
@@ -50,20 +90,16 @@ export function IndicatorChartDetailedCard({
     >
       <CardBody className="p-0 sm:h-full flex flex-col">
         <div className="grid grid-rows-[26px_auto] grid-cols-[28px_auto] items-start justify-start gap-x-2">
-          <TrendingUp className="rounded-sm p-2 bg-green-2 row-span-2 text-white size-7 mt-1" />
+          {LucideIcon && (
+            <LucideIcon className="rounded-sm p-2 bg-green-2 row-span-2 text-white size-7 mt-1" />
+          )}
 
-          <p className="text-start text-lg text-blue-1">
-            {localize({
-              key: "name",
-              lang,
-              object: selectedIndicator,
-            })}
-          </p>
+          <p className="text-start text-lg text-blue-1">{name}</p>
 
           <p className="text-start text-xs text-gray-13 font-light flex items-center gap-1 mt-1">
-            <span>{selectedIndicator?.source}</span>
+            <span>{source}</span>
             <span>{"-"}</span>
-            <span>{selectedIndicator?.year}</span>
+            <span>{selectedIndicator?.cached_year}</span>
           </p>
         </div>
 
@@ -72,7 +108,7 @@ export function IndicatorChartDetailedCard({
 
           <p className="flex items-center gap-1">
             <span className="text-start text-3xl font-bold text-green-2">
-              {selectedIndicator?.value}
+              {selectedIndicator?.cached_value}
             </span>
 
             <DollarSign className="size-7 text-green-2" />
@@ -87,19 +123,21 @@ export function IndicatorChartDetailedCard({
             <span>{": "}</span>
           </p>
 
-          <p className="text-start text-gray-1">{selectedIndicator?.source}</p>
+          <p className="text-start text-gray-1">{source}</p>
 
           <p className="text-start mt-3 text-gray-1">
             <span>{year}</span>
             <span>{": "}</span>
           </p>
 
-          <p className="text-start text-gray-1">{selectedIndicator?.year}</p>
+          <p className="text-start text-gray-1">
+            {selectedIndicator?.cached_year}
+          </p>
         </div>
       </CardBody>
 
       <CardFooter className="p-0 sm:h-full">
-        <IndicatorChart data={selectedIndicator?.data} />
+        <IndicatorChart data={selectedIndicator?.cached_trend_points} />
       </CardFooter>
     </Card>
   );

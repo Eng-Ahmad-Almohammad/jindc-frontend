@@ -15,8 +15,6 @@ export const useGetTopicsTree = () => {
     queryFn: async () => {
       try {
         const url = `${BASE_BACKEND_API}/api/v1${BackendEndpoints.GET_TOPICS_TREE}`;
-        console.log("Fetching from URL:", url);
-        console.log("BASE_BACKEND_API:", BASE_BACKEND_API);
 
         // Fetch directly from the API
         const response = await fetch(url, {
@@ -27,17 +25,12 @@ export const useGetTopicsTree = () => {
           },
         });
 
-        console.log("Response status:", response.status);
-        console.log("Response OK:", response.ok);
-
         // Check if response is OK
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
 
         const rawData = await response.json();
-        console.log("Raw API response:", rawData);
-console.log('rawData',rawData.data)
 
         // Extract topics from the new API response structure
         // The API now returns: { success: true, data: [...] }
@@ -49,8 +42,6 @@ console.log('rawData',rawData.data)
           // Fallback: if response is directly an array
           topics = rawData;
         }
-
-        console.log("Extracted topics tree:", topics);
 
         // Transform API response to Topic format and return directly
         

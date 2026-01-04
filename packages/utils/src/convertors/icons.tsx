@@ -3,9 +3,9 @@ import * as LucideIcons from "lucide-react";
 import React from "react";
 
 export function getLucideIconComponent(
-  icon: string,
+  icon?: string,
 ): React.ComponentType<{ className?: string }> | undefined {
-  if (!LucideIcons[kebabToPascal(icon) as keyof typeof LucideIcons]) {
+  if (!icon || !LucideIcons[kebabToPascal(icon) as keyof typeof LucideIcons]) {
     return undefined;
   }
 

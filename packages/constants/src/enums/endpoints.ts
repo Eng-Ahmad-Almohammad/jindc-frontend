@@ -7,11 +7,15 @@ export enum BackendEndpoints {
   CREATE_DATASET = "/superset/datasets/",
   DELETE_DATASET = "/superset/datasets/DATASET_ID/",
   UPDATE_DATASET = "/superset/datasets/DATASET_ID/",
-  
+
   // content
   GET_CONTENT = "/search",
   GET_TOPICS_TREE = "/content/tree/",
   GET_GOVERNORATES = "/content/governorate",
+
+  // trends
+  GET_TOPICS_TRENDS = "/kpis/with-trends/public/topics/",
+  GET_INDICATORS_CHARTS = "/kpis/with-trends/public/topic-kpis/",
 
   // topics
   GET_TOPIC_DETAILS = "/content/topics/TOPIC_ID/",

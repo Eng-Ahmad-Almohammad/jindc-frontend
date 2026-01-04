@@ -1,21 +1,19 @@
 "use client";
 
-import { IndicatorsCharts } from "@/components/landing/indicators-charts";
-import { TopicSlider } from "@/components/shared/topic-slider";
-import { useGetTopicsTree } from "@/hooks";
+import { IndicatorsCharts, TopicSlider } from "@/components";
+import { useGetTopicsTrends } from "@/hooks";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 export function MainTopicsSlider() {
   const { locale } = useI18n();
   const { currentScreen } = useWindowSize();
-  const { data, isLoading } = useGetTopicsTree();
+  const { data: topics, isLoading } = useGetTopicsTrends({ place: "main" });
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+
   const { mainTopics } = locale.web.landingPage;
-  const topics = data || [];
-  console.log('data',data)
-  console.log('topics',topics)
+
   const visibleSlides: Record<WindowSize, number> = {
     base: 1,
     sm: 2,
@@ -25,18 +23,29 @@ export function MainTopicsSlider() {
     "2xl": 5,
   };
 
+  useEffect(() => {
+    if (
+      topics?.data?.topics?.length &&
+      !selectedKey &&
+      topics?.data?.topics?.[0]?.id
+    ) {
+      setSelectedKey(topics?.data?.topics?.[0]?.id);
+    }
+  }, [topics?.data?.topics, selectedKey]);
+
   return (
-    <TopicSlider
-      topics={topics}
-      isLoading={isLoading}
-      selectedKey={selectedKey}
-      setSelectedKey={setSelectedKey}
-      visibleSlides={visibleSlides}
-      currentScreen={currentScreen}
-      title={mainTopics}
-      renderAfterCarousel={(selectedTopicId) => (
-        <IndicatorsCharts selectedTopicId={selectedTopicId} />
-      )}
-    />
+    <section className="w-full flex flex-col">
+      <TopicSlider
+        topics={topics?.data?.topics || []}
+        isLoading={isLoading}
+        selectedKey={selectedKey}
+        setSelectedKey={setSelectedKey}
+        visibleSlides={visibleSlides}
+        currentScreen={currentScreen}
+        title={mainTopics}
+      />
+
+      <IndicatorsCharts selectedTopicId={selectedKey} />
+    </section>
   );
 }
