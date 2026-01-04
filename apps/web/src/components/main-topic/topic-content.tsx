@@ -1,13 +1,16 @@
 "use client";
 
-import { MainIndicators, Overview, SubTopicsSlider, TopicHeader } from "@/components";
+import {
+  MainIndicators,
+  Overview,
+  SubTopicsSlider,
+  TopicHeader,
+} from "@/components";
 import { BreadcrumbItem, Breadcrumbs } from "@heroui/react";
 import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
 import Link from "next/link";
 import React from "react";
-
-
 
 export function LandingTopic({ topic }: { topic?: Topic | null }) {
   const { lang } = useI18n();
@@ -19,7 +22,8 @@ export function LandingTopic({ topic }: { topic?: Topic | null }) {
       object: topic,
       key: "name",
     }) ?? "";
-  const bannerDescription = topic?.children_hierarchy?.map((child) =>
+  const bannerDescription = topic?.children_hierarchy
+    ?.map((child) =>
       localize({
         lang: lang as Lang,
         object: child,
@@ -60,8 +64,11 @@ export function LandingTopic({ topic }: { topic?: Topic | null }) {
             }) ?? undefined
           }
         />
-        <MainIndicators />
-        <SubTopicsSlider mainTopicId={topic?.id} sections={topic?.children_hierarchy} />
+        <MainIndicators place="topic" />
+        <SubTopicsSlider
+          mainTopicId={topic?.id}
+          sections={topic?.children_hierarchy}
+        />
       </section>
     </div>
   );

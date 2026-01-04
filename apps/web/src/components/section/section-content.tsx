@@ -1,21 +1,17 @@
 "use client";
-import {
-  MainIndicators,
-  Overview,
-  TopicHeader,
-} from "@/components";
+import { MainIndicators, Overview, TopicHeader } from "@/components";
+import { FolderAccordion } from "@/components";
 import { BreadcrumbItem, Breadcrumbs } from "@heroui/react";
 import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
 import { Folder, Section } from "@workspace/types";
 import Link from "next/link";
 import React from "react";
-import { FolderAccordion } from "@/components";
 
 export function SectionContent({ data }: { data?: Section | null }) {
   const { lang } = useI18n();
   const locale = getLocales(lang as Lang);
   const { home } = locale.common.global.breadcrumbs;
-  console.log('data',data)
+  console.log("data", data);
   const bannerTitle =
     localize({
       lang: lang as Lang,
@@ -62,8 +58,8 @@ export function SectionContent({ data }: { data?: Section | null }) {
             }) ?? undefined
           }
         />
-        <MainIndicators />
-       <FolderAccordion data={data?.children_hierarchy || [] as Folder[]} />
+        <MainIndicators place="section" />
+        <FolderAccordion data={data?.children_hierarchy || ([] as Folder[])} />
       </section>
     </div>
   );

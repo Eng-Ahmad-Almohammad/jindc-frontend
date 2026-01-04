@@ -59,8 +59,9 @@ const transformKpiToMainIndicator = (kpi: KPI): MainIndicator | null => {
 };
 
 export type UseGetMainIndicatorsParams = {
-  place: "main" | "gov" | "topic" | "section";
+  place?: "main" | "gov" | "topic" | "section";
   id?: string;
+  gov_code?: string;
 };
 
 export const useGetMainIndicators = (params?: UseGetMainIndicatorsParams) => {
@@ -73,6 +74,9 @@ export const useGetMainIndicators = (params?: UseGetMainIndicatorsParams) => {
   }
   if (params?.id) {
     queryParams.id = params.id;
+  }
+  if (params?.gov_code) {
+    queryParams.gov_code = params.gov_code;
   }
 
   return useQuery<MainIndicator[]>({
