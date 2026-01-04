@@ -76,15 +76,16 @@ export function MainIndicators({
               >
                 <Card
                   className={cn(
-                    "rounded-2xl shadow-sm h-full p-4 flex flex-col gap-4 mx-auto transition ease-soft-spring duration-500",
+                    "rounded-2xl shadow-sm h-full p-4  flex flex-col gap-4 mx-auto transition ease-soft-spring duration-500",
                     "bg-linear-to-l from-white to-white",
                     "hover:-translate-y-1 hover:to-gray-11 hover:w-[95%]",
                   )}
                 >
-                  <CardHeader className="flex items-start justify-between gap-2 p-0">
+                  <CardHeader className="flex items-center justify-between gap-2 p-0">
                     <Icon
-                      className="size-6 text-white rounded-full p-1 shrink-0"
-                      style={{ backgroundColor: indicator.iconColor }}
+                      className="size-8  rounded-full p-1 shrink-0"
+                      style={{ border: `1px solid ${indicator.iconColor}`,
+                    color: indicator.iconColor }}
                     />
 
                     <h3 className="text-start text-sm font-medium text-black-1 dark:text-gray-6 flex-1 line-clamp-2">
@@ -96,7 +97,7 @@ export function MainIndicators({
                     </h3>
                   </CardHeader>
 
-                  <CardBody className="grid grid-cols-2 p-0 items-center">
+                  <CardBody className="grid grid-cols-2 p-0 items-center overflow-y-visible">
                     <div className="flex items-baseline gap-2 col-span-2 text-2xl font-bold text-black-1 dark:text-gray-6">
                       <p className="text-start">
                         {indicator.currentValue.toLocaleString()}
@@ -109,7 +110,7 @@ export function MainIndicators({
                         })}
                       </p>
                     </div>
-                    <p className="text-start text-xs text-gray-500 dark:text-gray-400">
+                    <p className="text-start text-xs text-gray-500  dark:text-gray-400">
                       {indicator.refreshPeriod === "year"
                         ? mainIndicators.currentYear
                         : indicator.refreshPeriod === "quarter"
@@ -118,9 +119,10 @@ export function MainIndicators({
                     </p>
 
                     {indicator.change !== null && indicator.changeColor && (
+                      <div className="flex justify-end">
                       <div
                         className={cn(
-                          "flex items-center gap-1 p-1 rounded-full text-xs h-fit border",
+                          "flex items-center gap-1 p-1 rounded-full text-xs h-fit border w-[55%]",
                         )}
                         style={{
                           backgroundColor: `${indicator.changeColor}20`, // 20 = ~12% opacity
@@ -136,11 +138,11 @@ export function MainIndicators({
                           {isPositive ? "+" : ""}
                           {indicator.change.toLocaleString()}
                         </span>
-                      </div>
+                      </div></div>
                     )}
                   </CardBody>
-                  <Divider className="my-2 bg-black" />
-                  <CardFooter className="p-1 text-gray-500 text-xs dark:text-gray-400 flex justify-between items-center">
+                  <Divider className="my-2 bg-black visible" />
+                  <CardFooter className="p-1 text-gray-500 border-t border-gray-300 text-xs dark:text-gray-400 flex justify-between items-center">
                     <p>
                       {indicator.refreshPeriod === "year"
                         ? mainIndicators.prevYear

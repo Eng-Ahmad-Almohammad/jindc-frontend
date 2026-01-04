@@ -266,7 +266,7 @@ export function PopulationClock({ cityId }: { cityId?: string }) {
       <h2 className="text-xl font-bold text-black-1 dark:text-gray-6">
         {populationClock?.title}
       </h2>
-      <section className="w-full flex flex-col gap-5 px-10">
+      <section className="w-full flex flex-col gap-4 px-10">
         <NumericClock total={totalPopulation} className="" />
         <GenderChart data={chartData} className="w-11/12" />
 

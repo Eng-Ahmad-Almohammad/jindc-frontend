@@ -33,7 +33,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
         title={bannerTitle}
         description={bannerDescription?.join(", ") ?? ""}
       />
-      <section className="w-full max-w-7xl mx-auto gap-2 justify-between h-full  flex flex-col">
+      <section className="w-full max-w-6xl mx-auto gap-2 justify-between h-full  flex flex-col">
         <Breadcrumbs className="my-6" size="lg">
           <BreadcrumbItem
             as={Link}
