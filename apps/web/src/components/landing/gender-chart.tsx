@@ -75,20 +75,23 @@ export function GenderChart({
           center: ["50%", "50%"],
           dataLabels: {
             enabled: true,
-            distance: 20,
+            distance: 30,
             connectorWidth: 1,
             connectorColor: "#666",
+            useHTML: true,
             style: {
               fontSize: "14px",
               fontWeight: "normal",
               textOutline: "none",
+              whiteSpace: "nowrap",
+              width: "auto",
             },
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             formatter: function (this: any) {
               const point = this.point as Highcharts.Point & {
                 custom?: { value: string; percentage: string };
               };
-              return `<b>${point.name}</b><br/>${point.custom?.value || ""}<br/>${point.custom?.percentage || ""}%`;
+              return `<div style="text-align: center;"><b>${point.name}</b><br/>${point.custom?.value || ""}<br/>${point.custom?.percentage || ""}%</div>`;
             },
           },
           showInLegend: false,
@@ -111,9 +114,10 @@ export function GenderChart({
               plotOptions: {
                 pie: {
                   dataLabels: {
-                    distance: 15,
+                    distance: 20,
                     style: {
                       fontSize: "12px",
+                      whiteSpace: "nowrap",
                     },
                   },
                 },
