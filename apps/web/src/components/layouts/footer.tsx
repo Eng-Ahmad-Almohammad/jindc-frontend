@@ -140,7 +140,7 @@ export function Footer() {
                 {/* DOS Logo Placeholder - Replace with actual logo */}
                 <div className="flex items-center gap-2">
                   <Image
-                    src="/images/DOS-white.svg"
+                    src="/images/DOS-Color-Transparent.png"
                     alt="logo"
                     width={130}
                     height={130}
