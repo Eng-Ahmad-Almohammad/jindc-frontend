@@ -2,7 +2,11 @@ export const landingPageAr = {
   mainIndicators: {
     title: "المؤشرات الرئيسية",
     currentMonth: "الشهر الحالي",
+    currentYear: "السنة الحالية",
+    currentQuarter: "الربع الحالي",
     prevMonth: "الشهر الماضي",
+    prevYear: "السنة الماضية",
+    prevQuarter: "الربع الماضي",
   },
   mainTopics: "المواضيع الرئيسية",
   tabs: {
