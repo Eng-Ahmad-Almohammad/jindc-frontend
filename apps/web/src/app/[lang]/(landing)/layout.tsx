@@ -25,7 +25,7 @@ export default async function RootLayout({
           </section>
         </section>
 
-        <MainIndicators/>
+        <MainIndicators place="main" />
         <MainTopicsSlider />
       </section>
     </main>

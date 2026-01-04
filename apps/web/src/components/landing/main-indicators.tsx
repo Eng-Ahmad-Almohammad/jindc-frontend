@@ -1,18 +1,30 @@
 "use client";
 
-import { useGetMainIndicators } from "@/hooks";
+import { UseGetMainIndicatorsParams, useGetMainIndicators } from "@/hooks";
 import { Card, CardBody, CardFooter, CardHeader, Divider } from "@heroui/react";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Carousel, CarouselSlide, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { ArrowUp, Circle } from "lucide-react";
+import { useParams } from "next/navigation";
 import React from "react";
 
-export function MainIndicators() {
+export function MainIndicators({
+  place,
+}: {
+  place: "main" | "gov" | "topic" | "section";
+}) {
   const { locale, lang } = useI18n();
   const { currentScreen } = useWindowSize();
-  const { data, isLoading } = useGetMainIndicators({ place: "main" });
+  const params = useParams();
+  let kpisParams: UseGetMainIndicatorsParams = { place: "main" };
+  if (place === "gov") {
+    kpisParams = { gov_code: params?.["id"] as string };
+  } else {
+    kpisParams = { place: "main" };
+  }
+  const { data, isLoading } = useGetMainIndicators(kpisParams);
 
   const { mainIndicators } = locale.web.landingPage;
   const indicators = data || [];
