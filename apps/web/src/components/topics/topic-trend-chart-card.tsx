@@ -1,42 +1,41 @@
 "use client";
 
+import { TopicTrendChart } from "@/components";
 import { Card, CardBody, CardFooter } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
-import { IndicatorChartType } from "@workspace/types";
+import { TopicTrendChartType } from "@workspace/types";
 import { cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import React, { useMemo } from "react";
 
-import { IndicatorChart } from "./indicator-chart";
-
-interface IndicatorChartCardProps {
-  selectedIndicator:
-    | (IndicatorChartType & {
+interface TopicTrendChartCardProps {
+  selectedChart:
+    | (TopicTrendChartType & {
         index: number;
       })
     | null;
-  setSelectedIndicator: (
-    indicator:
-      | (IndicatorChartType & {
+  setSelectedChart: (
+    chart:
+      | (TopicTrendChartType & {
           index: number;
         })
       | null,
   ) => void;
-  card: IndicatorChartType & {
+  card: TopicTrendChartType & {
     index: number;
   };
   index: number;
 }
 
-export function IndicatorChartCard({
-  selectedIndicator,
-  setSelectedIndicator,
+export function TopicTrendChartCard({
+  selectedChart,
+  setSelectedChart,
   card,
   index,
-}: IndicatorChartCardProps) {
+}: TopicTrendChartCardProps) {
   const { lang } = useI18n();
 
-  const isSelected = card?.id === selectedIndicator?.id;
+  const isSelected = card?.id === selectedChart?.id;
 
   const LucideIcon = card?.icon ? getLucideIconComponent(card?.icon) : null;
 
@@ -79,7 +78,7 @@ export function IndicatorChartCard({
     <Card
       key={card?.id}
       className={cn(
-        "bg-white p-4 flex flex-col border border-gray-10 gap-4 justify-between items-center sm:flex-row",
+        "bg-white dark:bg-gray-900 p-4 flex flex-col border border-gray-10 gap-4 justify-between items-center sm:flex-row",
         isSelected && "bg-gray-6 border-green-3",
       )}
       shadow="sm"
@@ -89,8 +88,8 @@ export function IndicatorChartCard({
         order: index + 1,
       }}
       onPress={() => {
-        setSelectedIndicator(
-          selectedIndicator?.id === card?.id
+        setSelectedChart(
+          selectedChart?.id === card?.id
             ? null
             : {
                 ...card,
@@ -104,16 +103,22 @@ export function IndicatorChartCard({
           {LucideIcon && (
             <LucideIcon className="rounded-sm p-2 bg-green-2 text-white size-7" />
           )}
-          <p className="text-start text-sm text-blue-1">{name}</p>
+          <p className="text-start text-sm text-blue-1 dark:text-white">
+            {name}
+          </p>
         </div>
 
         <div className="flex items-center gap-1 mt-4 sm:ps-10 flex-wrap">
-          <p className="text-start text-lg font-bold truncate text-ellipsis">{card?.cached_value}</p>
+          <p className="text-start text-lg font-bold truncate text-ellipsis">
+            {card?.cached_value}
+          </p>
 
-          <p className="text-start text-xs text-gray-13 font-light truncate text-ellipsis">{unit}</p>
+          <p className="text-start text-xs text-gray-13 dark:text-white font-light truncate text-ellipsis">
+            {unit}
+          </p>
         </div>
 
-        <p className="text-start text-xs text-gray-13 font-light flex items-center gap-1 sm:ps-10">
+        <p className="text-start text-xs text-gray-13 dark:text-white font-light flex items-center gap-1 sm:ps-10">
           <span>{source}</span>
           <span>{"-"}</span>
           <span>{card?.cached_year}</span>
@@ -121,7 +126,10 @@ export function IndicatorChartCard({
       </CardBody>
 
       <CardFooter className="p-0 sm:h-fit">
-        <IndicatorChart data={card?.cached_trend_points} />
+        <TopicTrendChart
+          data={card?.cached_trend_points}
+          seriesColor={card?.cached_trend_color}
+        />
       </CardFooter>
     </Card>
   );

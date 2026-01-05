@@ -44,6 +44,23 @@ export const landingPageAr = {
     sourceOfIntel: "مصدر المعلومة",
     year: "السنة",
   },
+  chartActions: {
+    viewTable: "عرض الجدول",
+    downloadImage: "تحميل الصورة",
+    copyLink: "نسخ الرابط",
+    chartType: "نوع الرسم البياني",
+    fullScreen: "ملء الشاشة",
+    toggleValues: "إظهار/إخفاء القيم",
+    lineChart: "رسم بياني خطي",
+    areaChart: "رسم بياني مساحي",
+  },
+  chartTable: {
+    title: "جدول بيانات الرسم البياني",
+    date: "التاريخ",
+    value: "القيمة",
+    noData: "لا توجد بيانات متاحة",
+    notAvailable: "غير متاح",
+  },
   overview: {
     readMore: "اقرأ المزيد",
     readLess: "اقرأ أقل",

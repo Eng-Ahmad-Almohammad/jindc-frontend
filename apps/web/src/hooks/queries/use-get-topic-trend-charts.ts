@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CustomResponse, apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { IndicatorChartType } from "@workspace/types";
+import { TopicTrendChartType } from "@workspace/types";
 
 export const useGetTopicTrendCharts = ({
   topicId,
@@ -19,10 +19,10 @@ export const useGetTopicTrendCharts = ({
 }) => {
   const { lang } = useI18n();
 
-  return useQuery<CustomResponse<{ kpis: IndicatorChartType[] }>>({
+  return useQuery<CustomResponse<{ kpis: TopicTrendChartType[] }>>({
     queryKey: ["GetTopicTrendCharts", topicId, place, govCode],
     queryFn: async () => {
-      const response = await apiGet<{ kpis: IndicatorChartType[] }>({
+      const response = await apiGet<{ kpis: TopicTrendChartType[] }>({
         baseUrl: BASE_BACKEND_API,
         lang,
         endpoint: BackendEndpoints.GET_TOPIC_TREND_CHARTS,
