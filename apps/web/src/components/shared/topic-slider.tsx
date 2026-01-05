@@ -83,7 +83,12 @@ export function TopicSlider({
             >
               {LucideIcon && <LucideIcon className="size-7" />}
 
-              <h3 className="text-start text-xl font-bold">
+              <h3
+                className={cn(
+                  "text-start text-xl font-bold",
+                  !LucideIcon && "col-span-2",
+                )}
+              >
                 {localize({ lang, object: topic, key: "name" })}
               </h3>
 

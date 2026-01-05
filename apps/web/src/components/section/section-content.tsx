@@ -2,7 +2,7 @@
 import {
   MainIndicators,
   Overview,
-  TopicHeader,
+  TopicHero,
 } from "@/components";
 import { BreadcrumbItem, Breadcrumbs } from "@heroui/react";
 import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
@@ -30,7 +30,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
   );
   return (
     <div className="w-full">
-      <TopicHeader
+      <TopicHero
         icon={data?.topic_metadata?.icon}
         title={bannerTitle}
         description={bannerDescription?.join(", ") ?? ""}

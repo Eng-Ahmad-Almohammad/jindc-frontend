@@ -18,12 +18,8 @@ export type IndicatorChartType = {
   cached_value?: number | null;
   cached_year?: string;
   cached_trend_points?: Array<{
-    name?: string;
-    y?: number;
-    z?: number;
-    color?: string;
+    date?: string;
     value?: string;
-    thickness?: number;
   }>;
   cached_trend_color?: string;
 };

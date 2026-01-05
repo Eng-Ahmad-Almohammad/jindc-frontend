@@ -7,25 +7,26 @@ import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { IndicatorChartType } from "@workspace/types";
 
-export const useGetIndicatorsChartsData = ({
-  topicId,
-  place,
-  placeId,
+export const useGetTopicTrendDetails = ({
+  chartId,
+  isEnabled = false,
 }: {
-  topicId?: string;
-  place?: "main" | "gov";
-  placeId?: string;
+  chartId: string;
+  isEnabled?: boolean;
 }) => {
   const { lang } = useI18n();
 
-  return useQuery<CustomResponse<{ kpis: IndicatorChartType[] }>>({
-    queryKey: ["GetIndicatorsChartsData", topicId, place, placeId],
+  return useQuery<CustomResponse<IndicatorChartType>>({
+    queryKey: ["GetTopicTrendDetails", chartId],
+    enabled: isEnabled,
     queryFn: async () => {
-      const response = await apiGet<{ kpis: IndicatorChartType[] }>({
+      const response = await apiGet<IndicatorChartType>({
         baseUrl: BASE_BACKEND_API,
         lang,
-        endpoint: BackendEndpoints.GET_INDICATORS_CHARTS,
-        params: { topic_id: topicId, place, place_id: placeId },
+        endpoint: BackendEndpoints.GET_TOPIC_TREND_DETAILS,
+        endpointReplacements: {
+          CHART_ID: chartId,
+        },
       });
 
       return response;

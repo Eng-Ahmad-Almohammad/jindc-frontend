@@ -1,4 +1,4 @@
-import { LandingTopic } from "@/components";
+import { TopicPage } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
 import { apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
@@ -19,5 +19,5 @@ export default async function Page({
     },
   });
  
-  return <LandingTopic topic={response?.data} />;
+  return <TopicPage topic={response?.data} />;
 }

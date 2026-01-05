@@ -1,18 +1,14 @@
 "use client";
+import { IndicatorsCharts, TopicSlider } from "@/components";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Section, Topic } from "@workspace/types";
 import React, { useState } from "react";
 
-import { IndicatorsCharts } from "../landing/indicators-charts";
-import { TopicSlider } from "../shared/topic-slider";
-
 export function SubTopicsSlider({
   sections,
-  mainTopicId,
 }: {
   sections?: Section[];
-  mainTopicId?: string;
 }) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const { currentScreen } = useWindowSize();
@@ -29,7 +25,7 @@ export function SubTopicsSlider({
     "2xl": 5,
   };
 
-  const transformedTopics: Topic[] =
+  const topics: Topic[] =
     sections?.map((item) => ({
       id: item.id,
       name_en: item.name_en,
@@ -45,22 +41,17 @@ export function SubTopicsSlider({
     })) ?? [];
 
   return (
-    <div>
+    <section className="w-full flex flex-col">
       <TopicSlider
-        topics={[]}
+        topics={topics}
         selectedKey={selectedKey}
         setSelectedKey={setSelectedKey}
         visibleSlides={visibleSlides}
         currentScreen={currentScreen}
         title={subTopics}
-        // endContent={
-        //   <IndicatorsCharts
-        //     selectedTopicId={selectedTopicId}
-        //     sectionPath={`/${selectedTopicId}`}
-        //     mainTopicId={mainTopicId}
-        //   />
-        // }
       />
-    </div>
+
+      <IndicatorsCharts selectedTopicId={selectedKey} />
+    </section>
   );
 }

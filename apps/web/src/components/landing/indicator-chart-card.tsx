@@ -5,7 +5,6 @@ import { localize, useI18n } from "@workspace/i18n";
 import { IndicatorChartType } from "@workspace/types";
 import { cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
-import { DollarSign } from "lucide-react";
 import React, { useMemo } from "react";
 
 import { IndicatorChart } from "./indicator-chart";
@@ -100,7 +99,7 @@ export function IndicatorChartCard({
         );
       }}
     >
-      <CardBody className="p-0 sm:h-full flex flex-col">
+      <CardBody className="p-2 flex flex-col gap-1 ">
         <div className="flex items-center gap-2">
           {LucideIcon && (
             <LucideIcon className="rounded-sm p-2 bg-green-2 text-white size-7" />
@@ -108,25 +107,20 @@ export function IndicatorChartCard({
           <p className="text-start text-sm text-blue-1">{name}</p>
         </div>
 
-        <div className="flex items-center gap-2 mt-4 sm:ps-10">
-          <p className="flex items-center gap-1">
-            <span className="text-start text-lg font-bold">
-              {card?.cached_value}
-            </span>
-            <DollarSign className="size-4" />
-          </p>
+        <div className="flex items-center gap-1 mt-4 sm:ps-10 flex-wrap">
+          <p className="text-start text-lg font-bold truncate text-ellipsis">{card?.cached_value}</p>
 
-          <p className="text-start text-xs text-gray-13 font-light">{unit}</p>
+          <p className="text-start text-xs text-gray-13 font-light truncate text-ellipsis">{unit}</p>
         </div>
 
-        <p className="text-start text-xs text-gray-13 font-light flex items-center gap-1 sm:ps-10 mt-1">
+        <p className="text-start text-xs text-gray-13 font-light flex items-center gap-1 sm:ps-10">
           <span>{source}</span>
           <span>{"-"}</span>
           <span>{card?.cached_year}</span>
         </p>
       </CardBody>
 
-      <CardFooter className="p-0 sm:h-full">
+      <CardFooter className="p-0 sm:h-fit">
         <IndicatorChart data={card?.cached_trend_points} />
       </CardFooter>
     </Card>
