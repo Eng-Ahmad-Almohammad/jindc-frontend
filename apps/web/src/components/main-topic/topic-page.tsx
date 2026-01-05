@@ -1,16 +1,15 @@
 "use client";
 
-import {
-  MainIndicators,
-  Overview,
-  SubTopicsSlider,
-  TopicHero,
-} from "@/components";
+import { MainIndicators, Overview, SubTopicsSlider, TopicHero } from "@/components";
 import { WebRoutes } from "@workspace/constants";
 import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
 import { Breadcrumb, BreadcrumbsComponent } from "@workspace/ui";
 import React from "react";
+
+
+
+
 
 export function TopicPage({ topic }: { topic?: Topic | null }) {
   const { lang } = useI18n();
@@ -53,7 +52,7 @@ export function TopicPage({ topic }: { topic?: Topic | null }) {
         description={bannerDescription}
       />
 
-      <section className="w-full max-w-6xl container mx-auto gap-2 justify-between h-full flex flex-col px-5">
+      <section className="w-full max-w-7xl container mx-auto gap-2 justify-between h-full flex flex-col px-5">
         <BreadcrumbsComponent crumbs={crumbs} className="my-6" />
 
         <Overview
@@ -66,7 +65,7 @@ export function TopicPage({ topic }: { topic?: Topic | null }) {
           }
         />
 
-        <MainIndicators place="main" />
+        <MainIndicators place="topic" />
 
         <SubTopicsSlider sections={topic?.children_hierarchy} />
       </section>

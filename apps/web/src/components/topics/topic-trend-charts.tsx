@@ -88,7 +88,7 @@ export function TopicTrendCharts({
           if (selectedTopicId) {
             router.push({
               href: sectionPath
-                ? WebRoutes.TOPIC_SECTION_PAGE?.replace(
+                ? WebRoutes.SECTION_PAGE?.replace(
                     "TOPIC_ID",
                     selectedTopicId,
                   )?.replace("SECTION_ID", sectionPath)

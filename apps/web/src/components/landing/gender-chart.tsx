@@ -73,7 +73,7 @@ export function GenderChart({
       plotOptions: {
         pie: {
           innerSize: "60%",
-          size: "77%",
+          size: "90%",
           center: ["50%", "50%"],
           dataLabels: {
             enabled: true,
