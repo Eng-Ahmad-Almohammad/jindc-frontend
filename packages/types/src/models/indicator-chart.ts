@@ -1,4 +1,4 @@
-export type IndicatorChartType = {
+export type TopicTrendChartType = {
   id: string;
   name_en?: string;
   name_ar?: string;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetTopicsTree } from "@/hooks";
+import { useGetTreeRange } from "@/hooks";
 import {
   Accordion,
   AccordionItem,
@@ -13,6 +13,7 @@ import {
   useDisclosure,
 } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
+import { Topic } from "@workspace/types";
 import { Menu } from "lucide-react";
 import Link from "next/link";
 import React, { Fragment } from "react";
@@ -20,7 +21,10 @@ import React, { Fragment } from "react";
 export function Sidebar() {
   const { isOpen, onOpen, onOpenChange, onClose } = useDisclosure();
   const { isRtl, locale, lang } = useI18n();
-  const { data } = useGetTopicsTree();
+  const { data } = useGetTreeRange({ from: 1, to: 2 });
+
+  // Ensure data is an array and filter to only Topic types
+  const topics = Array.isArray(data) ? (data as Topic[]) : [];
 
   const { mainPage } = locale.web.header.sidebar;
 
@@ -56,44 +60,61 @@ export function Sidebar() {
                   trigger: "py-2",
                 }}
               >
-                {(data || [])?.map(({ id, children_hierarchy, ...topic }) => (
-                  <AccordionItem
-                    key={id}
-                    title={
-                      <h3 className="font-bold">
-                        {localize({ object: topic, lang, key: "name" })}
-                      </h3>
-                    }
-                  >
-                    <Accordion
-                      variant="light"
-                      itemClasses={{
-                        trigger: "py-2",
-                      }}
-                    >
-                      {(children_hierarchy || [])?.map(({ id, folders, ...section }) => (
-                        <AccordionItem
-                          key={id}
-                          title={
-                            <h4>
-                              {localize({ object: section, lang, key: "name" })}
-                            </h4>
-                          }
-                          classNames={{
-                            base: (folders || [])?.length > 0 ? "" : "hidden",
-                            content: "flex flex-col gap-2",
-                          }}
-                        >
-                          {(folders || [])?.map(({ id, ...folder }) => (
-                            <Link key={id} href={"#"} className="ps-3">
-                              {localize({ object: folder, lang, key: "name" })}
+                {topics.map(
+                  ({ id, sections, children_hierarchy, ...topic }) => {
+                    const topicId = id;
+                    // Use sections from API response, fallback to children_hierarchy for backward compatibility
+                    const sectionsList = sections || children_hierarchy || [];
+
+                    const topicName =
+                      localize({ object: topic, lang, key: "name" }) || "";
+                    return (
+                      <AccordionItem
+                        key={id}
+                        textValue={topicName}
+                        title={
+                          <h3 className="font-bold">
+                            <Link
+                              href={`/${lang}/topic/${topicId}`}
+                              className="hover:bg-white/80 transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block"
+                              onClick={onClose}
+                            >
+                              {topicName}
                             </Link>
-                          ))}
-                        </AccordionItem>
-                      ))}
-                    </Accordion>
-                  </AccordionItem>
-                ))}
+                          </h3>
+                        }
+                      >
+                        <div className="flex flex-col gap-2 py-2">
+                          {sectionsList.length > 0 ? (
+                            sectionsList.map(
+                              ({ id: sectionId, ...section }) => {
+                                const sectionName = localize({
+                                  object: section,
+                                  lang,
+                                  key: "name",
+                                });
+                                return (
+                                  <Link
+                                    key={sectionId}
+                                    href={`/${lang}/topic/${topicId}/${sectionId}`}
+                                    className="hover:bg-white/80 transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block opacity-80"
+                                    onClick={onClose}
+                                  >
+                                    {sectionName}
+                                  </Link>
+                                );
+                              },
+                            )
+                          ) : (
+                            <span className="text-sm text-gray-500 py-2">
+                              No sections available
+                            </span>
+                          )}
+                        </div>
+                      </AccordionItem>
+                    );
+                  },
+                )}
               </Accordion>
             </DrawerBody>
           </>

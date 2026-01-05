@@ -1,5 +1,5 @@
 "use client";
-import { TopicSlider } from "@/components";
+import { TopicsSlider } from "@/components";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Section, Topic } from "@workspace/types";
@@ -38,7 +38,7 @@ export function SubTopicsSlider({ sections }: { sections?: Section[] }) {
 
   return (
     <section className="w-full flex flex-col">
-      <TopicSlider
+      <TopicsSlider
         topics={topics}
         selectedKey={selectedKey}
         setSelectedKey={setSelectedKey}

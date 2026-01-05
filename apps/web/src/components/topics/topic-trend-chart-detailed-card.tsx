@@ -1,0 +1,190 @@
+"use client";
+
+import { TopicTrendActions, TopicTrendChart } from "@/components";
+import { useGetTopicTrendDetails } from "@/hooks";
+import { Card, CardBody, CardFooter, Spinner } from "@heroui/react";
+import { useWindowSize } from "@workspace/hooks";
+import { localize, useI18n } from "@workspace/i18n";
+import { TopicTrendChartType } from "@workspace/types";
+import { cn } from "@workspace/ui";
+import { getLucideIconComponent } from "@workspace/utils";
+import React, { useMemo, useRef, useState } from "react";
+
+import { ChartType, TopicTrendChartRef } from "./topic-trend-chart";
+
+interface TopicTrendChartDetailedCardProps {
+  selectedChart:
+    | (TopicTrendChartType & {
+        index: number;
+      })
+    | null;
+  className?: string;
+  dataLength: number;
+}
+
+export function TopicTrendChartDetailedCard({
+  selectedChart,
+  className,
+  dataLength,
+}: TopicTrendChartDetailedCardProps) {
+  const { locale, lang } = useI18n();
+  const { isSmallDevice } = useWindowSize();
+  const { data: topicDetails, isPending } = useGetTopicTrendDetails({
+    chartId: selectedChart?.id || "",
+    isEnabled: !!selectedChart?.id,
+  });
+  const [chartType, setChartType] = useState<ChartType>("area");
+  const [showValues, setShowValues] = useState(false);
+  const chartRef = useRef<TopicTrendChartRef>(null);
+
+  console.log(topicDetails);
+
+  const { year, sourceOfIntel } = locale.web.landingPage.chartIndicators;
+
+  const LucideIcon = selectedChart?.icon
+    ? getLucideIconComponent(selectedChart?.icon)
+    : null;
+
+  const { name, source, unit, description, xAxisLabel, yAxisLabel } =
+    useMemo(() => {
+      return {
+        name: localize({
+          key: "name",
+          lang,
+          object: selectedChart,
+        }),
+        source: localize({
+          key: "source",
+          lang,
+          object: selectedChart,
+        }),
+        unit: localize({
+          key: "unit",
+          lang,
+          object: selectedChart,
+        }),
+        description: localize({
+          key: "description",
+          lang,
+          object: selectedChart,
+        }),
+        xAxisLabel: localize({
+          key: "xAxisLabel",
+          lang,
+          object: selectedChart,
+        }),
+        yAxisLabel: localize({
+          key: "yAxisLabel",
+          lang,
+          object: selectedChart,
+        }),
+      };
+    }, [lang, selectedChart]);
+
+  const seriesColor = useMemo(() => {
+    const diff =
+      Number(topicDetails?.data?.cached_trend_points?.[0]?.value) -
+      Number(topicDetails?.data?.cached_trend_points?.[1]?.value);
+
+    if (diff > 0) {
+      return topicDetails?.data?.positive_change_color;
+    } else if (diff < 0) {
+      return topicDetails?.data?.negative_change_color;
+    }
+
+    return topicDetails?.data?.cached_trend_color;
+  }, [topicDetails]);
+
+  return (
+    <Card
+      className={cn(
+        "grid bg-white gap-4 transition z-50 border-green-3 overflow-hidden",
+        "md:grid-cols-[33%_auto] dark:bg-gray-900",
+        selectedChart ? "p-4 min-h-80 border" : "max-h-0 p-0",
+        className,
+      )}
+      style={{
+        order: selectedChart?.index
+          ? isSmallDevice || selectedChart?.index % 2 === 0
+            ? selectedChart?.index
+            : selectedChart?.index + 1
+          : dataLength + 2,
+      }}
+    >
+      <CardBody className="p-2 sm:h-full flex flex-col">
+        <div className="grid grid-rows-[26px_auto] grid-cols-[28px_auto] items-start justify-start gap-x-2">
+          {LucideIcon && (
+            <LucideIcon className="rounded-sm p-2 bg-green-2 text-white row-span-2 size-7 mt-1" />
+          )}
+
+          <p className="text-start text-lg">{name}</p>
+
+          <p className="text-start text-xs font-light flex items-center gap-1 mt-1">
+            <span>{source}</span>
+            <span>{"-"}</span>
+            <span>{topicDetails?.data?.cached_year}</span>
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-1 mt-4">
+          <p className="text-start text-lg">{description}</p>
+
+          <p className="flex items-end">
+            <span className="text-start text-3xl font-bold text-green-2">
+              {topicDetails?.data?.cached_value || 0}
+            </span>
+
+            <span className="text-start text-base font-light ms-2">{unit}</span>
+          </p>
+
+          <p className="text-start mt-3">
+            <span>{sourceOfIntel}</span>
+            <span className="mx-1">{": "}</span>
+            <span className="text-start text-lg">{source}</span>
+          </p>
+
+          <p className="text-start mt-3">
+            <span>{year}</span>
+            <span className="mx-1">{": "}</span>
+            <span className="text-start text-lg">
+              {selectedChart?.cached_year}
+            </span>
+          </p>
+        </div>
+      </CardBody>
+
+      <CardFooter className="p-0 sm:h-full min-h-100 my-auto">
+        {isPending && <Spinner color="primary" size="lg" className="m-auto" />}
+
+        {!isPending && (
+          <section className="size-full flex flex-col gap-2">
+            <TopicTrendActions
+              data={topicDetails?.data?.cached_trend_points}
+              xAxisLabel={xAxisLabel || undefined}
+              yAxisLabel={yAxisLabel || undefined}
+              seriesName={name || undefined}
+              chartType={chartType}
+              onChartTypeChange={setChartType}
+              showValues={showValues}
+              onShowValuesChange={setShowValues}
+              chartRef={chartRef as React.RefObject<TopicTrendChartRef>}
+            />
+
+            <TopicTrendChart
+              ref={chartRef}
+              data={topicDetails?.data?.cached_trend_points}
+              xAxisLabel={xAxisLabel || undefined}
+              yAxisLabel={yAxisLabel || undefined}
+              seriesName={name || undefined}
+              showLegend={true}
+              showAxisLabels={true}
+              chartType={chartType}
+              showValues={showValues}
+              seriesColor={seriesColor}
+            />
+          </section>
+        )}
+      </CardFooter>
+    </Card>
+  );
+}

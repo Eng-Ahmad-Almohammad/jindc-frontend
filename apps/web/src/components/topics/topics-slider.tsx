@@ -19,7 +19,7 @@ export type TopicSliderProps = {
   className?: string;
 };
 
-export function TopicSlider({
+export function TopicsSlider({
   topics = [],
   isLoading = false,
   selectedKey,
@@ -72,14 +72,14 @@ export function TopicSlider({
               key={topic?.id}
               id={topic?.id || ""}
               className={cn(
-                "text-black-1 grid grid-cols-[33px_auto] gap-1 w-full h-full",
+                "text-black-1 dark:text-gray-2 grid grid-cols-[33px_auto] gap-1 w-full h-full",
                 "after:absolute after:-bottom-3 after:left-0",
                 "after:h-0.5 after:w-full after:bg-green-2 after:rounded-lg",
                 "after:scale-x-0 after:transition-transform",
                 "before:absolute before:-bottom-3 before:left-0",
                 "before:h-0.5 before:w-full before:bg-gray-12 before:rounded-lg",
               )}
-              activeClassName={cn("text-green-2", "after:scale-x-100")}
+              activeClassName={cn("text-green-2 dark:text-green-2", "after:scale-x-100")}
             >
               {LucideIcon && <LucideIcon className="size-7" />}
 

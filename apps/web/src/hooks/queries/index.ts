@@ -3,6 +3,8 @@ export * from "./use-get-main-topics";
 export * from "./use-get-topics-trends";
 export * from "./use-get-topic-trend-charts";
 export * from "./use-get-topic-trend-details";
+export * from "./use-get-topics-tree";
+export * from "./use-get-tree-range";
 export * from "./use-get-search";
 export * from "./use-get-topic-by-Id";
 export * from "./use-get-sub-topics";

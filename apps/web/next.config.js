@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
+// eslint-disable-next-line no-undef
+const basePath = process.env.BASE_PATH || "";
 const nextConfig = {
-  output: 'standalone',
+  output: "standalone",
+  basePath: basePath,
+  assetPrefix: basePath,
   experimental: {
     optimizeCss: true,
   },

@@ -1,55 +1,37 @@
 "use client";
 
-import { Chart } from "@highcharts/react";
-import { Accessibility } from "@highcharts/react/options/Accessibility";
-import { cn } from "@workspace/ui";
-import type { Options } from "highcharts";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Options } from "highcharts";
+import { useTheme } from "next-themes";
+import { RefObject, useMemo } from "react";
 
-const MAX_HEIGHT = 550;
-const MIN_HEIGHT = 60;
-
-export function IndicatorChart({
-  className,
-  data,
+export function useTopicTrendChartHelper({
+  data = [],
   xAxisLabel,
   yAxisLabel,
   seriesName,
-  showLegend = false,
-  showAxisLabels = false,
+  showLegend,
+  showAxisLabels,
+  chartType,
+  showValues,
+  chartHeight,
+  chartRef,
+  seriesColor,
 }: {
-  data?: Array<{
-    date?: string;
-    value?: string;
-  }>;
-  className?: string;
+  data?: Array<{ date?: string; value?: string }>;
   xAxisLabel?: string;
   yAxisLabel?: string;
   seriesName?: string;
+  seriesColor?: string;
   showLegend?: boolean;
   showAxisLabels?: boolean;
+  chartType?: "line" | "area";
+  showValues?: boolean;
+  chartHeight?: number;
+  chartRef: RefObject<Highcharts.Chart | null>;
 }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [chartHeight, setChartHeight] = useState<number | undefined>(undefined);
+  const { theme } = useTheme();
 
-  useEffect(() => {
-    const updateSize = () => {
-      if (containerRef.current) {
-        const width = containerRef.current.offsetWidth;
-
-        // Use a fixed height that works well for the chart, but respect max constraints
-        const calculatedHeight = Math.max(
-          MIN_HEIGHT,
-          Math.min(width * 0.6, MAX_HEIGHT),
-        );
-        setChartHeight(calculatedHeight);
-      }
-    };
-
-    updateSize();
-    window.addEventListener("resize", updateSize);
-    return () => window.removeEventListener("resize", updateSize);
-  }, []);
+  const isDark = theme === "dark";
 
   const chartOptions = useMemo(() => {
     const seriesData = (data || [])?.map((item) => Number(item?.value));
@@ -58,16 +40,23 @@ export function IndicatorChart({
     );
 
     // Create a lighter version of the chart color for the area fill
-    const chartColor = "#236962";
-    const shadowColor = "#ebf8f7"; // Lighter version with opacity
+    const chartColor = seriesColor || "#236962";
+    const shadowColor = isDark ? `${chartColor}99` : `${chartColor}1A`; // Lighter version with opacity
+
+    const isAreaChart = chartType === "area";
 
     return {
       chart: {
-        type: "area",
+        type: chartType,
         backgroundColor: "transparent",
         height: chartHeight,
         spacing: [10, 0, 0, 0],
         marginTop: 20,
+        events: {
+          load: function (this: Highcharts.Chart) {
+            chartRef.current = this;
+          },
+        },
       },
       title: {
         text: undefined,
@@ -132,56 +121,70 @@ export function IndicatorChart({
       },
       plotOptions: {
         area: {
-          fillColor: shadowColor,
+          fillColor: isAreaChart ? shadowColor : "transparent",
           lineColor: chartColor,
-          lineWidth: 1,
+          lineWidth: 2,
           threshold: 0,
           marker: {
-            enabled: false,
+            enabled: showValues,
+            radius: showValues ? 4 : 0,
           },
           enableMouseTracking: false,
+          dataLabels: {
+            enabled: showValues,
+            style: {
+              color: "#666",
+              fontSize: "11px",
+              fontWeight: "normal",
+            },
+          },
+        },
+        line: {
+          lineColor: chartColor,
+          lineWidth: 2,
+          marker: {
+            enabled: showValues,
+            radius: showValues ? 4 : 0,
+          },
+          enableMouseTracking: false,
+          dataLabels: {
+            enabled: showValues,
+            style: {
+              color: "#666",
+              fontSize: "11px",
+              fontWeight: "normal",
+            },
+          },
         },
       },
       series: [
         {
-          type: "area",
+          type: chartType,
           name: seriesName || "Value",
           data: seriesData,
           color: chartColor,
         },
       ],
-    } as unknown as Options;
+      exporting: {
+        enabled: true,
+      },
+    } as Options;
   }, [
+    isDark,
     data,
     chartHeight,
     xAxisLabel,
     yAxisLabel,
     seriesName,
+    seriesColor,
     showLegend,
     showAxisLabels,
+    chartType,
+    showValues,
+    chartRef,
   ]);
 
-  return (
-    <div
-      ref={containerRef}
-      className={cn(
-        className,
-        "w-full flex items-center justify-center overflow-hidden my-auto",
-      )}
-      style={{
-        height: chartHeight ? `${chartHeight}px` : `${MAX_HEIGHT}px`,
-        maxHeight: `${MAX_HEIGHT}px`,
-        maxWidth: "100%",
-        overflow: "hidden",
-        minHeight: `${MIN_HEIGHT}px`,
-      }}
-    >
-      {chartHeight && (
-        <>
-          <Chart options={chartOptions} />
-          <Accessibility />
-        </>
-      )}
-    </div>
-  );
+  return {
+    chartOptions,
+  };
 }
