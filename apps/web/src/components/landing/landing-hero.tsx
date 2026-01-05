@@ -13,30 +13,32 @@ export function LandingHero() {
 
   const title = banner.title;
   const description = banner.description;
-  const titleClass = "font-bold text-white";
-  const descriptionClass = " text-gray-300";
 
   return (
     <Banner>
       <div
         className={cn(
-          "w-5xl mx-auto flex flex-col gap-6 items-center px-4",
-          "md:px-0 md:flex-row md:gap-3 text-blue",
+          "w-full max-w-6xl mx-auto flex flex-col text-blue gap-6 items-center px-4 min-h-68 h-fit pb-20",
+          "md:px-0 md:flex-row md:gap-3",
         )}
       >
         <Image
           src={"/images/DOS-Color-Transparent.png"}
           alt={title}
-          width={150}
-          height={150}
+          width={100}
+          height={100}
         />
 
-        <div className="w-full font-normal ">
-          <h1 className={cn("text-2xl font-bold pb-2", titleClass)}>{title}</h1>
-          <p className={cn("text-xl", descriptionClass)}>{description}</p>
+        <div className="w-fit font-normal">
+          <h1 className="text-2xl font-bold pb-2 text-white text-center md:text-start">
+            {title}
+          </h1>
+          <p className="text-gray-300 text-xl text-center md:text-start">
+            {description}
+          </p>
         </div>
 
-        <SearchInput placeholder={placeholder} className="w-full  md:w-[70%]" />
+        <SearchInput placeholder={placeholder} className="w-fit mx-auto md:mx-0 md:w-[70%]" />
       </div>
     </Banner>
   );
