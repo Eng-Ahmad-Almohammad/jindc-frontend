@@ -11,6 +11,7 @@ export enum BackendEndpoints {
   // content
   GET_CONTENT = "/search",
   GET_TOPICS_TREE = "/content/tree/",
+  GET_TREE_RANGE = "/content/tree-range/",
   GET_GOVERNORATES = "/content/governorate",
 
   // trends
