@@ -44,6 +44,23 @@ export const landingPageEn = {
     sourceOfIntel: "Source of intel",
     year: "Year",
   },
+  chartActions: {
+    viewTable: "View Table",
+    downloadImage: "Download Image",
+    copyLink: "Copy Link",
+    chartType: "Chart Type",
+    fullScreen: "Full Screen",
+    toggleValues: "Toggle Values",
+    lineChart: "Line Chart",
+    areaChart: "Area Chart",
+  },
+  chartTable: {
+    title: "Chart Data Table",
+    date: "Date",
+    value: "Value",
+    noData: "No data available",
+    notAvailable: "N/A",
+  },
   overview: {
     readMore: "Read More",
     readLess: "Read Less",

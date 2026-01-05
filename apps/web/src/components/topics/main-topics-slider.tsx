@@ -1,6 +1,6 @@
 "use client";
 
-import { IndicatorsCharts, TopicSlider } from "@/components";
+import { TopicTrendCharts, TopicsSlider } from "@/components";
 import { useGetTopicsTrends } from "@/hooks";
 import { CityCode } from "@/types";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
@@ -45,7 +45,7 @@ export function MainTopicsSlider({
 
   return (
     <section className="w-full flex flex-col">
-      <TopicSlider
+      <TopicsSlider
         topics={topics?.data?.topics || []}
         isLoading={isLoading}
         selectedKey={selectedKey}
@@ -55,7 +55,7 @@ export function MainTopicsSlider({
         title={mainTopics}
       />
 
-      <IndicatorsCharts selectedTopicId={selectedKey} place={place} />
+      <TopicTrendCharts selectedTopicId={selectedKey} place={place} />
     </section>
   );
 }

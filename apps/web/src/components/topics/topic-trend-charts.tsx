@@ -1,17 +1,17 @@
 "use client";
 
-import { IndicatorChartCard, IndicatorChartDetailedCard } from "@/components";
+import { TopicTrendChartCard, TopicTrendChartDetailedCard } from "@/components";
 import { useGetTopicTrendCharts } from "@/hooks";
 import { CityCode } from "@/types";
 import { Button, Spinner } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { IndicatorChartType } from "@workspace/types";
+import { TopicTrendChartType } from "@workspace/types";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
-export function IndicatorsCharts({
+export function TopicTrendCharts({
   selectedTopicId,
   sectionPath,
   place = "main",
@@ -32,8 +32,8 @@ export function IndicatorsCharts({
     govCode,
   });
 
-  const [selectedIndicator, setSelectedIndicator] = useState<
-    | (IndicatorChartType & {
+  const [selectedChart, setSelectedChart] = useState<
+    | (TopicTrendChartType & {
         index: number;
       })
     | null
@@ -44,9 +44,15 @@ export function IndicatorsCharts({
   // Reset selected indicator when navigating back to landing page
   useEffect(() => {
     if (pathname && !pathname.includes("/topic/")) {
-      setSelectedIndicator(null);
+      setSelectedChart(null);
     }
   }, [pathname]);
+
+  useEffect(() => {
+    if (selectedTopicId) {
+      setSelectedChart(null);
+    }
+  }, [selectedTopicId]);
 
   if (isPending) {
     return <Spinner color="primary" size="lg" className="my-20" />;
@@ -55,24 +61,24 @@ export function IndicatorsCharts({
   return (
     <section className="grid grid-cols-1 gap-4 md:grid-cols-2 pt-5">
       {chartData?.data?.kpis?.map((card, index) => (
-        <IndicatorChartCard
+        <TopicTrendChartCard
           key={card?.id}
           index={index}
           card={{ ...card, index }}
-          setSelectedIndicator={setSelectedIndicator}
-          selectedIndicator={selectedIndicator}
+          setSelectedChart={setSelectedChart}
+          selectedChart={selectedChart}
         />
       ))}
 
-      <IndicatorChartDetailedCard
-        selectedIndicator={selectedIndicator}
+      <TopicTrendChartDetailedCard
+        selectedChart={selectedChart}
         className="md:col-span-2"
         dataLength={chartData?.data?.kpis?.length || 0}
       />
 
       <Button
         radius="none"
-        className="ms-auto w-fit bg-white md:col-span-2"
+        className="ms-auto w-fit bg-white dark:bg-gray-2 md:col-span-2"
         size="sm"
         isDisabled={!selectedTopicId}
         style={{
