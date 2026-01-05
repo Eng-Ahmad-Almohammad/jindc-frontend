@@ -131,7 +131,7 @@ export function GenderChart({
         ],
       },
     } as unknown as Options;
-  }, [data, chartHeight]);
+  }, [data, chartHeight, theme]);
 
   return (
     <div
