@@ -53,8 +53,17 @@ export function Overview({
         }
       >
         {description}
+        {isExpanded && showButton && (
+        <button
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="text-green-2 underline ml-1 hover:text-green-1 transition-colors mt-1"
+          type="button"
+        >
+          {isExpanded ? readLess : readMore}
+        </button>
+      )}
       </p>
-      {showButton && (
+      {!isExpanded && showButton && (
         <button
           onClick={() => setIsExpanded(!isExpanded)}
           className="text-green-2 underline ml-1 hover:text-green-1 transition-colors mt-1"
