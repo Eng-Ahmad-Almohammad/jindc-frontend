@@ -62,6 +62,7 @@ export enum BackendEndpoints {
 
   // kpis
   GET_KPIS = "/kpis/admin/",
+  GET_KPIS_PUBLIC = "/kpis/",
   CREATE_KPI = "/kpis/admin/",
   GET_AVAILABLE_CHARTS = "/superset/chart/",
   GET_AVAILABLE_PLACEMENTS = "/kpis/admin/available-placements/",
@@ -74,4 +75,6 @@ export enum BackendEndpoints {
   DELETE_DASHBOARD = "/superset/dashboards/DASHBOARD_ID/",
   UPDATE_DASHBOARD = "/superset/dashboards/DASHBOARD_ID/",
   CREATE_DASHBOARD = "/superset/dashboards/",
+  // config
+  GET_POPULATION_GLOBAL_VARIABLES = "/config/population-global-variables/",
 }

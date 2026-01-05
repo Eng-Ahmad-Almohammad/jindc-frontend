@@ -9,3 +9,4 @@ export * from "./kpis";
 export * from "./placement";
 export * from "./governorate";
 export * from "./content";
+export * from "./population-global-variables";

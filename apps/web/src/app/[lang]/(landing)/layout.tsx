@@ -1,6 +1,6 @@
 import {
-  LandingHero,
   JordanMap,
+  LandingHero,
   MainIndicators,
   MainTopicsSlider,
 } from "@/components";
@@ -25,7 +25,7 @@ export default async function RootLayout({
           </section>
         </section>
 
-        <MainIndicators />
+        <MainIndicators place="main" />
         <MainTopicsSlider />
       </section>
     </main>

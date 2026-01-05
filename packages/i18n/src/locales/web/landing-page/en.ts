@@ -2,7 +2,11 @@ export const landingPageEn = {
   mainIndicators: {
     title: "Main Indicators",
     currentMonth: "Current Month",
+    currentYear: "Current Year",
+    currentQuarter: "Current Quarter",
     prevMonth: "Last Month",
+    prevYear: "Last Year",
+    prevQuarter: "Last Quarter",
   },
   mainTopics: "Main Topics",
   tabs: {

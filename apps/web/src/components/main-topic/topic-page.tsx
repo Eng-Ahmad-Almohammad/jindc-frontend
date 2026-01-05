@@ -66,7 +66,7 @@ export function TopicPage({ topic }: { topic?: Topic | null }) {
           }
         />
 
-        <MainIndicators />
+        <MainIndicators place="main" />
 
         <SubTopicsSlider sections={topic?.children_hierarchy} />
       </section>
