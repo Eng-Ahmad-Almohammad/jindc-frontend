@@ -10,6 +10,7 @@ export type DateSegmentCounterProps = {
   className?: string;
   onIncrement?: () => void;
   onDecrement?: () => void;
+  disabled?: boolean;
 };
 
 export type DateCountersProps = {

@@ -119,6 +119,7 @@ function YearCounter({
       className={className}
       onIncrement={onIncrement}
       onDecrement={onDecrement}
+      disabled={true}
     />
   );
 }

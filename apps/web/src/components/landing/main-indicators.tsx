@@ -102,7 +102,7 @@ export function MainIndicators({
                       <p className="text-start">
                         {indicator.currentValue.toLocaleString()}
                       </p>
-                      <p className="text-start">
+                      <p className="text-start text-sm">
                         {localize({
                           lang,
                           object: indicator,
@@ -122,7 +122,7 @@ export function MainIndicators({
                       <div className="flex justify-end">
                       <div
                         className={cn(
-                          "flex items-center gap-1 p-1 rounded-full text-xs h-fit border w-[55%]",
+                          "flex items-center gap-1 p-1 rounded-full text-xs h-fit border ",
                         )}
                         style={{
                           backgroundColor: `${indicator.changeColor}20`, // 20 = ~12% opacity
