@@ -2,6 +2,7 @@
 
 import { IndicatorChartCard, IndicatorChartDetailedCard } from "@/components";
 import { useGetTopicTrendCharts } from "@/hooks";
+import { CityCode } from "@/types";
 import { Button, Spinner } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
@@ -13,17 +14,22 @@ import React, { useEffect, useState } from "react";
 export function IndicatorsCharts({
   selectedTopicId,
   sectionPath,
+  place = "main",
+  govCode,
 }: {
   selectedTopicId?: string | null;
   sectionPath?: string;
+  place?: "main" | "gov";
+  govCode?: CityCode;
 }) {
   const { locale } = useI18n();
   const router = useCustomRouter();
   const pathname = usePathname();
 
   const { data: chartData, isPending } = useGetTopicTrendCharts({
-    place: "main",
+    place,
     topicId: selectedTopicId || undefined,
+    govCode,
   });
 
   const [selectedIndicator, setSelectedIndicator] = useState<

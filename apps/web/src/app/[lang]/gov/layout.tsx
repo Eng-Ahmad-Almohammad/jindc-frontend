@@ -15,7 +15,7 @@ export default async function RootLayout({
 
       <section className="w-full flex flex-col max-w-7xl p-4">
         <MainIndicators />
-        <MainTopicsSlider />
+        <MainTopicsSlider place="gov" />
       </section>
     </main>
   );

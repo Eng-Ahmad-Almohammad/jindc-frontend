@@ -1,6 +1,7 @@
 "use client";
 
 import { BASE_BACKEND_API } from "@/constants";
+import { CityCode } from "@/types";
 import { useQuery } from "@tanstack/react-query";
 import { CustomResponse, apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
@@ -10,22 +11,22 @@ import { IndicatorChartType } from "@workspace/types";
 export const useGetTopicTrendCharts = ({
   topicId,
   place,
-  placeId,
+  govCode,
 }: {
   topicId?: string;
   place?: "main" | "gov";
-  placeId?: string;
+  govCode?: CityCode;
 }) => {
   const { lang } = useI18n();
 
   return useQuery<CustomResponse<{ kpis: IndicatorChartType[] }>>({
-    queryKey: ["GetTopicTrendCharts", topicId, place, placeId],
+    queryKey: ["GetTopicTrendCharts", topicId, place, govCode],
     queryFn: async () => {
       const response = await apiGet<{ kpis: IndicatorChartType[] }>({
         baseUrl: BASE_BACKEND_API,
         lang,
         endpoint: BackendEndpoints.GET_TOPIC_TREND_CHARTS,
-        params: { topic_id: topicId, place, place_id: placeId },
+        params: { topic_id: topicId, place, gov_code: govCode },
       });
 
       return response;

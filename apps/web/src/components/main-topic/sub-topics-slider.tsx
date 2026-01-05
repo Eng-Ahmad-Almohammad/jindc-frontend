@@ -1,15 +1,11 @@
 "use client";
-import { IndicatorsCharts, TopicSlider } from "@/components";
+import { TopicSlider } from "@/components";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Section, Topic } from "@workspace/types";
 import React, { useState } from "react";
 
-export function SubTopicsSlider({
-  sections,
-}: {
-  sections?: Section[];
-}) {
+export function SubTopicsSlider({ sections }: { sections?: Section[] }) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const { currentScreen } = useWindowSize();
   const { locale } = useI18n();
@@ -50,8 +46,6 @@ export function SubTopicsSlider({
         currentScreen={currentScreen}
         title={subTopics}
       />
-
-      <IndicatorsCharts selectedTopicId={selectedKey} />
     </section>
   );
 }

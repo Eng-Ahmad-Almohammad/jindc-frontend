@@ -2,14 +2,24 @@
 
 import { IndicatorsCharts, TopicSlider } from "@/components";
 import { useGetTopicsTrends } from "@/hooks";
+import { CityCode } from "@/types";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
+import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
-export function MainTopicsSlider() {
+export function MainTopicsSlider({
+  place = "main",
+}: {
+  place?: "main" | "gov";
+}) {
   const { locale } = useI18n();
+  const { id } = useParams();
   const { currentScreen } = useWindowSize();
-  const { data: topics, isLoading } = useGetTopicsTrends({ place: "main" });
+  const { data: topics, isLoading } = useGetTopicsTrends({
+    place,
+    govCode: id as CityCode | undefined,
+  });
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
   const { mainTopics } = locale.web.landingPage;
@@ -45,7 +55,7 @@ export function MainTopicsSlider() {
         title={mainTopics}
       />
 
-      <IndicatorsCharts selectedTopicId={selectedKey} />
+      <IndicatorsCharts selectedTopicId={selectedKey} place={place} />
     </section>
   );
 }
