@@ -23,7 +23,7 @@ export function LandingHero() {
         )}
       >
         <Image
-          src={"/images/DOS-Color-Transparent.png"}
+          src={"/images/DOS-Transparent-white.png"}
           alt={title}
           width={100}
           height={100}
@@ -38,7 +38,10 @@ export function LandingHero() {
           </p>
         </div>
 
-        <SearchInput placeholder={placeholder} className="w-fit mx-auto md:mx-0 md:w-[70%]" />
+        <SearchInput
+          placeholder={placeholder}
+          className="w-fit mx-auto md:mx-0 md:w-[70%]"
+        />
       </div>
     </Banner>
   );

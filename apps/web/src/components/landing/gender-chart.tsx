@@ -4,6 +4,7 @@ import { Chart } from "@highcharts/react";
 import { Accessibility } from "@highcharts/react/options/Accessibility";
 import { cn } from "@workspace/ui";
 import type { Options } from "highcharts";
+import { useTheme } from "next-themes";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 export function GenderChart({
@@ -22,6 +23,7 @@ export function GenderChart({
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [chartHeight, setChartHeight] = useState<number | undefined>(undefined);
+  const { theme } = useTheme();
 
   useEffect(() => {
     const updateSize = () => {
@@ -71,20 +73,22 @@ export function GenderChart({
       plotOptions: {
         pie: {
           innerSize: "60%",
-          size: "80%",
+          size: "77%",
           center: ["50%", "50%"],
           dataLabels: {
             enabled: true,
-            distance: 30,
-            connectorWidth: 1,
-            connectorColor: "#666",
+
+            softConnector: true,
+            connectorWidth: 2,
+            connectorColor: "#236962",
             useHTML: true,
             style: {
-              fontSize: "14px",
+              fontSize: "12px",
               fontWeight: "normal",
               textOutline: "none",
               whiteSpace: "nowrap",
               width: "auto",
+              color: theme === "dark" ? "text-gray-4" : "text-green-1",
             },
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             formatter: function (this: any) {

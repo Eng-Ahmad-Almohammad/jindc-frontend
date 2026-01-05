@@ -76,16 +76,18 @@ export function MainIndicators({
               >
                 <Card
                   className={cn(
-                    "rounded-2xl shadow-sm h-full p-4  flex flex-col gap-4 mx-auto transition ease-soft-spring duration-500",
-                    "bg-linear-to-l from-white to-white",
+                    "rounded-2xl shadow-sm h-full p-4  flex flex-col gap-4 mx-auto transition ease-soft-spring duration-500 ",
+                    "bg-linear-to-l from-white to-white dark:from-gray-8 dark:to-gray-8",
                     "hover:-translate-y-1 hover:to-gray-11 hover:w-[95%]",
                   )}
                 >
                   <CardHeader className="flex items-center justify-between gap-2 p-0">
                     <Icon
                       className="size-8  rounded-full p-1 shrink-0"
-                      style={{ border: `1px solid ${indicator.iconColor}`,
-                    color: indicator.iconColor }}
+                      style={{
+                        border: `1px solid ${indicator.iconColor}`,
+                        color: indicator.iconColor,
+                      }}
                     />
 
                     <h3 className="text-start text-sm font-medium text-black-1 dark:text-gray-6 flex-1 line-clamp-2">
@@ -120,29 +122,31 @@ export function MainIndicators({
 
                     {indicator.change !== null && indicator.changeColor && (
                       <div className="flex justify-end">
-                      <div
-                        className={cn(
-                          "flex items-center gap-1 p-1 rounded-full text-xs h-fit border ",
-                        )}
-                        style={{
-                          backgroundColor: `${indicator.changeColor}20`, // 20 = ~12% opacity
-                          borderColor: indicator.changeColor,
-                          color: indicator.changeColor,
-                        }}
-                      >
-                        <ArrowUp
-                          className={cn("size-3", !isPositive && "rotate-180")}
-                        />
+                        <div
+                          className={`flex flex-row-reverse items-center gap-1 p-1 rounded-full  text-xs h-fit border  bg-${indicator.changeColor}20 `}
+                          style={{
+                            backgroundColor: `${indicator.changeColor}20`, // 20 = ~12% opacity
+                            borderColor: indicator.changeColor,
+                            color: indicator.changeColor,
+                          }}
+                        >
+                          <ArrowUp
+                            className={cn(
+                              "size-3",
+                              !isPositive && "rotate-180",
+                            )}
+                          />
 
-                        <span>
-                          {isPositive ? "+" : ""}
-                          {indicator.change.toLocaleString()}
-                        </span>
-                      </div></div>
+                          <span>
+                            {isPositive ? "+" : ""}
+                            {indicator.change.toLocaleString()}
+                          </span>
+                        </div>
+                      </div>
                     )}
                   </CardBody>
-                  <Divider className="my-2 bg-black visible" />
-                  <CardFooter className="p-1 text-gray-500 border-t border-gray-300 text-xs dark:text-gray-400 flex justify-between items-center">
+                  <Divider className=" bg-gray-300 visible" />
+                  <CardFooter className="p-1 text-gray-500  text-xs dark:text-gray-400 flex justify-between items-center">
                     <p>
                       {indicator.refreshPeriod === "year"
                         ? mainIndicators.prevYear

@@ -23,8 +23,9 @@ export function Overview({
       // Calculate height for 2 lines: line-height is 1.5em, so 2 lines = 3em
       // Base font size is typically 16px, so 3em = 48px
       const twoLinesHeight =
-        parseFloat(getComputedStyle(textRef.current).lineHeight) * 2;
+        parseFloat(getComputedStyle(textRef.current).lineHeight) * 4;
       const actualHeight = textRef.current.scrollHeight;
+      console.log(actualHeight, twoLinesHeight);
       setShowButton(actualHeight > twoLinesHeight);
     }
   }, [description]);
@@ -47,26 +48,26 @@ export function Overview({
           !isExpanded
             ? {
                 overflow: "hidden",
-                maxHeight: "3.75em", // 2.5 lines (1.5em line-height * 2.5)
+                maxHeight: "5em", // 2.5 lines (1.5em line-height * 2.5)
               }
             : undefined
         }
       >
         {description}
         {isExpanded && showButton && (
-        <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="text-green-2 underline ml-1 hover:text-green-1 transition-colors mt-1"
-          type="button"
-        >
-          {isExpanded ? readLess : readMore}
-        </button>
-      )}
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="text-green-2 underline px-2 ml-1 hover:text-green-1 transition-colors mt-1"
+            type="button"
+          >
+            {isExpanded ? readLess : readMore}
+          </button>
+        )}
       </p>
       {!isExpanded && showButton && (
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="text-green-2 underline ml-1 hover:text-green-1 transition-colors mt-1"
+          className="text-green-2 underline px-2 ml-1 hover:text-green-1 transition-colors mt-1"
           type="button"
         >
           {isExpanded ? readLess : readMore}

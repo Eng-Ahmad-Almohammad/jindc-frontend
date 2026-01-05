@@ -262,13 +262,13 @@ export function PopulationClock({ cityId }: { cityId?: string }) {
     );
 
   return (
-    <section className="w-full flex flex-col gap-3 bg-white rounded-2xl px-4 py-7 justify-between dark:bg-gray-8">
+    <section className="w-full flex flex-col gap-3 bg-white rounded-2xl px-4 py-7 dark:bg-gray-8">
       <h2 className="text-xl font-bold text-black-1 dark:text-gray-6">
         {populationClock?.title}
       </h2>
       <section className="w-full flex flex-col gap-4 px-10">
         <NumericClock total={totalPopulation} className="" />
-        <GenderChart data={chartData} className="w-11/12" />
+        <GenderChart data={chartData} className="w-full mx-auto" />
 
         <Divider />
 
@@ -276,7 +276,7 @@ export function PopulationClock({ cityId }: { cityId?: string }) {
           lang={lang}
           currentDate={selectedDate}
           setCurrentDate={setSelectedDate}
-          className="justify-around px-5 mt-5"
+          className="justify-around px-5 "
         />
       </section>
     </section>
