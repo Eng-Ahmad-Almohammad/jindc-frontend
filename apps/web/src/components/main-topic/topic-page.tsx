@@ -4,24 +4,26 @@ import {
   MainIndicators,
   Overview,
   SubTopicsSlider,
-  TopicHeader,
+  TopicHero,
 } from "@/components";
-import { BreadcrumbItem, Breadcrumbs } from "@heroui/react";
+import { WebRoutes } from "@workspace/constants";
 import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
-import Link from "next/link";
+import { Breadcrumb, BreadcrumbsComponent } from "@workspace/ui";
 import React from "react";
 
-export function LandingTopic({ topic }: { topic?: Topic | null }) {
+export function TopicPage({ topic }: { topic?: Topic | null }) {
   const { lang } = useI18n();
   const locale = getLocales(lang as Lang);
   const { home } = locale.common.global.breadcrumbs;
+
   const bannerTitle =
     localize({
       lang: lang as Lang,
       object: topic,
       key: "name",
     }) ?? "";
+
   const bannerDescription = topic?.children_hierarchy
     ?.map((child) =>
       localize({
@@ -31,30 +33,29 @@ export function LandingTopic({ topic }: { topic?: Topic | null }) {
       }),
     )
     .join(", ");
+
+  const crumbs: Breadcrumb[] = [
+    {
+      title: home,
+      route: WebRoutes.HOME_PAGE,
+    },
+    {
+      title: bannerTitle,
+      route: WebRoutes.TOPIC_PAGE?.replace("TOPIC_ID", topic?.id || ""),
+    },
+  ];
+
   return (
     <div className="w-full">
-      <TopicHeader
+      <TopicHero
         icon={topic?.topic_metadata?.icon}
         title={bannerTitle}
         description={bannerDescription}
       />
-      <section className="w-full max-w-7xl mx-auto gap-2 justify-between h-full  flex flex-col">
-        <Breadcrumbs className="my-6" size="lg">
-          <BreadcrumbItem
-            as={Link}
-            href={`/${lang}`}
-            className="cursor-pointer hover:text-primary transition-colors"
-          >
-            {home}
-          </BreadcrumbItem>
-          <BreadcrumbItem className="text-gray-600">
-            {localize({
-              lang: lang as Lang,
-              object: topic,
-              key: "name",
-            })}
-          </BreadcrumbItem>
-        </Breadcrumbs>
+
+      <section className="w-full container mx-auto gap-2 justify-between h-full flex flex-col px-5">
+        <BreadcrumbsComponent crumbs={crumbs} className="my-6" />
+
         <Overview
           description={
             localize({
@@ -64,11 +65,10 @@ export function LandingTopic({ topic }: { topic?: Topic | null }) {
             }) ?? undefined
           }
         />
-        <MainIndicators place="topic" />
-        <SubTopicsSlider
-          mainTopicId={topic?.id}
-          sections={topic?.children_hierarchy}
-        />
+
+        <MainIndicators place="main" />
+
+        <SubTopicsSlider sections={topic?.children_hierarchy} />
       </section>
     </div>
   );

@@ -13,6 +13,11 @@ export enum BackendEndpoints {
   GET_TOPICS_TREE = "/content/tree/",
   GET_GOVERNORATES = "/content/governorate",
 
+  // trends
+  GET_TOPICS_TRENDS = "/kpis/with-trends/public/topics/",
+  GET_TOPIC_TREND_CHARTS = "/kpis/with-trends/public/topic-kpis/",
+  GET_TOPIC_TREND_DETAILS = "/kpis/with-trends/public/CHART_ID/",
+
   // topics
   GET_TOPIC_DETAILS = "/content/topics/TOPIC_ID/",
   GET_TOPICS = "/content/topics/",

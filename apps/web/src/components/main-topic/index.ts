@@ -1,3 +1,3 @@
-export * from "../shared/topic-header";
-export * from "./topic-content";
+export * from "../shared/topic-hero";
+export * from "./topic-page";
 export * from "./sub-topics-slider";

@@ -1,5 +1,5 @@
 "use client";
-import { MainIndicators, Overview, TopicHeader } from "@/components";
+import { MainIndicators, Overview, TopicHero } from "@/components";
 import { FolderAccordion } from "@/components";
 import { BreadcrumbItem, Breadcrumbs } from "@heroui/react";
 import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
@@ -11,13 +11,14 @@ export function SectionContent({ data }: { data?: Section | null }) {
   const { lang } = useI18n();
   const locale = getLocales(lang as Lang);
   const { home } = locale.common.global.breadcrumbs;
-  console.log("data", data);
+
   const bannerTitle =
     localize({
       lang: lang as Lang,
       object: data,
       key: "name",
     }) ?? "";
+
   const bannerDescription = data?.children_hierarchy?.map((child) =>
     localize({
       lang: lang as Lang,
@@ -27,7 +28,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
   );
   return (
     <div className="w-full">
-      <TopicHeader
+      <TopicHero
         icon={data?.topic_metadata?.icon}
         title={bannerTitle}
         description={bannerDescription?.join(", ") ?? ""}

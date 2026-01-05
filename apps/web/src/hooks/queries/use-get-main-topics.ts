@@ -42,8 +42,6 @@ export const useGetMainTopics = () => {
     queryFn: async () => {
       try {
         const url = `${BASE_BACKEND_API}${BackendEndpoints.GET_TOPICS}`;
-        console.log("Fetching from URL:", url);
-        console.log("BASE_BACKEND_API:", BASE_BACKEND_API);
 
         // Fetch directly from the API
         const response = await fetch(url, {
@@ -54,16 +52,12 @@ export const useGetMainTopics = () => {
           },
         });
 
-        console.log("Response status:", response.status);
-        console.log("Response OK:", response.ok);
-
         // Check if response is OK
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
 
         const rawData = await response.json();
-        console.log("Raw API response:", rawData);
 
         // Extract topics from the new API response structure
         // The API now returns: { success: true, data: [...] }
@@ -76,11 +70,8 @@ export const useGetMainTopics = () => {
           topics = rawData;
         }
 
-        console.log("Extracted topics:", topics);
-
         // Transform API response to Topic format and return directly
         const transformed = topics.map(transformApiTopicToMainTopic);
-        console.log("Transformed topics:", transformed);
         return transformed;
       } catch (error) {
         console.error("Error fetching main topics:", error);

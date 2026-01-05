@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Helper function to simplify coordinates (reduce precision to save memory)
 export const simplifyCoordinates = (
@@ -61,11 +62,6 @@ export const fetchGeoJsonData = async (
     (performance as any).memory.usedJSHeapSize
   ) {
     const memory = (performance as any).memory;
-    console.log("Memory before loading:", {
-      used: `${(memory.usedJSHeapSize / 1048576).toFixed(2)} MB`,
-      total: `${(memory.totalJSHeapSize / 1048576).toFixed(2)} MB`,
-      limit: `${(memory.jsHeapSizeLimit / 1048576).toFixed(2)} MB`,
-    });
   }
 
   await Promise.all(
@@ -96,12 +92,6 @@ export const fetchGeoJsonData = async (
     (performance as any).memory.usedJSHeapSize
   ) {
     const memory = (performance as any).memory;
-    console.log("Memory after loading:", {
-      used: `${(memory.usedJSHeapSize / 1048576).toFixed(2)} MB`,
-      total: `${(memory.totalJSHeapSize / 1048576).toFixed(2)} MB`,
-      limit: `${(memory.jsHeapSizeLimit / 1048576).toFixed(2)} MB`,
-      features: allFeatures.length,
-    });
   }
 
   // Return a proper FeatureCollection with all merged features
@@ -110,4 +100,3 @@ export const fetchGeoJsonData = async (
     features: allFeatures,
   };
 };
-

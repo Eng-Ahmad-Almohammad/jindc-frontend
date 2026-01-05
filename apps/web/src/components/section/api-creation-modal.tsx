@@ -109,7 +109,6 @@ export function ApiCreationModal({
           columns: selectedColumnsData,
         },
       });
-      console.log('API Response:', response);
       
       if (response?.success && response?.data) {
         // Try to extract API URL from different possible response structures

@@ -2,6 +2,7 @@ import { Section } from "./sections";
 
 export type Topic = {
   id?: string;
+  icon?: string;
   type?: string;
   name_en?: string;
   name_ar?: string;

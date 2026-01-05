@@ -35,8 +35,6 @@ export const useGetSubTopics = (topicId: string) => {
     queryFn: async () => {
       try {
         const url = `${BASE_BACKEND_API}${BackendEndpoints.GET_SECTIONS.replace("{id}", topicId)}`;
-        console.log("Fetching from URL:", url);
-        console.log("BASE_BACKEND_API:", BASE_BACKEND_API);
 
         // Fetch directly from the API
         const response = await fetch(url, {
@@ -47,16 +45,12 @@ export const useGetSubTopics = (topicId: string) => {
           },
         });
 
-        console.log("Response status:", response.status);
-        console.log("Response OK:", response.ok);
-
         // Check if response is OK
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
 
         const rawData = await response.json();
-        console.log("Raw API response:", rawData);
 
         // Extract topics from the new API response structure
         // The API now returns: { success: true, data: [...] }
@@ -69,11 +63,8 @@ export const useGetSubTopics = (topicId: string) => {
           sections = rawData;
         }
 
-        console.log("Extracted sections:", sections);
-
         // Transform API response to MainTopic format and return directly
         const transformed = sections.map(transformApiSectionToSection);
-        console.log("Transformed sections:", transformed);
         return transformed;
       } catch (error) {
         console.error("Error fetching sections:", error);
