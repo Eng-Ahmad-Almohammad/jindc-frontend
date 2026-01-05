@@ -42,7 +42,7 @@ export function JordanMap({ className = "", ...props }: MapProps) {
         ref={mapContainer}
         className={className}
         style={{
-          height: "60vh",
+          height: "75vh",
           width: "100%",
           visibility: mapReady ? "visible" : "hidden",
           opacity: mapReady ? 1 : 0,

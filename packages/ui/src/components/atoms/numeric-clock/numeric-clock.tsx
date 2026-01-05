@@ -20,7 +20,7 @@ export function NumericClock({
     >
       <div
         className={cn(
-          "flex w-full justify-center gap-1 rounded-2xl px-4 py-2",
+          "flex w-full justify-between gap-1 rounded-2xl pt-2",
           classNames?.innerWrapper,
         )}
       >
@@ -34,10 +34,10 @@ export function NumericClock({
               <div
                 key={`${index}-${displayChar}`}
                 className={cn(
-                  "flex h-12 items-center justify-center rounded-lg bg-green-1 text-xl font-semibold text-white",
+                  "flex h-15 items-center justify-center rounded-lg bg-green-1  text-4xl font-semibold text-white",
                   isComma
                     ? "border-none bg-transparent text-emerald-800"
-                    : "min-w-8",
+                    : "min-w-9 px-2",
                   isComma ? classNames?.comma : classNames?.digit,
                 )}
               >

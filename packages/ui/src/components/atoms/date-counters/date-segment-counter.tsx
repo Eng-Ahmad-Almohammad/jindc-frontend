@@ -9,6 +9,7 @@ export function DateSegmentCounter({
   className,
   onIncrement,
   onDecrement,
+  disabled = false,
 }: DateSegmentCounterProps) {
   const formattedValue =
     typeof value === "string"
@@ -30,8 +31,13 @@ export function DateSegmentCounter({
       aria-label={displayLabel}
     >
       <ChevronUp
-        className="bg-green-1 text-white rounded-full p-1 size-5 cursor-pointer"
-        onClick={onIncrement}
+        className={cn(
+          "rounded-full p-1 size-5",
+          disabled
+            ? "bg-gray-3 text-gray-5 cursor-not-allowed opacity-50"
+            : "bg-green-1 text-white cursor-pointer",
+        )}
+        onClick={disabled ? undefined : onIncrement}
       />
 
       <p className="text-md font-semibold text-black whitespace-nowrap">
@@ -39,8 +45,13 @@ export function DateSegmentCounter({
       </p>
 
       <ChevronDown
-        className="bg-green-1 text-white rounded-full p-1 size-5 cursor-pointer"
-        onClick={onDecrement}
+        className={cn(
+          "rounded-full p-1 size-5",
+          disabled
+            ? "bg-gray-3 text-gray-5 cursor-not-allowed opacity-50"
+            : "bg-green-1 text-white cursor-pointer",
+        )}
+        onClick={disabled ? undefined : onDecrement}
       />
     </div>
   );

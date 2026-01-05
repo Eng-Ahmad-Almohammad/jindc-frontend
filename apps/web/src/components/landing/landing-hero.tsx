@@ -25,7 +25,7 @@ export function LandingHero() {
         )}
       >
         <Image
-          src={"/images/DOS-white.svg"}
+          src={"/images/DOS-Color-Transparent.png"}
           alt={title}
           width={150}
           height={150}
