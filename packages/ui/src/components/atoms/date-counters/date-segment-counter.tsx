@@ -24,7 +24,7 @@ export function DateSegmentCounter({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-3 font-sans",
+        "flex flex-col items-center justify-center gap-1 font-sans",
         className,
       )}
       dir={lang === "ar" ? "rtl" : "ltr"}
@@ -40,7 +40,7 @@ export function DateSegmentCounter({
         onClick={disabled ? undefined : onIncrement}
       />
 
-      <p className="text-md font-semibold text-black whitespace-nowrap">
+      <p className="text-md font-semibold text-black whitespace-nowrap dark:text-gray-6">
         {formattedValue}
       </p>
 

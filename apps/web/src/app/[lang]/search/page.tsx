@@ -1,19 +1,19 @@
 "use client";
 
-import { SearchInput } from "@/components";
-import { useSearchContentHelper } from "@/hooks/helpers/use-search-content-helper";
-import { useGetSearch } from "@/hooks/queries/use-get-search";
+import { EmptySearch,SearchInput } from "@/components";
+import { useSearchContentHelper } from "@/hooks";
+import { useGetSearch } from "@/hooks";
 import type { SearchResult } from "@/types";
+import { WebRoutes } from "@workspace/constants";
+
 import {
-  BreadcrumbItem,
-  Breadcrumbs,
   Button,
   Card,
   CardBody,
   Spinner,
 } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
-import { cn } from "@workspace/ui";
+import { BreadcrumbsComponent,cn } from "@workspace/ui";
 import { Search as SearchIcon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useMemo, useState } from "react";
@@ -26,7 +26,6 @@ function SearchContent() {
   const {
     title,
     home,
-    noResults,
     noResultsDescription,
     searchResultsFor,
     noResultsSuggestionDescription,
@@ -85,19 +84,18 @@ function SearchContent() {
   const searchResults: SearchResult[] = filteredResults;
   const resultCount = searchResults.length;
   const hasResults = resultCount > 0;
-
+  const crumbs = [
+    { route: WebRoutes.HOME_PAGE, title: home },
+   
+    {
+      route: WebRoutes.SEARCH_PAGE,
+      title: title,
+    },
+  ];
   return (
     <div className="w-full min-h-screen max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-8">
-      {/* Breadcrumbs */}
-      <Breadcrumbs className="mb-6" size="sm">
-        <BreadcrumbItem
-          onPress={() => router.push(`/${lang}`)}
-          className="cursor-pointer hover:text-primary transition-colors"
-        >
-          {home}
-        </BreadcrumbItem>
-        <BreadcrumbItem className="text-gray-600">{title}</BreadcrumbItem>
-      </Breadcrumbs>
+      <BreadcrumbsComponent crumbs={crumbs} />
+
 
       {/* Search Input */}
       <div className="mb-8">
@@ -241,17 +239,7 @@ function SearchContent() {
                     })}
                   </div>
                 ) : (
-                  <Card className="bg-gray-50 border-gray-200">
-                    <CardBody className="flex flex-col items-center justify-center py-16">
-                      <SearchIcon className="size-16 text-gray-400 mb-4" />
-                      <p className="text-gray-700 text-lg md:text-xl font-semibold mb-2">
-                        {noResults} &quot;{query}&quot;
-                      </p>
-                      <p className="text-gray-500 text-sm md:text-base text-center max-w-md">
-                        {noResultsSuggestionDescription}
-                      </p>
-                    </CardBody>
-                  </Card>
+                   <EmptySearch query={query} />
                 )}
               </>
             )}
