@@ -15,7 +15,12 @@ export function GovMapCard({ className }: { className?: string }) {
   const { gov } = locale.web;
 
   return (
-    <Card className={cn("size-full", className)}>
+    <Card
+      className={cn(
+        "size-full m-auto flex justify-center items-center",
+        className,
+      )}
+    >
       <CardBody>
         <GovMap />
       </CardBody>

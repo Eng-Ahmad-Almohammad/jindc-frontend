@@ -14,7 +14,6 @@ export function LangSwitcher() {
       variant="light"
       isIconOnly={isSmallDevice}
       size="sm"
-      className="hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200 rounded-lg"
       onPress={toggleLang}
     >
       {isSmallDevice

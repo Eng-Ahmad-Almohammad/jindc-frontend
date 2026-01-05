@@ -19,14 +19,14 @@ export function GovMap({ className = "", ...props }: MapProps) {
   });
 
   return (
-    <div className="relative w-full min-h-[35vh] flex flex-col justify-center items-center p-5">
-      {!mapReady && <Spinner size="lg" className="" />}
+    <div className="relative w-full min-h-[35vh] flex flex-col justify-center items-center m-auto">
+      {!mapReady && <Spinner size="lg" />}
 
       <div
         ref={mapContainer}
         className={className}
         style={{
-          height: "30vh",
+          height: "100%",
           width: "100%",
           visibility: mapReady ? "visible" : "hidden",
           opacity: mapReady ? 1 : 0,

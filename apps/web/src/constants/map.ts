@@ -22,7 +22,7 @@ export const GOVERNORATE: Record<
     en: "Amman",
     code: "JO-AM",
     coords: [36.4467, 31.5571],
-    zoom: 7.0,
+    zoom: 6.8,
   },
   "JO-AQ": {
     ar: "العقبة",
@@ -57,7 +57,7 @@ export const GOVERNORATE: Record<
     en: "Irbid",
     code: "JO-IR",
     coords: [35.7971, 32.4869],
-    zoom: 8.0,
+    zoom: 7.8,
   },
   "JO-JA": {
     ar: "جرش",
@@ -78,7 +78,7 @@ export const GOVERNORATE: Record<
     en: "Mafraq",
     code: "JO-MA",
     coords: [37.6031, 32.3164],
-    zoom: 6.0,
+    zoom: 5.8,
   },
   "JO-MD": {
     ar: "مادبا",
@@ -92,7 +92,7 @@ export const GOVERNORATE: Record<
     en: "Maan",
     code: "JO-MN",
     coords: [36.5682, 30.2933],
-    zoom: 6.0,
+    zoom: 5.8,
   },
 };
 
