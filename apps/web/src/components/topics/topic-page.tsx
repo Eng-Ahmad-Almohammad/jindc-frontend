@@ -3,36 +3,39 @@
 import {
   MainIndicators,
   Overview,
-  SubTopicsSlider,
+  SectionsSlider,
   TopicHero,
 } from "@/components";
 import { WebRoutes } from "@workspace/constants";
 import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
 import { Breadcrumb, BreadcrumbsComponent } from "@workspace/ui";
-import React from "react";
+import React, { useMemo } from "react";
 
 export function TopicPage({ topic }: { topic?: Topic | null }) {
   const { lang } = useI18n();
   const locale = getLocales(lang as Lang);
   const { home } = locale.common.global.breadcrumbs;
 
-  const bannerTitle =
-    localize({
-      lang: lang as Lang,
-      object: topic,
-      key: "name",
-    }) ?? "";
-
-  const bannerDescription = topic?.children_hierarchy
-    ?.map((child) =>
-      localize({
-        lang: lang as Lang,
-        object: child,
-        key: "name",
-      }),
-    )
-    .join(", ");
+  const { bannerTitle, bannerDescription } = useMemo(() => {
+    return {
+      bannerTitle:
+        localize({
+          lang: lang as Lang,
+          object: topic,
+          key: "name",
+        }) ?? "",
+      bannerDescription: topic?.children_hierarchy
+        ?.map((child) =>
+          localize({
+            lang: lang as Lang,
+            object: child,
+            key: "name",
+          }),
+        )
+        .join(", "),
+    };
+  }, [topic, lang]);
 
   const crumbs: Breadcrumb[] = [
     {
@@ -68,7 +71,7 @@ export function TopicPage({ topic }: { topic?: Topic | null }) {
 
         <MainIndicators place="main" />
 
-        <SubTopicsSlider sections={topic?.children_hierarchy} />
+        <SectionsSlider topicId={topic?.id || ""} />
       </section>
     </div>
   );

@@ -2,13 +2,13 @@
 
 import { WindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
-import { Topic } from "@workspace/types";
+import { Section, Topic } from "@workspace/types";
 import { Carousel, CarouselSlide, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import React, { Dispatch, SetStateAction } from "react";
 
-export type TopicSliderProps = {
-  topics: Topic[];
+export type ContentsSliderProps = {
+  resources: (Topic | Section)[];
   isLoading?: boolean;
   selectedKey: string | null;
   setSelectedKey: Dispatch<SetStateAction<string | null>>;
@@ -19,8 +19,8 @@ export type TopicSliderProps = {
   className?: string;
 };
 
-export function TopicsSlider({
-  topics = [],
+export function ContentsSlider({
+  resources = [],
   isLoading = false,
   selectedKey,
   setSelectedKey,
@@ -29,8 +29,10 @@ export function TopicsSlider({
   title,
   loadingSkeletonCount = 5,
   className,
-}: TopicSliderProps) {
-  const { lang } = useI18n();
+}: ContentsSliderProps) {
+  const { locale, lang } = useI18n();
+
+  const { empty } = locale.common.global;
 
   return (
     <section className={cn("w-full flex flex-col mt-5", className)}>
@@ -62,15 +64,15 @@ export function TopicsSlider({
           innerWrapper: "gap-0",
         }}
       >
-        {topics?.map((topic) => {
-          const LucideIcon = topic?.icon
-            ? getLucideIconComponent(topic?.icon)
+        {resources?.map((resource) => {
+          const LucideIcon = resource?.icon
+            ? getLucideIconComponent(resource?.icon)
             : null;
 
           return (
             <CarouselSlide
-              key={topic?.id}
-              id={topic?.id || ""}
+              key={resource?.id}
+              id={resource?.id || ""}
               className={cn(
                 "text-black-1 dark:text-gray-2 grid grid-cols-[33px_auto] gap-1 w-full h-full",
                 "after:absolute after:-bottom-3 after:left-0",
@@ -79,7 +81,10 @@ export function TopicsSlider({
                 "before:absolute before:-bottom-3 before:left-0",
                 "before:h-0.5 before:w-full before:bg-gray-12 before:rounded-lg",
               )}
-              activeClassName={cn("text-green-2 dark:text-green-2", "after:scale-x-100")}
+              activeClassName={cn(
+                "text-green-2 dark:text-green-2",
+                "after:scale-x-100",
+              )}
             >
               {LucideIcon && <LucideIcon className="size-7" />}
 
@@ -89,32 +94,38 @@ export function TopicsSlider({
                   !LucideIcon && "col-span-2",
                 )}
               >
-                {localize({ lang, object: topic, key: "name" })}
+                {localize({ lang, object: resource, key: "name" })}
               </h3>
 
               <p className="text-start text-xs text-gray-500 col-span-full">
-                {(topic?.children_hierarchy || topic?.sections || [])?.map(
-                  (section, idx) => (
-                    <span key={section.id}>
-                      {localize({
-                        lang,
-                        object: section,
-                        key: "name",
-                      })}
+                {(
+                  resource?.children_hierarchy ||
+                  (resource as Topic)?.sections ||
+                  []
+                )?.map((section, idx) => (
+                  <span key={section.id}>
+                    {localize({
+                      lang,
+                      object: section,
+                      key: "name",
+                    })}
 
-                      {idx <
-                        (topic?.sections?.length ||
-                          topic?.children_hierarchy?.length ||
-                          0) -
-                          1 && ", "}
-                    </span>
-                  ),
-                )}
+                    {idx <
+                      ((resource as Topic)?.sections?.length ||
+                        resource?.children_hierarchy?.length ||
+                        0) -
+                        1 && ", "}
+                  </span>
+                ))}
               </p>
             </CarouselSlide>
           );
         })}
       </Carousel>
+
+      {resources?.length === 0 && (
+        <p className="mx-auto my-5">{empty?.content}</p>
+      )}
     </section>
   );
 }

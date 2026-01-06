@@ -8,6 +8,7 @@ import { localize, useI18n } from "@workspace/i18n";
 import { TopicTrendChartType } from "@workspace/types";
 import { cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
+import { useTheme } from "next-themes";
 import React, { useMemo, useRef, useState } from "react";
 
 import { ChartType, TopicTrendChartRef } from "./topic-trend-chart";
@@ -36,9 +37,9 @@ export function TopicTrendChartDetailedCard({
   const [chartType, setChartType] = useState<ChartType>("area");
   const [showValues, setShowValues] = useState(false);
   const chartRef = useRef<TopicTrendChartRef>(null);
+  const { theme } = useTheme();
 
-  console.log(topicDetails);
-
+  const isDark = theme === "dark";
   const { year, sourceOfIntel } = locale.web.landingPage.chartIndicators;
 
   const LucideIcon = selectedChart?.icon
@@ -99,7 +100,8 @@ export function TopicTrendChartDetailedCard({
     <Card
       className={cn(
         "grid bg-white gap-4 transition z-50 border-green-3 overflow-hidden",
-        "md:grid-cols-[33%_auto] dark:bg-gray-900",
+        "md:grid-cols-[33%_auto]",
+        isDark && "bg-gray-8",
         selectedChart ? "p-4 min-h-80 border" : "max-h-0 p-0",
         className,
       )}

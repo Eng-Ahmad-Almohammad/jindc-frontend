@@ -1,6 +1,6 @@
 "use client";
 
-import { UseGetMainIndicatorsParams, useGetMainIndicators } from "@/hooks";
+import { useGetMainIndicators } from "@/hooks";
 import { Card, CardBody, CardFooter, CardHeader, Divider } from "@heroui/react";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
@@ -10,6 +10,15 @@ import { ArrowUp, Circle } from "lucide-react";
 import { useParams } from "next/navigation";
 import React from "react";
 
+const visibleSlides: Record<WindowSize, number> = {
+  base: 1,
+  sm: 2,
+  md: 3,
+  lg: 4,
+  xl: 4,
+  "2xl": 5,
+};
+
 export function MainIndicators({
   place,
 }: {
@@ -18,25 +27,13 @@ export function MainIndicators({
   const { locale, lang } = useI18n();
   const { currentScreen } = useWindowSize();
   const params = useParams();
-  let kpisParams: UseGetMainIndicatorsParams = { place: "main" };
-  if (place === "gov") {
-    kpisParams = { gov_code: params?.["id"] as string };
-  } else {
-    kpisParams = { place: "main" };
-  }
-  const { data, isLoading } = useGetMainIndicators(kpisParams);
+
+  const { data: indicators, isLoading } = useGetMainIndicators({
+    gov_code: place === "gov" ? (params?.["id"] as string) : undefined,
+    place: "main",
+  });
 
   const { mainIndicators } = locale.web.landingPage;
-  const indicators = data || [];
-
-  const visibleSlides: Record<WindowSize, number> = {
-    base: 1,
-    sm: 2,
-    md: 3,
-    lg: 4,
-    xl: 4,
-    "2xl": 5,
-  };
 
   return (
     <section className="w-full flex flex-col mt-5">
@@ -61,17 +58,18 @@ export function MainIndicators({
           step={1}
           className="w-full py-3"
         >
-          {indicators.map((indicator) => {
+          {indicators?.data?.map((indicator) => {
             const Icon = getLucideIconComponent(indicator.icon) || Circle;
 
-            // Determine if change is positive (for arrow direction)
             const isPositive =
-              indicator.change !== null && indicator.change >= 0;
+              indicator?.change !== null &&
+              indicator?.change !== undefined &&
+              indicator?.change >= 0;
 
             return (
               <CarouselSlide
-                key={indicator.id}
-                id={indicator.id}
+                key={indicator?.id || ""}
+                id={indicator?.id || ""}
                 className="h-full"
               >
                 <Card
@@ -84,8 +82,10 @@ export function MainIndicators({
                   <CardHeader className="flex items-center justify-between gap-2 p-0">
                     <Icon
                       className="size-8  rounded-full p-1 shrink-0"
-                      style={{ border: `1px solid ${indicator.iconColor}`,
-                    color: indicator.iconColor }}
+                      style={{
+                        border: `1px solid ${indicator.iconColor}`,
+                        color: indicator.iconColor,
+                      }}
                     />
 
                     <h3 className="text-start text-sm font-medium text-black-1 dark:text-gray-6 flex-1 line-clamp-2">
@@ -100,7 +100,7 @@ export function MainIndicators({
                   <CardBody className="grid grid-cols-2 p-0 items-center overflow-y-visible">
                     <div className="flex items-baseline gap-2 col-span-2 text-2xl font-bold text-black-1 dark:text-gray-6">
                       <p className="text-start">
-                        {indicator.currentValue.toLocaleString()}
+                        {indicator?.currentValue?.toLocaleString()}
                       </p>
                       <p className="text-start text-sm">
                         {localize({
@@ -110,49 +110,56 @@ export function MainIndicators({
                         })}
                       </p>
                     </div>
+
                     <p className="text-start text-xs text-gray-500  dark:text-gray-400">
-                      {indicator.refreshPeriod === "year"
+                      {indicator?.refresh_period === "year"
                         ? mainIndicators.currentYear
-                        : indicator.refreshPeriod === "quarter"
+                        : indicator?.refresh_period === "quarter"
                           ? mainIndicators.currentQuarter
                           : mainIndicators?.currentMonth}
                     </p>
 
-                    {indicator.change !== null && indicator.changeColor && (
+                    {indicator?.change !== null && indicator?.changeColor && (
                       <div className="flex justify-end">
-                      <div
-                        className={cn(
-                          "flex items-center gap-1 p-1 rounded-full text-xs h-fit border ",
-                        )}
-                        style={{
-                          backgroundColor: `${indicator.changeColor}20`, // 20 = ~12% opacity
-                          borderColor: indicator.changeColor,
-                          color: indicator.changeColor,
-                        }}
-                      >
-                        <ArrowUp
-                          className={cn("size-3", !isPositive && "rotate-180")}
-                        />
+                        <div
+                          className={cn(
+                            "flex items-center gap-1 p-1 rounded-full text-xs h-fit border ",
+                          )}
+                          style={{
+                            backgroundColor: `${indicator.changeColor}20`, // 20 = ~12% opacity
+                            borderColor: indicator.changeColor,
+                            color: indicator.changeColor,
+                          }}
+                        >
+                          <ArrowUp
+                            className={cn(
+                              "size-3",
+                              !isPositive && "rotate-180",
+                            )}
+                          />
 
-                        <span>
-                          {isPositive ? "+" : ""}
-                          {indicator.change.toLocaleString()}
-                        </span>
-                      </div></div>
+                          <span>
+                            {isPositive ? "+" : ""}
+                            {indicator?.change?.toLocaleString()}
+                          </span>
+                        </div>
+                      </div>
                     )}
                   </CardBody>
-                  <Divider className="my-2 bg-black visible" />
+
+                  <Divider className="my-2" />
+
                   <CardFooter className="p-1 text-gray-500 border-t border-gray-300 text-xs dark:text-gray-400 flex justify-between items-center">
                     <p>
-                      {indicator.refreshPeriod === "year"
+                      {indicator?.refresh_period === "year"
                         ? mainIndicators.prevYear
-                        : indicator.refreshPeriod === "quarter"
+                        : indicator?.refresh_period === "quarter"
                           ? mainIndicators.prevQuarter
                           : mainIndicators?.prevMonth}
                     </p>
                     <p>
-                      {indicator.previousValue !== null
-                        ? indicator.previousValue.toLocaleString()
+                      {indicator?.previousValue !== null
+                        ? indicator?.previousValue?.toLocaleString()
                         : "-"}
                     </p>
                   </CardFooter>

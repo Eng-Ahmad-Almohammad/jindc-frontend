@@ -98,15 +98,14 @@ export const GOVERNORATE: Record<
 
 // Theme colors
 export const getMapColors = ({
-  fillColor,
   isDark,
 }: {
   isDark: boolean;
   fillColor: string;
 }): MapColors => ({
   background: isDark ? "#262b2a" : "#ffffff", // Dark gray vs light gray
-  jordanFill: isDark ? "#0077B60D" : fillColor, // Lighter blue for dark mode
-  borderColor: isDark ? "#00bfff" : "#236962", // Dark gray vs black
+  jordanFill: isDark ? "#EAD0CC52" : "#C56A5A1A", // Lighter blue for dark mode
+  borderColor: isDark ? "#C1E8E4" : "#236962", // Dark gray vs black
   textColor: isDark ? "#F9FAFB" : "#1f2937", // Light vs dark text
   textHalo: isDark ? "#1F2937" : "#ffffff", // Dark vs light halo
   hoverFill: isDark ? "#DBEAFE" : "#DBEAFE", // Darker blue vs light blue

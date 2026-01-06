@@ -2,7 +2,7 @@
 
 import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
-import { CustomResponse, apiGet } from "@workspace/api";
+import { CustomPaginatedResponse, apiGetPaginated } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { KPI, MainIndicator } from "@workspace/types";
@@ -10,11 +10,7 @@ import { KPI, MainIndicator } from "@workspace/types";
 /**
  * Transform KPI API response to MainIndicator format
  */
-const transformKpiToMainIndicator = (kpi: KPI): MainIndicator | null => {
-  if (!kpi.id || !kpi.name_en || !kpi.name_ar || !kpi.refresh_period) {
-    return null;
-  }
-
+const transformKpiToMainIndicator = (kpi: KPI): MainIndicator => {
   // Parse current value
   const currentValue = kpi.current_value ? parseFloat(kpi.current_value) : 0;
 
@@ -43,18 +39,13 @@ const transformKpiToMainIndicator = (kpi: KPI): MainIndicator | null => {
   }
 
   return {
-    id: kpi.id,
-    name_en: kpi.name_en,
-    name_ar: kpi.name_ar,
-    icon: kpi.icon || "circle", // Default icon if not provided
-    iconColor: kpi.icon_color || "#6b7280",
-    unit_ar: kpi.unit_ar || "",
-    unit_en: kpi.unit_en || "",
+    icon_color: "#6b7280",
+    icon: "#circle",
+    ...kpi,
     currentValue,
     previousValue,
     change,
     changeColor,
-    refreshPeriod: kpi.refresh_period,
   };
 };
 
@@ -67,40 +58,28 @@ export type UseGetMainIndicatorsParams = {
 export const useGetMainIndicators = (params?: UseGetMainIndicatorsParams) => {
   const { lang } = useI18n();
 
-  // Build query params object, filtering out undefined values
-  const queryParams: Record<string, string> = {};
-  if (params?.place) {
-    queryParams.place = params.place;
-  }
-  if (params?.id) {
-    queryParams.id = params.id;
-  }
-  if (params?.gov_code) {
-    queryParams.gov_code = params.gov_code;
-  }
-
-  return useQuery<MainIndicator[]>({
+  return useQuery<CustomPaginatedResponse<MainIndicator>>({
     queryKey: ["GetMainIndicators", params, lang],
     queryFn: async () => {
-      const response = await apiGet<CustomResponse<KPI[]>>({
+      const response = await apiGetPaginated<KPI>({
         baseUrl: BASE_BACKEND_API,
         endpoint: BackendEndpoints.GET_KPIS_PUBLIC,
         lang,
-        params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
+        params,
       });
 
-      if (response.success && response.data && Array.isArray(response.data)) {
-        // Transform KPIs to MainIndicators
-        const mainIndicators = response.data
-          .map(transformKpiToMainIndicator)
-          .filter(
-            (indicator): indicator is MainIndicator => indicator !== null,
-          );
+      return {
+        ...response,
+        data: (response?.data || []).reduce((acc, kpi) => {
+          const mainIndicator = transformKpiToMainIndicator(kpi);
 
-        return mainIndicators;
-      }
+          if (!kpi.id || !kpi.name_en || !kpi.name_ar || !kpi?.refresh_period) {
+            return acc;
+          }
 
-      return [];
+          return [...acc, mainIndicator];
+        }, [] as MainIndicator[]),
+      };
     },
   });
 };
