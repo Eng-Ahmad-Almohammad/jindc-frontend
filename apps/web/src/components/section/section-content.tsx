@@ -27,7 +27,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
       key: "name",
     }),
   );
-  console.log(data, "data");
+
   const crumbs = [
     { route: WebRoutes.HOME_PAGE, title: home },
     {

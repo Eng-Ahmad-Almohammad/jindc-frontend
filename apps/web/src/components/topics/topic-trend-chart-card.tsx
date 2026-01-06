@@ -6,6 +6,7 @@ import { localize, useI18n } from "@workspace/i18n";
 import { TopicTrendChartType } from "@workspace/types";
 import { cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
+import { useTheme } from "next-themes";
 import React, { useMemo } from "react";
 
 interface TopicTrendChartCardProps {
@@ -34,7 +35,9 @@ export function TopicTrendChartCard({
   index,
 }: TopicTrendChartCardProps) {
   const { lang } = useI18n();
+  const { theme } = useTheme();
 
+  const isDark = theme === "dark";
   const isSelected = card?.id === selectedChart?.id;
 
   const LucideIcon = card?.icon ? getLucideIconComponent(card?.icon) : null;
@@ -78,8 +81,9 @@ export function TopicTrendChartCard({
     <Card
       key={card?.id}
       className={cn(
-        "bg-white dark:bg-gray-900 p-4 flex flex-col border border-gray-10 gap-4 justify-between items-center sm:flex-row",
+        "bg-white p-4 flex flex-col border border-gray-10 gap-4 justify-between items-center sm:flex-row",
         isSelected && "bg-gray-6 border-green-3",
+        isDark && "bg-gray-8",
       )}
       shadow="sm"
       radius="sm"
@@ -103,7 +107,12 @@ export function TopicTrendChartCard({
           {LucideIcon && (
             <LucideIcon className="rounded-sm p-2 bg-green-2 text-white size-7" />
           )}
-          <p className="text-start text-sm text-blue-1 dark:text-white">
+          <p
+            className={cn(
+              "text-start text-sm",
+              isDark ? "text-white" : "text-blue-1",
+            )}
+          >
             {name}
           </p>
         </div>
@@ -113,12 +122,22 @@ export function TopicTrendChartCard({
             {card?.cached_value}
           </p>
 
-          <p className="text-start text-xs text-gray-13 dark:text-white font-light truncate text-ellipsis">
+          <p
+            className={cn(
+              "text-start text-xs font-light truncate text-ellipsis",
+              isDark ? "text-white" : "text-gray-13",
+            )}
+          >
             {unit}
           </p>
         </div>
 
-        <p className="text-start text-xs text-gray-13 dark:text-white font-light flex items-center gap-1 sm:ps-10">
+        <p
+          className={cn(
+            "text-start text-xs font-light flex items-center gap-1 sm:ps-10",
+            isDark ? "text-white" : "text-gray-13",
+          )}
+        >
           <span>{source}</span>
           <span>{"-"}</span>
           <span>{card?.cached_year}</span>

@@ -2,9 +2,7 @@ export enum WebRoutes {
   HOME_PAGE = "/",
   CITY_PAGE = "/city/CITY_ID",
   GOV_PAGE = "/gov/GOV_ID",
-
   TOPIC_PAGE = "/topic/TOPIC_ID",
-  // TOPIC_SECTION_PAGE = "/topic/TOPIC_ID/SECTION_ID",
   SECTION_PAGE = "/topic/TOPIC_ID/SECTION_ID",
   SEARCH_PAGE = "/search",
 }

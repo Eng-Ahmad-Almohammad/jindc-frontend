@@ -14,6 +14,7 @@ export const globalAr = {
     kpis: "لا يوجد مؤشرات أداء رئيسية متاحة",
     dashboards: "لا يوجد لوحات بيانية متاحة",
     placements: "لا يوجد مواقع متاحة",
+    sections: "لا يوجد مواضيع فرعية متاحة",
   },
   search: {
     placeholder: "بحث",

@@ -14,6 +14,7 @@ export const globalEn = {
     folders: "No folders available",
     kpis: "No KPIs available",
     placements: "No placements available",
+    sections: "No sub-topics available",
   },
   search: {
     placeholder: "Search...",

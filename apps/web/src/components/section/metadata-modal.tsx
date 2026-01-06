@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import React from 'react';
 import {
-  Modal,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalFooter,
   Button,
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
   ModalProps,
 } from "@heroui/react";
-import { useI18n } from '@workspace/i18n';
+import { useI18n } from "@workspace/i18n";
+import React from "react";
 
-export interface MetadataModalProps extends Omit<ModalProps, 'children'> {
+export interface MetadataModalProps extends Omit<ModalProps, "children"> {
   title?: string;
   tableName: string;
   description: string;
@@ -37,8 +37,6 @@ export function MetadataModal({
     }
   };
 
- 
-
   const handleFinish = () => {
     if (onFinish) {
       onFinish();
@@ -48,12 +46,7 @@ export function MetadataModal({
   };
 
   return (
-    <Modal
-      size="2xl"
-      placement="center"
-      scrollBehavior="inside"
-      {...props}
-    >
+    <Modal size="2xl" placement="center" scrollBehavior="inside" {...props}>
       <ModalContent className="max-h-[90vh]">
         {() => (
           <>
@@ -70,11 +63,13 @@ export function MetadataModal({
               {/* Descriptive Data Section */}
               <div className="flex gap-3">
                 {/* Blue vertical bar */}
-                <div className="w-1 bg-blue-600 rounded-full flex-shrink-0" />
-                
+                <div className="w-1 bg-blue-600 rounded-full shrink-0" />
+
                 {/* Description content */}
                 <div className="flex-1">
-                  <h3 className="text-lg font-semibold mb-3">البيانات الوصفية</h3>
+                  <h3 className="text-lg font-semibold mb-3">
+                    البيانات الوصفية
+                  </h3>
                   <div className="text-sm leading-relaxed whitespace-pre-line">
                     {description}
                   </div>

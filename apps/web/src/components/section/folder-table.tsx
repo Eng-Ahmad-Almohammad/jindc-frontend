@@ -4,7 +4,7 @@ import {Button, useDisclosure} from "@heroui/react";
 import { Dataset } from "@workspace/types";
 import { localize, useI18n } from "@workspace/i18n";
 import {Table, TableHeader, TableColumn, TableBody, TableRow, TableCell} from "@heroui/react";
-import { MetadataModal } from "./metadataModal";
+import { MetadataModal } from "./metadata-modal";
 import { ApiCreationModal } from "./api-creation-modal";
 
 export function FolderTable({data}: {data: Dataset[]}) {

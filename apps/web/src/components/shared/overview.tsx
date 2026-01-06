@@ -24,8 +24,9 @@ export function Overview({
       // Base font size is typically 16px, so 3em = 48px
       const twoLinesHeight =
         parseFloat(getComputedStyle(textRef.current).lineHeight) * 4;
+
       const actualHeight = textRef.current.scrollHeight;
-      console.log(actualHeight, twoLinesHeight);
+
       setShowButton(actualHeight > twoLinesHeight);
     }
   }, [description]);
