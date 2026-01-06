@@ -3,6 +3,7 @@ import { Dashboard } from "./dashboards";
 
 export type Section = {
   id?: string;
+  icon?: string;
   type?: string;
   name_en?: string;
   name_ar?: string;

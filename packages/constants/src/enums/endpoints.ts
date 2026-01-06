@@ -33,6 +33,8 @@ export enum BackendEndpoints {
 
   // sections
   GET_TOPIC_SECTIONS = "/content/topics/TOPIC_ID/sections/",
+  GET_SECTIONS_TRENDS = "/superset/dashboards/topic-sections/",
+  GET_SECTION_DASHBOARDS = "/superset/dashboards/",
   GET_SECTION_DETAILS = "/content/topics/TOPIC_ID/sections/SECTION_ID/",
   UPDATE_SECTION = "/content/topics/TOPIC_ID/sections/SECTION_ID/",
   CREATE_SECTION = "/content/topics/TOPIC_ID/sections/",
@@ -78,4 +80,7 @@ export enum BackendEndpoints {
   CREATE_DASHBOARD = "/superset/dashboards/",
   // config
   GET_POPULATION_GLOBAL_VARIABLES = "/config/population-global-variables/",
+
+  // superset
+  GENERATE_SUPERSET_EMBED_TOKEN = "/superset/dashboards/DASHBOARD_ID/embed-token/",
 }

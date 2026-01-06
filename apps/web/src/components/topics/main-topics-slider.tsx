@@ -1,9 +1,11 @@
 "use client";
 
-import { TopicTrendCharts, TopicsSlider } from "@/components";
+import { TopicTrendCharts, ContentsSlider } from "@/components";
 import { useGetTopicsTrends } from "@/hooks";
 import { CityCode } from "@/types";
-import { WindowSize, useWindowSize } from "@workspace/hooks";
+import { Button } from "@heroui/react";
+import { WebRoutes } from "@workspace/constants";
+import { WindowSize, useCustomRouter, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -20,10 +22,11 @@ export function MainTopicsSlider({
     place,
     govCode: id as CityCode | undefined,
   });
-  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const router = useCustomRouter();
+  const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
 
   const { mainTopics } = locale.web.landingPage;
-
+  const { buttons } = locale.common.global;
   const visibleSlides: Record<WindowSize, number> = {
     base: 1,
     sm: 2,
@@ -36,26 +39,42 @@ export function MainTopicsSlider({
   useEffect(() => {
     if (
       topics?.data?.topics?.length &&
-      !selectedKey &&
+      !selectedTopicId &&
       topics?.data?.topics?.[0]?.id
     ) {
-      setSelectedKey(topics?.data?.topics?.[0]?.id);
+      setSelectedTopicId(topics?.data?.topics?.[0]?.id);
     }
-  }, [topics?.data?.topics, selectedKey]);
+  }, [topics?.data?.topics, selectedTopicId]);
 
   return (
-    <section className="w-full flex flex-col">
-      <TopicsSlider
-        topics={topics?.data?.topics || []}
+    <section className="w-full flex flex-col gap-4">
+      <ContentsSlider
+        resources={topics?.data?.topics || []}
         isLoading={isLoading}
-        selectedKey={selectedKey}
-        setSelectedKey={setSelectedKey}
+        selectedKey={selectedTopicId}
+        setSelectedKey={setSelectedTopicId}
         visibleSlides={visibleSlides}
         currentScreen={currentScreen}
         title={mainTopics}
       />
 
-      <TopicTrendCharts selectedTopicId={selectedKey} place={place} />
+      <TopicTrendCharts selectedTopicId={selectedTopicId} place={place} />
+
+      <Button
+        radius="none"
+        className="ms-auto w-fit bg-white dark:bg-gray-2 md:col-span-2"
+        size="sm"
+        isDisabled={!selectedTopicId}
+        onPress={() => {
+          if (selectedTopicId) {
+            router.push({
+              href: WebRoutes.TOPIC_PAGE?.replace("TOPIC_ID", selectedTopicId),
+            });
+          }
+        }}
+      >
+        {buttons?.showMore}
+      </Button>
     </section>
   );
 }
