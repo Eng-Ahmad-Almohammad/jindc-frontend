@@ -1,5 +1,5 @@
-import { Folder } from "./folders";
 import { Dashboard } from "./dashboards";
+import { Folder } from "./folders";
 
 export type Section = {
   id?: string;

@@ -28,9 +28,7 @@ export type DatasetColumnCellProps<T extends FieldValues = FieldValues> = {
   defaultValue?: T[Path<T>];
 };
 
-export type DatasetFolderPickerProps<
-  T extends FieldValues = FieldValues,
-> = {
+export type DatasetFolderPickerProps<T extends FieldValues = FieldValues> = {
   control: Control<T>;
   name: Path<T>;
   BASE_BACKEND_API: string;

@@ -1,3 +1,5 @@
 node ./scripts/validate-branch-name.js
+pnpm run format
+git add .
 pnpm run check-types
 pnpm run lint

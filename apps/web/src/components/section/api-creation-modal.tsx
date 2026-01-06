@@ -1,64 +1,70 @@
-'use client';
+"use client";
 
-import React, { useState, useMemo, useEffect } from 'react';
+import { BASE_BACKEND_API } from "@/constants/urls";
 import {
-  Modal,
-  ModalContent,
-  ModalHeader,
-  ModalBody,
-  ModalFooter,
   Button,
-  ModalProps,
-  Input,
   Checkbox,
-  addToast
+  Input,
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalProps,
+  addToast,
 } from "@heroui/react";
-import { useI18n } from '@workspace/i18n';
-import { Copy } from 'lucide-react';
-import { DatasetColumn } from '@workspace/types';
-import { BackendEndpoints } from '@workspace/constants';
-import { BASE_BACKEND_API } from '@/constants/urls';
-import { apiPost, CustomResponse } from "@workspace/api";
+import { CustomResponse, apiPost } from "@workspace/api";
+import { BackendEndpoints } from "@workspace/constants";
+import { useI18n } from "@workspace/i18n";
+import { DatasetColumn } from "@workspace/types";
+import { Copy } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
 
-export interface ApiCreationModalProps extends Omit<ModalProps, 'children' | 'onCopy'> {
+export interface ApiCreationModalProps extends Omit<
+  ModalProps,
+  "children" | "onCopy"
+> {
   title?: string;
   tableName: string;
   tableId?: string | number;
   columns?: DatasetColumn[];
-  
+
   onApiCopy?: (apiUrl: string) => void;
 }
 
 export function ApiCreationModal({
-  title ,
+  title,
   tableName,
   tableId,
   columns = [],
   onApiCopy,
   ...props
 }: ApiCreationModalProps) {
-  const { locale  , lang} = useI18n();
-  const { copy , create } = locale.common.global.buttons;
+  const { locale, lang } = useI18n();
+  const { copy, create } = locale.common.global.buttons;
   const { chooseLabel, selectedTable } = locale.web.section;
-  const [selectedColumns, setSelectedColumns] = useState<Set<string>>(new Set());
+  const [selectedColumns, setSelectedColumns] = useState<Set<string>>(
+    new Set(),
+  );
   const [isApiGenerated, setIsApiGenerated] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [apiUrlFromServer, setApiUrlFromServer] = useState<string>('');
+  const [apiUrlFromServer, setApiUrlFromServer] = useState<string>("");
 
-  const displayItems = columns.length > 0 
-    ? columns.map((col, index) => ({
-        id: col.name || `col-${index}`,
-        label: col.label || col.name,
-        value: col.name,
-        paramName: col.name,
-      }))
-    : [];
+  const displayItems =
+    columns.length > 0
+      ? columns.map((col, index) => ({
+          id: col.name || `col-${index}`,
+          label: col.label || col.name,
+          value: col.name,
+          paramName: col.name,
+        }))
+      : [];
 
   const generatedApiUrl = useMemo(() => {
     if (apiUrlFromServer) {
       return apiUrlFromServer;
     }
-    return '';
+    return "";
   }, [apiUrlFromServer]);
 
   const handleCriteriaChange = (itemId: string, isSelected: boolean) => {
@@ -72,7 +78,7 @@ export function ApiCreationModal({
         }
         return newSet;
       });
-    } 
+    }
   };
 
   // Reset state when modal closes
@@ -80,25 +86,25 @@ export function ApiCreationModal({
     if (!props.isOpen) {
       setIsApiGenerated(false);
       setSelectedColumns(new Set());
-      setApiUrlFromServer('');
+      setApiUrlFromServer("");
       setIsLoading(false);
     }
   }, [props.isOpen]);
 
   const handleCreateButton = async () => {
     if (!tableId || !columns.length) return;
-    
+
     setIsLoading(true);
-    
+
     try {
       // Get selected columns based on selectedColumns state
       const selectedColumnIds = Array.from(selectedColumns);
-      const selectedColumnsData = columns.filter((col) => 
-        selectedColumnIds.includes(col.name || '')
+      const selectedColumnsData = columns.filter((col) =>
+        selectedColumnIds.includes(col.name || ""),
       );
-      
+
       const response = await apiPost<
-        CustomResponse<{ apiUrl: string }>, 
+        CustomResponse<{ apiUrl: string }>,
         { dataset_id: string | number; columns: DatasetColumn[] }
       >({
         baseUrl: BASE_BACKEND_API,
@@ -109,15 +115,23 @@ export function ApiCreationModal({
           columns: selectedColumnsData,
         },
       });
-      
+
       if (response?.success && response?.data) {
         // Try to extract API URL from different possible response structures
-        const responseData = response.data as { apiUrl?: string; api_url?: string; url?: string; };
-        const apiUrl = responseData?.apiUrl || responseData?.api_url || responseData?.url || responseData;
-        
+        const responseData = response.data as {
+          apiUrl?: string;
+          api_url?: string;
+          url?: string;
+        };
+        const apiUrl =
+          responseData?.apiUrl ||
+          responseData?.api_url ||
+          responseData?.url ||
+          responseData;
+
         // If apiUrl is a string, use it; otherwise try to get it from the data object
-        const finalApiUrl = typeof apiUrl === 'string' ? apiUrl : null;
-        
+        const finalApiUrl = typeof apiUrl === "string" ? apiUrl : null;
+
         if (finalApiUrl) {
           setApiUrlFromServer(finalApiUrl);
           setIsApiGenerated(true);
@@ -126,7 +140,7 @@ export function ApiCreationModal({
             color: "success",
           });
         } else {
-          console.error('API URL not found in response:', responseData);
+          console.error("API URL not found in response:", responseData);
           addToast({
             title: response?.message || locale.toasts.ERROR_OCCURRED,
             color: "danger",
@@ -139,7 +153,7 @@ export function ApiCreationModal({
         });
       }
     } catch (error) {
-      console.error('Error creating API:', error);
+      console.error("Error creating API:", error);
       addToast({
         title: locale.toasts.ERROR_OCCURRED,
         color: "danger",
@@ -165,12 +179,7 @@ export function ApiCreationModal({
   };
 
   return (
-    <Modal
-      size="2xl"
-      placement="center"
-      scrollBehavior="inside"
-      {...props}
-    >
+    <Modal size="2xl" placement="center" scrollBehavior="inside" {...props}>
       <ModalContent className="max-h-[90vh]">
         {() => (
           <>
@@ -181,7 +190,7 @@ export function ApiCreationModal({
               {/* Selected Table Section */}
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-medium text-blue-600">
-                      {selectedTable}
+                  {selectedTable}
                 </label>
                 <Input
                   value={tableName}
@@ -197,15 +206,14 @@ export function ApiCreationModal({
               {/* Criteria Selection Section */}
               {displayItems.length > 0 && (
                 <div className="flex flex-col gap-3">
-                  <label className="text-sm font-medium">
-                        {chooseLabel}
-                  </label>
+                  <label className="text-sm font-medium">{chooseLabel}</label>
                   <div className="flex flex-col gap-2">
                     {displayItems.map((item) => {
-                      const isSelected = columns.length > 0 
-                        ? selectedColumns.has(item.id)
-                        : false;
-                      
+                      const isSelected =
+                        columns.length > 0
+                          ? selectedColumns.has(item.id)
+                          : false;
+
                       return (
                         <Checkbox
                           key={item.id}
@@ -230,9 +238,7 @@ export function ApiCreationModal({
               {/* Generated API Call Section */}
               {isApiGenerated && (
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium">
-                      {title}
-                  </label>
+                  <label className="text-sm font-medium">{title}</label>
                   <Input
                     value={generatedApiUrl}
                     isReadOnly
@@ -251,7 +257,9 @@ export function ApiCreationModal({
                   color="primary"
                   variant="solid"
                   onPress={handleCreate}
-                  isDisabled={!tableId || isLoading || selectedColumns.size === 0}
+                  isDisabled={
+                    !tableId || isLoading || selectedColumns.size === 0
+                  }
                   isLoading={isLoading}
                 >
                   {create}
@@ -274,4 +282,3 @@ export function ApiCreationModal({
     </Modal>
   );
 }
-

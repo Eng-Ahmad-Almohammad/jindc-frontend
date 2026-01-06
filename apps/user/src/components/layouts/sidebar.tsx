@@ -57,7 +57,7 @@ export function Sidebar() {
     },
     {
       label: charts,
-      href: UserRoutes.CHARTS_PAGE,
+      href: UserRoutes.LINEAR_DASHBOARDS_PAGE,
       icon: <ChartNoAxesCombined className={iconsClassName} />,
     },
     {

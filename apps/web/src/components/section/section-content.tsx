@@ -57,23 +57,8 @@ export function SectionContent({ data }: { data?: Section | null }) {
         title={bannerTitle}
         description={bannerDescription?.join(", ") ?? ""}
       />
-      <section className="w-full max-w-7xl mx-auto gap-2 justify-between h-full  flex flex-col">
-        {/* <Breadcrumbs className="my-6" size="lg">
-          <BreadcrumbItem
-            as={Link}
-            href={`/${lang}`}
-            className="cursor-pointer hover:text-primary transition-colors"
-          >
-            {home}
-          </BreadcrumbItem>
-          <BreadcrumbItem className="text-gray-600">
-            {localize({
-              lang: lang as Lang,
-              object: data,
-              key: "name",
-            })}
-          </BreadcrumbItem>
-        </Breadcrumbs> */}
+
+      <section className="w-full max-w-7xl mx-auto gap-2 justify-between h-full p-5 flex flex-col">
         <BreadcrumbsComponent crumbs={crumbs} />
 
         <Overview

@@ -6,7 +6,6 @@ import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
 
-
 export const useGetTopicsTree = () => {
   const { lang } = useI18n();
 
@@ -44,7 +43,7 @@ export const useGetTopicsTree = () => {
         }
 
         // Transform API response to Topic format and return directly
-        
+
         return topics;
       } catch (error) {
         console.error("Error fetching topics tree:", error);
