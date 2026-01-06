@@ -1,7 +1,7 @@
 "use client";
 
 import { useI18n } from "@workspace/i18n";
-import { cn } from "@workspace/ui";
+import { WebTitle, cn } from "@workspace/ui";
 import React, { useEffect, useRef, useState } from "react";
 
 export function Overview({
@@ -38,9 +38,7 @@ export function Overview({
         className,
       )}
     >
-      <h2 className="text-2xl font-bold text-gray-1 dark:text-gray-6 mb-4">
-        {title}
-      </h2>
+      <WebTitle title={title} />
       <p
         ref={textRef}
         className="text-base text-gray-1  dark:text-gray-6 leading-relaxed"

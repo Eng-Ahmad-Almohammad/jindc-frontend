@@ -3,7 +3,7 @@
 import { WindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
-import { Carousel, CarouselSlide, cn } from "@workspace/ui";
+import { Carousel, CarouselSlide, WebTitle, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import React, { Dispatch, SetStateAction } from "react";
 
@@ -34,11 +34,7 @@ export function TopicsSlider({
 
   return (
     <section className={cn("w-full flex flex-col mt-5", className)}>
-      {title && (
-        <h2 className="font-bold text-xl text-black-1 rounded-2xl dark:text-gray-6 mb-4">
-          {title}
-        </h2>
-      )}
+      {title && <WebTitle title={title} />}
 
       {isLoading && (
         <div className="flex gap-4">
@@ -79,7 +75,10 @@ export function TopicsSlider({
                 "before:absolute before:-bottom-3 before:left-0",
                 "before:h-0.5 before:w-full before:bg-gray-12 before:rounded-lg",
               )}
-              activeClassName={cn("text-green-2 dark:text-green-2", "after:scale-x-100")}
+              activeClassName={cn(
+                "text-green-2 dark:text-green-2",
+                "after:scale-x-100",
+              )}
             >
               {LucideIcon && <LucideIcon className="size-7" />}
 

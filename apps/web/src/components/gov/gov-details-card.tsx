@@ -21,7 +21,7 @@ export function GovDetailsCard({ className }: { className?: string }) {
     isLoading,
     isError,
   } = useGetGovernorateByCode(governorateCode);
-
+  console.log("gov", governorate);
   // Calculate population using the hook
   const governoratePopulation = useGovernoratePopulationCalculation(
     governorate

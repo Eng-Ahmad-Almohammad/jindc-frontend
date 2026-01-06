@@ -24,7 +24,7 @@ export function GenderChart({
   const containerRef = useRef<HTMLDivElement>(null);
   const [chartHeight, setChartHeight] = useState<number | undefined>(undefined);
   const { theme } = useTheme();
-
+  console.log("datafromgenderchart", data);
   useEffect(() => {
     const updateSize = () => {
       if (containerRef.current) {
@@ -49,6 +49,9 @@ export function GenderChart({
       name: item.name,
       y: item.y,
       color: item.color,
+      dataLabels: {
+        connectorColor: item.color,
+      },
       custom: {
         value: item.value,
         percentage: ((item.y / total) * 100).toFixed(2),
@@ -80,7 +83,6 @@ export function GenderChart({
 
             softConnector: true,
             connectorWidth: 2,
-            connectorColor: "#236962",
             useHTML: true,
             style: {
               fontSize: "12px",
@@ -88,14 +90,14 @@ export function GenderChart({
               textOutline: "none",
               whiteSpace: "nowrap",
               width: "auto",
-              color: theme === "dark" ? "text-gray-4" : "text-green-1",
+              color: theme === "dark" ? "text-gray-4" : "#236962",
             },
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             formatter: function (this: any) {
               const point = this.point as Highcharts.Point & {
                 custom?: { value: string; percentage: string };
               };
-              return `<div style="text-align: center;"><b>${point.name}</b><br/>${point.custom?.value || ""}<br/>${point.custom?.percentage || ""}%</div>`;
+              return `<div style="text-align: center; color:${point.color ? point.color : "#236962"};"><b><span style="font-size:16px;">${point.name}</span></b><br/> <div style="border-top:2px solid ${point.color ? point.color : "#236962"}; margin:2px 0;"></div><span style="font-size:13px;"> ${point.custom?.value || ""}</span><br/>${point.custom?.percentage || ""}%</div>`;
             },
           },
           showInLegend: false,

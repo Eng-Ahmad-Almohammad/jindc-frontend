@@ -4,7 +4,7 @@ import { UseGetMainIndicatorsParams, useGetMainIndicators } from "@/hooks";
 import { Card, CardBody, CardFooter, CardHeader, Divider } from "@heroui/react";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
-import { Carousel, CarouselSlide, cn } from "@workspace/ui";
+import { Carousel, CarouselSlide, WebTitle, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { ArrowUp, Circle } from "lucide-react";
 import { useParams } from "next/navigation";
@@ -43,9 +43,7 @@ export function MainIndicators({
 
   return (
     <section className="w-full flex flex-col mt-5">
-      <h2 className="font-bold text-xl text-black-1 rounded-2xl dark:text-gray-6 mb-4">
-        {mainIndicators?.title}
-      </h2>
+      <WebTitle title={mainIndicators?.title} />
 
       {isLoading && (
         <div className="flex gap-4">
