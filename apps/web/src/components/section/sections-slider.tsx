@@ -30,8 +30,6 @@ export function SectionsSlider({ topicId }: { topicId: string }) {
     "2xl": 5,
   };
 
-  console.log("sections: ", sections);
-
   useEffect(() => {
     if (sections?.data?.sections?.[0]?.id) {
       setSelectedSectionId(sections?.data?.sections?.[0]?.id || null);

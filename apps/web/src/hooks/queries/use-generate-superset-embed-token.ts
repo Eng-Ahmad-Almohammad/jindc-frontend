@@ -26,8 +26,6 @@ export const useGenerateSupersetEmbedToken = ({
         },
       });
 
-      console.log("response: ", response);
-
       return response;
     },
   });

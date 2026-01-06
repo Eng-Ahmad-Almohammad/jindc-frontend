@@ -53,78 +53,82 @@ export function ContentsSlider({
         </div>
       )}
 
-      <Carousel
-        visibleSlides={visibleSlides[currentScreen]}
-        className={cn("w-full py-3")}
-        selectedKey={selectedKey}
-        setSelectedKey={(key) => {
-          setSelectedKey(key);
-        }}
-        classNames={{
-          innerWrapper: "gap-0",
-        }}
-      >
-        {resources?.map((resource) => {
-          const LucideIcon = resource?.icon
-            ? getLucideIconComponent(resource?.icon)
-            : null;
+      {!isLoading && (
+        <>
+          <Carousel
+            visibleSlides={visibleSlides[currentScreen]}
+            className={cn("w-full py-3")}
+            selectedKey={selectedKey}
+            setSelectedKey={(key) => {
+              setSelectedKey(key);
+            }}
+            classNames={{
+              innerWrapper: "gap-0",
+            }}
+          >
+            {resources?.map((resource) => {
+              const LucideIcon = resource?.icon
+                ? getLucideIconComponent(resource?.icon)
+                : null;
 
-          return (
-            <CarouselSlide
-              key={resource?.id}
-              id={resource?.id || ""}
-              className={cn(
-                "text-black-1 dark:text-gray-2 grid grid-cols-[33px_auto] gap-1 w-full h-full",
-                "after:absolute after:-bottom-3 after:left-0",
-                "after:h-0.5 after:w-full after:bg-green-2 after:rounded-lg",
-                "after:scale-x-0 after:transition-transform",
-                "before:absolute before:-bottom-3 before:left-0",
-                "before:h-0.5 before:w-full before:bg-gray-12 before:rounded-lg",
-              )}
-              activeClassName={cn(
-                "text-green-2 dark:text-green-2",
-                "after:scale-x-100",
-              )}
-            >
-              {LucideIcon && <LucideIcon className="size-7" />}
+              return (
+                <CarouselSlide
+                  key={resource?.id}
+                  id={resource?.id || ""}
+                  className={cn(
+                    "text-black-1 dark:text-gray-2 grid grid-cols-[33px_auto] gap-1 w-full h-full",
+                    "after:absolute after:-bottom-3 after:left-0",
+                    "after:h-0.5 after:w-full after:bg-green-2 after:rounded-lg",
+                    "after:scale-x-0 after:transition-transform",
+                    "before:absolute before:-bottom-3 before:left-0",
+                    "before:h-0.5 before:w-full before:bg-gray-12 before:rounded-lg",
+                  )}
+                  activeClassName={cn(
+                    "text-green-2 dark:text-green-2",
+                    "after:scale-x-100",
+                  )}
+                >
+                  {LucideIcon && <LucideIcon className="size-7" />}
 
-              <h3
-                className={cn(
-                  "text-start text-xl font-bold",
-                  !LucideIcon && "col-span-2",
-                )}
-              >
-                {localize({ lang, object: resource, key: "name" })}
-              </h3>
+                  <h3
+                    className={cn(
+                      "text-start text-xl font-bold",
+                      !LucideIcon && "col-span-2",
+                    )}
+                  >
+                    {localize({ lang, object: resource, key: "name" })}
+                  </h3>
 
-              <p className="text-start text-xs text-gray-500 col-span-full">
-                {(
-                  resource?.children_hierarchy ||
-                  (resource as Topic)?.sections ||
-                  []
-                )?.map((section, idx) => (
-                  <span key={section.id}>
-                    {localize({
-                      lang,
-                      object: section,
-                      key: "name",
-                    })}
+                  <p className="text-start text-xs text-gray-500 col-span-full">
+                    {(
+                      resource?.children_hierarchy ||
+                      (resource as Topic)?.sections ||
+                      []
+                    )?.map((section, idx) => (
+                      <span key={section.id}>
+                        {localize({
+                          lang,
+                          object: section,
+                          key: "name",
+                        })}
 
-                    {idx <
-                      ((resource as Topic)?.sections?.length ||
-                        resource?.children_hierarchy?.length ||
-                        0) -
-                        1 && ", "}
-                  </span>
-                ))}
-              </p>
-            </CarouselSlide>
-          );
-        })}
-      </Carousel>
+                        {idx <
+                          ((resource as Topic)?.sections?.length ||
+                            resource?.children_hierarchy?.length ||
+                            0) -
+                            1 && ", "}
+                      </span>
+                    ))}
+                  </p>
+                </CarouselSlide>
+              );
+            })}
+          </Carousel>
 
-      {resources?.length === 0 && (
-        <p className="mx-auto my-5">{empty?.content}</p>
+          {resources?.length === 0 && (
+            <p className="mx-auto my-5">{empty?.content}</p>
+          )}
+        </>
       )}
     </section>
   );

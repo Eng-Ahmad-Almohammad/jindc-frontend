@@ -47,7 +47,7 @@ export function MainTopicsSlider({
   }, [topics?.data?.topics, selectedTopicId]);
 
   return (
-    <section className="w-full flex flex-col">
+    <section className="w-full flex flex-col gap-4">
       <ContentsSlider
         resources={topics?.data?.topics || []}
         isLoading={isLoading}

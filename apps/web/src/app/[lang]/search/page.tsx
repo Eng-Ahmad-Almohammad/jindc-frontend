@@ -46,7 +46,7 @@ function SearchContent() {
   );
 
   const { data, isLoading, isError } = useGetSearch(searchParams_obj);
-  console.log(data);
+
   // Update state when URL params change
   useEffect(() => {
     setQuery(searchParams.get("q") || "");

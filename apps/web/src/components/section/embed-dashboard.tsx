@@ -179,22 +179,13 @@ export function EmbedDashboard({
 
       // If token expires soon or already expired, refresh immediately
       if (timeUntilExpiration <= refreshBuffer) {
-        console.log(
-          `Token for dashboard ${dashboardId} expires soon, refreshing immediately`,
-        );
         refetchToken();
         return;
       }
 
       // Set up automatic refresh before expiration
       if (refreshTime > 0) {
-        console.log(
-          `Scheduling token refresh for dashboard ${dashboardId} in ${Math.round(refreshTime / 1000 / 60)} minutes`,
-        );
         refreshTimeoutRef.current = setTimeout(() => {
-          console.log(
-            `Refreshing token for dashboard ${dashboardId} before expiration`,
-          );
           // This will update tokenDataRef.current via the useEffect above
           // The SDK will use the fresh token via getFreshToken when needed
           refetchToken();
