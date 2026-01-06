@@ -1,4 +1,4 @@
-// import { FlexmonsterViewer } from "@/components/flexmonster";
+import { FlexmonsterViewer } from "@/components/flexmonster";
 import { WebRoutes } from "@workspace/constants";
 import { getLocales } from "@workspace/i18n";
 import { PageCustomProps } from "@workspace/types";
@@ -27,7 +27,7 @@ export default async function FlexmonsterPage({
   return (
     <section className="w-full flex flex-col gap-4 items-center p-5">
       <BreadcrumbsComponent crumbs={crumbs} className="mt-6" />
-      {/* <FlexmonsterViewer /> */}
+      <FlexmonsterViewer />
     </section>
   );
 }

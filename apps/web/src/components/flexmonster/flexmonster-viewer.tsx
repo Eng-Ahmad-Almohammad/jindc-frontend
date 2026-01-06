@@ -58,7 +58,7 @@ export function FlexmonsterViewer() {
           },
         }}
         width="100%"
-        height="800"
+        height="500"
         beforetoolbarcreated={customizeToolbar}
       />
     </div>
