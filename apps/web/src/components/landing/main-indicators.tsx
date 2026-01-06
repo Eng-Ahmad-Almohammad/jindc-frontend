@@ -21,11 +21,14 @@ export function MainIndicators({
   let kpisParams: UseGetMainIndicatorsParams = { place: "main" };
   if (place === "gov") {
     kpisParams = { gov_code: params?.["id"] as string };
+  } else if (place === "topic") {
+    kpisParams = { place: "topic", id: params?.["topicId"] as string };
+  } else if (place === "section") {
+    kpisParams = { place: "section", id: params?.["sectionId"] as string };
   } else {
     kpisParams = { place: "main" };
   }
   const { data, isLoading } = useGetMainIndicators(kpisParams);
-
   const { mainIndicators } = locale.web.landingPage;
   const indicators = data || [];
 
@@ -76,7 +79,7 @@ export function MainIndicators({
               >
                 <Card
                   className={cn(
-                    "rounded-2xl shadow-sm h-full p-4  flex flex-col gap-4 mx-auto transition ease-soft-spring duration-500 ",
+                    "rounded-2xl  shadow-sm h-[225px] p-4  flex flex-col gap-3 mx-auto transition ease-soft-spring duration-500 ",
                     "bg-linear-to-l from-white to-white dark:from-gray-8 dark:to-gray-8",
                     "hover:-translate-y-1 hover:to-gray-11 hover:w-[95%]",
                   )}
@@ -90,7 +93,7 @@ export function MainIndicators({
                       }}
                     />
 
-                    <h3 className="text-start text-sm font-medium text-black-1 dark:text-gray-6 flex-1 line-clamp-2">
+                    <h3 className="text-start text-base font-medium text-black-1 dark:text-gray-6 flex-1 line-clamp-2">
                       {localize({
                         lang,
                         object: indicator,
@@ -101,10 +104,10 @@ export function MainIndicators({
 
                   <CardBody className="grid grid-cols-2 p-0 items-center overflow-y-visible">
                     <div className="flex items-baseline gap-2 col-span-2 text-2xl font-bold text-black-1 dark:text-gray-6">
-                      <p className="text-start">
+                      <p className="text-start text-3xl">
                         {indicator.currentValue.toLocaleString()}
                       </p>
-                      <p className="text-start text-sm">
+                      <p className="text-start text-sm ">
                         {localize({
                           lang,
                           object: indicator,
@@ -112,7 +115,7 @@ export function MainIndicators({
                         })}
                       </p>
                     </div>
-                    <p className="text-start text-xs text-gray-500  dark:text-gray-400">
+                    <p className="text-start text-sm text-gray-500  dark:text-gray-400">
                       {indicator.refreshPeriod === "year"
                         ? mainIndicators.currentYear
                         : indicator.refreshPeriod === "quarter"
@@ -123,7 +126,7 @@ export function MainIndicators({
                     {indicator.change !== null && indicator.changeColor && (
                       <div className="flex justify-end">
                         <div
-                          className={`flex flex-row-reverse items-center gap-1 p-1 rounded-full  text-xs h-fit border  bg-${indicator.changeColor}20 `}
+                          className={`flex flex-row-reverse items-center gap-1 p-1 rounded-full  text-xs h-fit border`}
                           style={{
                             backgroundColor: `${indicator.changeColor}20`, // 20 = ~12% opacity
                             borderColor: indicator.changeColor,
@@ -146,7 +149,7 @@ export function MainIndicators({
                     )}
                   </CardBody>
                   <Divider className=" bg-gray-300 visible" />
-                  <CardFooter className="p-1 text-gray-500  text-xs dark:text-gray-400 flex justify-between items-center">
+                  <CardFooter className="p-1 text-gray-500  text-sm dark:text-gray-400 flex justify-between items-center">
                     <p>
                       {indicator.refreshPeriod === "year"
                         ? mainIndicators.prevYear

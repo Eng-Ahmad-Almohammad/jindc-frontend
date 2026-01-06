@@ -4,8 +4,8 @@ export enum WebRoutes {
   GOV_PAGE = "/gov/GOV_ID",
 
   TOPIC_PAGE = "/topic/TOPIC_ID",
-  TOPIC_SECTION_PAGE = "/topic/TOPIC_ID/SECTION_ID",
-
+  // TOPIC_SECTION_PAGE = "/topic/TOPIC_ID/SECTION_ID",
+  SECTION_PAGE = "/topic/TOPIC_ID/SECTION_ID",
   SEARCH_PAGE = "/search",
 }
 

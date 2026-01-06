@@ -66,7 +66,7 @@ export type UseGetMainIndicatorsParams = {
 
 export const useGetMainIndicators = (params?: UseGetMainIndicatorsParams) => {
   const { lang } = useI18n();
-
+  console.log(params, "params");
   // Build query params object, filtering out undefined values
   const queryParams: Record<string, string> = {};
   if (params?.place) {
