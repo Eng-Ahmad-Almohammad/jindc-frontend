@@ -80,6 +80,7 @@ export const globalAr = {
     home: "الصفحة الرئيسية",
     governorates: "المحافظات",
     governorate: "محافظة",
+    flexmonster: "لوحة البيانات",
   },
   content: {
     topics: "المواضيع",

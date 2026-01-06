@@ -1,6 +1,6 @@
 "use client";
 
-import { TopicTrendCharts, ContentsSlider } from "@/components";
+import { ContentsSlider, TopicTrendCharts } from "@/components";
 import { useGetTopicsTrends } from "@/hooks";
 import { CityCode } from "@/types";
 import { Button } from "@heroui/react";

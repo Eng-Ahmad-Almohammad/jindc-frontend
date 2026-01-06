@@ -18,6 +18,6 @@ export default async function Page({
       TOPIC_ID: topicId,
     },
   });
- 
+
   return <TopicPage topic={response?.data} />;
 }

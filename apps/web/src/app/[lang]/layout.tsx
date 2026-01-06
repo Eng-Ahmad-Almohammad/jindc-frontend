@@ -6,14 +6,13 @@ import { Cairo } from "next/font/google";
 import React from "react";
 
 import "../../../../../styles/globals.css";
-
+import "../../styles/web-globals.css";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
 });
-
 
 export default async function RootLayout({
   children,
@@ -22,7 +21,12 @@ export default async function RootLayout({
   const { lang } = await params;
 
   return (
-    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={cairo.className}>
+    <html
+      lang={lang}
+      dir={lang === "ar" ? "rtl" : "ltr"}
+      className={cairo.className}
+      suppressHydrationWarning
+    >
       <body
         className={cn(
           `w-full min-h-screen max-w-screen overflow-x-hidden flex h-fit flex-col antialiased`,

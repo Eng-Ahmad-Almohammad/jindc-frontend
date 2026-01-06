@@ -5,10 +5,9 @@ export const sectionAr = {
   mydata: "تشكيل بياناتي",
   view: "عرض",
   viewDetails: "عرض التفاصيل",
-  create:"انشاء",
+  create: "انشاء",
   downloadPDFText: "تحميل PDF",
-  finishText: "انهاء"
-  ,
+  finishText: "انهاء",
   apiCreation: "انشاء استدعاء API",
   chooseLabel: "اختر المعايير",
   selectedTable: "الجدول المحدد",

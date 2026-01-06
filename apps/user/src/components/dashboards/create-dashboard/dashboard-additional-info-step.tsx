@@ -39,7 +39,7 @@ export function DashboardAdditionalInfoStep() {
   }, [dashboardDraft]);
 
   return (
-    <section className="w-full flex flex-col gap-5">
+    <section className="w-full grid md:grid-cols-[35%_auto] gap-5">
       <MultilingualInput
         control={control}
         inputType="input"
@@ -73,7 +73,7 @@ export function DashboardAdditionalInfoStep() {
 
       <MultilingualInput
         control={control}
-        inputType="input"
+        inputType="textarea"
         nameAr="description_ar"
         nameEn="description_en"
         defaultValueAr={descriptionAr}
