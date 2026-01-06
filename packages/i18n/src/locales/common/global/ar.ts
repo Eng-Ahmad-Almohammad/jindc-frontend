@@ -37,8 +37,8 @@ export const globalAr = {
         services: "الخدمات",
       },
       sourceLabels: {
-        content_nodes: "موضوع",
-        datasets: "قسم",
+        content_nodes: "موضوع رئيسي",
+        datasets: "مواضيع فرعية",
         dashboards: "لوحة",
       },
       resultCount: {

@@ -35,14 +35,14 @@ export function JordanMap({ className = "", ...props }: MapProps) {
   });
 
   return (
-    <div className="relative w-full min-h-[65vh] flex flex-col justify-center items-center p-5">
+    <div className="relative w-full  flex flex-col justify-center items-center p-5">
       {!mapReady && <Spinner size="lg" className="" />}
 
       <div
         ref={mapContainer}
         className={className}
         style={{
-          height: "75vh",
+          height: "500px",
           width: "100%",
           visibility: mapReady ? "visible" : "hidden",
           opacity: mapReady ? 1 : 0,

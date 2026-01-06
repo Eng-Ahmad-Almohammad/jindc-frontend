@@ -17,7 +17,7 @@ export function useJordanMapHelper({
   geoJsonFillColor,
   mapStylePath = "/map/carto/style-light.json",
   center = [37.0, 31.3],
-  zoom = 6.0,
+  zoom = 6.15,
   maxBounds = [
     [31.5, 26.5],
     [43.5, 36.5],

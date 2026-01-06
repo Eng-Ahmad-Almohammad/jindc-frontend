@@ -18,12 +18,12 @@ export function LandingHero() {
     <Banner>
       <div
         className={cn(
-          "w-full max-w-6xl mx-auto flex flex-col text-blue gap-6 items-center px-4 min-h-68 h-fit pb-20",
+          "w-full max-w-7xl mx-auto flex flex-col text-blue gap-6 items-center px-4 min-h-68 h-fit pb-20",
           "md:px-0 md:flex-row md:gap-3",
         )}
       >
         <Image
-          src={"/images/DOS-Color-Transparent.png"}
+          src={"/images/DOS-Transparent-white.png"}
           alt={title}
           width={100}
           height={100}
@@ -38,7 +38,10 @@ export function LandingHero() {
           </p>
         </div>
 
-        <SearchInput placeholder={placeholder} className="w-fit mx-auto md:mx-0 md:w-[70%]" />
+        <SearchInput
+          placeholder={placeholder}
+          className="w-fit mx-auto md:mx-0 md:w-[70%]"
+        />
       </div>
     </Banner>
   );

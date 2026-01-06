@@ -1,10 +1,11 @@
 "use client";
 import { MainIndicators, Overview, TopicHero } from "@/components";
 import { FolderAccordion } from "@/components";
-import { BreadcrumbItem, Breadcrumbs } from "@heroui/react";
+import { WebRoutes } from "@workspace/constants";
+// import { BreadcrumbItem, Breadcrumbs } from "@heroui/react";
 import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
 import { Folder, Section } from "@workspace/types";
-import Link from "next/link";
+import { BreadcrumbsComponent } from "@workspace/ui";
 import React from "react";
 
 export function SectionContent({ data }: { data?: Section | null }) {
@@ -26,6 +27,29 @@ export function SectionContent({ data }: { data?: Section | null }) {
       key: "name",
     }),
   );
+  console.log(data, "data");
+  const crumbs = [
+    { route: WebRoutes.HOME_PAGE, title: home },
+    {
+      route: WebRoutes.TOPIC_PAGE?.replace("TOPIC_ID", data?.parent as string),
+      title:
+        localize({
+          lang: lang as Lang,
+          object: data,
+          key: "name",
+        }) || "",
+    },
+
+    {
+      route: WebRoutes.SECTION_PAGE?.replace("SECTION_ID", data?.id as string),
+      title:
+        localize({
+          lang: lang as Lang,
+          object: data,
+          key: "name",
+        }) || "",
+    },
+  ];
   return (
     <div className="w-full">
       <TopicHero
@@ -33,8 +57,8 @@ export function SectionContent({ data }: { data?: Section | null }) {
         title={bannerTitle}
         description={bannerDescription?.join(", ") ?? ""}
       />
-      <section className="w-full max-w-6xl mx-auto gap-2 justify-between h-full  flex flex-col">
-        <Breadcrumbs className="my-6" size="lg">
+      <section className="w-full max-w-7xl mx-auto gap-2 justify-between h-full  flex flex-col">
+        {/* <Breadcrumbs className="my-6" size="lg">
           <BreadcrumbItem
             as={Link}
             href={`/${lang}`}
@@ -49,7 +73,9 @@ export function SectionContent({ data }: { data?: Section | null }) {
               key: "name",
             })}
           </BreadcrumbItem>
-        </Breadcrumbs>
+        </Breadcrumbs> */}
+        <BreadcrumbsComponent crumbs={crumbs} />
+
         <Overview
           description={
             localize({
