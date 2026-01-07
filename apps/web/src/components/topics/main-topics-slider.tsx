@@ -22,6 +22,7 @@ export function MainTopicsSlider({
     place,
     govCode: id as CityCode | undefined,
   });
+  console.log("topics", topics);
   const router = useCustomRouter();
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
 
@@ -47,7 +48,7 @@ export function MainTopicsSlider({
   }, [topics?.data?.topics, selectedTopicId]);
 
   return (
-    <section className="w-full flex flex-col gap-4">
+    <section className="w-full flex flex-col gap-4 py-5">
       <ContentsSlider
         resources={topics?.data?.topics || []}
         isLoading={isLoading}

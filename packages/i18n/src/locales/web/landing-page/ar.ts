@@ -9,8 +9,9 @@ export const landingPageAr = {
     prevQuarter: "الربع الماضي",
   },
   mainTopics: "المواضيع الرئيسية",
+  statisticalTopics: "المواضيع الإحصائية",
   tabs: {
-    main: "المواضيع الرئيسية",
+    main: "المواضيع الإحصائية",
     modeling: "النمذجة",
     platforms: "المنصات",
     maps: "الخرائط",

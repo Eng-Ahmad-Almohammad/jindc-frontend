@@ -12,7 +12,8 @@ export function ArrowBtn({ dir, onClick, disabled = false }: BaseArrowProps) {
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "rounded-full p-2 border rtl:rotate-180",
+        "rounded-full absolute  p-2 border rtl:rotate-180",
+        dir === "left" ? "right-[-42px]" : "left-[-42px]",
         disabled
           ? "opacity-50 cursor-not-allowed"
           : "cursor-pointer hover:opacity-60 transition",
@@ -29,7 +30,7 @@ export function NextArrow({ onClick, className, disabled }: ArrowProps) {
       dir="right"
       onClick={onClick}
       disabled={disabled}
-      className={className}
+      className={cn(className, "left-[-42px]")}
     />
   );
 }
@@ -40,7 +41,7 @@ export function PrevArrow({ onClick, className, disabled }: ArrowProps) {
       dir="left"
       onClick={onClick}
       disabled={disabled}
-      className={className}
+      className={cn(className, "right-[-42px]")}
     />
   );
 }

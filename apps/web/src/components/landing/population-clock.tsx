@@ -262,8 +262,13 @@ export function PopulationClock({ cityId }: { cityId?: string }) {
     );
 
   return (
-    <section className="w-full flex flex-col gap-3 bg-white rounded-2xl px-4 py-7 dark:bg-gray-8">
-      <h2 className="text-xl font-bold text-black-1 dark:text-gray-6">
+    <section
+      className="w-full flex flex-col gap-3 bg-white rounded-2xl px-4 py-5 dark:bg-gray-8"
+      style={{
+        boxShadow: "0 0px 24px 9px rgba(0, 0, 0, 0.1)",
+      }}
+    >
+      <h2 className="text-2xl font-bold text-black-1 dark:text-gray-6">
         {populationClock?.title}
       </h2>
       <section className="w-full flex flex-col gap-4 px-10">

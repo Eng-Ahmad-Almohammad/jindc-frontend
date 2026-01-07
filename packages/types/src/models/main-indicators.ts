@@ -3,7 +3,7 @@ export type MainIndicator = {
   name_en?: string;
   name_ar?: string;
   icon?: string; // Lucide icon name
-  iconColor?: string; // Hex color code
+  icon_color?: string; // Hex color code
   unit_ar?: string;
   unit_en?: string;
   currentValue?: number;

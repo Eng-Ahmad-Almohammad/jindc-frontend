@@ -29,7 +29,7 @@ export function DesktopTabs() {
           key={key}
           className={cn(
             "flex items-center p-4 cursor-pointer",
-            "transition hover:bg-white/90 hover:text-gray-8",
+            "transition hover:bg-white/90 text-xl hover:text-gray-8",
             tabsMapping[key],
             index === 0 && "ltr:rounded-tl-2xl rtl:rounded-tr-2xl",
             index === tabsKeys.length - 1 &&

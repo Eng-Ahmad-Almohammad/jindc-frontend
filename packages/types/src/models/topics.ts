@@ -8,7 +8,7 @@ export type Topic = {
   name_ar?: string;
   description_en?: string | null;
   description_ar?: string | null;
-  parent?: string;
+  parent?: Topic;
   children_count?: number;
   kpi_count?: number;
   has_metadata?: boolean;

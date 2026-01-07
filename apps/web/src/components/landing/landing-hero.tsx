@@ -18,7 +18,7 @@ export function LandingHero() {
     <Banner>
       <div
         className={cn(
-          "w-full max-w-7xl mx-auto flex flex-col text-blue gap-6 items-center px-4 min-h-68 h-fit pb-20",
+          "lg:w-[83vw] w-full max-w-7xl mx-auto flex flex-col text-blue gap-6 items-center px-4 min-h-68 h-fit pb-20",
           "md:px-0 md:flex-row md:gap-3",
         )}
       >
@@ -29,18 +29,18 @@ export function LandingHero() {
           height={100}
         />
 
-        <div className="w-fit font-normal">
+        <div className="w-full font-normal">
           <h1 className="text-2xl font-bold pb-2 text-white text-center md:text-start">
             {title}
           </h1>
-          <p className="text-gray-300 text-xl text-center md:text-start">
+          <p className="text-gray-300 text-xl text-center md:text-start max-w-8xl">
             {description}
           </p>
         </div>
 
         <SearchInput
           placeholder={placeholder}
-          className="w-fit mx-auto md:mx-0 md:w-[70%]"
+          className="w-fit mx-auto md:mx-0 md:w-[80%]"
         />
       </div>
     </Banner>

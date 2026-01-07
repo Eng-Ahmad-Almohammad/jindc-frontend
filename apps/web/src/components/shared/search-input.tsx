@@ -82,7 +82,7 @@ export function SearchInput({
       }
       classNames={{
         base: "w-full h-fit",
-        mainWrapper: "h-fit",
+        mainWrapper: "h-fit items-end",
         input: "text-sm h-fit md:text-base",
         innerWrapper: "h-8",
         inputWrapper: cn(

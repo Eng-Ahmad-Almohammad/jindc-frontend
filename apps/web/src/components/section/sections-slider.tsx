@@ -12,6 +12,7 @@ import { SectionDashboards } from "./section-dashboards";
 export function SectionsSlider({ topicId }: { topicId: string }) {
   const { locale } = useI18n();
   const { data: sections, isLoading } = useGetSectionsTrends({ topicId });
+
   const [selectedSectionId, setSelectedSectionId] = useState<string | null>(
     null,
   );

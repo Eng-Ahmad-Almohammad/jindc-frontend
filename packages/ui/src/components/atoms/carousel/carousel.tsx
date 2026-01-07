@@ -64,11 +64,7 @@ export function Carousel({
   return (
     <CarouselProvider selectedKey={selectedKey} setSelectedKey={setSelectedKey}>
       <section
-        className={cn(
-          "relative w-full overflow-hidden ",
-          className,
-          classNames?.base,
-        )}
+        className={cn("relative w-full  ", className, classNames?.base)}
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
         onPointerDown={onPointerDown}
@@ -78,7 +74,7 @@ export function Carousel({
         <div
           data-slot="outer-wrapper"
           className={cn(
-            "relative mx-auto flex size-full items-center justify-center gap-3 px-4 text-center",
+            "relative mx-auto flex size-full items-center justify-center gap-3  text-center",
             classNames?.outerWrapper,
           )}
         >

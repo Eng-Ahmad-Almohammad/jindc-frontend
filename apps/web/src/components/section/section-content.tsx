@@ -2,9 +2,8 @@
 import { MainIndicators, Overview, TopicHero } from "@/components";
 import { FolderAccordion } from "@/components";
 import { WebRoutes } from "@workspace/constants";
-// import { BreadcrumbItem, Breadcrumbs } from "@heroui/react";
 import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
-import { Folder, Section } from "@workspace/types";
+import { Folder, Section, Topic } from "@workspace/types";
 import { BreadcrumbsComponent } from "@workspace/ui";
 import React from "react";
 
@@ -12,7 +11,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
   const { lang } = useI18n();
   const locale = getLocales(lang as Lang);
   const { home } = locale.common.global.breadcrumbs;
-
+  console.log(data, "data");
   const bannerTitle =
     localize({
       lang: lang as Lang,
@@ -28,16 +27,24 @@ export function SectionContent({ data }: { data?: Section | null }) {
     }),
   );
 
+  const parentTopic =
+    data?.parent && typeof data.parent === "object"
+      ? (data.parent as Topic)
+      : undefined;
+  const parentId =
+    typeof data?.parent === "string" ? data.parent : parentTopic?.id || "";
+
   const crumbs = [
     { route: WebRoutes.HOME_PAGE, title: home },
     {
-      route: WebRoutes.TOPIC_PAGE?.replace("TOPIC_ID", data?.parent as string),
-      title:
-        localize({
-          lang: lang as Lang,
-          object: data,
-          key: "name",
-        }) || "",
+      route: WebRoutes.TOPIC_PAGE?.replace("TOPIC_ID", parentId),
+      title: parentTopic
+        ? localize({
+            lang: lang as Lang,
+            object: parentTopic,
+            key: "name",
+          }) || ""
+        : "",
     },
 
     {
@@ -57,8 +64,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
         title={bannerTitle}
         description={bannerDescription?.join(", ") ?? ""}
       />
-
-      <section className="w-full max-w-7xl mx-auto gap-2 justify-between h-full p-5 flex flex-col">
+      <section className="lg:w-[83vw] w-full max-w-7xl mx-auto gap-2 justify-between h-full  px-13 lg:px-0  flex flex-col">
         <BreadcrumbsComponent crumbs={crumbs} />
 
         <Overview

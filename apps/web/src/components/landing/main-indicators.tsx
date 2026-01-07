@@ -4,7 +4,7 @@ import { useGetMainIndicators } from "@/hooks";
 import { Card, CardBody, CardFooter, CardHeader, Divider } from "@heroui/react";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
-import { Carousel, CarouselSlide, cn } from "@workspace/ui";
+import { Carousel, CarouselSlide, WebTitle, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { ArrowUp, Circle } from "lucide-react";
 import { useParams } from "next/navigation";
@@ -31,21 +31,33 @@ export function MainIndicators({
   const { empty } = locale.common.global;
   const { mainIndicators } = locale.web.landingPage;
 
+  let queryParams = {};
+  if (place === "topic") {
+    queryParams = {
+      id: params?.["topicId"],
+      place: "topic",
+    };
+  } else if (place === "section") {
+    queryParams = {
+      id: params?.["sectionId"],
+      place: "section",
+    };
+  } else if (place === "gov") {
+    queryParams = {
+      govCode: params?.["id"],
+    };
+  } else {
+    queryParams = {
+      place: place || "main",
+    };
+  }
   const { data: indicators, isLoading } = useGetMainIndicators({
-    gov_code: place === "gov" ? (params?.["id"] as string) : undefined,
-    place: place || "main",
-    id:
-      ({
-        topic: params?.["topicId"],
-        section: params?.["sectionId"],
-      }[place as keyof typeof params] as string) || undefined,
+    ...queryParams,
   });
-
+  console.log("queryParams", queryParams);
   return (
     <section className="w-full flex flex-col mt-5">
-      <h2 className="font-bold text-xl text-black-1 rounded-2xl dark:text-gray-6 mb-4">
-        {mainIndicators?.title}
-      </h2>
+      <WebTitle title={mainIndicators?.title} />
 
       {isLoading && (
         <div className="flex gap-4">
@@ -90,8 +102,8 @@ export function MainIndicators({
                       <Icon
                         className="size-8  rounded-full p-1 shrink-0"
                         style={{
-                          border: `1px solid ${indicator.iconColor}`,
-                          color: indicator.iconColor,
+                          border: `1px solid ${indicator.icon_color}`,
+                          color: indicator.icon_color,
                         }}
                       />
 
