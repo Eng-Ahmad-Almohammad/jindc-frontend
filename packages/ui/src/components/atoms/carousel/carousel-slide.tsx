@@ -25,8 +25,7 @@ export function CarouselSlide({
       onClick={() => {
         if (setSelectedKey) {
           setSelectedKey(isSelected ? null : id);
-       }
-       
+        }
       }}
     >
       {children}

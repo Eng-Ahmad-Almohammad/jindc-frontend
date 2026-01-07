@@ -7,8 +7,7 @@ export const sectionEn = {
   viewDetails: "View Details",
   create: "Create",
   downloadPDFText: "Download PDF",
-  finishText: "Finish"
-  ,
+  finishText: "Finish",
   apiCreation: "API Creation",
   chooseLabel: "Choose Criteria",
   selectedTable: "Selected Table",

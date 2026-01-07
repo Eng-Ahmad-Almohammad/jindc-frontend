@@ -80,6 +80,7 @@ export const globalEn = {
     home: "Home page",
     governorates: "Governorates",
     governorate: "Governorate",
+    flexmonster: "Dashboard",
   },
   content: {
     topics: "Topics",

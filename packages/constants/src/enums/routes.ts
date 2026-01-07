@@ -5,6 +5,7 @@ export enum WebRoutes {
   TOPIC_PAGE = "/topic/TOPIC_ID",
   SECTION_PAGE = "/topic/TOPIC_ID/SECTION_ID",
   SEARCH_PAGE = "/search",
+  FLEXMONSTER_PAGE = "/flexmonster/DASHBOARD_ID",
 }
 
 export enum UserRoutes {
@@ -30,7 +31,7 @@ export enum UserRoutes {
   SECTION_DETAILS_PAGE = "/topics/TOPIC_ID/SECTION_ID",
 
   // charts
-  CHARTS_PAGE = "/charts",
+  LINEAR_DASHBOARDS_PAGE = "/linear",
 
   // datasets
   DATASETS_UNPUBLISHED_PAGE = "/datasets",

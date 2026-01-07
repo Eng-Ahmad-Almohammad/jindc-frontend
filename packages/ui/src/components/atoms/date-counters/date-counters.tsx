@@ -176,7 +176,10 @@ export function DateController({
 
   return (
     <div
-      className={cn("flex w-full items-center  justify-center gap-8", className)}
+      className={cn(
+        "flex w-full items-center  justify-center gap-8",
+        className,
+      )}
       dir={direction}
     >
       <DayCounter

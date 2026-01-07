@@ -17,5 +17,3 @@ export type FolderMetadata = {
   id?: string;
   icon?: string;
 };
-   
-  
