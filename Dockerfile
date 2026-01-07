@@ -75,13 +75,15 @@ ENV NODE_ENV=production
 
 # Copy the entire standalone directory structure (preserves the correct structure)
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/standalone ./
+# Copy static files to the correct location relative to standalone output
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/static ./apps/web/.next/static
-COPY --from=builder /app/apps/web/public ./public
-
+# Copy public folder to the correct location (relative to where server.js runs)
+COPY --from=builder --chown=nextjs:nodejs /app/apps/web/public ./apps/web/public
 
 USER nextjs
 EXPOSE 3000
 ENV HOST=0.0.0.0
+# Set working directory to where server.js is located in standalone output
 WORKDIR /app/apps/web
 CMD ["node", "server.js"]
 
@@ -96,11 +98,14 @@ ENV NODE_ENV=production
 
 # Copy the entire standalone directory structure (preserves the correct structure)
 COPY --from=builder --chown=nextjs:nodejs /app/apps/user/.next/standalone ./
+# Copy static files to the correct location relative to standalone output
 COPY --from=builder --chown=nextjs:nodejs /app/apps/user/.next/static ./apps/user/.next/static
-COPY --from=builder /app/apps/user/public ./public
+# Copy public folder to the correct location (relative to where server.js runs)
+COPY --from=builder --chown=nextjs:nodejs /app/apps/user/public ./apps/user/public
 
 USER nextjs
 EXPOSE 3001
 ENV HOST=0.0.0.0
+# Set working directory to where server.js is located in standalone output
 WORKDIR /app/apps/user
 CMD ["node", "server.js"]
