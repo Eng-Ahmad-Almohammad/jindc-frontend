@@ -23,7 +23,7 @@ export function DesktopTabs() {
   };
 
   return (
-    <section className="size-full grid-cols-5 hidden md:grid">
+    <section className="relative size-full grid-cols-5 hidden md:grid">
       {tabsKeys?.map((key, index) => (
         <div
           key={key}

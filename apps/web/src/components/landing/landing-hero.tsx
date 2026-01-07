@@ -6,7 +6,11 @@ import { cn } from "@workspace/ui";
 import Image from "next/image";
 import React from "react";
 
-export function LandingHero() {
+export function LandingHero({
+  hideSearchInput = false,
+}: {
+  hideSearchInput?: boolean;
+}) {
   const { locale } = useI18n();
   const { placeholder } = locale.common.global.search;
   const { banner } = locale.web.landingPage;
@@ -38,10 +42,12 @@ export function LandingHero() {
           </p>
         </div>
 
-        <SearchInput
-          placeholder={placeholder}
-          className="w-fit mx-auto md:mx-0 md:w-[80%]"
-        />
+        {!hideSearchInput && (
+          <SearchInput
+            placeholder={placeholder}
+            className="w-fit mx-auto md:mx-0 md:w-[80%]"
+          />
+        )}
       </div>
     </Banner>
   );

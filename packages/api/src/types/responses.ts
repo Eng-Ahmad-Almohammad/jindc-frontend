@@ -22,10 +22,13 @@ export type CustomPaginatedResponse<T> = CustomResponse<T[]> & {
 
 export type CustomPaginatedSupersetResponse<T> = CustomResponse<T[]> & {
   data: {
-    page: number;
-    page_size: number;
-    total: number;
-    results: T[];
+    page?: number;
+    page_size?: number;
+    count?: number;
+    next?: number | null;
+    previous?: number | null;
+    total?: number;
+    results?: T[];
   };
 };
 

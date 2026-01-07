@@ -102,7 +102,7 @@ export function TopicTrendChartDetailedCard({
         "grid bg-white gap-4 transition z-50 border-green-3 overflow-hidden",
         "md:grid-cols-[33%_auto]",
         isDark && "bg-gray-8",
-        selectedChart ? "p-4 min-h-80 border" : "max-h-0 p-0",
+        selectedChart ? "p-2 min-h-80 border" : "max-h-0 p-0",
         className,
       )}
       style={{
@@ -113,7 +113,7 @@ export function TopicTrendChartDetailedCard({
           : dataLength + 2,
       }}
     >
-      <CardBody className="p-2 sm:h-full flex flex-col">
+      <CardBody className="p-1 sm:h-full flex flex-col">
         <div className="grid grid-rows-[26px_auto] grid-cols-[28px_auto] items-start justify-start gap-x-2">
           {LucideIcon && (
             <LucideIcon className="rounded-sm p-2 bg-green-2 text-white row-span-2 size-7 mt-1" />

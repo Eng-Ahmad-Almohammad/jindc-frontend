@@ -5,3 +5,4 @@ export * from "./section";
 export * from "./gov";
 export * from "./map";
 export * from "./topics";
+export * from "./search";

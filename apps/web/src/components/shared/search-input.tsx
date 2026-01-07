@@ -1,10 +1,11 @@
 "use client";
 
 import { Button, Input } from "@heroui/react";
+import { PreservedKeys, WebRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { cn } from "@workspace/ui";
 import { Search } from "lucide-react";
-import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 
 export interface SearchInputProps {
@@ -24,8 +25,8 @@ export function SearchInput({
   defaultQuery,
   disableNavigation = false,
 }: SearchInputProps) {
-  const { locale, isRtl, lang } = useI18n();
-  const router = useRouter();
+  const { locale, isRtl } = useI18n();
+  const { push } = useCustomRouter();
   const [query, setQuery] = useState(defaultQuery || "");
 
   const searchTexts = locale?.common?.global?.search;
@@ -39,11 +40,15 @@ export function SearchInput({
 
     // Navigate to search page with query parameters (unless disabled)
     if (!disableNavigation && query.trim()) {
-      const searchParams = new URLSearchParams({
-        q: query.trim(),
+      push({
+        href: WebRoutes.SEARCH_PAGE,
+        options: {
+          params: {
+            [PreservedKeys.SEARCH_TERM_QUERY]: query.trim(),
+            [PreservedKeys.SEARCH_CATEGORY_QUERY]: "all",
+          },
+        },
       });
-
-      router.push(`/${lang}/search?${searchParams.toString()}`);
     }
   };
 

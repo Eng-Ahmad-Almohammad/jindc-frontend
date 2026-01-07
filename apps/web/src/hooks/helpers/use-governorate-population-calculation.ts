@@ -2,13 +2,13 @@ import Decimal from "decimal.js";
 import { useMemo } from "react";
 
 type GovernorateData = {
-  growthRate: number;
-  populationEndOf2024: number;
-  area: number;
-  population: number;
-  density: number;
-  unemploymentRate: number;
-  water: number;
+  growthRate?: number;
+  populationEndOf2024?: number;
+  area?: number;
+  population?: number;
+  density?: number;
+  unemploymentRate?: number;
+  water?: number;
 };
 
 /**
@@ -16,7 +16,7 @@ type GovernorateData = {
  * Uses the same Excel-like formula as global population but with governorate-specific data
  */
 export function useGovernoratePopulationCalculation(
-  governorateData: GovernorateData | null,
+  governorateData?: GovernorateData | null,
 ) {
   const governoratePopulation = useMemo(() => {
     // If no governorate population data, return 0
@@ -55,9 +55,11 @@ export function useGovernoratePopulationCalculation(
     const fractionOfYear = hoursElapsedDecimal.div(totalHoursInYearDecimal);
 
     // D6: growth rate (per governorate)
-    const growthRate = new Decimal(governorateData.growthRate);
+    const growthRate = new Decimal(governorateData?.growthRate || 0);
     // D7: population at end of 2024 (per governorate)
-    const basePopulation = new Decimal(governorateData.populationEndOf2024);
+    const basePopulation = new Decimal(
+      governorateData?.populationEndOf2024 || 0,
+    );
 
     // Calculate: EXP(fractionOfYear * growthRate) * basePopulation
     const exponent = fractionOfYear.mul(growthRate);
