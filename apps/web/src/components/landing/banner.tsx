@@ -13,7 +13,7 @@ export function Banner({
     <section
       data-slot="hero-banner"
       className={cn(
-        "w-[87vw] relative flex flex-col md:min-h-[60vh] m-auto justify-between gap-1 px-3",
+        "xl:w-[88vw] w-full relative flex flex-col md:min-h-[60vh] m-auto pt-10  gap-1",
         "md:min-h-60 md:gap-0",
         className,
       )}

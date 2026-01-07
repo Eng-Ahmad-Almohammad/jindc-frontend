@@ -20,8 +20,8 @@ export function TopicHero({
     <Banner>
       <div
         className={cn(
-          "w-5xl mx-auto flex flex-col gap-6 items-center px-4",
-          "md:px-0 md:flex-row md:gap-3 text-blue",
+          "lg:w-[83vw] w-full max-w-7xl mx-auto flex flex-col text-blue gap-6 items-center px-4 min-h-68 h-fit pb-20",
+          "md:px-0 md:flex-row md:gap-3",
         )}
       >
         {LucideIcon ? (
@@ -33,7 +33,7 @@ export function TopicHero({
           <p className={"text-md font-normal text-gray-5"}>{description}</p>
         </div>
 
-        <SearchInput className="w-full  md:w-[70%]" />
+        <SearchInput className="w-fit mx-auto md:mx-0 md:w-[80%]" />
       </div>
     </Banner>
   );

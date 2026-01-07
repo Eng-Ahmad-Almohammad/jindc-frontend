@@ -32,7 +32,7 @@ export function GovernorateDetails() {
   ];
 
   return (
-    <section className="w-full gap-4 min-h-80 px-4 py-6 grid md:grid-cols-[380px_auto] grid-rows-[60px_auto] container items-start">
+    <section className="lg:w-[83vw] w-full gap-4 min-h-80  px-13 lg:px-0 py-6 grid md:grid-cols-[380px_auto] grid-rows-[60px_auto] mx-auto max-w-7xl container items-start">
       <BreadcrumbsComponent crumbs={crumbs} className="w-full col-span-full" />
 
       <GovMapCard />

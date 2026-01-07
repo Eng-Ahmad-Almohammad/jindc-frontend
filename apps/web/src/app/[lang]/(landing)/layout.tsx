@@ -13,10 +13,10 @@ export default async function RootLayout({
   children,
 }: Readonly<LayoutCustomProps>) {
   return (
-    <main className="w-full flex flex-col items-center">
+    <main className="w-full flex flex-col  items-center">
       <LandingHero />
 
-      <section className="w-full flex flex-col max-w-7xl">
+      <section className="flex flex-col w-full lg:w-[83vw] px-13 lg:px-0 max-w-7xl">
         <section className="w-full gap-4 h-fit  py-6 grid md:grid-cols-[40%_auto]">
           {children}
 

@@ -13,7 +13,7 @@ export default async function RootLayout({
 
       {children}
 
-      <section className="w-full flex flex-col max-w-7xl p-4">
+      <section className=" flex flex-col w-full max-w-7xl lg:w-[83vw] px-13 lg:px-0 ">
         <MainIndicators place="gov" />
         <MainTopicsSlider place="gov" />
       </section>

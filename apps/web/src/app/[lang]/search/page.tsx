@@ -12,6 +12,38 @@ import { Search as SearchIcon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function SearchContent() {
   const { locale, lang } = useI18n();
   const searchParams = useSearchParams();
@@ -80,7 +112,7 @@ function SearchContent() {
   return (
     <div>
       <LandingHero />
-      <div className="w-full min-h-screen max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8">
+      <div className="lg:w-[83vw] w-full min-h-screen max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8">
         <BreadcrumbsComponent crumbs={crumbs} />
         {/* Search Input */}
         {/* <div className="mb-8">

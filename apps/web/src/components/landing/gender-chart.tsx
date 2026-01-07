@@ -24,7 +24,6 @@ export function GenderChart({
   const containerRef = useRef<HTMLDivElement>(null);
   const [chartHeight, setChartHeight] = useState<number | undefined>(undefined);
   const { theme } = useTheme();
-  console.log("datafromgenderchart", data);
   useEffect(() => {
     const updateSize = () => {
       if (containerRef.current) {

@@ -6,6 +6,16 @@ import { cn } from "@workspace/ui";
 import Image from "next/image";
 import React from "react";
 
+
+
+
+
+
+
+
+
+
+
 export function LandingHero() {
   const { locale } = useI18n();
   const { placeholder } = locale.common.global.search;
@@ -18,7 +28,7 @@ export function LandingHero() {
     <Banner>
       <div
         className={cn(
-          "w-full max-w-7xl mx-auto flex flex-col text-blue gap-6 items-center px-4 min-h-68 h-fit pb-20",
+          "lg:w-[83vw] w-full max-w-7xl mx-auto flex flex-col text-blue gap-6 items-center px-4 min-h-68 h-fit pb-20",
           "md:px-0 md:flex-row md:gap-3",
         )}
       >

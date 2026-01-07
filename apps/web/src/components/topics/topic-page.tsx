@@ -56,7 +56,7 @@ export function TopicPage({ topic }: { topic?: Topic | null }) {
         description={bannerDescription}
       />
 
-      <section className="w-full max-w-7xl container mx-auto gap-2 justify-between h-full flex flex-col px-5">
+      <section className="lg:w-[83vw] w-full max-w-7xl  container mx-auto gap-2 justify-between h-full flex flex-col px-13 lg:px-0">
         <BreadcrumbsComponent crumbs={crumbs} className="my-6" />
 
         <Overview

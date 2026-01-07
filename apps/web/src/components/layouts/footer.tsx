@@ -73,7 +73,7 @@ export function Footer() {
   );
 
   return (
-    <footer className="bg-black from-brand-blue to-neutral-aqua w-[87vw] m-auto  text-white relative z-50 ">
+    <footer className="bg-black from-brand-blue to-neutral-aqua xl:w-[88vw] w-full mx-auto  text-white relative z-50 ">
       {/* Upper Section - Four Columns */}
       <div className=" w-[90%] mx-auto px-5 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
