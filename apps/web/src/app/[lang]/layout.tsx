@@ -2,11 +2,12 @@ import { Footer, Header } from "@/components";
 import { Providers } from "@/providers";
 import { LayoutCustomProps } from "@workspace/types";
 import { cn } from "@workspace/ui";
+import { Metadata } from "next";
 import { Cairo } from "next/font/google";
+import Head from "next/head";
 import React from "react";
 
 import "../../../../../styles/globals.css";
-
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -14,7 +15,13 @@ const cairo = Cairo({
   display: "swap",
 });
 
-
+export const metadata: Metadata = {
+  title: "مركز البيانات الوطني",
+  description: "مركز البيانات الوطني",
+  icons: {
+    icon: "/favicon.ico",
+  },
+};
 export default async function RootLayout({
   children,
   params,
@@ -22,7 +29,15 @@ export default async function RootLayout({
   const { lang } = await params;
 
   return (
-    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={cairo.className}>
+    <html
+      lang={lang}
+      dir={lang === "ar" ? "rtl" : "ltr"}
+      className={cairo.className}
+    >
+      <Head>
+        <link rel="icon" href="../favicon.ico" sizes="any" />
+      </Head>
+
       <body
         className={cn(
           `w-full min-h-screen max-w-screen overflow-x-hidden flex h-fit flex-col antialiased`,

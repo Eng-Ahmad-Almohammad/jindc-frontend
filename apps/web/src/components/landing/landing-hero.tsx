@@ -6,16 +6,6 @@ import { cn } from "@workspace/ui";
 import Image from "next/image";
 import React from "react";
 
-
-
-
-
-
-
-
-
-
-
 export function LandingHero() {
   const { locale } = useI18n();
   const { placeholder } = locale.common.global.search;
