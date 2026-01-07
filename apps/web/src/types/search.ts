@@ -1,41 +1,64 @@
-export interface SearchResultParent {
-  id: string | number;
-  type: string;
-  title_en: string;
-  title_ar: string;
-  description_en?: string;
-  description_ar?: string;
-  parent: SearchResultParent | null;
-}
+import {
+  Dashboard,
+  Dataset,
+  Folder,
+  Governorate,
+  KPI,
+  Section,
+  Topic,
+  TopicTrendChartType,
+} from "@workspace/types";
 
-export interface SearchResult {
-  id: string | number;
-  type: string;
-  title_en: string;
-  title_ar: string;
-  description_en?: string;
-  description_ar?: string;
-  parent: SearchResultParent | null;
-  rank: number | null;
-  source: "content_nodes" | "datasets" | "dashboards";
-  superset_dataset_id?: string;
-  superset_dashboard_id?: string;
-  embed_uuid?: string | null;
-  is_published?: boolean;
-}
+export type SearchObjectSource =
+  | "content_nodes"
+  | "datasets"
+  | "dashboards"
+  | "kpis"
+  | "kpi_with_trends"
+  | "governorates"
+  | "regions"
+  | "districts";
 
-export interface SearchResponse {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: SearchResult[];
-}
+export type SearchObjectType =
+  | "topic"
+  | "section"
+  | "folder"
+  | "dataset"
+  | "mainpage"
+  | "kpi"
+  | "kpi_with_trends"
+  | "governorate"
+  | "region"
+  | "district";
 
-export interface SearchParams {
-  q: string;
-  limit?: number;
-  offset?: number;
-  providers?: string;
-  type?: string;
-  is_published?: string;
-}
+export type SearchObject = Topic &
+  Section &
+  Folder &
+  KPI &
+  Dashboard &
+  Dataset &
+  TopicTrendChartType & {
+    type?: SearchObjectType;
+    source: SearchObjectSource;
+    parent?: Topic | null;
+    rank?: number;
+    governorates?: Governorate[];
+    cached_value?: number;
+    cached_year?: string;
+    cached_trend_points?: Array<{
+      date?: string;
+      value?: string;
+    }>;
+    cached_trend_color?: string;
+  };
+
+export type SearchCategory =
+  | "all"
+  | "content_nodes"
+  | "datasets"
+  | "dashboards"
+  | "kpis"
+  | "kpi_with_trends"
+  | "governorates"
+  | "regions"
+  | "districts";

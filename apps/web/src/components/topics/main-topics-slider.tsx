@@ -22,7 +22,7 @@ export function MainTopicsSlider({
     place,
     govCode: id as CityCode | undefined,
   });
-  console.log("topics", topics);
+
   const router = useCustomRouter();
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
 

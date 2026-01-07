@@ -7,4 +7,5 @@ export const paginationLimit = {
   kpis: 24,
   charts: 24,
   dashboards: 24,
+  search: 24,
 };

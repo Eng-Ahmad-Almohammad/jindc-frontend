@@ -44,7 +44,7 @@ export function MainIndicators({
     };
   } else if (place === "gov") {
     queryParams = {
-      govCode: params?.["id"],
+      gov_code: params?.["id"],
     };
   } else {
     queryParams = {
@@ -54,7 +54,7 @@ export function MainIndicators({
   const { data: indicators, isLoading } = useGetMainIndicators({
     ...queryParams,
   });
-  console.log("queryParams", queryParams);
+
   return (
     <section className="w-full flex flex-col mt-5">
       <WebTitle title={mainIndicators?.title} />

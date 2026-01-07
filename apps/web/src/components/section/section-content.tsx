@@ -11,7 +11,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
   const { lang } = useI18n();
   const locale = getLocales(lang as Lang);
   const { home } = locale.common.global.breadcrumbs;
-  console.log(data, "data");
+
   const bannerTitle =
     localize({
       lang: lang as Lang,

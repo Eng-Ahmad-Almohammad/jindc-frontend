@@ -21,7 +21,7 @@ export function GovDetailsCard({ className }: { className?: string }) {
     isLoading,
     isError,
   } = useGetGovernorateByCode(governorateCode);
-  console.log("gov", governorate);
+
   // Calculate population using the hook
   const governoratePopulation = useGovernoratePopulationCalculation(
     governorate
@@ -66,7 +66,8 @@ export function GovDetailsCard({ className }: { className?: string }) {
         title: gov.neighboringGovernorates,
         value: (
           <menu className="flex gap-1 flex-wrap">
-            {governorate.nearest_governorates?.length > 0 ? (
+            {governorate?.nearest_governorates &&
+            governorate?.nearest_governorates?.length > 0 ? (
               governorate.nearest_governorates.map((neighbor, index) => (
                 <Fragment key={neighbor.id}>
                   <MultilingualLink
@@ -76,7 +77,8 @@ export function GovDetailsCard({ className }: { className?: string }) {
                   >
                     <p>{localize({ lang, object: neighbor, key: "name" })}</p>
                   </MultilingualLink>
-                  {index !== governorate.nearest_governorates.length - 1 && (
+                  {index !==
+                    (governorate?.nearest_governorates?.length || 0) - 1 && (
                     <span>,</span>
                   )}
                 </Fragment>
@@ -92,11 +94,13 @@ export function GovDetailsCard({ className }: { className?: string }) {
         title: gov.mainWards,
         value: (
           <menu className="flex gap-1 flex-wrap">
-            {governorate.districts?.length > 0 ? (
+            {governorate?.districts && governorate?.districts?.length > 0 ? (
               governorate.districts.map((district, index) => (
                 <Fragment key={district.id}>
                   <p>{localize({ lang, object: district, key: "name" })}</p>
-                  {index !== governorate.districts.length - 1 && <span>,</span>}
+                  {index !== (governorate?.districts?.length || 0) - 1 && (
+                    <span>,</span>
+                  )}
                 </Fragment>
               ))
             ) : (
