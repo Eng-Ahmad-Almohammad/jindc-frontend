@@ -20,7 +20,12 @@ export default async function RootLayout({
         <section className="w-full gap-4 h-fit  py-6 grid md:grid-cols-[40%_auto]">
           {children}
 
-          <section className="w-full flex justify-center items-center rounded-2xl p-3 bg-white dark:bg-gray-8">
+          <section
+            className="w-full flex justify-center items-center rounded-2xl p-3 bg-white dark:bg-gray-8"
+            style={{
+              boxShadow: "0 0px 24px 9px rgba(0, 0, 0, 0.1)",
+            }}
+          >
             <JordanMap />
           </section>
         </section>
