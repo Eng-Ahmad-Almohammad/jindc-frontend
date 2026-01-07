@@ -8,6 +8,7 @@ const nextConfig = {
   experimental: {
     optimizeCss: true,
   },
+  serverExternalPackages: ["flexmonster", "react-flexmonster"],
   async redirects() {
     return [
       {
