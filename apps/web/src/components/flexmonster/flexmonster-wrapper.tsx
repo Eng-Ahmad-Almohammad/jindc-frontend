@@ -4,11 +4,11 @@ import Flexmonster from "flexmonster";
 import * as React from "react";
 import * as FlexmonsterReact from "react-flexmonster";
 
-type FlexmonsterProps = Flexmonster.Params & {
+type FlexmonsterWrapperProps = Flexmonster.Params & {
   ref?: React.Ref<FlexmonsterReact.Pivot>;
 };
 
-const FlexmonsterWrapper: React.FC<FlexmonsterProps> = ({
+const FlexmonsterWrapper: React.FC<FlexmonsterWrapperProps> = ({
   ref,
   ...fmConfigs
 }) => {

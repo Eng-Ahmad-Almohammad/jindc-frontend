@@ -126,7 +126,7 @@ export function PopulationClock({ cityId }: { cityId?: CityCode }) {
 
   return (
     <section
-      className="w-full flex flex-col gap-3 bg-white rounded-2xl px-4 py-5 dark:bg-gray-8"
+      className="w-full flex flex-col gap-3 bg-white  px-4 py-5 dark:bg-gray-8"
       style={{
         boxShadow: "0 0px 24px 9px rgba(0, 0, 0, 0.1)",
       }}
