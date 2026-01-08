@@ -28,6 +28,7 @@ export function MainTopicsSlider({
 
   const { mainTopics } = locale.web.landingPage;
   const { buttons } = locale.common.global;
+
   const visibleSlides: Record<WindowSize, number> = {
     base: 1,
     sm: 2,

@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@workspace/i18n";
 import { Options } from "highcharts";
 import { useTheme } from "next-themes";
 import { RefObject, useMemo } from "react";
@@ -16,6 +17,7 @@ export function useTopicTrendChartHelper({
   chartHeight,
   chartRef,
   seriesColor,
+  disableZoom,
 }: {
   data?: Array<{ date?: string; value?: string }>;
   xAxisLabel?: string;
@@ -28,8 +30,10 @@ export function useTopicTrendChartHelper({
   showValues?: boolean;
   chartHeight?: number;
   chartRef: RefObject<Highcharts.Chart | null>;
+  disableZoom?: boolean;
 }) {
   const { theme } = useTheme();
+  const { locale, lang } = useI18n();
 
   const isDark = theme === "dark";
 
@@ -57,6 +61,13 @@ export function useTopicTrendChartHelper({
             chartRef.current = this;
           },
         },
+        ...(!disableZoom
+          ? {
+              zooming: {
+                type: "x",
+              },
+            }
+          : {}),
       },
       title: {
         text: undefined,
@@ -168,9 +179,12 @@ export function useTopicTrendChartHelper({
       exporting: {
         enabled: true,
       },
+      lang: {
+        locale: lang || "ar",
+        resetZoom: locale?.common?.global?.buttons?.resetZoom,
+      },
     } as Options;
   }, [
-    isDark,
     data,
     chartHeight,
     xAxisLabel,
@@ -182,6 +196,10 @@ export function useTopicTrendChartHelper({
     chartType,
     showValues,
     chartRef,
+    disableZoom,
+    isDark,
+    locale,
+    lang,
   ]);
 
   return {

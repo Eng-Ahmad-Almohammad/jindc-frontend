@@ -17,15 +17,25 @@ export function useIconPicker({ searchTerm }: { searchTerm?: string }) {
   }, [searchTerm]);
 
   const filteredIcons = useMemo(() => {
-    return allIcons.filter((icon) =>
-      icon.name
-        .toLowerCase()
-        .includes(debouncedSearchTerm?.toLowerCase() || ""),
-    );
+    return allIcons.filter((icon) => {
+      const smallCaseName = icon?.name?.toLowerCase();
+      const camelCaseName = icon?.name?.replace(/-/g, "").toLowerCase();
+      const smallSearchTerm = debouncedSearchTerm?.toLowerCase() || "";
+
+      const isMatch = smallCaseName.includes(smallSearchTerm);
+      const isMatchWithCamelCase = camelCaseName.includes(smallSearchTerm);
+
+      return isMatch || isMatchWithCamelCase;
+    });
   }, [debouncedSearchTerm]);
+
+  const isEmpty = useMemo(() => {
+    return filteredIcons?.length === 0;
+  }, [filteredIcons]);
 
   return {
     allIcons,
     filteredIcons,
+    isEmpty,
   };
 }

@@ -23,9 +23,8 @@ export function SearchPageContent() {
     page,
   });
 
-  const totalPages = Math.ceil(
-    (data?.data?.count ?? 0) / paginationLimit.search,
-  );
+  const count = data?.data?.count ?? 0;
+  const totalPages = Math.ceil(count / paginationLimit.search);
 
   const { title, home } = locale.common.global.search.searchPage;
 
@@ -48,7 +47,7 @@ export function SearchPageContent() {
       <div className="flex flex-col gap-6 lg:w-[83vw] w-full min-h-screen max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8">
         <BreadcrumbsComponent crumbs={crumbs} />
 
-        <SearchFilter />
+        <SearchFilter count={count} />
 
         {isEmpty && !isLoading && <EmptySearch query={searchTerm ?? ""} />}
 

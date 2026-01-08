@@ -21,6 +21,7 @@ export const useGetTopicTrendCharts = ({
 
   return useQuery<CustomResponse<{ kpis: TopicTrendChartType[] }>>({
     queryKey: ["GetTopicTrendCharts", topicId, place, govCode],
+    enabled: !!topicId,
     queryFn: async () => {
       const response = await apiGet<{ kpis: TopicTrendChartType[] }>({
         baseUrl: BASE_BACKEND_API,

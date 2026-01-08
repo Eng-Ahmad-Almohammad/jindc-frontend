@@ -63,6 +63,7 @@ export function TopicTrendCharts({
 
       <TopicTrendChartDetailedCard
         selectedChart={selectedChart}
+        setSelectedChart={setSelectedChart}
         className="md:col-span-2"
         dataLength={chartData?.data?.kpis?.length || 0}
       />

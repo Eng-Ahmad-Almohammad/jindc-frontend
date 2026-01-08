@@ -76,8 +76,19 @@ export function SearchResultCard({
 
         {searchObject?.type === "kpi" && (
           <p className="flex items-end gap-2 p-2">
-            <span>{diff > 0 ? "+" : diff < 0 ? "-" : ""}</span>
-            <span className="text-4xl font-bold">{diff}</span>
+            <span
+              className="text-4xl font-bold"
+              style={{
+                color:
+                  diff > 0
+                    ? searchObject?.positive_change_color
+                    : diff < 0
+                      ? searchObject?.negative_change_color
+                      : "black",
+              }}
+            >
+              {diff}
+            </span>
             <span className="text">{unit}</span>
           </p>
         )}

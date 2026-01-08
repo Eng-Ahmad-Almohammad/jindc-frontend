@@ -9,7 +9,8 @@ import {
 } from "@/components";
 import { Button, Tooltip } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
-import { ToggleLeftIcon } from "lucide-react";
+import { TopicTrendChartType } from "@workspace/types";
+import { ToggleLeftIcon, XIcon } from "lucide-react";
 import React from "react";
 
 interface TopicTrendActionsProps {
@@ -20,11 +21,19 @@ interface TopicTrendActionsProps {
   xAxisLabel?: string;
   yAxisLabel?: string;
   seriesName?: string;
+  seriesColor?: string;
   chartType: ChartType;
   onChartTypeChange: (type: ChartType) => void;
   showValues: boolean;
   onShowValuesChange: (show: boolean) => void;
   chartRef?: React.RefObject<TopicTrendChartRef>;
+  setSelectedChart: (
+    chart:
+      | (TopicTrendChartType & {
+          index: number;
+        })
+      | null,
+  ) => void;
 }
 
 export function TopicTrendActions({
@@ -32,16 +41,18 @@ export function TopicTrendActions({
   xAxisLabel,
   yAxisLabel,
   seriesName,
+  seriesColor,
   chartType,
   onChartTypeChange,
   showValues,
   onShowValuesChange,
-  // chartRef,
+  setSelectedChart,
 }: TopicTrendActionsProps) {
   const { locale } = useI18n();
   const iconClassName = "size-4";
 
   const { chartActions } = locale.web.landingPage;
+  const { buttons } = locale.common.global;
 
   const handleValuesToggle = () => {
     onShowValuesChange(!showValues);
@@ -90,6 +101,7 @@ export function TopicTrendActions({
           seriesName={seriesName}
           chartType={chartType}
           showValues={showValues}
+          seriesColor={seriesColor}
         />
 
         <Tooltip content={chartActions.toggleValues}>
@@ -99,6 +111,18 @@ export function TopicTrendActions({
             isIconOnly
             startContent={<ToggleLeftIcon className={iconClassName} />}
             onPress={handleValuesToggle}
+          />
+        </Tooltip>
+
+        <Tooltip content={buttons.close}>
+          <Button
+            variant="light"
+            size="sm"
+            isIconOnly
+            startContent={<XIcon className={iconClassName} />}
+            onPress={() => {
+              setSelectedChart(null);
+            }}
           />
         </Tooltip>
       </section>
