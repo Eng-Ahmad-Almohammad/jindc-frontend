@@ -133,7 +133,9 @@ export function ApiCreationModal({
         const finalApiUrl = typeof apiUrl === "string" ? apiUrl : null;
 
         if (finalApiUrl) {
-          setApiUrlFromServer(finalApiUrl);
+          setApiUrlFromServer(
+            process.env.NEXT_PUBLIC_BASE_BACKEND_API + finalApiUrl,
+          );
           setIsApiGenerated(true);
           addToast({
             title: response.message || locale.toasts.SUCCEEDED,
@@ -167,14 +169,57 @@ export function ApiCreationModal({
     handleCreateButton();
   };
 
-  const handleCopy = () => {
-    if (generatedApiUrl) {
-      navigator.clipboard.writeText(generatedApiUrl);
+  const handleCopy = async () => {
+    if (!generatedApiUrl) return;
+
+    try {
+      // Check if Clipboard API is available (requires secure context - HTTPS)
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(generatedApiUrl);
+        addToast({
+          title: locale.toasts.COPIED_TO_CLIPBOARD,
+          color: "success",
+        });
+        onApiCopy?.(generatedApiUrl);
+      } else {
+        // Fallback for browsers/environments without Clipboard API
+        // Use the older execCommand method as fallback
+        const textArea = document.createElement("textarea");
+        textArea.value = generatedApiUrl;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-999999px";
+        textArea.style.top = "-999999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        try {
+          const successful = document.execCommand("copy");
+          if (successful) {
+            addToast({
+              title: locale.toasts.COPIED_TO_CLIPBOARD,
+              color: "success",
+            });
+            onApiCopy?.(generatedApiUrl);
+          } else {
+            throw new Error("Copy command failed");
+          }
+        } catch (err) {
+          console.error("Fallback copy failed:", err);
+          addToast({
+            title: "Failed to copy to clipboard",
+            color: "danger",
+          });
+        } finally {
+          document.body.removeChild(textArea);
+        }
+      }
+    } catch (error) {
+      console.error("Error copying to clipboard:", error);
       addToast({
-        title: locale.toasts.COPIED_TO_CLIPBOARD,
-        color: "success",
+        title: "Failed to copy to clipboard",
+        color: "danger",
       });
-      onApiCopy?.(generatedApiUrl);
     }
   };
 
