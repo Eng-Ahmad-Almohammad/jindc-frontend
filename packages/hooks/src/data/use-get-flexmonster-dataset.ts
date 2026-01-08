@@ -34,3 +34,34 @@ export function useGetFlexmonsterDataset({
     },
   });
 }
+export function useGetDataset({
+  BASE_BACKEND_API,
+  datasetId,
+}: {
+  BASE_BACKEND_API: string;
+  datasetId: string;
+}) {
+  const { lang } = useI18n();
+
+  return useQuery<
+    CustomResponse<{
+      [columnName: string]: unknown;
+    }>
+  >({
+    queryKey: ["GetFlexmonsterDataset", datasetId],
+    queryFn: async () => {
+      const response = await apiGet<{
+        [columnName: string]: unknown;
+      }>({
+        baseUrl: BASE_BACKEND_API,
+        endpoint: BackendEndpoints.GET_DATASET,
+        lang,
+        endpointReplacements: {
+          DATASET_ID: datasetId,
+        },
+      });
+
+      return response;
+    },
+  });
+}

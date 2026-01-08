@@ -8,6 +8,7 @@ export enum BackendEndpoints {
   CREATE_DATASET = "/superset/datasets/",
   DELETE_DATASET = "/superset/datasets/DATASET_ID/",
   UPDATE_DATASET = "/superset/datasets/DATASET_ID/",
+  GET_DATASET = "/superset/datasets/DATASET_ID/",
 
   // content
   GET_CONTENT = "/search/",
