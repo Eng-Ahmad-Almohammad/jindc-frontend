@@ -11,6 +11,8 @@ export type DateSegmentCounterProps = {
   onIncrement?: () => void;
   onDecrement?: () => void;
   disabled?: boolean;
+  incrementDisabled?: boolean;
+  decrementDisabled?: boolean;
 };
 
 export type DateCountersProps = {

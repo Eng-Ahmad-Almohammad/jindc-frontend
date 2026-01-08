@@ -34,7 +34,7 @@ export function IconPicker({
 }: IconPickerProps) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [searchTerm, setSearchTerm] = useState("");
-  const { filteredIcons } = useIconPicker({
+  const { filteredIcons, isEmpty } = useIconPicker({
     searchTerm,
   });
   const { locale } = useI18n();
@@ -97,7 +97,7 @@ export function IconPicker({
                   />
 
                   <div className="grid grid-cols-4 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 gap-2 w-full">
-                    {filteredIcons.map(({ Icon, name }) => (
+                    {filteredIcons?.map(({ Icon, name }) => (
                       <Button
                         key={name}
                         variant="flat"
@@ -113,6 +113,8 @@ export function IconPicker({
                       />
                     ))}
                   </div>
+
+                  {isEmpty && <p className="mx-auto my-20">No icons found</p>}
                 </ModalBody>
               </ModalContent>
             </Modal>

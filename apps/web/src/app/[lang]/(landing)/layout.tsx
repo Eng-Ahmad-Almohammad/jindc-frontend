@@ -13,7 +13,7 @@ export default async function RootLayout({
   children,
 }: Readonly<LayoutCustomProps>) {
   return (
-    <main className="w-full flex flex-col  items-center">
+    <main className="w-full flex flex-col items-center">
       <LandingHero />
 
       <section className="flex flex-col w-full lg:w-[83vw] px-13 lg:px-0 max-w-7xl">

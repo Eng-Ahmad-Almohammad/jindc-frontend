@@ -52,10 +52,7 @@ export const globalEn = {
         regions: "Regions",
         districts: "Districts",
       },
-      resultCount: {
-        singular: "result",
-        plural: "results",
-      },
+      resultCount: "Search results count: NUMBER",
     },
   },
   dates: {
@@ -83,6 +80,8 @@ export const globalEn = {
     refresh: "Refresh",
     create: "Create",
     copy: "Copy",
+    close: "Close",
+    resetZoom: "Reset Zoom",
   },
   numbers: {
     billion: "Billion",

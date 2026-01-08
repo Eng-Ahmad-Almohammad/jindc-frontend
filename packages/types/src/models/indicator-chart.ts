@@ -21,5 +21,9 @@ export type TopicTrendChartType = {
     date?: string;
     value?: string;
   }>;
+  trend_points?: Array<{
+    date?: string;
+    value?: string;
+  }>;
   cached_trend_color?: string;
 };

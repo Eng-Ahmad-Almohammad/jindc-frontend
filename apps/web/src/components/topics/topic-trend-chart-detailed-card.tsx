@@ -19,12 +19,20 @@ interface TopicTrendChartDetailedCardProps {
         index: number;
       })
     | null;
+  setSelectedChart: (
+    chart:
+      | (TopicTrendChartType & {
+          index: number;
+        })
+      | null,
+  ) => void;
   className?: string;
   dataLength: number;
 }
 
 export function TopicTrendChartDetailedCard({
   selectedChart,
+  setSelectedChart,
   className,
   dataLength,
 }: TopicTrendChartDetailedCardProps) {
@@ -70,12 +78,12 @@ export function TopicTrendChartDetailedCard({
           object: selectedChart,
         }),
         xAxisLabel: localize({
-          key: "xAxisLabel",
+          key: "x_axis_label",
           lang,
           object: selectedChart,
         }),
         yAxisLabel: localize({
-          key: "yAxisLabel",
+          key: "y_axis_label",
           lang,
           object: selectedChart,
         }),
@@ -102,7 +110,7 @@ export function TopicTrendChartDetailedCard({
         "grid bg-white gap-4 transition z-50 border-green-3 overflow-hidden",
         "md:grid-cols-[33%_auto]",
         isDark && "bg-gray-8",
-        selectedChart ? "p-2 min-h-80 border" : "max-h-0 p-0",
+        selectedChart ? "p-3 min-h-80 border" : "max-h-0 p-0",
         className,
       )}
       style={{
@@ -113,7 +121,7 @@ export function TopicTrendChartDetailedCard({
           : dataLength + 2,
       }}
     >
-      <CardBody className="p-1 sm:h-full flex flex-col">
+      <CardBody className="p-2 sm:h-full flex flex-col">
         <div className="grid grid-rows-[26px_auto] grid-cols-[28px_auto] items-start justify-start gap-x-2">
           {LucideIcon && (
             <LucideIcon className="rounded-sm p-2 bg-green-2 text-white row-span-2 size-7 mt-1" />
@@ -155,31 +163,33 @@ export function TopicTrendChartDetailedCard({
         </div>
       </CardBody>
 
-      <CardFooter className="p-0 sm:h-full min-h-100 my-auto">
+      <CardFooter className="p-1 sm:h-full min-h-100 my-auto">
         {isPending && <Spinner color="primary" size="lg" className="m-auto" />}
 
         {!isPending && (
           <section className="size-full flex flex-col gap-2">
             <TopicTrendActions
-              data={topicDetails?.data?.cached_trend_points}
+              data={topicDetails?.data?.trend_points}
               xAxisLabel={xAxisLabel || undefined}
               yAxisLabel={yAxisLabel || undefined}
               seriesName={name || undefined}
+              seriesColor={seriesColor}
               chartType={chartType}
               onChartTypeChange={setChartType}
               showValues={showValues}
               onShowValuesChange={setShowValues}
               chartRef={chartRef as React.RefObject<TopicTrendChartRef>}
+              setSelectedChart={setSelectedChart}
             />
 
             <TopicTrendChart
               ref={chartRef}
-              data={topicDetails?.data?.cached_trend_points}
+              data={topicDetails?.data?.trend_points}
               xAxisLabel={xAxisLabel || undefined}
               yAxisLabel={yAxisLabel || undefined}
               seriesName={name || undefined}
-              showLegend={true}
-              showAxisLabels={true}
+              showLegend
+              showAxisLabels
               chartType={chartType}
               showValues={showValues}
               seriesColor={seriesColor}

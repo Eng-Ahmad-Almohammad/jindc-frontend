@@ -10,6 +10,7 @@ import {
   useDisclosure,
 } from "@heroui/react";
 import { ModalProps } from "@heroui/react";
+import { useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Maximize2Icon } from "lucide-react";
 import React from "react";
@@ -24,6 +25,7 @@ interface TopicTrendFullscreenModalProps extends Omit<ModalProps, "children"> {
   seriesName?: string;
   chartType?: "line" | "area";
   showValues?: boolean;
+  seriesColor?: string;
 }
 
 export function TopicTrendFullscreenModal({
@@ -33,10 +35,12 @@ export function TopicTrendFullscreenModal({
   seriesName,
   chartType = "area",
   showValues = false,
+  seriesColor,
   ...props
 }: TopicTrendFullscreenModalProps) {
   const { isOpen, onOpen, onClose, onOpenChange } = useDisclosure();
   const { locale } = useI18n();
+  const { isSmallDevice } = useWindowSize();
 
   const { chartActions } = locale.web.landingPage;
 
@@ -55,27 +59,31 @@ export function TopicTrendFullscreenModal({
       <Modal
         size="full"
         placement="center"
+        radius="sm"
         isOpen={isOpen}
         onOpenChange={onOpenChange}
         onClose={onClose}
+        classNames={{
+          closeButton: "translate-x-5",
+        }}
         {...props}
       >
         <ModalContent>
           {() => (
-            <>
-              <ModalBody>
-                <TopicTrendChart
-                  data={data}
-                  xAxisLabel={xAxisLabel}
-                  yAxisLabel={yAxisLabel}
-                  seriesName={seriesName}
-                  showLegend={true}
-                  showAxisLabels={true}
-                  chartType={chartType}
-                  showValues={showValues}
-                />
-              </ModalBody>
-            </>
+            <ModalBody>
+              <TopicTrendChart
+                data={data}
+                xAxisLabel={xAxisLabel}
+                yAxisLabel={yAxisLabel}
+                seriesName={seriesName}
+                showLegend={true}
+                showAxisLabels={true}
+                chartType={chartType}
+                showValues={showValues}
+                seriesColor={seriesColor}
+                maxHeight={isSmallDevice ? 300 : 700}
+              />
+            </ModalBody>
           )}
         </ModalContent>
       </Modal>

@@ -1,6 +1,8 @@
 "use client";
 
 import { Banner, SearchInput } from "@/components";
+import { WebRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { cn } from "@workspace/ui";
 import Image from "next/image";
@@ -12,9 +14,10 @@ export function LandingHero({
   hideSearchInput?: boolean;
 }) {
   const { locale } = useI18n();
+  const { push } = useCustomRouter();
+
   const { placeholder } = locale.common.global.search;
   const { banner } = locale.web.landingPage;
-
   const title = banner.title;
   const description = banner.description;
 
@@ -31,6 +34,10 @@ export function LandingHero({
           alt={title}
           width={100}
           height={100}
+          className="cursor-pointer"
+          onClick={() => {
+            push({ href: WebRoutes.HOME_PAGE });
+          }}
         />
 
         <div className="w-full font-normal">

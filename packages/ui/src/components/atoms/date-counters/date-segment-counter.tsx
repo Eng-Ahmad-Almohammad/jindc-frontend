@@ -10,6 +10,8 @@ export function DateSegmentCounter({
   onIncrement,
   onDecrement,
   disabled = false,
+  incrementDisabled = false,
+  decrementDisabled = false,
 }: DateSegmentCounterProps) {
   const formattedValue =
     typeof value === "string"
@@ -20,6 +22,8 @@ export function DateSegmentCounter({
         });
 
   const displayLabel = label;
+  const isIncrementDisabled = disabled || incrementDisabled;
+  const isDecrementDisabled = disabled || decrementDisabled;
 
   return (
     <div
@@ -33,11 +37,11 @@ export function DateSegmentCounter({
       <ChevronUp
         className={cn(
           "rounded-full p-1 size-5",
-          disabled
+          isIncrementDisabled
             ? "bg-gray-3 text-gray-5 cursor-not-allowed opacity-50"
             : "bg-green-1 text-white cursor-pointer",
         )}
-        onClick={disabled ? undefined : onIncrement}
+        onClick={isIncrementDisabled ? undefined : onIncrement}
       />
 
       <p className="text-md font-semibold text-black whitespace-nowrap dark:text-gray-6">
@@ -47,11 +51,11 @@ export function DateSegmentCounter({
       <ChevronDown
         className={cn(
           "rounded-full p-1 size-5",
-          disabled
+          isDecrementDisabled
             ? "bg-gray-3 text-gray-5 cursor-not-allowed opacity-50"
             : "bg-green-1 text-white cursor-pointer",
         )}
-        onClick={disabled ? undefined : onDecrement}
+        onClick={isDecrementDisabled ? undefined : onDecrement}
       />
     </div>
   );

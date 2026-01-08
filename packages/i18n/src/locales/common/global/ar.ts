@@ -39,8 +39,8 @@ export const globalAr = {
         kpis: "مؤشرات الأداء الرئيسية",
         kpiWithTrends: "مؤشرات الأداء الرئيسية مع التغيرات",
         governorates: "المحافظات",
-        regions: "المناطق",
-        districts: "المناطق الإدارية",
+        regions: "الأقاليم",
+        districts: "الألوية",
       },
       sourceLabels: {
         content_nodes: "موضوع رئيسي",
@@ -52,10 +52,7 @@ export const globalAr = {
         regions: "منطقة",
         districts: "منطقة إدارية",
       },
-      resultCount: {
-        singular: "نتيجة",
-        plural: "نتائج",
-      },
+      resultCount: "عدد نتائج البحث: NUMBER",
     },
   },
   dates: {
@@ -83,6 +80,8 @@ export const globalAr = {
     refresh: "تحديث",
     create: "إنشاء",
     copy: "نسخ",
+    close: "إغلاق",
+    resetZoom: "إعادة تعيين",
   },
   numbers: {
     billion: "مليار",

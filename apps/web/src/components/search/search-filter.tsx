@@ -10,7 +10,7 @@ import { SearchIcon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
 
-export function SearchFilter() {
+export function SearchFilter({ count }: { count?: number }) {
   const { locale } = useI18n();
   const { appendQueryString } = useSearchParamsHandler();
   const { searchTerm, searchCategory, searchCategories } = useGetSearchHelper();
@@ -27,7 +27,8 @@ export function SearchFilter() {
     700,
   );
 
-  const { searchResultsFor } = locale.common.global.search.searchPage;
+  const { searchResultsFor, resultCount } =
+    locale.common.global.search.searchPage;
 
   useEffect(() => {
     if (!searchCategory) {
@@ -61,10 +62,12 @@ export function SearchFilter() {
         variant="faded"
         labelPlacement="outside"
         label={`${searchResultsFor} "${searchTerm ?? ""}"`}
+        description={resultCount.replace("NUMBER", count?.toString() ?? "0")}
         classNames={{
           base: "w-full md:w-92",
           label: "text-lg md:text-xl font-semibold text-gray-800",
           input: "w-full",
+          description: "text-medium text-black",
         }}
         startContent={<SearchIcon className="size-5 text-gray-600" />}
         endContent={

@@ -14,9 +14,6 @@ import React, {
   useState,
 } from "react";
 
-const MAX_HEIGHT = 550;
-const MIN_HEIGHT = 60;
-
 export type ChartType = "line" | "area";
 
 export interface TopicTrendChartRef {
@@ -37,6 +34,9 @@ interface TopicTrendChartProps {
   chartType?: ChartType;
   showValues?: boolean;
   seriesColor?: string;
+  maxHeight?: number;
+  minHeight?: number;
+  disableZoom?: boolean;
 }
 
 export const TopicTrendChart = forwardRef<
@@ -55,6 +55,9 @@ export const TopicTrendChart = forwardRef<
       chartType = "area",
       showValues = false,
       seriesColor = "#236962",
+      maxHeight = 250,
+      minHeight = 150,
+      disableZoom = false,
     },
     ref,
   ) => {
@@ -129,8 +132,8 @@ export const TopicTrendChart = forwardRef<
 
           // Use a fixed height that works well for the chart, but respect max constraints
           const calculatedHeight = Math.max(
-            MIN_HEIGHT,
-            Math.min(width * 0.6, MAX_HEIGHT),
+            minHeight,
+            Math.min(width * 0.6, maxHeight),
           );
           setChartHeight(calculatedHeight);
         }
@@ -139,7 +142,7 @@ export const TopicTrendChart = forwardRef<
       updateSize();
       window.addEventListener("resize", updateSize);
       return () => window.removeEventListener("resize", updateSize);
-    }, []);
+    }, [minHeight, maxHeight]);
 
     const { chartOptions } = useTopicTrendChartHelper({
       xAxisLabel,
@@ -153,6 +156,7 @@ export const TopicTrendChart = forwardRef<
       chartRef,
       data,
       seriesColor,
+      disableZoom,
     });
 
     return (
@@ -163,15 +167,15 @@ export const TopicTrendChart = forwardRef<
           "w-full flex items-center justify-center overflow-hidden my-auto",
         )}
         style={{
-          height: chartHeight ? `${chartHeight}px` : `${MAX_HEIGHT}px`,
-          maxHeight: `${MAX_HEIGHT}px`,
+          height: chartHeight ? `${chartHeight}px` : `${maxHeight}px`,
+          maxHeight: `${maxHeight}px`,
+          minHeight: `${minHeight}px`,
           maxWidth: "100%",
           overflow: "hidden",
-          minHeight: `${MIN_HEIGHT}px`,
         }}
       >
         {chartHeight && (
-          <div>
+          <div className="w-full">
             <Chart options={chartOptions} />
             <Accessibility />
           </div>

@@ -81,11 +81,11 @@ export function TopicTrendChartCard({
     <Card
       key={card?.id}
       className={cn(
-        "bg-white p-4 flex flex-col border border-gray-10 gap-4 justify-between items-center sm:flex-row",
+        "bg-white p-4 border border-gray-10 gap-4 justify-between items-center",
+        "grid md:grid-cols-2",
         isSelected && "bg-gray-6 border-green-3",
         isDark && "bg-gray-8",
       )}
-      shadow="sm"
       radius="sm"
       isPressable
       style={{
@@ -144,10 +144,12 @@ export function TopicTrendChartCard({
         </p>
       </CardBody>
 
-      <CardFooter className="p-0 sm:h-fit">
+      <CardFooter className="flex p-1 h-fit items-center justify-center">
         <TopicTrendChart
           data={card?.cached_trend_points}
           seriesColor={card?.cached_trend_color}
+          maxHeight={150}
+          disableZoom
         />
       </CardFooter>
     </Card>

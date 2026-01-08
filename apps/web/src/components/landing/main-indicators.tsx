@@ -32,6 +32,7 @@ export function MainIndicators({
   const { mainIndicators } = locale.web.landingPage;
 
   let queryParams = {};
+
   if (place === "topic") {
     queryParams = {
       id: params?.["topicId"],
@@ -51,6 +52,7 @@ export function MainIndicators({
       place: place || "main",
     };
   }
+
   const { data: indicators, isLoading } = useGetMainIndicators({
     ...queryParams,
   });
@@ -93,7 +95,7 @@ export function MainIndicators({
                 >
                   <Card
                     className={cn(
-                      "rounded-2xl  shadow-sm h-[225px] p-4  flex flex-col gap-3 mx-auto transition ease-soft-spring duration-500 ",
+                      "rounded-2xl h-[225px] p-4  flex flex-col gap-3 mx-auto transition ease-soft-spring duration-500 ",
                       "bg-linear-to-l from-white to-white dark:from-gray-8 dark:to-gray-8",
                       "hover:-translate-y-1 hover:to-gray-11 hover:w-[95%]",
                     )}

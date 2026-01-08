@@ -8,6 +8,15 @@ export const GOVERNORATE: Record<
     code: CityCode;
     coords: [number, number]; // [lng, lat]
     zoom: number;
+    // Population growth data
+    growthRate: number; // D6: معدل النمو (e.g., 0.019)
+    populationEndOf2024: number; // D7: عدد السكان نهاية 2024 (e.g., 4,920,081)
+    // Governorate statistics
+    area: number; // Area in km²
+    population: number; // Current population
+    density: number; // Population density (people/km²)
+    unemploymentRate: number; // Unemployment rate percentage
+    water: number; // Water supply share (liters per day)
   }
 > = {
   "JO-AJ": {
@@ -16,6 +25,13 @@ export const GOVERNORATE: Record<
     code: "JO-AJ",
     coords: [35.7371, 32.3225],
     zoom: 9.0,
+    growthRate: 0.019,
+    populationEndOf2024: 216230,
+    area: 420,
+    population: 212500,
+    density: 506.4,
+    unemploymentRate: 21.4,
+    water: 85.1,
   },
   "JO-AM": {
     ar: "عمان",
@@ -23,6 +39,13 @@ export const GOVERNORATE: Record<
     code: "JO-AM",
     coords: [36.4467, 31.5571],
     zoom: 6.8,
+    growthRate: 0.019,
+    populationEndOf2024: 4920081,
+    area: 7579,
+    population: 4834500,
+    density: 637.9,
+    unemploymentRate: 21.2,
+    water: 125.4,
   },
   "JO-AQ": {
     ar: "العقبة",
@@ -30,6 +53,13 @@ export const GOVERNORATE: Record<
     code: "JO-AQ",
     coords: [35.4405, 29.9355],
     zoom: 6.2,
+    growthRate: 0.023,
+    populationEndOf2024: 245205,
+    area: 6905,
+    population: 227000,
+    density: 32.9,
+    unemploymentRate: 18.5,
+    water: 302.9,
   },
   "JO-AT": {
     ar: "الطفيلة",
@@ -37,6 +67,13 @@ export const GOVERNORATE: Record<
     code: "JO-AT",
     coords: [35.7081, 30.7808],
     zoom: 8.0,
+    growthRate: 0.019,
+    populationEndOf2024: 118233,
+    area: 2210,
+    population: 116200,
+    density: 52.6,
+    unemploymentRate: 23.3,
+    water: 202.8,
   },
   "JO-AZ": {
     ar: "الزرقاء",
@@ -44,6 +81,13 @@ export const GOVERNORATE: Record<
     code: "JO-AZ",
     coords: [36.7514, 31.9178],
     zoom: 6.7,
+    growthRate: 0.019,
+    populationEndOf2024: 1675724,
+    area: 4761,
+    population: 1646600,
+    density: 345.8,
+    unemploymentRate: 21.1,
+    water: 103,
   },
   "JO-BA": {
     ar: "البلقاء",
@@ -51,6 +95,13 @@ export const GOVERNORATE: Record<
     code: "JO-BA",
     coords: [35.6115, 31.9592],
     zoom: 7.5,
+    growthRate: 0.019,
+    populationEndOf2024: 603670,
+    area: 1120,
+    population: 593200,
+    density: 529.5,
+    unemploymentRate: 23.3,
+    water: 242.5,
   },
   "JO-IR": {
     ar: "إربد",
@@ -58,6 +109,13 @@ export const GOVERNORATE: Record<
     code: "JO-IR",
     coords: [35.7971, 32.4869],
     zoom: 7.8,
+    growthRate: 0.019,
+    populationEndOf2024: 2173212,
+    area: 1572,
+    population: 2135400,
+    density: 1358.6,
+    unemploymentRate: 23.8,
+    water: 77.6,
   },
   "JO-JA": {
     ar: "جرش",
@@ -65,6 +123,13 @@ export const GOVERNORATE: Record<
     code: "JO-JA",
     coords: [35.8348, 32.2723],
     zoom: 8.7,
+    growthRate: 0.019,
+    populationEndOf2024: 291035,
+    area: 410,
+    population: 286000,
+    density: 697.9,
+    unemploymentRate: 22.1,
+    water: 84.3,
   },
   "JO-KA": {
     ar: "الكرك",
@@ -72,6 +137,13 @@ export const GOVERNORATE: Record<
     code: "JO-KA",
     coords: [35.8526, 31.0871],
     zoom: 7.3,
+    growthRate: 0.019,
+    populationEndOf2024: 388691,
+    area: 3495,
+    population: 381900,
+    density: 109.3,
+    unemploymentRate: 20.7,
+    water: 157.8,
   },
   "JO-MA": {
     ar: "المفرق",
@@ -79,6 +151,13 @@ export const GOVERNORATE: Record<
     code: "JO-MA",
     coords: [37.6031, 32.3164],
     zoom: 5.8,
+    growthRate: 0.019,
+    populationEndOf2024: 675178,
+    area: 26551,
+    population: 663400,
+    density: 25,
+    unemploymentRate: 24.3,
+    water: 150.3,
   },
   "JO-MD": {
     ar: "مادبا",
@@ -86,6 +165,13 @@ export const GOVERNORATE: Record<
     code: "JO-MD",
     coords: [35.6811, 31.6535],
     zoom: 8.0,
+    growthRate: 0.019,
+    populationEndOf2024: 232259,
+    area: 940,
+    population: 228200,
+    density: 242.8,
+    unemploymentRate: 21,
+    water: 134.5,
   },
   "JO-MN": {
     ar: "معان",
@@ -93,6 +179,13 @@ export const GOVERNORATE: Record<
     code: "JO-MN",
     coords: [36.5682, 30.2933],
     zoom: 5.8,
+    growthRate: 0.019,
+    populationEndOf2024: 194516,
+    area: 32832,
+    population: 191100,
+    density: 5.8,
+    unemploymentRate: 23.5,
+    water: 222.2,
   },
 };
 
@@ -108,7 +201,7 @@ export const getMapColors = ({
   borderColor: isDark ? "#C1E8E4" : "#236962", // Dark gray vs black
   textColor: isDark ? "#F9FAFB" : "#1f2937", // Light vs dark text
   textHalo: isDark ? "#1F2937" : "#ffffff", // Dark vs light halo
-  hoverFill: isDark ? "#DBEAFE" : "#DBEAFE", // Darker blue vs light blue
+  hoverFill: isDark ? "#DBEAFE" : "#687170", // Darker blue vs light blue
 });
 
 export const governorateNeighborsMapping: Record<
