@@ -1,4 +1,4 @@
-import { MapIdentifiers } from "@/constants";
+import { MapLayers, MapSources } from "@/constants";
 import { MapColors } from "@/types";
 import { LayerSpecification } from "maplibre-gl";
 
@@ -7,9 +7,9 @@ export const getWorldMaskLayer = ({
 }: {
   themeColors: MapColors;
 }): LayerSpecification => ({
-  id: MapIdentifiers.WORLD_MASK,
+  id: MapLayers.WORLD_MASK,
   type: "fill",
-  source: MapIdentifiers.WORLD_MASK,
+  source: MapSources.WORLD_MASK,
   paint: {
     "fill-color": themeColors.background,
     "fill-opacity": 0.7,
@@ -23,9 +23,9 @@ export const getJordanFillLayer = ({
   fillColorToUse: string;
   fillOpacity?: number;
 }): LayerSpecification => ({
-  id: MapIdentifiers.JORDAN_FILL,
+  id: MapLayers.JORDAN_FILL,
   type: "fill",
-  source: MapIdentifiers.JORDAN_FILL,
+  source: MapSources.JORDAN_FILL,
   paint: {
     "fill-color": fillColorToUse,
     "fill-opacity": fillOpacity,
@@ -37,9 +37,9 @@ export const getDistrictBorderLayer = ({
 }: {
   themeColors: MapColors;
 }): LayerSpecification => ({
-  id: MapIdentifiers.DISTRICT_OUTLINES,
+  id: MapLayers.DISTRICT_OUTLINES,
   type: "line",
-  source: MapIdentifiers.DISTRICT_OUTLINES,
+  source: MapSources.DISTRICT_OUTLINES,
   paint: {
     "line-color": themeColors.borderColor,
     "line-width": 0.2, // Thin lines for districts
@@ -52,9 +52,9 @@ export const getGovernorateBorderLayer = ({
 }: {
   themeColors: MapColors;
 }): LayerSpecification => ({
-  id: MapIdentifiers.GOVERNORATE_OUTLINES,
+  id: MapLayers.GOVERNORATE_OUTLINES,
   type: "line",
-  source: MapIdentifiers.GOVERNORATE_OUTLINES,
+  source: MapSources.GOVERNORATE_OUTLINES,
   paint: {
     "line-color": themeColors.borderColor,
     "line-width": 1.2, // Thick lines for governorate borders
@@ -67,9 +67,9 @@ export const getHoverGovernorateLayer = ({
 }: {
   themeColors: MapColors;
 }): LayerSpecification => ({
-  id: MapIdentifiers.HOVER_GOVERNORATE,
+  id: MapLayers.HOVER_GOVERNORATE,
   type: "fill",
-  source: MapIdentifiers.HOVER_GOVERNORATE,
+  source: MapSources.HOVER_GOVERNORATE,
   paint: {
     "fill-color": themeColors.hoverFill,
     "fill-opacity": 0.3,

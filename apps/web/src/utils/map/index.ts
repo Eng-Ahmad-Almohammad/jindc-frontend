@@ -4,4 +4,4 @@ export * from "./gov-on-click";
 export * from "./set-cursor-on-hover";
 export * from "./map-layers";
 export * from "./map-sources";
-export * from "./map-features";
+export * from "./set-bg-color-on-hover";

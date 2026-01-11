@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { MapIdentifiers } from "@/constants";
+import { MapSources } from "@/constants";
 import { cleanProperties } from "@/utils";
 import { RefObject } from "react";
 
@@ -23,7 +23,7 @@ export function setBgColorOnMouseMove({
 
     // Update fill layer
     const hoverFillSource = mapRef.current.getSource(
-      MapIdentifiers.HOVER_GOVERNORATE,
+      MapSources.HOVER_GOVERNORATE,
     ) as maplibregl.GeoJSONSource;
 
     if (hoverFillSource && "setData" in hoverFillSource) {
@@ -42,7 +42,7 @@ export function setBgColorOnMouseLeave({
 }) {
   if (mapRef.current) {
     const hoverFillSource = mapRef.current.getSource(
-      MapIdentifiers.HOVER_GOVERNORATE,
+      MapSources.HOVER_GOVERNORATE,
     ) as maplibregl.GeoJSONSource;
 
     if (hoverFillSource && "setData" in hoverFillSource) {

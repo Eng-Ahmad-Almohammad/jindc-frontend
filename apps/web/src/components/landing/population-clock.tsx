@@ -19,11 +19,11 @@ import React, { useState } from "react";
 
 export function PopulationClock() {
   const { locale, lang, isRtl } = useI18n();
-  const { selectedGovernorateId } = useMapStore();
+  const { selectedGovernorateId, setSelectedGovernorateId } = useMapStore();
   const [selectedDate, setSelectedDate] = useState(new Date());
   const { chartData } = useGenderChartHelper({ selectedDate });
-  const { push } = useCustomRouter();
   const { totalPopulation } = usePopulationCalculation(selectedDate);
+  const { push } = useCustomRouter();
 
   const { populationClock } = locale.web.landingPage;
 
@@ -75,7 +75,10 @@ export function PopulationClock() {
 
   if (selectedGovernorateId)
     return (
-      <section className="w-full flex flex-col gap-5 bg-white rounded-2xl px-4 py-7 dark:bg-gray-8">
+      <Card
+        shadow="lg"
+        className="w-full flex flex-col gap-5 bg-white px-4 py-7 dark:bg-gray-8"
+      >
         <div className="w-full flex items-center justify-between">
           <h2 className="text-2xl font-bold text-black-1 dark:text-gray-6">
             {GOVERNORATE[selectedGovernorateId as CityCode][lang]}
@@ -87,7 +90,7 @@ export function PopulationClock() {
             variant="light"
             isIconOnly
             startContent={<XIcon className="size-6" />}
-            onPress={() => push({ href: WebRoutes.HOME_PAGE })}
+            onPress={() => setSelectedGovernorateId(null)}
           />
         </div>
 
@@ -129,7 +132,7 @@ export function PopulationClock() {
         >
           {populationClock?.populationData?.goToDetailedData}
         </Button>
-      </section>
+      </Card>
     );
 
   return (
