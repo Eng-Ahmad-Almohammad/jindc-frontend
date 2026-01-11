@@ -4,4 +4,5 @@ export enum PreservedKeys {
   DASHBOARD_STORAGE_KEY = "dashboard-storage-key",
   SEARCH_TERM_QUERY = "searchTerm",
   SEARCH_CATEGORY_QUERY = "searchCategory",
+  MAP_STORAGE_KEY = "map-storage-key",
 }

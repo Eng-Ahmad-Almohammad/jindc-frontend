@@ -106,6 +106,7 @@ export function TopicTrendChartDetailedCard({
 
   return (
     <Card
+      shadow="lg"
       className={cn(
         "grid bg-white gap-4 transition z-50 border-green-3 overflow-hidden",
         "md:grid-cols-[33%_auto]",

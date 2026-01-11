@@ -80,9 +80,11 @@ export function TopicTrendChartCard({
   return (
     <Card
       key={card?.id}
+      shadow="lg"
       className={cn(
         "bg-white p-4 border border-gray-10 gap-4 justify-between items-center",
-        "grid md:grid-cols-2",
+        "flex flex-col md:flex-row",
+        "min-h-92 md:min-h-fit",
         isSelected && "bg-gray-6 border-green-3",
         isDark && "bg-gray-8",
       )}
@@ -102,7 +104,7 @@ export function TopicTrendChartCard({
         );
       }}
     >
-      <CardBody className="p-2 flex flex-col gap-1 ">
+      <CardBody className="p-2 flex flex-col flex-1 gap-1 w-full h-fit md:flex-2 md:w-fit md:h-full">
         <div className="flex items-center gap-2">
           {LucideIcon && (
             <LucideIcon className="rounded-sm p-2 bg-green-2 text-white size-7" />
@@ -144,7 +146,7 @@ export function TopicTrendChartCard({
         </p>
       </CardBody>
 
-      <CardFooter className="flex p-1 h-fit items-center justify-center">
+      <CardFooter className="flex flex-2 p-1 h-fit w-full items-center justify-center">
         <TopicTrendChart
           data={card?.cached_trend_points}
           seriesColor={card?.cached_trend_color}
