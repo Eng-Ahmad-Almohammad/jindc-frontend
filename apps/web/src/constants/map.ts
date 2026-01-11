@@ -202,6 +202,7 @@ export const getMapColors = ({
   textColor: isDark ? "#F9FAFB" : "#1f2937", // Light vs dark text
   textHalo: isDark ? "#1F2937" : "#ffffff", // Dark vs light halo
   hoverFill: isDark ? "#DBEAFE" : "#5e5e5e", // Darker blue vs light blue
+  selectedFill: isDark ? "#DBEAFE" : "#434343", // Darker blue vs light blue
 });
 
 export const governorateNeighborsMapping: Record<

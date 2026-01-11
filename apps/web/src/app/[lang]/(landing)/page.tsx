@@ -1,9 +1,10 @@
 import {
+  GovPopulationClock,
   JordanMap,
   LandingHero,
   MainIndicators,
+  MainPopulationClock,
   MainTopicsSlider,
-  PopulationClock,
 } from "@/components";
 import React from "react";
 
@@ -16,7 +17,8 @@ export default function Page() {
 
       <section className="flex flex-col w-full lg:w-[83vw] px-13 lg:px-0 max-w-7xl">
         <section className="w-full gap-4 h-fit  py-6 grid md:grid-cols-[40%_auto]">
-          <PopulationClock />
+          <MainPopulationClock />
+          <GovPopulationClock />
 
           <section
             className="w-full flex justify-center items-center rounded-2xl p-3 bg-white dark:bg-gray-8"

@@ -6,6 +6,8 @@ import { createJSONStorage, persist } from "zustand/middleware";
 export interface MapStoreState {
   selectedGovernorateId: CityCode | null;
   setSelectedGovernorateId: (value: CityCode | null) => void;
+  clearSelectedGovernorateTrigger: boolean;
+  toggleClearSelectedGovernorateTrigger: () => void;
   isHydrated: boolean;
   setIsHydrated: (value: boolean) => void;
 }
@@ -16,6 +18,13 @@ const getInitialState = (set: {
   selectedGovernorateId: null,
   setSelectedGovernorateId: (selectedGovernorateId) => {
     set((state) => ({ ...state, selectedGovernorateId }));
+  },
+  clearSelectedGovernorateTrigger: false,
+  toggleClearSelectedGovernorateTrigger: () => {
+    set((state) => ({
+      ...state,
+      clearSelectedGovernorateTrigger: !state.clearSelectedGovernorateTrigger,
+    }));
   },
   isHydrated: false,
   setIsHydrated: (isHydrated) => {
