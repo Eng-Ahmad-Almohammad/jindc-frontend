@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  flexmonster@2.9.120-1:
+    hash: wcr6b7b3th23ij776tlsfcw354
+    path: patches/flexmonster@2.9.120-1.patch
+
 importers:
 
   .:
@@ -207,7 +212,7 @@ importers:
         version: 10.6.0
       flexmonster:
         specifier: 2.9.120-1
-        version: 2.9.120-1
+        version: 2.9.120-1(patch_hash=wcr6b7b3th23ij776tlsfcw354)
       framer-motion:
         specifier: ^12.23.26
         version: 12.25.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -243,7 +248,7 @@ importers:
         version: 19.2.3(react@19.2.3)
       react-flexmonster:
         specifier: 2.9.120-1
-        version: 2.9.120-1(flexmonster@2.9.120-1)(prop-types@15.8.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+        version: 2.9.120-1(flexmonster@2.9.120-1(patch_hash=wcr6b7b3th23ij776tlsfcw354))(prop-types@15.8.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       tailwindcss:
         specifier: ^4.1.18
         version: 4.1.18
@@ -6740,7 +6745,7 @@ snapshots:
 
   flatted@3.3.3: {}
 
-  flexmonster@2.9.120-1: {}
+  flexmonster@2.9.120-1(patch_hash=wcr6b7b3th23ij776tlsfcw354): {}
 
   for-each@0.3.5:
     dependencies:
@@ -7348,9 +7353,9 @@ snapshots:
       react: 19.2.3
       scheduler: 0.27.0
 
-  react-flexmonster@2.9.120-1(flexmonster@2.9.120-1)(prop-types@15.8.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3):
+  react-flexmonster@2.9.120-1(flexmonster@2.9.120-1(patch_hash=wcr6b7b3th23ij776tlsfcw354))(prop-types@15.8.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3):
     dependencies:
-      flexmonster: 2.9.120-1
+      flexmonster: 2.9.120-1(patch_hash=wcr6b7b3th23ij776tlsfcw354)
       prop-types: 15.8.1
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)

@@ -28,6 +28,8 @@ COPY packages/typescript-config/package.json packages/typescript-config/
 COPY packages/ui/package.json packages/ui/
 COPY packages/utils/package.json packages/utils/
 
+# Copy patches directory (required for pnpm patchedDependencies)
+COPY patches ./patches
 
 # Install all deps including dev dependencies (workspace-aware)
 RUN corepack enable pnpm && pnpm install --frozen-lockfile
