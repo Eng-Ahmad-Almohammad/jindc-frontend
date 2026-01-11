@@ -8,7 +8,7 @@ import {
   usePopulationCalculation,
 } from "@/hooks";
 import { CityCode } from "@/types";
-import { Button, Divider } from "@heroui/react";
+import { Button, Card, Divider } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
@@ -125,12 +125,7 @@ export function PopulationClock({ cityId }: { cityId?: CityCode }) {
     );
 
   return (
-    <section
-      className="w-full flex flex-col gap-3 bg-white  px-4 py-5 dark:bg-gray-8"
-      style={{
-        boxShadow: "0 0px 24px 9px rgba(0, 0, 0, 0.1)",
-      }}
-    >
+    <Card className="w-full flex flex-col gap-3 bg-white px-4 py-5 dark:bg-gray-8">
       <h2 className="text-2xl font-bold text-black-1 dark:text-gray-6">
         {populationClock?.title}
       </h2>
@@ -147,6 +142,6 @@ export function PopulationClock({ cityId }: { cityId?: CityCode }) {
           className="justify-around px-5 "
         />
       </section>
-    </section>
+    </Card>
   );
 }

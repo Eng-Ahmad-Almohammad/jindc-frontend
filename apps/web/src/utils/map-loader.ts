@@ -4,6 +4,14 @@ import { RefObject } from "react";
 
 import { cleanProperties, fetchGeoJsonData } from "./map";
 
+enum MapIdentifiers {
+  HOVER_GOVERNORATE = "hover-governorate",
+  WORLD_MASK = "world-mask",
+  JORDAN_FILL = "jordan-fill",
+  DISTRICT_OUTLINES = "district-outlines",
+  GOVERNORATE_OUTLINES = "governorate-outlines",
+}
+
 export async function mapLoader({
   geoJsonPaths = [],
   geoJsonBorderedPaths = [],
@@ -53,7 +61,7 @@ export async function mapLoader({
     }));
 
     // Add white mask layer to hide everything except Jordan
-    mapRef.current.addSource("world-mask", {
+    mapRef.current.addSource(MapIdentifiers.WORLD_MASK, {
       type: "geojson",
       data: {
         type: "FeatureCollection",
@@ -63,7 +71,7 @@ export async function mapLoader({
 
     // ---- Plain fill ----
     // Use district data for fill if geoJsonFillColor is provided, otherwise use governorate data
-    mapRef.current.addSource("jordan", {
+    mapRef.current.addSource(MapIdentifiers.JORDAN_FILL, {
       type: "geojson",
       data:
         geoJsonFillColor && geoJsonPaths.length > 0
@@ -86,7 +94,7 @@ export async function mapLoader({
     );
 
     // Create governorate outline source
-    mapRef.current.addSource("governorate-outlines", {
+    mapRef.current.addSource(MapIdentifiers.GOVERNORATE_OUTLINES, {
       type: "geojson",
       data: {
         type: "FeatureCollection" as const,
@@ -96,9 +104,9 @@ export async function mapLoader({
   }
 
   mapRef.current.addLayer({
-    id: "world-mask-layer",
+    id: MapIdentifiers.WORLD_MASK,
     type: "fill",
-    source: "world-mask",
+    source: MapIdentifiers.WORLD_MASK,
     paint: {
       "fill-color": themeColors.background,
       "fill-opacity": 0.7,
@@ -115,10 +123,11 @@ export async function mapLoader({
   // Main Jordan fill layer
   // Use geoJsonFillColor if provided, otherwise use themeColors.jordanFill
   const fillColorToUse = geoJsonFillColor || themeColors.jordanFill;
+
   mapRef.current.addLayer({
-    id: "jordan-fill",
+    id: MapIdentifiers.JORDAN_FILL,
     type: "fill",
-    source: "jordan",
+    source: MapIdentifiers.JORDAN_FILL,
     paint: {
       "fill-color": fillColorToUse,
       "fill-opacity": fillOpacity,
@@ -141,7 +150,7 @@ export async function mapLoader({
       };
     });
 
-    mapRef.current.addSource("district-outlines", {
+    mapRef.current.addSource(MapIdentifiers.DISTRICT_OUTLINES, {
       type: "geojson",
       data: {
         type: "FeatureCollection" as const,
@@ -153,9 +162,9 @@ export async function mapLoader({
 
     // Add district borders layer (thin) - draw first (bottom layer)
     mapRef.current.addLayer({
-      id: "district-outlines",
+      id: MapIdentifiers.DISTRICT_OUTLINES,
       type: "line",
-      source: "district-outlines",
+      source: MapIdentifiers.DISTRICT_OUTLINES,
       paint: {
         "line-color": themeColors.borderColor,
         "line-width": 0.2, // Thin lines for districts
@@ -168,9 +177,9 @@ export async function mapLoader({
     // Add governorate borders layer (thick) - draw on top of district borders
     // This creates a visual hierarchy: thin district borders, thick governorate borders on top
     mapRef.current.addLayer({
-      id: "governorate-outlines",
+      id: MapIdentifiers.GOVERNORATE_OUTLINES,
       type: "line",
-      source: "governorate-outlines",
+      source: MapIdentifiers.GOVERNORATE_OUTLINES,
       paint: {
         "line-color": themeColors.borderColor,
         "line-width": 1.2, // Thick lines for governorate borders
@@ -183,7 +192,7 @@ export async function mapLoader({
   if (enableHover) {
     if (!mapRef.current) return;
 
-    mapRef.current.addSource("hover-governorate", {
+    mapRef.current.addSource(MapIdentifiers.HOVER_GOVERNORATE, {
       type: "geojson",
       data: { type: "FeatureCollection", features: [] },
     });
@@ -191,9 +200,9 @@ export async function mapLoader({
     if (!mapRef.current) return;
 
     mapRef.current.addLayer({
-      id: "hover-governorate-layer",
+      id: MapIdentifiers.HOVER_GOVERNORATE,
       type: "fill",
-      source: "hover-governorate",
+      source: MapIdentifiers.HOVER_GOVERNORATE,
       paint: {
         "fill-color": themeColors.hoverFill,
         "fill-opacity": 0.3,
@@ -203,7 +212,7 @@ export async function mapLoader({
 
     if (!mapRef.current) return;
 
-    mapRef.current.on("mousemove", "jordan-fill", (e) => {
+    mapRef.current.on("mousemove", MapIdentifiers.JORDAN_FILL, (e) => {
       if (e.features && e.features.length > 0 && mapRef.current) {
         const polygon = e.features[0];
         if (!polygon) return;
@@ -217,8 +226,9 @@ export async function mapLoader({
 
         // Update fill layer
         const hoverFillSource = mapRef.current.getSource(
-          "hover-governorate",
+          MapIdentifiers.HOVER_GOVERNORATE,
         ) as maplibregl.GeoJSONSource;
+
         if (hoverFillSource && "setData" in hoverFillSource) {
           hoverFillSource.setData({
             type: "FeatureCollection",
@@ -230,10 +240,10 @@ export async function mapLoader({
 
     if (!mapRef.current) return;
 
-    mapRef.current.on("mouseleave", "jordan-fill", () => {
+    mapRef.current.on("mouseleave", MapIdentifiers.JORDAN_FILL, () => {
       if (mapRef.current) {
         const hoverFillSource = mapRef.current.getSource(
-          "hover-governorate",
+          MapIdentifiers.HOVER_GOVERNORATE,
         ) as maplibregl.GeoJSONSource;
 
         if (hoverFillSource && "setData" in hoverFillSource) {
@@ -249,7 +259,7 @@ export async function mapLoader({
   // ---- Click handler to return ISO code ----
   if (!mapRef.current) return;
 
-  mapRef.current.on("click", "jordan-fill", (e) => {
+  mapRef.current.on("click", MapIdentifiers.JORDAN_FILL, (e) => {
     if (e.features && e.features.length > 0) {
       const feature = e.features[0];
       const isoCode = feature?.properties?.shapeISO;
@@ -267,13 +277,13 @@ export async function mapLoader({
   });
 
   // Change cursor to pointer on hover
-  mapRef.current.on("mouseenter", "jordan-fill", () => {
+  mapRef.current.on("mouseenter", MapIdentifiers.JORDAN_FILL, () => {
     if (mapRef.current) {
       mapRef.current.getCanvas().style.cursor = "pointer";
     }
   });
 
-  mapRef.current.on("mouseleave", "jordan-fill", () => {
+  mapRef.current.on("mouseleave", MapIdentifiers.JORDAN_FILL, () => {
     if (mapRef.current) {
       mapRef.current.getCanvas().style.cursor = "";
     }

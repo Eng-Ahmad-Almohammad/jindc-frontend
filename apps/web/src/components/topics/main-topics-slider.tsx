@@ -60,7 +60,11 @@ export function MainTopicsSlider({
         title={mainTopics}
       />
 
-      <TopicTrendCharts selectedTopicId={selectedTopicId} place={place} />
+      <TopicTrendCharts
+        selectedTopicId={selectedTopicId}
+        place={place}
+        govCode={(id as CityCode) || undefined}
+      />
 
       <Button
         radius="none"
