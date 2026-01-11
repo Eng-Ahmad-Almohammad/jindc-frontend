@@ -25,7 +25,8 @@ export function FlexmonsterViewer() {
     BASE_BACKEND_API: BASE_BACKEND_API,
     datasetId: id as string,
   });
-  console.log(data);
+  console.log("idviewer", id);
+  console.log("dataviewer", data);
   if (isLoading) {
     return (
       <div dir="ltr" className="w-full m-auto h-[800px]">
