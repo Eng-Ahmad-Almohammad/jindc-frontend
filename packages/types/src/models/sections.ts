@@ -15,6 +15,8 @@ export type Section = {
   children_hierarchy?: Folder[];
   folders?: Folder[];
   dashboards?: Dashboard[];
+  title_en?: string;
+  title_ar?: string;
 };
 
 export type SectionMetadata = {

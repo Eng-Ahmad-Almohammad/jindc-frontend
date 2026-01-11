@@ -11,6 +11,8 @@ export type Folder = {
   updated_at: string;
   topic_metadata?: FolderMetadata;
   parent?: Section;
+  title_en?: string;
+  title_ar?: string;
 };
 
 export type FolderMetadata = {
