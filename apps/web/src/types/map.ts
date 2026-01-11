@@ -39,4 +39,5 @@ export interface MapColors {
   textColor: string;
   textHalo: string;
   hoverFill: string;
+  selectedFill: string;
 }

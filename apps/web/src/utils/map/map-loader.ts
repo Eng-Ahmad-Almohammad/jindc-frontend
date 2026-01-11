@@ -1,6 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { MapColors, MapProps } from "@/types";
-import { cleanProperties, fetchGeoJsonData } from "@/utils";
+import {
+  fetchGeoJsonData,
+  getGovBordersSource,
+  getWhiteMaskSource,
+  govOnClick,
+  mapOnMouseEnter,
+  mapOnMouseLeave,
+} from "@/utils";
 import { RefObject } from "react";
 
 export async function mapLoader({
@@ -12,9 +19,9 @@ export async function mapLoader({
   themeColors,
   mapRef,
   enableHover,
+  lang = "ar",
+  selectedGovernorateId,
   onGovernorateClick,
-  // selectedGovernorateId,
-  // lang = "ar",
   setMapReady,
 }: MapProps & {
   mapRef: RefObject<maplibregl.Map | null>;
@@ -31,39 +38,13 @@ export async function mapLoader({
     // Fetch governorate data (single file) for outer borders
     const governorateData = await fetchGeoJsonData(geoJsonBorderedPaths, true);
 
-    // ---- Create world mask to hide everything except Jordan ----
-    // Use governorate data for mask (cleaner outer boundary)
-    const maskFeatures = (governorateData.features || []).map((feature) => ({
-      type: "Feature" as const,
-      properties: feature.properties || {},
-      geometry: {
-        type: "Polygon" as const,
-        coordinates: [
-          // Outer ring (world bounds)
-          [
-            [-180, -90],
-            [180, -90],
-            [180, 90],
-            [-180, 90],
-            [-180, -90],
-          ],
-          // Inner ring (Jordan - this creates a hole)
-          ...feature.geometry.coordinates,
-        ],
-      },
-    }));
-
-    // Add white mask layer to hide everything except Jordan
-    mapRef.current.addSource("world-mask", {
-      type: "geojson",
-      data: {
-        type: "FeatureCollection",
-        features: maskFeatures,
-      },
-    });
+    mapRef.current.addSource(
+      "world-mask",
+      getWhiteMaskSource({ features: governorateData?.features ?? [] }),
+    );
 
     // ---- Plain fill ----
-    // Use district data for fill if geoJsonFillColor is provided, otherwise use governorate data
+    // Use district data for fill if geoJsonFillColor if provided, otherwise use governorate data
     mapRef.current.addSource("jordan", {
       type: "geojson",
       data:
@@ -72,28 +53,10 @@ export async function mapLoader({
           : governorateData,
     });
 
-    // 2. Governorate outer borders (thick lines) - from governorates.json
-    const governorateBorderFeatures = (governorateData.features || []).map(
-      (polygon) => {
-        return {
-          type: "Feature" as const,
-          geometry: {
-            type: "LineString" as const,
-            coordinates: polygon.geometry.coordinates[0],
-          },
-          properties: polygon.properties || {},
-        };
-      },
+    mapRef.current.addSource(
+      "governorate-outlines",
+      getGovBordersSource({ features: governorateData?.features ?? [] }),
     );
-
-    // Create governorate outline source
-    mapRef.current.addSource("governorate-outlines", {
-      type: "geojson",
-      data: {
-        type: "FeatureCollection" as const,
-        features: governorateBorderFeatures,
-      },
-    });
   }
 
   mapRef.current.addLayer({
@@ -116,6 +79,7 @@ export async function mapLoader({
   // Main Jordan fill layer
   // Use geoJsonFillColor if provided, otherwise use themeColors.jordanFill
   const fillColorToUse = geoJsonFillColor || themeColors.jordanFill;
+
   mapRef.current.addLayer({
     id: "jordan-fill",
     type: "fill",
@@ -125,8 +89,6 @@ export async function mapLoader({
       "fill-opacity": fillOpacity,
     },
   });
-
-  // Governorate labels removed - no labels displayed
 
   // ---- Border lines ----
   if (animateBorders) {
@@ -204,79 +166,55 @@ export async function mapLoader({
 
     if (!mapRef.current) return;
 
-    mapRef.current.on("mousemove", "jordan-fill", (e) => {
-      if (e.features && e.features.length > 0 && mapRef.current) {
-        const polygon = e.features[0];
-        if (!polygon) return;
-
-        // Create a clean, serializable copy of the feature
-        const cleanFeature = {
-          type: "Feature" as const,
-          geometry: polygon.geometry,
-          properties: cleanProperties(polygon.properties),
-        };
-
-        // Update fill layer
-        const hoverFillSource = mapRef.current.getSource(
-          "hover-governorate",
-        ) as maplibregl.GeoJSONSource;
-        if (hoverFillSource && "setData" in hoverFillSource) {
-          hoverFillSource.setData({
-            type: "FeatureCollection",
-            features: [cleanFeature],
-          });
-        }
-      }
-    });
+    mapRef.current.on("mousemove", "jordan-fill", (e) =>
+      mapOnMouseEnter({ e, mapRef, lang }),
+    );
 
     if (!mapRef.current) return;
 
-    mapRef.current.on("mouseleave", "jordan-fill", () => {
-      if (mapRef.current) {
-        const hoverFillSource = mapRef.current.getSource(
-          "hover-governorate",
-        ) as maplibregl.GeoJSONSource;
+    mapRef.current.on("mouseenter", "jordan-fill", (e) =>
+      mapOnMouseEnter({ e, mapRef, lang }),
+    );
 
-        if (hoverFillSource && "setData" in hoverFillSource) {
-          hoverFillSource.setData({
-            type: "FeatureCollection",
-            features: [],
-          });
-        }
-      }
-    });
+    if (!mapRef.current) return;
+
+    mapRef.current.on("mouseleave", "jordan-fill", () =>
+      mapOnMouseLeave({ mapRef }),
+    );
   }
+
+  // ---- Selected governorate effect ----
+  if (!mapRef.current) return;
+
+  mapRef.current.addSource("selected-governorate", {
+    type: "geojson",
+    data: { type: "FeatureCollection", features: [] },
+  });
+
+  if (!mapRef.current) return;
+
+  mapRef.current.addLayer({
+    id: "selected-governorate-layer",
+    type: "fill",
+    source: "selected-governorate",
+    paint: {
+      "fill-color": themeColors.selectedFill,
+      "fill-opacity": 0.3,
+      "fill-outline-color": themeColors.selectedFill,
+    },
+  });
 
   // ---- Click handler to return ISO code ----
   if (!mapRef.current) return;
 
-  mapRef.current.on("click", "jordan-fill", (e) => {
-    if (e.features && e.features.length > 0) {
-      const feature = e.features[0];
-      const isoCode = feature?.properties?.shapeISO;
+  mapRef.current.on("click", "jordan-fill", (e) =>
+    govOnClick({
+      e,
+      onGovernorateClick,
+      selectedGovernorateId,
+      mapRef,
+    }),
+  );
 
-      if (isoCode) {
-        // Extract governorate code from district code (e.g., "JO-AM-001" -> "JO-AM")
-        const parts = isoCode.split("-");
-        const govCode = parts.length >= 2 ? `${parts[0]}-${parts[1]}` : isoCode;
-
-        if (onGovernorateClick) {
-          onGovernorateClick(govCode);
-        }
-      }
-    }
-  });
-
-  // Change cursor to pointer on hover
-  mapRef.current.on("mouseenter", "jordan-fill", () => {
-    if (mapRef.current) {
-      mapRef.current.getCanvas().style.cursor = "pointer";
-    }
-  });
-
-  mapRef.current.on("mouseleave", "jordan-fill", () => {
-    if (mapRef.current) {
-      mapRef.current.getCanvas().style.cursor = "";
-    }
-  });
+  if (!mapRef.current) return;
 }
