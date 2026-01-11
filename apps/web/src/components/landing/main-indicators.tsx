@@ -94,6 +94,7 @@ export function MainIndicators({
                   className="h-full"
                 >
                   <Card
+                    shadow="lg"
                     className={cn(
                       "rounded-2xl h-[225px] p-4  flex flex-col gap-3 mx-auto transition ease-soft-spring duration-500 ",
                       "bg-linear-to-l from-white to-white dark:from-gray-8 dark:to-gray-8",

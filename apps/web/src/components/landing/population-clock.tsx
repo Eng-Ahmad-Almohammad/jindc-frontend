@@ -7,6 +7,7 @@ import {
   useGovernoratePopulationCalculation,
   usePopulationCalculation,
 } from "@/hooks";
+import { useMapStore } from "@/stores";
 import { CityCode } from "@/types";
 import { Button, Card, Divider } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
@@ -16,8 +17,9 @@ import { DateController, NumericClock, cn } from "@workspace/ui";
 import { ArrowRightIcon, XIcon } from "lucide-react";
 import React, { useState } from "react";
 
-export function PopulationClock({ cityId }: { cityId?: CityCode }) {
+export function PopulationClock() {
   const { locale, lang, isRtl } = useI18n();
+  const { selectedGovernorateId } = useMapStore();
   const [selectedDate, setSelectedDate] = useState(new Date());
   const { chartData } = useGenderChartHelper({ selectedDate });
   const { push } = useCustomRouter();
@@ -26,7 +28,9 @@ export function PopulationClock({ cityId }: { cityId?: CityCode }) {
   const { populationClock } = locale.web.landingPage;
 
   // Get governorate data if cityId is provided
-  const governorateData = cityId ? (GOVERNORATE[cityId] ?? null) : null;
+  const governorateData = selectedGovernorateId
+    ? (GOVERNORATE[selectedGovernorateId] ?? null)
+    : null;
 
   // Calculate governorate population using exponential growth formula
   const governoratePopulation = useGovernoratePopulationCalculation(
@@ -34,7 +38,9 @@ export function PopulationClock({ cityId }: { cityId?: CityCode }) {
   );
 
   // Use governorate population if cityId is provided, otherwise use global totalPopulation
-  const displayPopulation = cityId ? governoratePopulation : totalPopulation;
+  const displayPopulation = selectedGovernorateId
+    ? governoratePopulation
+    : totalPopulation;
 
   const populationData: {
     label: string;
@@ -67,12 +73,12 @@ export function PopulationClock({ cityId }: { cityId?: CityCode }) {
     },
   ];
 
-  if (cityId)
+  if (selectedGovernorateId)
     return (
       <section className="w-full flex flex-col gap-5 bg-white rounded-2xl px-4 py-7 dark:bg-gray-8">
         <div className="w-full flex items-center justify-between">
           <h2 className="text-2xl font-bold text-black-1 dark:text-gray-6">
-            {GOVERNORATE[cityId as CityCode][lang]}
+            {GOVERNORATE[selectedGovernorateId as CityCode][lang]}
           </h2>
 
           <Button
@@ -116,7 +122,9 @@ export function PopulationClock({ cityId }: { cityId?: CityCode }) {
             <ArrowRightIcon className={cn("size-5", isRtl && "rotate-180")} />
           }
           onPress={() =>
-            push({ href: WebRoutes.GOV_PAGE.replace("GOV_ID", cityId) })
+            push({
+              href: WebRoutes.GOV_PAGE.replace("GOV_ID", selectedGovernorateId),
+            })
           }
         >
           {populationClock?.populationData?.goToDetailedData}
@@ -125,10 +133,14 @@ export function PopulationClock({ cityId }: { cityId?: CityCode }) {
     );
 
   return (
-    <Card className="w-full flex flex-col gap-3 bg-white px-4 py-5 dark:bg-gray-8">
+    <Card
+      shadow="lg"
+      className="w-full flex flex-col gap-3 bg-white px-4 py-5 dark:bg-gray-8"
+    >
       <h2 className="text-2xl font-bold text-black-1 dark:text-gray-6">
         {populationClock?.title}
       </h2>
+
       <section className="w-full flex flex-col gap-4 px-10">
         <NumericClock total={totalPopulation} className="" />
         <GenderChart data={chartData} className="w-full mx-auto" />

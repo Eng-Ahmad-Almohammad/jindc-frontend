@@ -1,20 +1,17 @@
 "use client";
 
 import { useJordanMapHelper } from "@/hooks";
-import { MapProps } from "@/types";
+import { useMapStore } from "@/stores";
+import { CityCode, MapProps } from "@/types";
 import { Spinner } from "@heroui/react";
-import { WebRoutes } from "@workspace/constants";
-import { useCustomRouter } from "@workspace/hooks";
 import React from "react";
 
 export function JordanMap({ className = "", ...props }: MapProps) {
-  const { push } = useCustomRouter();
+  const { setSelectedGovernorateId } = useMapStore();
 
   const { mapReady, mapContainer, theme } = useJordanMapHelper({
-    onGovernorateClick: (isoCode: string) => {
-      push({
-        href: WebRoutes.CITY_PAGE?.replace("CITY_ID", isoCode),
-      });
+    onGovernorateClick: (isoCode: CityCode) => {
+      setSelectedGovernorateId(isoCode);
     },
     geoJsonPaths: [
       "/data/JO-AJ.json",
