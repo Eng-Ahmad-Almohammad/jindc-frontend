@@ -2,8 +2,8 @@
 @import "flexmonster/theme/dark/flexmonster.min.css";
 
 li a .fm-svg-icon svg {
-  width: 25px !important;
-  height: 25px !important;
+  width: 40px !important;
+  height: 40px !important;
 }
 li a .fm-svg-icon {
   width: auto !important;
@@ -11,7 +11,7 @@ li a .fm-svg-icon {
   position: unset !important;
 }
 li a .fm-tab-label {
-  font-size: 13px !important;
+  font-size: 14px !important;
   width: 100% !important;
   position: unset !important;
 }
@@ -42,24 +42,24 @@ li a .fm-tab-label {
   margin: 10px 0px 0 15px !important;
 }
 #fm-toolbar-wrapper {
-  height: 30px !important;
+  height: 43px !important;
 }
 #fm-toolbar-wrapper #fm-toolbar {
-  height: 30px !important;
+  height: 43px !important;
 }
 #fm-toolbar-wrapper #fm-toolbar li {
   width: auto !important;
 }
 .fm-dropdown {
-  top: 27px !important;
+  top: 45px !important;
 }
 .fm-toolbar-group-right,
 .fm-toolbar-group-left {
   height: 100% !important;
 }
 #fm-toolbar-wrapper #fm-toolbar li svg .fill-border {
-  fill: #236962 !important;
+  fill: var(--color-orange-1) !important;
 }
 #fm-toolbar-wrapper #fm-toolbar li svg .fill-background {
-  fill: #236962 !important;
+  fill: var(--color-orange-1) !important;
 }
