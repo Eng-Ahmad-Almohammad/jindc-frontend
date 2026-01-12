@@ -30,7 +30,8 @@ export function useJordanMapHelper({
   animateBorders = true,
   enableHover = true,
   enablePopups = true,
-  onGovernorateClick,
+  onSegmentClick,
+  selectedSegmentId,
 }: MapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -38,8 +39,7 @@ export function useJordanMapHelper({
   const [mapReady, setMapReady] = useState(false);
   const { theme } = useTheme();
   const { lang } = useI18n();
-  const { selectedGovernorateId, clearSelectedGovernorateTrigger } =
-    useMapStore();
+  const { clearSelectedGovernorateTrigger } = useMapStore();
 
   const isDark = theme === "dark";
   const themeColors = getMapColors({ isDark, fillColor });
@@ -81,6 +81,7 @@ export function useJordanMapHelper({
       touchZoomRotate: false,
       touchPitch: false,
       dragRotate: false,
+      dragPan: false,
     });
 
     mapRef.current = map;
@@ -118,8 +119,8 @@ export function useJordanMapHelper({
         mapRef,
         themeColors,
         setMapReady,
-        onGovernorateClick,
-        selectedGovernorateId,
+        onSegmentClick,
+        selectedSegmentId,
         lang,
       });
     });

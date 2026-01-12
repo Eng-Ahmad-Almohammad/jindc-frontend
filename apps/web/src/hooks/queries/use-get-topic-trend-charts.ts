@@ -14,13 +14,13 @@ export const useGetTopicTrendCharts = ({
   govCode,
 }: {
   topicId?: string;
-  place?: "main" | "gov";
+  place?: "main" | "gov" | "section";
   govCode?: CityCode;
 }) => {
   const { lang } = useI18n();
 
   return useQuery<CustomResponse<{ kpis: TopicTrendChartType[] }>>({
-    queryKey: ["GetTopicTrendCharts", topicId, place, govCode],
+    queryKey: ["GetTopicTrendCharts", topicId, place, govCode, lang],
     queryFn: async () => {
       const response = await apiGet<{ kpis: TopicTrendChartType[] }>({
         baseUrl: BASE_BACKEND_API,

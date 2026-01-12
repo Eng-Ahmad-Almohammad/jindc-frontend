@@ -1,6 +1,6 @@
 "use client";
 
-import { ContentsSlider, TopicTrendCharts } from "@/components";
+import { ContentsSlider, TrendChartsListings } from "@/components";
 import { useGetTopicsTrends } from "@/hooks";
 import { CityCode } from "@/types";
 import { Button } from "@heroui/react";
@@ -60,8 +60,8 @@ export function MainTopicsSlider({
         title={mainTopics}
       />
 
-      <TopicTrendCharts
-        selectedTopicId={selectedTopicId}
+      <TrendChartsListings
+        selectedResourceId={selectedTopicId}
         place={place}
         govCode={(id as CityCode) || undefined}
       />

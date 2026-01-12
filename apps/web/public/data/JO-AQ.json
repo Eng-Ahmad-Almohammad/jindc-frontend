@@ -790,6 +790,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-AQ-QUWAYRA",
         "OBJECTID": 32,
         "كود المحافظة": 34,
         "اسم المحافظة": "محافظة العقبة",
@@ -3817,6 +3818,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-AQ-QASABET",
         "OBJECTID": 33,
         "كود المحافظة": 34,
         "اسم المحافظة": "محافظة العقبة",

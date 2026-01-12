@@ -5794,6 +5794,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-BA-QASABET",
         "OBJECTID": 13,
         "كود المحافظة": 12,
         "اسم المحافظة": "محافظة البلقاء",
@@ -12608,6 +12609,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-BA-SHUNAH_JANOUBIYAH",
         "OBJECTID": 14,
         "كود المحافظة": 12,
         "اسم المحافظة": "محافظة البلقاء",
@@ -16141,6 +16143,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-BA-AIN_BASHA",
         "OBJECTID": 15,
         "كود المحافظة": 12,
         "اسم المحافظة": "محافظة البلقاء",
@@ -18268,6 +18271,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-BA-MAHES_FUHAIS",
         "OBJECTID": 16,
         "كود المحافظة": 12,
         "اسم المحافظة": "محافظة البلقاء",
@@ -23324,6 +23328,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-BA-DAIR_ALLA",
         "OBJECTID": 17,
         "كود المحافظة": 12,
         "اسم المحافظة": "محافظة البلقاء",

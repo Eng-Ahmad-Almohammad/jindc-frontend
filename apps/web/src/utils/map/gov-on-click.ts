@@ -5,15 +5,15 @@ import { RefObject } from "react";
 
 export async function govOnClick({
   e,
-  onGovernorateClick,
-  selectedGovernorateId,
+  onSegmentClick,
+  selectedSegmentId,
   mapRef,
 }: {
   e: MapMouseEvent & {
     features?: MapGeoJSONFeature[];
   };
-  selectedGovernorateId?: CityCode | null;
-  onGovernorateClick?: (isoCode: CityCode) => void;
+  selectedSegmentId?: string;
+  onSegmentClick?: (isoCode: CityCode) => void;
   mapRef: RefObject<maplibregl.Map | null>;
 }) {
   if (e.features && e.features.length > 0) {
@@ -25,33 +25,32 @@ export async function govOnClick({
       const parts = isoCode.split("-");
       const govCode = parts.length >= 2 ? `${parts[0]}-${parts[1]}` : isoCode;
 
-      if (onGovernorateClick) {
-        onGovernorateClick(govCode);
+      if (onSegmentClick) {
+        onSegmentClick(govCode);
       }
+    }
 
-      // Highlight selected governorate if selectedGovernorateId is passed
-      if (selectedGovernorateId && mapRef.current) {
-        const polygon = e.features[0];
-        if (!polygon) return;
+    // Highlight selected governorate if selectedGovernorateId is passed
+    if (selectedSegmentId && mapRef.current) {
+      const polygon = e.features[0];
+      if (!polygon) return;
 
-        // Create a clean, serializable copy of the feature
-        const cleanFeature = {
-          type: "Feature" as const,
-          geometry: polygon.geometry,
-          properties: cleanProperties(polygon.properties),
-        };
+      // Update fill layer
+      const selectedFillSource = mapRef.current.getSource(
+        "selected-governorate",
+      ) as maplibregl.GeoJSONSource;
 
-        // Update fill layer
-        const selectedFillSource = mapRef.current.getSource(
-          "selected-governorate",
-        ) as maplibregl.GeoJSONSource;
-
-        if (selectedFillSource && "setData" in selectedFillSource) {
-          selectedFillSource.setData({
-            type: "FeatureCollection",
-            features: [cleanFeature],
-          });
-        }
+      if (selectedFillSource && "setData" in selectedFillSource) {
+        selectedFillSource.setData({
+          type: "FeatureCollection",
+          features: [
+            {
+              type: "Feature" as const,
+              geometry: polygon.geometry,
+              properties: cleanProperties(polygon.properties),
+            },
+          ],
+        });
       }
     }
   }

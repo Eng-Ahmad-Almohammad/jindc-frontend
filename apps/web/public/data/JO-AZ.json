@@ -5222,6 +5222,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-AZ-HASHEMIYAH",
         "OBJECTID": 20,
         "كود المحافظة": 13,
         "اسم المحافظة": "محافظة الزرقاء",
@@ -11529,6 +11530,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-AZ-QASABET",
         "OBJECTID": 21,
         "كود المحافظة": 13,
         "اسم المحافظة": "محافظة الزرقاء",
@@ -13015,6 +13017,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-AZ-RUSSEIFA",
         "OBJECTID": 22,
         "كود المحافظة": 13,
         "اسم المحافظة": "محافظة الزرقاء",

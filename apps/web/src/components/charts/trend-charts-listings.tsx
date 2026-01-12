@@ -1,6 +1,6 @@
 "use client";
 
-import { TopicTrendChartCard, TopicTrendChartDetailedCard } from "@/components";
+import { TrendChartCard, TrendChartDetailedCard } from "@/components";
 import { useGetTopicTrendCharts } from "@/hooks";
 import { CityCode } from "@/types";
 import { Spinner } from "@heroui/react";
@@ -8,20 +8,20 @@ import { TopicTrendChartType } from "@workspace/types";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
-export function TopicTrendCharts({
-  selectedTopicId,
+export function TrendChartsListings({
+  selectedResourceId,
   place = "main",
   govCode,
 }: {
-  selectedTopicId?: string | null;
-  place?: "main" | "gov";
+  selectedResourceId?: string | null;
+  place?: "main" | "gov" | "section";
   govCode?: CityCode;
 }) {
   const pathname = usePathname();
 
   const { data: chartData, isPending } = useGetTopicTrendCharts({
     place,
-    topicId: selectedTopicId || undefined,
+    topicId: selectedResourceId || undefined,
     govCode,
   });
 
@@ -40,10 +40,10 @@ export function TopicTrendCharts({
   }, [pathname]);
 
   useEffect(() => {
-    if (selectedTopicId) {
+    if (selectedResourceId) {
       setSelectedChart(null);
     }
-  }, [selectedTopicId]);
+  }, [selectedResourceId]);
 
   if (isPending) {
     return <Spinner color="primary" size="lg" className="my-20" />;
@@ -52,7 +52,7 @@ export function TopicTrendCharts({
   return (
     <section className="grid grid-cols-1 gap-4 md:grid-cols-2 pt-5">
       {chartData?.data?.kpis?.map((card, index) => (
-        <TopicTrendChartCard
+        <TrendChartCard
           key={card?.id}
           index={index}
           card={{ ...card, index }}
@@ -61,7 +61,7 @@ export function TopicTrendCharts({
         />
       ))}
 
-      <TopicTrendChartDetailedCard
+      <TrendChartDetailedCard
         selectedChart={selectedChart}
         setSelectedChart={setSelectedChart}
         className="md:col-span-2"

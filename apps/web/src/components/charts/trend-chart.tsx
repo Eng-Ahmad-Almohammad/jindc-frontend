@@ -1,6 +1,6 @@
 "use client";
 
-import { useTopicTrendChartHelper } from "@/hooks";
+import { useTrendChartHelper } from "@/hooks";
 import { Chart } from "@highcharts/react";
 import { Accessibility } from "@highcharts/react/options/Accessibility";
 import { cn } from "@workspace/ui";
@@ -16,11 +16,11 @@ import React, {
 
 export type ChartType = "line" | "area";
 
-export interface TopicTrendChartRef {
+export interface TrendChartRef {
   downloadChart: () => void;
 }
 
-interface TopicTrendChartProps {
+interface TrendChartProps {
   data?: Array<{
     date?: string;
     value?: string;
@@ -39,10 +39,7 @@ interface TopicTrendChartProps {
   disableZoom?: boolean;
 }
 
-export const TopicTrendChart = forwardRef<
-  TopicTrendChartRef,
-  TopicTrendChartProps
->(
+export const TrendChart = forwardRef<TrendChartRef, TrendChartProps>(
   (
     {
       className,
@@ -144,7 +141,7 @@ export const TopicTrendChart = forwardRef<
       return () => window.removeEventListener("resize", updateSize);
     }, [minHeight, maxHeight]);
 
-    const { chartOptions } = useTopicTrendChartHelper({
+    const { chartOptions } = useTrendChartHelper({
       xAxisLabel,
       yAxisLabel,
       seriesName,
@@ -185,4 +182,4 @@ export const TopicTrendChart = forwardRef<
   },
 );
 
-TopicTrendChart.displayName = "TopicTrendChart";
+TrendChart.displayName = "TrendChart";
