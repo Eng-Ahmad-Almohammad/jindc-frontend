@@ -3,8 +3,10 @@
 "use client";
 
 import { getMapColors } from "@/constants/map";
+import { useMapStore } from "@/stores";
 import { MapProps } from "@/types";
-import { mapLoader } from "@/utils";
+import { mapLoader, mapOnClearSelectedGovernorate } from "@/utils";
+import { useI18n } from "@workspace/i18n";
 import maplibregl from "maplibre-gl";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
@@ -23,7 +25,7 @@ export function useJordanMapHelper({
     [43.5, 36.5],
   ],
   fillColor = "#AF999530",
-  fillOpacity = 0.8,
+  fillOpacity = 1,
   showNavigation = false,
   animateBorders = true,
   enableHover = true,
@@ -35,6 +37,9 @@ export function useJordanMapHelper({
   const mapInitialized = useRef(false);
   const [mapReady, setMapReady] = useState(false);
   const { theme } = useTheme();
+  const { lang } = useI18n();
+  const { selectedGovernorateId, clearSelectedGovernorateTrigger } =
+    useMapStore();
 
   const isDark = theme === "dark";
   const themeColors = getMapColors({ isDark, fillColor });
@@ -114,6 +119,8 @@ export function useJordanMapHelper({
         themeColors,
         setMapReady,
         onGovernorateClick,
+        selectedGovernorateId,
+        lang,
       });
     });
 
@@ -144,6 +151,10 @@ export function useJordanMapHelper({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    mapOnClearSelectedGovernorate({ mapRef });
+  }, [clearSelectedGovernorateTrigger]);
 
   return {
     mapReady,

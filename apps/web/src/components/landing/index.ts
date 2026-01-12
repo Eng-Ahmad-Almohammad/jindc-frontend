@@ -4,6 +4,7 @@ export * from "./main-indicators";
 export * from "./main-topics-content";
 export * from "./desktop-tabs";
 export * from "./mobile-tabs";
-export * from "./population-clock";
 export * from "./gender-chart";
 export * from "./banner";
+export * from "./main-population-clock";
+export * from "./gov-population-clock";

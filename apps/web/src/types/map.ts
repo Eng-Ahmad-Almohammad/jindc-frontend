@@ -26,7 +26,9 @@ export interface MapProps {
   animateBorders?: boolean;
   enableHover?: boolean;
   enablePopups?: boolean;
-  onGovernorateClick?: (isoCode: string) => void;
+  onGovernorateClick?: (isoCode: CityCode) => void;
+  selectedGovernorateId?: CityCode | null;
+  lang?: "ar" | "en";
   className?: string;
 }
 
@@ -37,4 +39,5 @@ export interface MapColors {
   textColor: string;
   textHalo: string;
   hoverFill: string;
+  selectedFill: string;
 }

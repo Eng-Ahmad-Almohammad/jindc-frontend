@@ -43,5 +43,10 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "pnpm": {
+    "patchedDependencies": {
+      "flexmonster@2.9.120-1": "patches/flexmonster@2.9.120-1.patch"
+    }
+  }
 }
