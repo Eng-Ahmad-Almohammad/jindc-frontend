@@ -234,7 +234,7 @@ export function ApiCreationModal({
             <ModalBody className="gap-4 py-4">
               {/* Selected Table Section */}
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium text-blue-600">
+                <label className="text-sm font-medium text-green-1">
                   {selectedTable}
                 </label>
                 <Input
