@@ -2997,6 +2997,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-JA-ALMYRAD",
         "OBJECTID": 18,
         "كود المحافظة": 23,
         "اسم المحافظة": "محافظة جرش",
@@ -12857,6 +12858,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-JA-QASABET",
         "OBJECTID": 19,
         "كود المحافظة": 23,
         "اسم المحافظة": "محافظة جرش",

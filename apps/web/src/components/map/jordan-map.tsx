@@ -7,12 +7,13 @@ import { Spinner } from "@heroui/react";
 import React from "react";
 
 export function JordanMap({ className = "", ...props }: MapProps) {
-  const { setSelectedGovernorateId } = useMapStore();
+  const { selectedGovernorateId, setSelectedGovernorateId } = useMapStore();
 
   const { mapReady, mapContainer, theme } = useJordanMapHelper({
-    onGovernorateClick: (isoCode: CityCode) => {
+    onSegmentClick: (isoCode: CityCode) => {
       setSelectedGovernorateId(isoCode);
     },
+    selectedSegmentId: selectedGovernorateId,
     geoJsonPaths: [
       "/data/JO-AJ.json",
       "/data/JO-AM.json",

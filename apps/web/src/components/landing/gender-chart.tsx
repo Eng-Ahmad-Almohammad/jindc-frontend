@@ -1,9 +1,8 @@
 "use client";
 
-import { Chart } from "@highcharts/react";
+import { Chart, HighchartsOptionsType } from "@highcharts/react";
 import { Accessibility } from "@highcharts/react/options/Accessibility";
 import { cn } from "@workspace/ui";
-import type { Options } from "highcharts";
 import { useTheme } from "next-themes";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
@@ -62,6 +61,9 @@ export function GenderChart({
         type: "pie",
         backgroundColor: "transparent",
         height: chartHeight,
+        style: {
+          fontFamily: "Cairo, sans-serif",
+        },
       },
       title: {
         text: undefined,
@@ -131,7 +133,7 @@ export function GenderChart({
           },
         ],
       },
-    } as unknown as Options;
+    } as unknown as HighchartsOptionsType;
   }, [data, chartHeight, theme]);
 
   return (

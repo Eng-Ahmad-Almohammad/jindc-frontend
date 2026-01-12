@@ -17,7 +17,7 @@ export function MainPopulationClock() {
 
   const { populationClock } = locale.web.landingPage;
 
-  if (selectedGovernorateId) return null;
+  if (selectedGovernorateId && selectedGovernorateId !== "none") return null;
 
   return (
     <Card

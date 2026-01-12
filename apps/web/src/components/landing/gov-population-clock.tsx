@@ -30,7 +30,7 @@ export function GovPopulationClock() {
 
   // Get governorate data if cityId is provided
   const governorateData = selectedGovernorateId
-    ? (GOVERNORATE[selectedGovernorateId] ?? null)
+    ? (GOVERNORATE[selectedGovernorateId as CityCode] ?? null)
     : null;
 
   // Calculate governorate population using exponential growth formula
@@ -74,7 +74,12 @@ export function GovPopulationClock() {
     },
   ];
 
-  if (!selectedGovernorateId) return null;
+  if (
+    !selectedGovernorateId ||
+    selectedGovernorateId === "" ||
+    selectedGovernorateId === "none"
+  )
+    return null;
 
   return (
     <Card
@@ -93,7 +98,7 @@ export function GovPopulationClock() {
           isIconOnly
           startContent={<XIcon className="size-6" />}
           onPress={() => {
-            setSelectedGovernorateId(null);
+            setSelectedGovernorateId("");
             toggleClearSelectedGovernorateTrigger();
           }}
         />
