@@ -36,6 +36,9 @@ export function BreadcrumbsFlexmonsterWrapper({ id }: { id: string }) {
       key: "title",
       object: datasetData?.node_hierarchy?.parent,
     }) || "";
+  // Topic ID is a string (Section.parent is string), not an object
+  const topicId =
+    (datasetData?.node_hierarchy?.parent?.parent?.id as string) || "";
   const topicName =
     localize({
       lang,
@@ -51,11 +54,7 @@ export function BreadcrumbsFlexmonsterWrapper({ id }: { id: string }) {
 
     {
       title: topicName,
-      route:
-        WebRoutes.TOPIC_PAGE?.replace(
-          "TOPIC_ID",
-          datasetData?.node_hierarchy?.parent?.parent?.id || "",
-        ) || "",
+      route: WebRoutes.TOPIC_PAGE?.replace("TOPIC_ID", topicId) || "",
     },
 
     {
@@ -64,10 +63,7 @@ export function BreadcrumbsFlexmonsterWrapper({ id }: { id: string }) {
         WebRoutes.SECTION_PAGE?.replace(
           "SECTION_ID",
           datasetData?.node_hierarchy?.parent?.id || "",
-        )?.replace(
-          "TOPIC_ID",
-          datasetData?.node_hierarchy?.parent?.parent?.id || "",
-        ) || "",
+        )?.replace("TOPIC_ID", topicId) || "",
     },
     {
       title: folderName,
