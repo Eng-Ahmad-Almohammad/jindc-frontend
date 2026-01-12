@@ -1809,6 +1809,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-MN-HUSAYNIYYA",
         "OBJECTID": 28,
         "كود المحافظة": 33,
         "اسم المحافظة": "محافظة معان",
@@ -4374,6 +4375,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-MN-SHOUBAK",
         "OBJECTID": 29,
         "كود المحافظة": 33,
         "اسم المحافظة": "محافظة معان",
@@ -8510,6 +8512,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-MN-QASABET",
         "OBJECTID": 30,
         "كود المحافظة": 33,
         "اسم المحافظة": "محافظة معان",
@@ -11476,6 +11479,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-MN-PETRA",
         "OBJECTID": 31,
         "كود المحافظة": 33,
         "اسم المحافظة": "محافظة معان",

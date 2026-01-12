@@ -1,4 +1,4 @@
-import { CityCode, MapColors } from "@/types";
+import { CityCode, MapColors, WardCode } from "@/types";
 
 export const GOVERNORATE: Record<
   CityCode,
@@ -260,7 +260,7 @@ export const governorateNeighborsMapping: Record<
 };
 
 export const GOVERNORATE_MAIN_WARD: Record<
-  string,
+  WardCode,
   {
     ar: string;
     en: string;
@@ -321,6 +321,7 @@ export const GOVERNORATE_MAIN_WARD: Record<
 
   // Jerash (JO-JA)
   "JO-JA-QASABET": { ar: "قصبة جرش", en: "Qasabet Jerash" },
+  "JO-JA-ALMYRAD": { ar: "المعراض", en: "Almyrad" },
 
   // Karak (JO-KA)
   "JO-KA-QASABET": { ar: "قصبة الكرك", en: "Qasabet Karak" },
@@ -333,6 +334,7 @@ export const GOVERNORATE_MAIN_WARD: Record<
     ar: "الأغوار الجنوبية",
     en: "Aghwar Janoobiyah",
   },
+  "JO-KA-MUAB": { ar: "لواء مؤاب", en: "Mo'ab District" },
 
   // Mafraq (JO-MA)
   "JO-MA-QASABET": { ar: "قصبة المفرق", en: "Qasabet Mafraq" },
@@ -342,18 +344,17 @@ export const GOVERNORATE_MAIN_WARD: Record<
     ar: "البادية الشمالية",
     en: "Badiah Shamaliyah",
   },
+  "JO-MA-BALAMA": { ar: "بلعما", en: "Balama" },
 
   // Madaba (JO-MD)
   "JO-MD-QASABET": { ar: "قصبة مادبا", en: "Qasabet Madaba" },
   "JO-MD-DHIBAN": { ar: "ذيبان", en: "Dhiban" },
 
   // Ma'an (JO-MN)
-  "JO-MN-QASABET": { ar: "قصبة معان", en: "Qasabet Ma'an" },
-  "JO-MN-HASA": { ar: "الحسا", en: "Al-Hasa" },
-  "JO-MN-JAFR": { ar: "الجفر", en: "Al-Jafr" },
-  "JO-MN-PETRA": { ar: "البتراء", en: "Petra" },
   "JO-MN-HUSAYNIYYA": { ar: "الحسينية", en: "Al-Husayniyya" },
   "JO-MN-SHOUBAK": { ar: "الشوبك", en: "Shoubak" },
+  "JO-MN-QASABET": { ar: "قصبة معان", en: "Qasabet Ma'an" },
+  "JO-MN-PETRA": { ar: "البتراء", en: "Petra" },
 };
 
 export const governorateMainWardsMapping: Record<

@@ -46,7 +46,6 @@ export function SectionContent({ data }: { data?: Section | null }) {
           }) || ""
         : "",
     },
-
     {
       route: WebRoutes.SECTION_PAGE?.replace("SECTION_ID", data?.id as string),
       title:
@@ -57,6 +56,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
         }) || "",
     },
   ];
+
   return (
     <div className="w-full">
       <TopicHero
@@ -64,6 +64,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
         title={bannerTitle}
         description={bannerDescription?.join(", ") ?? ""}
       />
+
       <section className="lg:w-[83vw] w-full max-w-7xl mx-auto gap-2 justify-between h-full  px-13 lg:px-0  flex flex-col">
         <BreadcrumbsComponent crumbs={crumbs} />
 
@@ -76,6 +77,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
             }) ?? undefined
           }
         />
+
         <MainIndicators place="section" />
         <FolderAccordion data={data?.children_hierarchy || ([] as Folder[])} />
       </section>

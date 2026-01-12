@@ -2,10 +2,10 @@
 
 import {
   ChartType,
-  TopicTrendChartRef,
   TopicTrendChartTypeDropdown,
   TopicTrendFullscreenModal,
   TopicTrendTableModal,
+  TrendChartRef,
 } from "@/components";
 import { Button, Tooltip } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
@@ -13,7 +13,7 @@ import { TopicTrendChartType } from "@workspace/types";
 import { ToggleLeftIcon, XIcon } from "lucide-react";
 import React from "react";
 
-interface TopicTrendActionsProps {
+interface TrendChartActionsProps {
   data?: Array<{
     date?: string;
     value?: string;
@@ -26,7 +26,7 @@ interface TopicTrendActionsProps {
   onChartTypeChange: (type: ChartType) => void;
   showValues: boolean;
   onShowValuesChange: (show: boolean) => void;
-  chartRef?: React.RefObject<TopicTrendChartRef>;
+  chartRef?: React.RefObject<TrendChartRef>;
   setSelectedChart: (
     chart:
       | (TopicTrendChartType & {
@@ -36,7 +36,7 @@ interface TopicTrendActionsProps {
   ) => void;
 }
 
-export function TopicTrendActions({
+export function TrendChartActions({
   data,
   xAxisLabel,
   yAxisLabel,
@@ -47,7 +47,7 @@ export function TopicTrendActions({
   showValues,
   onShowValuesChange,
   setSelectedChart,
-}: TopicTrendActionsProps) {
+}: TrendChartActionsProps) {
   const { locale } = useI18n();
   const iconClassName = "size-4";
 

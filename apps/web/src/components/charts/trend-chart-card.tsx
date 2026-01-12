@@ -1,6 +1,6 @@
 "use client";
 
-import { TopicTrendChart } from "@/components";
+import { TrendChart } from "@/components";
 import { Card, CardBody, CardFooter } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { TopicTrendChartType } from "@workspace/types";
@@ -9,7 +9,7 @@ import { getLucideIconComponent } from "@workspace/utils";
 import { useTheme } from "next-themes";
 import React, { useMemo } from "react";
 
-interface TopicTrendChartCardProps {
+interface TrendChartCardProps {
   selectedChart:
     | (TopicTrendChartType & {
         index: number;
@@ -28,12 +28,12 @@ interface TopicTrendChartCardProps {
   index: number;
 }
 
-export function TopicTrendChartCard({
+export function TrendChartCard({
   selectedChart,
   setSelectedChart,
   card,
   index,
-}: TopicTrendChartCardProps) {
+}: TrendChartCardProps) {
   const { lang } = useI18n();
   const { theme } = useTheme();
 
@@ -147,7 +147,7 @@ export function TopicTrendChartCard({
       </CardBody>
 
       <CardFooter className="flex flex-2 p-1 h-fit w-full items-center justify-center">
-        <TopicTrendChart
+        <TrendChart
           data={card?.cached_trend_points}
           seriesColor={card?.cached_trend_color}
           maxHeight={150}

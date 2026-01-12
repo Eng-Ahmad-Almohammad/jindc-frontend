@@ -1,6 +1,6 @@
 "use client";
 
-import { TopicTrendActions, TopicTrendChart } from "@/components";
+import { TrendChart, TrendChartActions } from "@/components";
 import { useGetTopicTrendDetails } from "@/hooks";
 import { Card, CardBody, CardFooter, Spinner } from "@heroui/react";
 import { useWindowSize } from "@workspace/hooks";
@@ -11,9 +11,9 @@ import { getLucideIconComponent } from "@workspace/utils";
 import { useTheme } from "next-themes";
 import React, { useMemo, useRef, useState } from "react";
 
-import { ChartType, TopicTrendChartRef } from "./topic-trend-chart";
+import { ChartType, TrendChartRef } from "./trend-chart";
 
-interface TopicTrendChartDetailedCardProps {
+interface TrendChartDetailedCardProps {
   selectedChart:
     | (TopicTrendChartType & {
         index: number;
@@ -30,12 +30,12 @@ interface TopicTrendChartDetailedCardProps {
   dataLength: number;
 }
 
-export function TopicTrendChartDetailedCard({
+export function TrendChartDetailedCard({
   selectedChart,
   setSelectedChart,
   className,
   dataLength,
-}: TopicTrendChartDetailedCardProps) {
+}: TrendChartDetailedCardProps) {
   const { locale, lang } = useI18n();
   const { isSmallDevice } = useWindowSize();
   const { data: topicDetails, isPending } = useGetTopicTrendDetails({
@@ -44,7 +44,7 @@ export function TopicTrendChartDetailedCard({
   });
   const [chartType, setChartType] = useState<ChartType>("area");
   const [showValues, setShowValues] = useState(false);
-  const chartRef = useRef<TopicTrendChartRef>(null);
+  const chartRef = useRef<TrendChartRef>(null);
   const { theme } = useTheme();
 
   const isDark = theme === "dark";
@@ -169,7 +169,7 @@ export function TopicTrendChartDetailedCard({
 
         {!isPending && (
           <section className="size-full flex flex-col gap-2">
-            <TopicTrendActions
+            <TrendChartActions
               data={topicDetails?.data?.trend_points}
               xAxisLabel={xAxisLabel || undefined}
               yAxisLabel={yAxisLabel || undefined}
@@ -179,11 +179,11 @@ export function TopicTrendChartDetailedCard({
               onChartTypeChange={setChartType}
               showValues={showValues}
               onShowValuesChange={setShowValues}
-              chartRef={chartRef as React.RefObject<TopicTrendChartRef>}
+              chartRef={chartRef as React.RefObject<TrendChartRef>}
               setSelectedChart={setSelectedChart}
             />
 
-            <TopicTrendChart
+            <TrendChart
               ref={chartRef}
               data={topicDetails?.data?.trend_points}
               xAxisLabel={xAxisLabel || undefined}

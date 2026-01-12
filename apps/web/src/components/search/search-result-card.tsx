@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  CardGovernorates,
-  ContentChainLinks,
-  TopicTrendChart,
-} from "@/components";
+import { CardGovernorates, ContentChainLinks, TrendChart } from "@/components";
 import { SearchObject, SearchObjectType } from "@/types";
 import { Card, CardBody, CardHeader, Chip, Divider } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
@@ -94,7 +90,7 @@ export function SearchResultCard({
         )}
 
         {searchObject?.type === "kpi_with_trends" && (
-          <TopicTrendChart
+          <TrendChart
             data={searchObject?.cached_trend_points}
             seriesColor={searchObject?.cached_trend_color}
           />

@@ -2,6 +2,7 @@
 
 import { GOVERNORATE } from "@/constants";
 import { useJordanMapHelper } from "@/hooks";
+import { useMapStore } from "@/stores/map-store";
 import { CityCode, MapProps } from "@/types";
 import { Spinner } from "@heroui/react";
 import { useParams } from "next/navigation";
@@ -9,8 +10,13 @@ import React from "react";
 
 export function GovMap({ className = "", ...props }: MapProps) {
   const { id } = useParams();
+  const { selectedDistrictId, setSelectedDistrictId } = useMapStore();
 
   const { mapReady, mapContainer, theme } = useJordanMapHelper({
+    onSegmentClick: (isoCode: CityCode) => {
+      setSelectedDistrictId(isoCode);
+    },
+    selectedSegmentId: selectedDistrictId,
     geoJsonBorderedPaths: [`/data/${id}.json`],
     geoJsonFillColor: "#AF999530",
     zoom: GOVERNORATE[id as CityCode]?.zoom,

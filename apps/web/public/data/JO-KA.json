@@ -2844,6 +2844,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-KA-AGHWAR_JANOUBIYAH",
         "OBJECTID": 34,
         "كود المحافظة": 31,
         "اسم المحافظة": "محافظة الكرك",
@@ -9545,6 +9546,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-KA-QATRANEH",
         "OBJECTID": 35,
         "كود المحافظة": 31,
         "اسم المحافظة": "محافظة الكرك",
@@ -18235,6 +18237,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-KA-QASABET",
         "OBJECTID": 36,
         "كود المحافظة": 31,
         "اسم المحافظة": "محافظة الكرك",
@@ -23508,6 +23511,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-KA-QASR",
         "OBJECTID": 37,
         "كود المحافظة": 31,
         "اسم المحافظة": "محافظة الكرك",
@@ -26840,6 +26844,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-KA-AYY",
         "OBJECTID": 38,
         "كود المحافظة": 31,
         "اسم المحافظة": "محافظة الكرك",
@@ -30014,6 +30019,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-KA-FAQU",
         "OBJECTID": 39,
         "كود المحافظة": 31,
         "اسم المحافظة": "محافظة الكرك",
@@ -37176,6 +37182,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-KA-MUAB",
         "OBJECTID": 40,
         "كود المحافظة": 31,
         "اسم المحافظة": "محافظة الكرك",
@@ -42466,6 +42473,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-KA-MAZAR_JANOUBIY",
         "OBJECTID": 55,
         "كود المحافظة": 31,
         "اسم المحافظة": "محافظة الكرك",

@@ -10628,6 +10628,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-IR-QASABET",
         "OBJECTID": 1,
         "كود المحافظة": 21,
         "اسم المحافظة": "محافظة اربد",
@@ -15665,6 +15666,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-IR-BANI_OBEID",
         "OBJECTID": 2,
         "كود المحافظة": 21,
         "اسم المحافظة": "محافظة اربد",
@@ -18745,6 +18747,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-IR-WASTIYYEH",
         "OBJECTID": 3,
         "كود المحافظة": 21,
         "اسم المحافظة": "محافظة اربد",
@@ -24336,6 +24339,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-IR-WASTIYYEH",
         "OBJECTID": 4,
         "كود المحافظة": 21,
         "اسم المحافظة": "محافظة اربد",
@@ -32246,6 +32250,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-IR-RAMTHA",
         "OBJECTID": 5,
         "كود المحافظة": 21,
         "اسم المحافظة": "محافظة اربد",
@@ -39035,6 +39040,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-IR-KOURAH",
         "OBJECTID": 6,
         "كود المحافظة": 21,
         "اسم المحافظة": "محافظة اربد",
@@ -49249,6 +49255,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-IR-AGHWAR_SHAMALIYYEH",
         "OBJECTID": 7,
         "كود المحافظة": 21,
         "اسم المحافظة": "محافظة اربد",
@@ -56730,6 +56737,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-IR-BANI_KINANAH",
         "OBJECTID": 8,
         "كود المحافظة": 21,
         "اسم المحافظة": "محافظة اربد",
@@ -61203,6 +61211,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-IR-MAZAR_SHAMALIY",
         "OBJECTID": 9,
         "كود المحافظة": 21,
         "اسم المحافظة": "محافظة اربد",
@@ -65697,6 +65706,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-IR-TAYYBEH",
         "OBJECTID": 10,
         "كود المحافظة": 21,
         "اسم المحافظة": "محافظة اربد",
