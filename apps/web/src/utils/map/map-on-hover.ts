@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { GOVERNORATE } from "@/constants/map";
-import { CityCode } from "@/types";
+import { GOVERNORATE, GOVERNORATE_MAIN_WARD } from "@/constants/map";
+import { CityCode, WardCode } from "@/types";
 import { cleanProperties } from "@/utils";
 import { RefObject } from "react";
 
@@ -66,14 +66,14 @@ export function mapOnMouseEnter({
 
       // Show tooltip with governorate name
       const shapeISO = polygon.properties?.shapeISO;
+
       if (shapeISO) {
         // Extract governorate code from district code (e.g., "JO-AM-001" -> "JO-AM")
-        const parts = shapeISO.split("-");
-        const govCode = (
-          parts.length >= 2 ? `${parts[0]}-${parts[1]}` : shapeISO
-        ) as CityCode;
+        const isWard = shapeISO.split("-").length > 2;
 
-        const governorate = GOVERNORATE[govCode];
+        const governorate = isWard
+          ? GOVERNORATE_MAIN_WARD[shapeISO as WardCode]
+          : GOVERNORATE[shapeISO as CityCode];
         if (governorate) {
           const tooltip = getTooltipElement();
           tooltip.textContent = governorate[lang];

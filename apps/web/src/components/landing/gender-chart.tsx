@@ -62,6 +62,9 @@ export function GenderChart({
         type: "pie",
         backgroundColor: "transparent",
         height: chartHeight,
+        style: {
+          fontFamily: "Cairo, sans-serif",
+        },
       },
       title: {
         text: undefined,

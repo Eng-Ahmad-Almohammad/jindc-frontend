@@ -6018,6 +6018,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-MA-BADIYAH_GHARBIYAH",
         "OBJECTID": 50,
         "كود المحافظة": 22,
         "اسم المحافظة": "محافظة المفرق",
@@ -11646,6 +11647,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-MA-QASABET",
         "OBJECTID": 51,
         "كود المحافظة": 22,
         "اسم المحافظة": "محافظة المفرق",
@@ -12731,6 +12733,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-MA-BADIYAH_SHAMALIYAH",
         "OBJECTID": 52,
         "كود المحافظة": 22,
         "اسم المحافظة": "محافظة المفرق",
@@ -16309,6 +16312,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-MA-BALAMA",
         "OBJECTID": 53,
         "كود المحافظة": 22,
         "اسم المحافظة": "محافظة المفرق",
@@ -16560,6 +16564,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-MA-RUWAYSHEED",
         "OBJECTID": 54,
         "كود المحافظة": 22,
         "اسم المحافظة": "محافظة المفرق",

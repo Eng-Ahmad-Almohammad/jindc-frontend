@@ -12,7 +12,7 @@ import { useI18n } from "@workspace/i18n";
 import { AreaChart, BarChart, LineChart } from "lucide-react";
 import React from "react";
 
-import { ChartType } from "../topic-trend-chart";
+import { ChartType } from "../trend-chart";
 
 interface TopicTrendChartTypeDropdownProps {
   chartType: ChartType;

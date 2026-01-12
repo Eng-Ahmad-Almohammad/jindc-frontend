@@ -1,5 +1,5 @@
 "use client";
-import { ContentsSlider } from "@/components";
+import { ContentsSlider, TrendChartsListings } from "@/components";
 import { useGetSectionsTrends } from "@/hooks";
 import { Button } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
@@ -7,7 +7,7 @@ import { WindowSize, useCustomRouter, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import React, { useEffect, useState } from "react";
 
-import { SectionDashboards } from "./section-dashboards";
+// import { SectionDashboards } from "./section-dashboards";
 
 export function SectionsSlider({ topicId }: { topicId: string }) {
   const { locale } = useI18n();
@@ -49,7 +49,12 @@ export function SectionsSlider({ topicId }: { topicId: string }) {
         isLoading={isLoading}
       />
 
-      <SectionDashboards sectionId={selectedSectionId || ""} />
+      <TrendChartsListings
+        selectedResourceId={selectedSectionId}
+        place="section"
+      />
+
+      {/* <SectionDashboards sectionId={selectedSectionId || ""} /> */}
 
       {selectedSectionId && (
         <Button
