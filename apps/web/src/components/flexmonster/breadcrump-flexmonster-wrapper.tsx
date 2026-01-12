@@ -14,7 +14,6 @@ export function BreadcrumbsFlexmonsterWrapper({ id }: { id: string }) {
     BASE_BACKEND_API: BASE_BACKEND_API,
     datasetId: id,
   });
-  console.log(dataset);
   const { breadcrumbs } = locale.common.global;
 
   // Type assert dataset data to Dataset type since the hook returns generic type
