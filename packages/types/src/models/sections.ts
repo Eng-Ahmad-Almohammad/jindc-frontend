@@ -1,5 +1,6 @@
 import { Dashboard } from "./dashboards";
 import { Folder } from "./folders";
+import { Topic } from "./topics";
 
 export type Section = {
   id?: string;
@@ -10,7 +11,7 @@ export type Section = {
   description_en?: string;
   description_ar?: string;
   topic_metadata?: SectionMetadata;
-  parent?: string;
+  parent?: Topic;
   metadata?: SectionMetadata;
   children_hierarchy?: Folder[];
   folders?: Folder[];

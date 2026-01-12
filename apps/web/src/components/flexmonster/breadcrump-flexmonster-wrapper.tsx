@@ -14,12 +14,17 @@ export function BreadcrumbsFlexmonsterWrapper({ id }: { id: string }) {
     BASE_BACKEND_API: BASE_BACKEND_API,
     datasetId: id,
   });
-
+  console.log(dataset);
   const { breadcrumbs } = locale.common.global;
 
   // Type assert dataset data to Dataset type since the hook returns generic type
-  const datasetData = dataset?.data as Dataset | undefined;
-
+  const datasetData = dataset?.data as Dataset;
+  const datasetName =
+    localize({
+      lang,
+      key: "name",
+      object: datasetData,
+    }) || "";
   const folderName =
     localize({
       lang,
@@ -35,8 +40,8 @@ export function BreadcrumbsFlexmonsterWrapper({ id }: { id: string }) {
   const topicName =
     localize({
       lang,
-      key: "name",
-      object: datasetData,
+      key: "title",
+      object: datasetData?.node_hierarchy?.parent?.parent,
     }) || "";
 
   const crumbs: Breadcrumb[] = [
@@ -44,44 +49,34 @@ export function BreadcrumbsFlexmonsterWrapper({ id }: { id: string }) {
       title: breadcrumbs.home,
       route: WebRoutes.HOME_PAGE,
     },
-    ...(topicName && datasetData?.node_hierarchy?.id
-      ? [
-          {
-            title: topicName,
-            route:
-              WebRoutes.TOPIC_PAGE?.replace(
-                "TOPIC_ID",
-                datasetData?.id as string,
-              ) || "",
-          },
-        ]
-      : []),
-    ...(sectionName && datasetData?.node_hierarchy?.id
-      ? [
-          {
-            title: sectionName,
-            route:
-              WebRoutes.SECTION_PAGE?.replace(
-                "SECTION_ID",
-                datasetData.node_hierarchy.id,
-              ) || "",
-          },
-        ]
-      : []),
-    ...(folderName && datasetData?.node_hierarchy?.parent?.id
-      ? [
-          {
-            title: folderName,
-            route:
-              WebRoutes.TOPIC_PAGE?.replace(
-                "TOPIC_ID",
-                datasetData.node_hierarchy.parent.id,
-              ) || "",
-          },
-        ]
-      : []),
+
     {
-      title: breadcrumbs.flexmonster,
+      title: topicName,
+      route:
+        WebRoutes.TOPIC_PAGE?.replace(
+          "TOPIC_ID",
+          datasetData?.node_hierarchy?.parent?.parent?.id || "",
+        ) || "",
+    },
+
+    {
+      title: sectionName,
+      route:
+        WebRoutes.SECTION_PAGE?.replace(
+          "SECTION_ID",
+          datasetData?.node_hierarchy?.parent?.id || "",
+        )?.replace(
+          "TOPIC_ID",
+          datasetData?.node_hierarchy?.parent?.parent?.id || "",
+        ) || "",
+    },
+    {
+      title: folderName,
+      isDisabled: true,
+      route: "",
+    },
+    {
+      title: datasetName,
       route: WebRoutes.FLEXMONSTER_PAGE,
     },
   ];

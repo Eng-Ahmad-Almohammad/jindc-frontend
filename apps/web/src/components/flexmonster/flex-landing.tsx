@@ -7,7 +7,6 @@ import { BreadcrumbsFlexmonsterWrapper } from "./breadcrump-flexmonster-wrapper"
 
 export async function FlexLanding({ params }: PageCustomProps<{ id: string }>) {
   const { id } = await params;
-  console.log("idlanding", id);
   return (
     <section className="w-full flex flex-col gap-4 items-center">
       <LandingHero />
