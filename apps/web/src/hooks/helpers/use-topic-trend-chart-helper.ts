@@ -1,7 +1,7 @@
 "use client";
 
+import { HighchartsOptionsType } from "@highcharts/react";
 import { useI18n } from "@workspace/i18n";
-import { Options } from "highcharts";
 import { useTheme } from "next-themes";
 import { RefObject, useMemo } from "react";
 
@@ -193,7 +193,7 @@ export function useTrendChartHelper({
         locale: lang || "ar",
         resetZoom: locale?.common?.global?.buttons?.resetZoom,
       },
-    } as Options;
+    } as unknown as HighchartsOptionsType;
   }, [
     data,
     chartHeight,
