@@ -11,4 +11,5 @@ export const sectionEn = {
   apiCreation: "API Creation",
   chooseLabel: "Choose Criteria",
   selectedTable: "Selected Table",
+  MetadataTitle: "View Metadata",
 };
