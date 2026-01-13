@@ -126,12 +126,11 @@ export function FolderTable({ data }: { data: Dataset[] }) {
           <MetadataModal
             isOpen={isMetadataOpen}
             onOpenChange={onMetadataOpenChange}
-            title={datasets}
             tableName={
               localize({ lang: lang, object: selectedItem, key: "name" }) ||
               datasets
             }
-            description={
+            descriptionData={
               localize({
                 lang: lang,
                 object: selectedItem,
