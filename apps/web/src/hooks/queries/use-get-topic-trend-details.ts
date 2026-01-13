@@ -23,7 +23,7 @@ export const useGetTopicTrendDetails = ({
       const response = await apiGet<TopicTrendChartType>({
         baseUrl: BASE_BACKEND_API,
         lang,
-        endpoint: BackendEndpoints.GET_TOPIC_TREND_DETAILS,
+        endpoint: BackendEndpoints.GET_TREND_DETAILS,
         endpointReplacements: {
           CHART_ID: chartId,
         },

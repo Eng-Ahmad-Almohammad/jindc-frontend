@@ -1,7 +1,7 @@
 "use client";
 
 import { ContentsSlider, TrendChartsListings } from "@/components";
-import { useGetTopicsTrends } from "@/hooks";
+import { useGetTrends } from "@/hooks";
 import { CityCode } from "@/types";
 import { Button } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
@@ -10,15 +10,15 @@ import { useI18n } from "@workspace/i18n";
 import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
-export function MainTopicsSlider({
+export function TopicsSlider({
   place = "main",
 }: {
-  place?: "main" | "gov";
+  place?: "main" | "gov" | "topic";
 }) {
   const { locale } = useI18n();
   const { id } = useParams();
   const { currentScreen } = useWindowSize();
-  const { data: topics, isLoading } = useGetTopicsTrends({
+  const { data: topics, isLoading } = useGetTrends({
     place,
     govCode: id as CityCode | undefined,
   });
@@ -61,7 +61,7 @@ export function MainTopicsSlider({
       />
 
       <TrendChartsListings
-        selectedResourceId={selectedTopicId}
+        resourceId={selectedTopicId || undefined}
         place={place}
         govCode={(id as CityCode) || undefined}
       />

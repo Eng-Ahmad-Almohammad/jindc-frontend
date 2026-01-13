@@ -1,7 +1,7 @@
 "use client";
 
 import { TrendChartCard, TrendChartDetailedCard } from "@/components";
-import { useGetTopicTrendCharts } from "@/hooks";
+import { useGetTrendCharts } from "@/hooks";
 import { CityCode } from "@/types";
 import { Spinner } from "@heroui/react";
 import { TopicTrendChartType } from "@workspace/types";
@@ -9,20 +9,23 @@ import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
 export function TrendChartsListings({
-  selectedResourceId,
+  resourceId,
   place = "main",
+  placeId,
   govCode,
 }: {
-  selectedResourceId?: string | null;
-  place?: "main" | "gov" | "section";
+  resourceId?: string;
+  place?: "main" | "gov" | "topic";
   govCode?: CityCode;
+  placeId?: string;
 }) {
   const pathname = usePathname();
 
-  const { data: chartData, isPending } = useGetTopicTrendCharts({
+  const { data: chartData, isPending } = useGetTrendCharts({
     place,
-    topicId: selectedResourceId || undefined,
+    resourceId,
     govCode,
+    placeId,
   });
 
   const [selectedChart, setSelectedChart] = useState<
@@ -40,10 +43,10 @@ export function TrendChartsListings({
   }, [pathname]);
 
   useEffect(() => {
-    if (selectedResourceId) {
+    if (resourceId) {
       setSelectedChart(null);
     }
-  }, [selectedResourceId]);
+  }, [resourceId]);
 
   if (isPending) {
     return <Spinner color="primary" size="lg" className="my-20" />;
