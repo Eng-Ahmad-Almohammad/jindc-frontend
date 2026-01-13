@@ -1,4 +1,4 @@
-import { LandingHero, MainIndicators, MainTopicsSlider } from "@/components";
+import { LandingHero, MainIndicators, TopicsSlider } from "@/components";
 import React from "react";
 
 import "../../../styles/landing-page.css";
@@ -12,7 +12,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {children}
 
         <MainIndicators place="main" />
-        <MainTopicsSlider />
+        <TopicsSlider />
       </section>
     </main>
   );

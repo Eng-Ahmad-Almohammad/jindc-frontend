@@ -1,17 +1,20 @@
 "use client";
 import { ContentsSlider, TrendChartsListings } from "@/components";
-import { useGetSectionsTrends } from "@/hooks";
+import { useGetTrends } from "@/hooks";
 import { Button } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { WindowSize, useCustomRouter, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import React, { useEffect, useState } from "react";
 
-// import { SectionDashboards } from "./section-dashboards";
-
 export function SectionsSlider({ topicId }: { topicId: string }) {
   const { locale } = useI18n();
-  const { data: sections, isLoading } = useGetSectionsTrends({ topicId });
+
+  const { data: sections, isLoading } = useGetTrends({
+    place: "topic",
+    placeId: topicId,
+    topicId,
+  });
 
   const [selectedSectionId, setSelectedSectionId] = useState<string | null>(
     null,
@@ -32,15 +35,15 @@ export function SectionsSlider({ topicId }: { topicId: string }) {
   };
 
   useEffect(() => {
-    if (sections?.data?.sections?.[0]?.id) {
-      setSelectedSectionId(sections?.data?.sections?.[0]?.id || null);
+    if (sections?.data?.topics?.[0]?.id) {
+      setSelectedSectionId(sections?.data?.topics?.[0]?.id || null);
     }
   }, [sections]);
 
   return (
     <section className="w-full flex flex-col gap-4 pt-5 pb-10">
       <ContentsSlider
-        resources={sections?.data?.sections || []}
+        resources={sections?.data?.topics || []}
         selectedKey={selectedSectionId}
         setSelectedKey={setSelectedSectionId}
         visibleSlides={visibleSlides}
@@ -50,11 +53,10 @@ export function SectionsSlider({ topicId }: { topicId: string }) {
       />
 
       <TrendChartsListings
-        selectedResourceId={selectedSectionId}
-        place="section"
+        resourceId={selectedSectionId || undefined}
+        place="topic"
+        placeId={topicId}
       />
-
-      {/* <SectionDashboards sectionId={selectedSectionId || ""} /> */}
 
       {selectedSectionId && (
         <Button

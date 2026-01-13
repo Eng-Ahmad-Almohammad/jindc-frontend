@@ -1,4 +1,4 @@
-import { LandingHero, MainIndicators, MainTopicsSlider } from "@/components";
+import { LandingHero, MainIndicators, TopicsSlider } from "@/components";
 import { LayoutCustomProps } from "@workspace/types";
 import React from "react";
 
@@ -15,7 +15,7 @@ export default async function RootLayout({
 
       <section className=" flex flex-col w-full max-w-7xl lg:w-[83vw] px-13 lg:px-0 ">
         <MainIndicators place="gov" />
-        <MainTopicsSlider place="gov" />
+        <TopicsSlider place="gov" />
       </section>
     </main>
   );
