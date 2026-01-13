@@ -1,13 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { ReactNode, useEffect } from "react";
 
-export default function Race1Layout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  React.useEffect(() => {
+export default function Layout({ children }: { children: ReactNode }) {
+  useEffect(() => {
     // Hide header and footer
     const header = document.querySelector("header");
     const footer = document.querySelector("footer");

@@ -5,7 +5,7 @@ import { useI18n } from "@workspace/i18n";
 import { Wrench } from "lucide-react";
 import Link from "next/link";
 
-export default function UnderProcessPage() {
+export default function Page() {
   const { locale } = useI18n();
   const { title, soon, backHome } = locale.common.global.underProcess;
   return (

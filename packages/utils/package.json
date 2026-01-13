@@ -16,17 +16,19 @@
     "clean": "rm -rf .turbo node_modules dist .next"
   },
   "devDependencies": {
-    "@workspace/eslint-config": "workspace:*",
-    "@workspace/typescript-config": "workspace:*",
     "@types/node": "^22.15.3",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
+    "@workspace/eslint-config": "workspace:*",
+    "@workspace/typescript-config": "workspace:*",
     "eslint": "^9.39.1",
     "typescript": "5.9.2"
   },
   "dependencies": {
+    "@workspace/i18n": "workspace:*",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.0.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "@workspace/i18n": "workspace:*"
+    "react-dom": "^19.2.0"
   }
 }

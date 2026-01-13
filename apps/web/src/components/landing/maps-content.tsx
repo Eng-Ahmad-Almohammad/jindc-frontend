@@ -10,7 +10,7 @@ export function MapsContent() {
   const mapContent = [
     {
       name: maps.racingIndicators,
-      link: `${lang}/race1`,
+      link: `${lang}/kpis`,
       isExternal: true,
     },
     {
@@ -21,27 +21,20 @@ export function MapsContent() {
   ];
   return (
     <div className="flex gap-3 justify-between text-lg">
-      {mapContent.map((map) => (
+      {mapContent?.map((map) => (
         <div key={map.name} className="w-full">
-          {map.isExternal ? (
-            <Button
-              variant="light"
-              onPress={() =>
-                push({ href: map.link, options: { isExternal: true } })
-              }
-              className="hover:bg-white/80 transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-lg"
-            >
-              {map.name}
-            </Button>
-          ) : (
-            <Button
-              variant="light"
-              onPress={() => push({ href: map.link })}
-              className="hover:bg-white/80 transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-lg"
-            >
-              {map.name}
-            </Button>
-          )}
+          <Button
+            variant="light"
+            onPress={() =>
+              push({
+                href: map.link,
+                options: map.isExternal ? { isExternal: true } : {},
+              })
+            }
+            className="hover:bg-white/80 transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-lg"
+          >
+            {map.name}
+          </Button>
         </div>
       ))}
     </div>

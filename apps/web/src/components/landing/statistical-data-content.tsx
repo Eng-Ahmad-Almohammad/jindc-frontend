@@ -20,7 +20,7 @@ export function StatisticalDataContent() {
   ];
   return (
     <div className="flex gap-3 justify-between text-lg">
-      {statisticalDataContent.map((statisticalData) => (
+      {statisticalDataContent?.map((statisticalData) => (
         <div key={statisticalData.name} className="w-full">
           <Button
             variant="light"

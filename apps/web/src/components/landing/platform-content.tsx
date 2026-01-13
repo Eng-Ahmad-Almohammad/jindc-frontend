@@ -28,7 +28,7 @@ export function PlatformContent() {
 
   return (
     <div className="flex gap-3 justify-between text-lg">
-      {platforms.map((platformItem) => (
+      {platforms?.map((platformItem) => (
         <div key={platformItem.name} className="w-full">
           <Button
             variant="light"

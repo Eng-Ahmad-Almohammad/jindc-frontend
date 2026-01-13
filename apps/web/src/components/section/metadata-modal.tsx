@@ -10,9 +10,8 @@ import {
   ModalProps,
 } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
-import html2canvas from "html2canvas";
-import jsPDF from "jspdf";
-import React, { useRef } from "react";
+import { downloadPDF } from "@workspace/utils";
+import React, { RefObject, useRef } from "react";
 
 export interface MetadataModalProps extends Omit<ModalProps, "children"> {
   tableName: string;
@@ -31,24 +30,6 @@ export function MetadataModal({
   const pdfRef = useRef<HTMLDivElement>(null);
   const { description, MetadataTitle } = locale.web.section;
 
-  const downloadPDF = async () => {
-    if (!pdfRef.current) return;
-
-    const canvas = await html2canvas(pdfRef.current, {
-      scale: 2, // جودة أعلى
-      useCORS: true,
-    });
-
-    const imgData = canvas.toDataURL("image/png");
-
-    const pdf = new jsPDF("p", "mm", "a4");
-
-    const pdfWidth = pdf.internal.pageSize.getWidth();
-    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
-    pdf.addImage(imgData, "PNG", 10, 10, pdfWidth - 20, pdfHeight);
-
-    pdf.save("file.pdf");
-  };
   const handleFinish = () => {
     if (onFinish) {
       onFinish();
@@ -73,12 +54,12 @@ export function MetadataModal({
               </div>
 
               {/* Descriptive Data Section */}
-              <div className="flex gap-3">
+              <div className="flex gap-3" ref={pdfRef}>
                 {/* Blue vertical bar */}
                 <div className="w-1 bg-green-1 rounded-full shrink-0" />
 
                 {/* Description content */}
-                <div className="flex-1" ref={pdfRef}>
+                <div className="flex-1">
                   <h3 className="text-lg font-semibold mb-3">{description}</h3>
                   <p className="text-sm leading-relaxed whitespace-pre-line">
                     {descriptionData} ||
@@ -93,7 +74,7 @@ export function MetadataModal({
               <Button
                 color="primary"
                 variant="solid"
-                onPress={downloadPDF}
+                onPress={() => downloadPDF(pdfRef as RefObject<HTMLDivElement>)}
                 className="flex-1"
               >
                 {downloadPDFText}

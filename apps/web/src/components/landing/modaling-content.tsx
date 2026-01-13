@@ -29,27 +29,20 @@ export function ModalingContent() {
   ];
   return (
     <div className="flex gap-3 justify-between text-lg">
-      {modalContent.map((modal) => (
+      {modalContent?.map((modal) => (
         <div key={modal.name} className="w-full">
-          {modal.isExternal ? (
-            <Button
-              variant="light"
-              onPress={() =>
-                push({ href: modal.link, options: { isExternal: true } })
-              }
-              className="hover:bg-white/80 transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-lg"
-            >
-              {modal.name}
-            </Button>
-          ) : (
-            <Button
-              variant="light"
-              onPress={() => push({ href: modal.link })}
-              className="hover:bg-white/80 transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-lg"
-            >
-              {modal.name}
-            </Button>
-          )}
+          <Button
+            variant="light"
+            onPress={() =>
+              push({
+                href: modal.link,
+                options: modal.isExternal ? { isExternal: true } : {},
+              })
+            }
+            className="hover:bg-white/80 transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-lg"
+          >
+            {modal.name}
+          </Button>
         </div>
       ))}
     </div>
