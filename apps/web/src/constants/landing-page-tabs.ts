@@ -5,8 +5,8 @@ export const tabsKeys: TabKey[] = [
   "main",
   "modeling",
   "platforms",
-  "maps",
   "statisticalServices",
+  "maps",
 ];
 
 export const tabsMapping: Record<TabKey, string> = {

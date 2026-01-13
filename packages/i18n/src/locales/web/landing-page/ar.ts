@@ -14,7 +14,7 @@ export const landingPageAr = {
     main: "المواضيع الإحصائية",
     modeling: "النمذجة",
     platforms: "المنصات",
-    maps: "الخرائط",
+    maps: "مؤشرات مختارة",
     statisticalServices: "الخدمات الإحصائية",
   },
   banner: {
@@ -65,5 +65,24 @@ export const landingPageAr = {
   overview: {
     readMore: "اقرأ المزيد",
     readLess: "اقرأ أقل",
+  },
+  platform: {
+    DOS: "دائرة الإحصاءات العامة",
+    jordanianDevelopmentPortal: "البوابة الاردنية للتنمية",
+    foodSecurity: "منصة الأمن الغذائي",
+  },
+  maps: {
+    racingIndicators: "المؤشرات السباقية",
+    inistryPlanningIndicators: "المؤشرات وزارةالتخطيط ",
+  },
+  statisticalServices: {
+    AccountRemovalService: "خدمة تحويل نزع الحساب",
+    StatisticalDataRequestServices: "خدمة طلب بيانات احصائية",
+  },
+  modalingContent: {
+    foodChain: "نموذج السلسة التغذوية",
+    populationCensus: "نموذج التعدادات السكانية",
+    nationalAccounts: "نموذج الحسابات القومية",
+    timeSeries: "نموذج السلاسل الزمنية",
   },
 };

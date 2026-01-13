@@ -96,4 +96,9 @@ export const globalAr = {
     topics: "المواضيع",
     governorates: "المحافظات",
   },
+  underProcess: {
+    title: "هذه الصفحة قيد التطوير حاليًا",
+    soon: "سيتم إطلاقها قريبًا.",
+    backHome: "العودة إلى الصفحة الرئيسية",
+  },
 };

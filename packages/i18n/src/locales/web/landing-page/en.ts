@@ -65,4 +65,23 @@ export const landingPageEn = {
     readMore: "Read More",
     readLess: "Read Less",
   },
+  platform: {
+    DOS: "Department of Statistics",
+    jordanianDevelopmentPortal: "Jordanian Development Portal",
+    foodSecurity: "Food Security Platform",
+  },
+  maps: {
+    racingIndicators: "Racing Indicators",
+    inistryPlanningIndicators: "Ministry of Planning Indicators",
+  },
+  statisticalServices: {
+    AccountRemovalService: "Account Removal Transfer Service",
+    StatisticalDataRequestServices: "Statistical Data Request Service",
+  },
+  modalingContent: {
+    foodChain: "Food Chain Model",
+    populationCensus: "Population Census Model",
+    nationalAccounts: "National Accounts Model",
+    timeSeries: "Time Series Model",
+  },
 };

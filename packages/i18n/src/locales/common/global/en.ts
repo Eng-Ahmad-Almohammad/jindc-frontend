@@ -96,4 +96,9 @@ export const globalEn = {
     topics: "Topics",
     governorates: "Governorates",
   },
+  underProcess: {
+    title: "This page is under development",
+    soon: "It will be launched soon.",
+    backHome: "Back to home page",
+  },
 };
