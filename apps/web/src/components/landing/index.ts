@@ -8,3 +8,7 @@ export * from "./gender-chart";
 export * from "./banner";
 export * from "./main-population-clock";
 export * from "./gov-population-clock";
+export * from "./platform-content";
+export * from "./maps-content";
+export * from "./statistical-data-content";
+export * from "./modaling-content";
