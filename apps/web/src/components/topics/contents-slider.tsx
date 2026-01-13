@@ -60,6 +60,12 @@ export function ContentsSlider({
             className={cn("w-full py-3")}
             selectedKey={selectedKey}
             setSelectedKey={(key) => {
+              // Prevent deselection - if clicking the same item, keep it selected
+              // Only allow null if explicitly needed, otherwise keep the current selection
+              if (key === null && selectedKey) {
+                // If trying to deselect but we have a selection, keep it
+                return;
+              }
               setSelectedKey(key);
             }}
             classNames={{
@@ -104,21 +110,19 @@ export function ContentsSlider({
                       resource?.children_hierarchy ||
                       (resource as Topic)?.sections ||
                       []
-                    )?.map((section, idx) => (
-                      <span key={section.id}>
-                        {localize({
-                          lang,
-                          object: section,
-                          key: "name",
-                        })}
+                    )
+                      ?.slice(0, 4)
+                      ?.map((section, idx) => (
+                        <span key={section.id}>
+                          {localize({
+                            lang,
+                            object: section,
+                            key: "name",
+                          })}
 
-                        {idx <
-                          ((resource as Topic)?.sections?.length ||
-                            resource?.children_hierarchy?.length ||
-                            0) -
-                            1 && ", "}
-                      </span>
-                    ))}
+                          {idx < 3 && ", "}
+                        </span>
+                      ))}
                   </p>
                 </CarouselSlide>
               );
