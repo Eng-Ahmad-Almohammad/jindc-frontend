@@ -5,3 +5,4 @@ export * from "./metadata-modal";
 export * from "./sections-slider";
 export * from "./api-creation-modal";
 export * from "./embed-dashboard";
+export * from "./section-dashboards";

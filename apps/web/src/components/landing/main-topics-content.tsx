@@ -8,7 +8,7 @@ import React from "react";
 
 export function MainTopicsContent() {
   const { data } = useGetTreeRange({ from: 1, to: 2 });
-  const { lang } = useI18n();
+  const { lang, locale } = useI18n();
 
   // Ensure data is an array and filter to only Topic types
   const topics = Array.isArray(data) ? (data as Topic[]) : [];
@@ -19,6 +19,8 @@ export function MainTopicsContent() {
         // Use sections from API response, fallback to children_hierarchy for backward compatibility
         const sectionsList = sections || children_hierarchy || [];
         const topicId = id;
+        const displayedSections = sectionsList.slice(0, 4);
+        const hasMoreSections = sectionsList.length > 4;
 
         return (
           <div key={id} className="flex flex-col gap-3 text-lg">
@@ -36,7 +38,7 @@ export function MainTopicsContent() {
             </h3>
 
             <ul className="flex flex-col gap-2">
-              {sectionsList.map(({ id: sectionId, ...section }) => (
+              {displayedSections.map(({ id: sectionId, ...section }) => (
                 <li key={sectionId}>
                   <Link
                     href={`/${lang}/topic/${topicId}/${sectionId}`}
@@ -50,6 +52,16 @@ export function MainTopicsContent() {
                   </Link>
                 </li>
               ))}
+              {hasMoreSections && (
+                <li>
+                  <Link
+                    href={`/${lang}/topic/${topicId}`}
+                    className="opacity-80 hover:bg-white/80 transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block text-green-2 font-medium"
+                  >
+                    {locale.common.global.buttons.showMore}
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
         );

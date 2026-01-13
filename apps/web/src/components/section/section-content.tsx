@@ -1,15 +1,23 @@
 "use client";
-import { MainIndicators, Overview, TopicHero } from "@/components";
+
+import {
+  MainIndicators,
+  Overview,
+  SectionDashboards,
+  TopicHero,
+} from "@/components";
 import { FolderAccordion } from "@/components";
 import { WebRoutes } from "@workspace/constants";
-import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
+import { Lang, localize, useI18n } from "@workspace/i18n";
 import { Folder, Section, Topic } from "@workspace/types";
 import { BreadcrumbsComponent } from "@workspace/ui";
+import { useParams } from "next/navigation";
 import React from "react";
 
 export function SectionContent({ data }: { data?: Section | null }) {
-  const { lang } = useI18n();
-  const locale = getLocales(lang as Lang);
+  const { lang, locale } = useI18n();
+  const { sectionId } = useParams();
+
   const { home } = locale.common.global.breadcrumbs;
 
   const bannerTitle =
@@ -31,6 +39,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
     data?.parent && typeof data.parent === "object"
       ? (data.parent as Topic)
       : undefined;
+
   const parentId =
     typeof data?.parent === "string" ? data.parent : parentTopic?.id || "";
 
@@ -46,7 +55,6 @@ export function SectionContent({ data }: { data?: Section | null }) {
           }) || ""
         : "",
     },
-
     {
       route: WebRoutes.SECTION_PAGE?.replace("SECTION_ID", data?.id as string),
       title:
@@ -57,6 +65,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
         }) || "",
     },
   ];
+
   return (
     <div className="w-full">
       <TopicHero
@@ -64,6 +73,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
         title={bannerTitle}
         description={bannerDescription?.join(", ") ?? ""}
       />
+
       <section className="lg:w-[83vw] w-full max-w-7xl mx-auto gap-2 justify-between h-full  px-13 lg:px-0  flex flex-col">
         <BreadcrumbsComponent crumbs={crumbs} />
 
@@ -76,8 +86,12 @@ export function SectionContent({ data }: { data?: Section | null }) {
             }) ?? undefined
           }
         />
+
         <MainIndicators place="section" />
+
         <FolderAccordion data={data?.children_hierarchy || ([] as Folder[])} />
+
+        <SectionDashboards sectionId={(sectionId as string) || ""} />
       </section>
     </div>
   );

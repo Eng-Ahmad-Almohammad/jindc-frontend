@@ -8,25 +8,31 @@ import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
 
-export const useGetTopicsTrends = ({
+export const useGetTrends = ({
   place = "main",
   govCode,
+  placeId,
+  topicId,
 }: {
-  place?: "main" | "gov";
+  place?: "main" | "gov" | "topic";
+  placeId?: string;
   govCode?: CityCode;
+  topicId?: string;
 }) => {
   const { lang } = useI18n();
 
   return useQuery<CustomResponse<{ topics: Topic[] }>>({
-    queryKey: ["GetTopicsTrends", place, govCode, lang],
+    queryKey: ["GetTopicsTrends", place, placeId, govCode, lang],
     queryFn: async () => {
       const response = await apiGet<{ topics: Topic[] }>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.GET_TOPICS_TRENDS,
+        endpoint: BackendEndpoints.GET_TRENDS,
         lang,
         params: {
           place,
-          gov_code: govCode,
+          ...(govCode ? { gov_code: govCode } : {}),
+          ...(placeId ? { place_id: placeId } : {}),
+          ...(topicId ? { topic_id: topicId } : {}),
         },
       });
 

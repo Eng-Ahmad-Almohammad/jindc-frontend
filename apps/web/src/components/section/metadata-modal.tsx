@@ -10,32 +10,25 @@ import {
   ModalProps,
 } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
-import React from "react";
+import { downloadPDF } from "@workspace/utils";
+import React, { RefObject, useRef } from "react";
 
 export interface MetadataModalProps extends Omit<ModalProps, "children"> {
-  title?: string;
   tableName: string;
-  description: string;
-  onDownloadPDF?: () => void;
+  descriptionData: string;
   onFinish?: () => void;
 }
 
 export function MetadataModal({
-  title = "عرض البيانات وصفية",
   tableName,
-  description,
-  onDownloadPDF,
+  descriptionData,
   onFinish,
   ...props
 }: MetadataModalProps) {
   const { locale } = useI18n();
   const { downloadPDFText, finishText } = locale.web.section;
-
-  const handleDownloadPDF = () => {
-    if (onDownloadPDF) {
-      onDownloadPDF();
-    }
-  };
+  const pdfRef = useRef<HTMLDivElement>(null);
+  const { description, MetadataTitle } = locale.web.section;
 
   const handleFinish = () => {
     if (onFinish) {
@@ -51,7 +44,7 @@ export function MetadataModal({
         {() => (
           <>
             <ModalHeader className="flex flex-col gap-1">
-              <h2 className="text-xl font-semibold">{title}</h2>
+              <h2 className="text-xl font-semibold">{MetadataTitle}</h2>
             </ModalHeader>
             <ModalBody className="gap-4 py-4">
               {/* Selected Table Section */}
@@ -61,18 +54,19 @@ export function MetadataModal({
               </div>
 
               {/* Descriptive Data Section */}
-              <div className="flex gap-3">
+              <div className="flex gap-3" ref={pdfRef}>
                 {/* Blue vertical bar */}
-                <div className="w-1 bg-blue-600 rounded-full shrink-0" />
+                <div className="w-1 bg-green-1 rounded-full shrink-0" />
 
                 {/* Description content */}
                 <div className="flex-1">
-                  <h3 className="text-lg font-semibold mb-3">
-                    البيانات الوصفية
-                  </h3>
-                  <div className="text-sm leading-relaxed whitespace-pre-line">
-                    {description}
-                  </div>
+                  <h3 className="text-lg font-semibold mb-3">{description}</h3>
+                  <p className="text-sm leading-relaxed whitespace-pre-line">
+                    {descriptionData} ||
+                    {
+                      "تعتبر التجارة الخارجية اللغة الأكثر وضوحاً التي تعبر عن العلاقات الاقتصادية بين الدول المبنية على أساس المصالح المشتركة ولذلك فإن الحكومات تسعى وبشكل دائم إلى استحداث أساليب علمية متطورة ذات قدرة على الرقي نحو مستقبل مشرف ليبقى شاهدا على مدى اهتمام الإنسان بكل ما هو أفضل ليخدم البشرية بالأسلوب الأفضل والمتميز.لقد سعت الحكومة الأردنية جاهدة لتطوير الأساليب المتبعة في المؤسسات والدوائر التابعة لها لتحقيق أعلى المنجزات ومنها دائرة الإحصاءات العامة ودائرة الجمارك العامة المرتبطة ارتباطا وثيقا مع قسم التجارة الخارجية في دائرة الإحصاءات العامة حيث تمت مجموعة من الإجراءات الحكومية التي تخدم هذه العملية وتسهل الإجراءات على العاملين والمواطنين وتفيد في عملية التخطيط ودراسة الجدوى الاقتصادية للمشاريع وذلك من خلال توفير قاعدة من البيانات عن أرقام التجارة الخارجية من مستوردات وصادرات ومعاد تصديره حسب الصنف وحسب البلد وجداول إحصائيه أخرى منها ما يتعلق بالترانزيت والتجارة الخارجية الأردنية لعدة سنوات وغيرها، ضمن قواعد ترميز وتدقيق معينة وذلك لتزويد صانعي القرار والباحثين بقاعدة بيانات شاملة على أعلى درجة من الدقة والوضوح."
+                    }
+                  </p>
                 </div>
               </div>
             </ModalBody>
@@ -80,7 +74,7 @@ export function MetadataModal({
               <Button
                 color="primary"
                 variant="solid"
-                onPress={handleDownloadPDF}
+                onPress={() => downloadPDF(pdfRef as RefObject<HTMLDivElement>)}
                 className="flex-1"
               >
                 {downloadPDFText}

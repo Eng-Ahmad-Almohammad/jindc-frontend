@@ -12,6 +12,8 @@ export type CityCode =
   | "JO-MD"
   | "JO-MN";
 
+export type WardCode = `${CityCode}-${string}`;
+
 export interface MapProps {
   geoJsonPaths?: string[];
   geoJsonBorderedPaths?: string[];
@@ -26,8 +28,8 @@ export interface MapProps {
   animateBorders?: boolean;
   enableHover?: boolean;
   enablePopups?: boolean;
-  onGovernorateClick?: (isoCode: CityCode) => void;
-  selectedGovernorateId?: CityCode | null;
+  onSegmentClick?: (isoCode: CityCode) => void;
+  selectedSegmentId?: string;
   lang?: "ar" | "en";
   className?: string;
 }

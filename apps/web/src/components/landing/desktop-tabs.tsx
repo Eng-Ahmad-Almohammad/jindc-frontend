@@ -1,6 +1,12 @@
 "use client";
 
-import { MainTopicsContent } from "@/components";
+import {
+  MainTopicsContent,
+  MapsContent,
+  ModalingContent,
+  PlatformContent,
+  StatisticalDataContent,
+} from "@/components";
 import { tabsKeys, tabsMapping } from "@/constants";
 import { TabKey } from "@/types";
 import { useI18n } from "@workspace/i18n";
@@ -12,14 +18,12 @@ export function DesktopTabs() {
   const { locale } = useI18n();
   const { tabs } = locale.web.landingPage;
 
-  const { empty } = locale.common.global;
-
   const tabsContentMapping: Record<TabKey, ReactNode> = {
     main: <MainTopicsContent />,
-    modeling: empty?.content,
-    platforms: empty?.content,
-    maps: empty?.content,
-    statisticalServices: empty?.content,
+    modeling: <ModalingContent />,
+    platforms: <PlatformContent />,
+    statisticalServices: <StatisticalDataContent />,
+    maps: <MapsContent />,
   };
 
   return (

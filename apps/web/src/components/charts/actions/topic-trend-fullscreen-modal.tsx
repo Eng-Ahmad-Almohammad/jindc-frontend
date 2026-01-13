@@ -1,6 +1,6 @@
 "use client";
 
-import { TopicTrendChart } from "@/components";
+import { TrendChart } from "@/components";
 import {
   Button,
   Modal,
@@ -71,7 +71,7 @@ export function TopicTrendFullscreenModal({
         <ModalContent>
           {() => (
             <ModalBody>
-              <TopicTrendChart
+              <TrendChart
                 data={data}
                 xAxisLabel={xAxisLabel}
                 yAxisLabel={yAxisLabel}

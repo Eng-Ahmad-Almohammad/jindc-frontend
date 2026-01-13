@@ -3,3 +3,4 @@ pnpm run format
 git add .
 pnpm run check-types
 pnpm run lint
+pnpm run build

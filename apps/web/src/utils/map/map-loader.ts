@@ -20,8 +20,8 @@ export async function mapLoader({
   mapRef,
   enableHover,
   lang = "ar",
-  selectedGovernorateId,
-  onGovernorateClick,
+  selectedSegmentId,
+  onSegmentClick,
   setMapReady,
 }: MapProps & {
   mapRef: RefObject<maplibregl.Map | null>;
@@ -210,8 +210,8 @@ export async function mapLoader({
   mapRef.current.on("click", "jordan-fill", (e) =>
     govOnClick({
       e,
-      onGovernorateClick,
-      selectedGovernorateId,
+      onSegmentClick,
+      selectedSegmentId,
       mapRef,
     }),
   );

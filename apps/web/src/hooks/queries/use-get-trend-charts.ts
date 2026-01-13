@@ -8,25 +8,39 @@ import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { TopicTrendChartType } from "@workspace/types";
 
-export const useGetTopicTrendCharts = ({
-  topicId,
+export const useGetTrendCharts = ({
+  resourceId,
   place,
   govCode,
+  placeId,
 }: {
-  topicId?: string;
-  place?: "main" | "gov";
+  resourceId?: string;
+  placeId?: string;
+  place?: "main" | "gov" | "topic";
   govCode?: CityCode;
 }) => {
   const { lang } = useI18n();
 
   return useQuery<CustomResponse<{ kpis: TopicTrendChartType[] }>>({
-    queryKey: ["GetTopicTrendCharts", topicId, place, govCode],
+    queryKey: [
+      "GetTopicTrendCharts",
+      resourceId,
+      place,
+      govCode,
+      placeId,
+      lang,
+    ],
     queryFn: async () => {
       const response = await apiGet<{ kpis: TopicTrendChartType[] }>({
         baseUrl: BASE_BACKEND_API,
         lang,
-        endpoint: BackendEndpoints.GET_TOPIC_TREND_CHARTS,
-        params: { topic_id: topicId, place, gov_code: govCode },
+        endpoint: BackendEndpoints.GET_TREND_CHARTS,
+        params: {
+          place,
+          place_id: placeId,
+          topic_id: resourceId,
+          gov_code: govCode,
+        },
       });
 
       return response;

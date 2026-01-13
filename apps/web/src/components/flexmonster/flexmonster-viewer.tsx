@@ -25,8 +25,6 @@ export function FlexmonsterViewer() {
     BASE_BACKEND_API: BASE_BACKEND_API,
     datasetId: id as string,
   });
-  console.log("idviewer", id);
-  console.log("dataviewer", data);
   if (isLoading) {
     return (
       <div dir="ltr" className="w-full m-auto h-[800px]">
@@ -47,7 +45,7 @@ export function FlexmonsterViewer() {
   return (
     <div
       dir="ltr"
-      className="w-full m-auto px-5 bg-white rounded-2xl dark:bg-gray-8 "
+      className="w-full m-auto px-5 bg-white rounded-2xl dark:bg-dark-gray "
       style={{
         boxShadow: "0 0px 24px 9px rgba(0, 0, 0, 0.1)",
       }}

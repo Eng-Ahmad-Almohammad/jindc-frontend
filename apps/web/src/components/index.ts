@@ -6,3 +6,4 @@ export * from "./gov";
 export * from "./map";
 export * from "./topics";
 export * from "./search";
+export * from "./charts";

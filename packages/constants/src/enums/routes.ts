@@ -5,6 +5,7 @@ export enum WebRoutes {
   SECTION_PAGE = "/topic/TOPIC_ID/SECTION_ID",
   SEARCH_PAGE = "/search",
   FLEXMONSTER_PAGE = "/flexmonster/DASHBOARD_ID",
+  UNDER_PROCESS_PAGE = "/under-process",
 }
 
 export enum UserRoutes {

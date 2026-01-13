@@ -1,11 +1,11 @@
 "use client";
 
+import { HighchartsOptionsType } from "@highcharts/react";
 import { useI18n } from "@workspace/i18n";
-import { Options } from "highcharts";
 import { useTheme } from "next-themes";
 import { RefObject, useMemo } from "react";
 
-export function useTopicTrendChartHelper({
+export function useTrendChartHelper({
   data = [],
   xAxisLabel,
   yAxisLabel,
@@ -56,6 +56,9 @@ export function useTopicTrendChartHelper({
         height: chartHeight,
         spacing: [10, 0, 0, 0],
         marginTop: 20,
+        style: {
+          fontFamily: "Cairo, sans-serif",
+        },
         events: {
           load: function (this: Highcharts.Chart) {
             chartRef.current = this;
@@ -65,6 +68,13 @@ export function useTopicTrendChartHelper({
           ? {
               zooming: {
                 type: "x",
+                resetButton: {
+                  theme: {
+                    style: {
+                      fontSize: "12px",
+                    },
+                  },
+                },
               },
             }
           : {}),
@@ -97,7 +107,7 @@ export function useTopicTrendChartHelper({
           text: xAxisLabel || "",
           style: {
             color: "#333",
-            fontSize: "14px",
+            fontSize: "16px",
             fontWeight: "bold",
           },
         },
@@ -120,7 +130,7 @@ export function useTopicTrendChartHelper({
           text: yAxisLabel || "",
           style: {
             color: "#333",
-            fontSize: "14px",
+            fontSize: "16px",
             fontWeight: "bold",
           },
         },
@@ -183,7 +193,7 @@ export function useTopicTrendChartHelper({
         locale: lang || "ar",
         resetZoom: locale?.common?.global?.buttons?.resetZoom,
       },
-    } as Options;
+    } as unknown as HighchartsOptionsType;
   }, [
     data,
     chartHeight,

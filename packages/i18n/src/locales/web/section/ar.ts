@@ -11,4 +11,5 @@ export const sectionAr = {
   apiCreation: "انشاء استدعاء API",
   chooseLabel: "اختر المعايير",
   selectedTable: "الجدول المحدد",
+  MetadataTitle: "عرض البيانات وصفية",
 };

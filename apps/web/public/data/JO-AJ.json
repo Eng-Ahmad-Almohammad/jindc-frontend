@@ -7279,6 +7279,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-AJ-QASABET",
         "OBJECTID": 11,
         "كود المحافظة": 24,
         "اسم المحافظة": "محافظة عجلون",
@@ -9238,6 +9239,7 @@
         ]
       },
       "properties": {
+        "shapeISO": "JO-AJ-KOFRANJAH",
         "OBJECTID": 12,
         "كود المحافظة": 24,
         "اسم المحافظة": "محافظة عجلون",
