@@ -3,12 +3,60 @@
 import { useGetMainIndicators } from "@/hooks";
 import { Card, CardBody, CardFooter, CardHeader, Divider } from "@heroui/react";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
-import { localize, useI18n } from "@workspace/i18n";
+import { Lang, localize, useI18n } from "@workspace/i18n";
 import { Carousel, CarouselSlide, WebTitle, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { ArrowUp, Circle } from "lucide-react";
 import { useParams } from "next/navigation";
-import React from "react";
+import React, { useMemo } from "react";
+
+const getCurrentPeriod = (period: "year" | "quarter" | "month", lang: Lang) => {
+  const now = new Date();
+  const locale = lang === "ar" ? "ar-EG" : "en-US";
+
+  if (period === "year") {
+    const year = now.getFullYear().toString();
+    return lang === "ar" ? `سنة ${year}` : `year ${year}`;
+  }
+
+  if (period === "quarter") {
+    const quarter = Math.floor(now.getMonth() / 3) + 1;
+    const year = now.getFullYear();
+    return lang === "ar"
+      ? `سنة ${year} الربع ${quarter}`
+      : `year ${year} Q${quarter}`;
+  }
+
+  // month
+  return now.toLocaleDateString(locale, { month: "long" });
+};
+
+const getPreviousPeriod = (
+  period: "year" | "quarter" | "month",
+  lang: Lang,
+) => {
+  const now = new Date();
+  const locale = lang === "ar" ? "ar-EG" : "en-US";
+
+  if (period === "year") {
+    const year = (now.getFullYear() - 1).toString();
+    return lang === "ar" ? `سنة ${year}` : `year ${year}`;
+  }
+
+  if (period === "quarter") {
+    const currentQuarter = Math.floor(now.getMonth() / 3) + 1;
+    const previousQuarter = currentQuarter === 1 ? 4 : currentQuarter - 1;
+    const previousYear =
+      currentQuarter === 1 ? now.getFullYear() - 1 : now.getFullYear();
+    return lang === "ar"
+      ? `سنة ${previousYear} الربع ${previousQuarter}`
+      : `year ${previousYear} Q${previousQuarter}`;
+  }
+
+  // month
+  const previousMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  return previousMonth.toLocaleDateString(locale, { month: "long" });
+};
 
 const visibleSlides: Record<WindowSize, number> = {
   base: 1,
@@ -56,6 +104,20 @@ export function MainIndicators({
   const { data: indicators, isLoading } = useGetMainIndicators({
     ...queryParams,
   });
+
+  const getCurrentPeriodValue = useMemo(() => {
+    return (period: "year" | "quarter" | "month" | undefined) => {
+      if (!period) return "";
+      return getCurrentPeriod(period, lang);
+    };
+  }, [lang]);
+
+  const getPreviousPeriodValue = useMemo(() => {
+    return (period: "year" | "quarter" | "month" | undefined) => {
+      if (!period) return "";
+      return getPreviousPeriod(period, lang);
+    };
+  }, [lang]);
 
   return (
     <section className="w-full flex flex-col mt-5">
@@ -119,12 +181,26 @@ export function MainIndicators({
                       </h3>
                     </CardHeader>
 
-                    <CardBody className="grid grid-cols-2 p-0 items-center overflow-y-visible">
-                      <div className="flex items-baseline gap-2 col-span-2 text-2xl font-bold text-black-1 dark:text-gray-6">
+                    <CardBody className="grid grid-cols-3 p-0 items-center overflow-y-visible">
+                      <div className="flex items-baseline gap-2 col-span-3 text-2xl font-bold text-black-1 dark:text-gray-6">
                         <p className="text-start text-3xl">
-                          {indicator?.currentValue?.toLocaleString()}
+                          {indicator?.currentValue != null
+                            ? (() => {
+                                const value = indicator.currentValue;
+                                const rounded = Math.round(value * 100) / 100;
+                                return rounded % 1 === 0
+                                  ? rounded.toLocaleString(undefined, {
+                                      minimumFractionDigits: 0,
+                                      maximumFractionDigits: 0,
+                                    })
+                                  : rounded.toLocaleString(undefined, {
+                                      minimumFractionDigits: 2,
+                                      maximumFractionDigits: 2,
+                                    });
+                              })()
+                            : "-"}
                         </p>
-                        <p className="text-start text-sm ">
+                        <p className="text-start text-2xl ">
                           {localize({
                             lang,
                             object: indicator,
@@ -132,12 +208,8 @@ export function MainIndicators({
                           })}
                         </p>
                       </div>
-                      <p className="text-start text-sm text-gray-500  dark:text-gray-400">
-                        {indicator?.refresh_period === "year"
-                          ? mainIndicators.currentYear
-                          : indicator?.refresh_period === "quarter"
-                            ? mainIndicators.currentQuarter
-                            : mainIndicators?.currentMonth}
+                      <p className="text-start text-sm text-gray-500 col-span-2  dark:text-gray-400">
+                        {getCurrentPeriodValue(indicator?.refresh_period)}
                       </p>
 
                       {indicator?.change !== null && indicator?.changeColor && (
@@ -169,13 +241,7 @@ export function MainIndicators({
                     <Divider className=" bg-gray-300 visible" />
 
                     <CardFooter className="p-1 text-gray-500  text-sm dark:text-gray-400 flex justify-between items-center">
-                      <p>
-                        {indicator?.refresh_period === "year"
-                          ? mainIndicators.prevYear
-                          : indicator?.refresh_period === "quarter"
-                            ? mainIndicators.prevQuarter
-                            : mainIndicators?.prevMonth}
-                      </p>
+                      <p>{getPreviousPeriodValue(indicator?.refresh_period)}</p>
                       <p>
                         {indicator?.previousValue !== null
                           ? indicator?.previousValue?.toLocaleString()

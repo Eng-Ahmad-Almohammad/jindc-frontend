@@ -142,10 +142,24 @@ export function TrendChartDetailedCard({
 
           <p className="flex items-end">
             <span className="text-start text-3xl font-bold text-green-2">
-              {topicDetails?.data?.cached_value || 0}
+              {topicDetails?.data?.cached_value != null
+                ? (() => {
+                    const value = topicDetails.data.cached_value;
+                    const rounded = Math.round(value * 100) / 100;
+                    return rounded % 1 === 0
+                      ? rounded.toLocaleString(undefined, {
+                          minimumFractionDigits: 0,
+                          maximumFractionDigits: 0,
+                        })
+                      : rounded.toLocaleString(undefined, {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        });
+                  })()
+                : "0"}
             </span>
 
-            <span className="text-start text-base font-light ms-2">{unit}</span>
+            <span className="text-start text-xl font-light ms-2">{unit}</span>
           </p>
 
           <p className="text-start mt-3">

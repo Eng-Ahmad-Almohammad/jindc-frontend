@@ -14,7 +14,7 @@ export function MainTopicsContent() {
   const topics = Array.isArray(data) ? (data as Topic[]) : [];
 
   return (
-    <section className="grid grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-9">
+    <section className="grid grid-cols-4 lg:grid-cols-5 gap-x-3 gap-y-9">
       {topics.map(({ id, sections, children_hierarchy, ...topic }) => {
         // Use sections from API response, fallback to children_hierarchy for backward compatibility
         const sectionsList = sections || children_hierarchy || [];
