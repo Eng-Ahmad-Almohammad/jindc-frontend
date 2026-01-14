@@ -76,7 +76,7 @@ export const landingPageAr = {
     inistryPlanningIndicators: "المؤشرات وزارةالتخطيط ",
   },
   statisticalServices: {
-    AccountRemovalService: "خدمة تحويل نزع الحساب",
+    AccountchangeService: "خدمة تحويل نوع الحساب",
     StatisticalDataRequestServices: "خدمة طلب بيانات احصائية",
   },
   modalingContent: {

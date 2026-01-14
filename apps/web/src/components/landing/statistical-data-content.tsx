@@ -10,7 +10,7 @@ export function StatisticalDataContent() {
   const { statisticalServices } = locale.web.landingPage;
   const statisticalDataContent = [
     {
-      name: statisticalServices.AccountRemovalService,
+      name: statisticalServices.AccountchangeService,
       link: WebRoutes.UNDER_PROCESS_PAGE,
     },
     {
