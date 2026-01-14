@@ -11,6 +11,15 @@ import { Topic } from "@workspace/types";
 import { useParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
+const visibleSlides: Record<WindowSize, number> = {
+  base: 1,
+  sm: 2,
+  md: 3,
+  lg: 4,
+  xl: 4,
+  "2xl": 5,
+};
+
 export function TopicsSlider({
   place = "main",
 }: {
@@ -18,26 +27,14 @@ export function TopicsSlider({
 }) {
   const { locale } = useI18n();
   const { id } = useParams();
+  const { push } = useCustomRouter();
   const { currentScreen } = useWindowSize();
-  // const { data: topics, isLoading } = useGetTrends({
-  //   place,
-  //   govCode: id as CityCode | undefined,
-  // });
-  const { data: topics, isLoading } = useGetTreeRange({ from: 1, to: 2 });
-  const router = useCustomRouter();
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
+
+  const { data: topics, isLoading } = useGetTreeRange({ from: 1, to: 2 });
 
   const { mainTopics } = locale.web.landingPage;
   const { buttons } = locale.common.global;
-
-  const visibleSlides: Record<WindowSize, number> = {
-    base: 1,
-    sm: 2,
-    md: 3,
-    lg: 4,
-    xl: 4,
-    "2xl": 5,
-  };
 
   useEffect(() => {
     if (
@@ -74,7 +71,7 @@ export function TopicsSlider({
         isDisabled={!selectedTopicId}
         onPress={() => {
           if (selectedTopicId) {
-            router.push({
+            push({
               href: WebRoutes.TOPIC_PAGE?.replace("TOPIC_ID", selectedTopicId),
             });
           }
