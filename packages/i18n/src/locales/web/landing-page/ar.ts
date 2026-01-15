@@ -73,7 +73,7 @@ export const landingPageAr = {
   },
   maps: {
     racingIndicators: "المؤشرات السباقية",
-    inistryPlanningIndicators: "المؤشرات وزارةالتخطيط ",
+    inistryPlanningIndicators: "مؤشرات وزارة التخطيط ",
   },
   statisticalServices: {
     AccountChangeService: "خدمة تحويل نوع الحساب",
