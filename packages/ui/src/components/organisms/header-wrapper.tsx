@@ -11,7 +11,7 @@ export function HeaderWrapper({
   return (
     <header
       className={cn(
-        "flex items-center justify-center w-full h-22 px-3 bg-white dark:bg-black-1 md:px-20",
+        "flex items-center justify-center w-full h-10 px-3 bg-white dark:bg-black-1 md:px-20",
         className,
         classNames?.base,
       )}
