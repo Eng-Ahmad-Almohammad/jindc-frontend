@@ -2,15 +2,16 @@
 
 import {
   MainTopicsContent,
-  MapsContent,
-  ModalingContent,
+  ModelingContent,
   PlatformContent,
+  SelectiveIndicatorsContent,
   StatisticalDataContent,
 } from "@/components";
 import { tabsKeys, tabsMapping } from "@/constants";
 import { TabKey } from "@/types";
+import { PortalId } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { cn } from "@workspace/ui";
+import { Portal, cn } from "@workspace/ui";
 import React, { ReactNode, useState } from "react";
 
 export function DesktopTabs() {
@@ -20,10 +21,10 @@ export function DesktopTabs() {
 
   const tabsContentMapping: Record<TabKey, ReactNode> = {
     main: <MainTopicsContent />,
-    modeling: <ModalingContent />,
+    modeling: <ModelingContent />,
     platforms: <PlatformContent />,
     statisticalServices: <StatisticalDataContent />,
-    maps: <MapsContent />,
+    selectiveIndicators: <SelectiveIndicatorsContent />,
   };
 
   return (
@@ -54,6 +55,15 @@ export function DesktopTabs() {
       >
         {selectedKey && tabsContentMapping[selectedKey]}
       </div>
+
+      <Portal containerId={PortalId.LANDING_TABS_OVERLAY}>
+        {!!selectedKey && (
+          <div
+            onClick={() => setSelectedKey(null)}
+            className="fixed z-50 top-0 left-0 w-screen h-screen cursor-pointer"
+          />
+        )}
+      </Portal>
     </section>
   );
 }

@@ -18,18 +18,6 @@ export type ContentNode = Topic | Section | Folder | Dataset;
 export function useGetTreeRange(params?: TreeRangeParams) {
   const { lang } = useI18n();
 
-  // Build query params object, filtering out undefined values
-  const queryParams: Record<string, string> = {};
-  if (params?.from !== undefined) {
-    queryParams.from = params.from.toString();
-  }
-  if (params?.to !== undefined) {
-    queryParams.to = params.to.toString();
-  }
-  if (params?.node_id) {
-    queryParams.node_id = params.node_id;
-  }
-
   return useQuery<ContentNode[] | ContentNode | null>({
     queryKey: ["GetTreeRange", params, lang],
     queryFn: async () => {
@@ -39,7 +27,11 @@ export function useGetTreeRange(params?: TreeRangeParams) {
         baseUrl: BASE_BACKEND_API,
         endpoint: BackendEndpoints.GET_TREE_RANGE,
         lang,
-        params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
+        params: {
+          ...(!!params?.from && { from: params.from.toString() }),
+          ...(!!params?.to && { to: params.to.toString() }),
+          ...(!!params?.node_id && { node_id: params.node_id }),
+        },
       });
 
       if (response.success && response.data) {

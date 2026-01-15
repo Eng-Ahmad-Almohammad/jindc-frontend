@@ -14,7 +14,7 @@ export const landingPageAr = {
     main: "المواضيع الإحصائية",
     modeling: "النمذجة",
     platforms: "المنصات",
-    maps: "مؤشرات مختارة",
+    selectiveIndicators: "مؤشرات مختارة",
     statisticalServices: "الخدمات الإحصائية",
   },
   banner: {
@@ -73,13 +73,13 @@ export const landingPageAr = {
   },
   maps: {
     racingIndicators: "المؤشرات السباقية",
-    inistryPlanningIndicators: "المؤشرات وزارةالتخطيط ",
+    inistryPlanningIndicators: "مؤشرات وزارة التخطيط ",
   },
   statisticalServices: {
-    AccountRemovalService: "خدمة تحويل نزع الحساب",
+    AccountChangeService: "خدمة تحويل نوع الحساب",
     StatisticalDataRequestServices: "خدمة طلب بيانات احصائية",
   },
-  modalingContent: {
+  modelingContent: {
     foodChain: "نموذج السلسة التغذوية",
     populationCensus: "نموذج التعدادات السكانية",
     nationalAccounts: "نموذج الحسابات القومية",
