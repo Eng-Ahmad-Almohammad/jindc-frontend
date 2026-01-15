@@ -13,7 +13,7 @@ export const landingPageEn = {
     main: "Main Topics",
     modeling: "Modeling",
     platforms: "Platforms",
-    maps: "Maps",
+    selectiveIndicators: "Selective Indicators",
     statisticalServices: "Statistical Services",
   },
   banner: {
@@ -78,7 +78,7 @@ export const landingPageEn = {
     AccountChangeService: "Account Change Transfer Service",
     StatisticalDataRequestServices: "Statistical Data Request Service",
   },
-  modalingContent: {
+  modelingContent: {
     foodChain: "Food Chain Model",
     populationCensus: "Population Census Model",
     nationalAccounts: "National Accounts Model",
