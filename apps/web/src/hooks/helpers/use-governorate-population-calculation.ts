@@ -18,6 +18,7 @@ type GovernorateData = {
 export function useGovernoratePopulationCalculation(
   governorateData?: GovernorateData | null,
 ) {
+  console.log("governorateData11", governorateData);
   const governoratePopulation = useMemo(() => {
     // If no governorate population data, return 0
     if (!governorateData || governorateData.populationEndOf2024 === 0) {
@@ -68,6 +69,6 @@ export function useGovernoratePopulationCalculation(
 
     return population.toNumber();
   }, [governorateData]);
-
+  console.log("governoratePopulation", governoratePopulation);
   return governoratePopulation;
 }
