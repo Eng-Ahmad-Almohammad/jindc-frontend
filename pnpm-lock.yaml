@@ -647,6 +647,9 @@ importers:
       '@workspace/i18n':
         specifier: workspace:*
         version: link:../i18n
+      '@workspace/types':
+        specifier: workspace:*
+        version: link:../types
       html2canvas:
         specifier: ^1.4.1
         version: 1.4.1

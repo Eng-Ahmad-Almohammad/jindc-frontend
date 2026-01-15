@@ -75,7 +75,7 @@ export const landingPageEn = {
     inistryPlanningIndicators: "Ministry of Planning Indicators",
   },
   statisticalServices: {
-    AccountRemovalService: "Account Type Transfer Service",
+    AccountChangeService: "Account Change Transfer Service",
     StatisticalDataRequestServices: "Statistical Data Request Service",
   },
   modelingContent: {

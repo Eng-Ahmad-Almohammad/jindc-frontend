@@ -121,7 +121,21 @@ export function TrendChartCard({
 
         <div className="flex items-center gap-1 mt-4 sm:ps-10 flex-wrap">
           <p className="text-start text-lg font-bold truncate text-ellipsis">
-            {card?.cached_value}
+            {card?.cached_value != null
+              ? (() => {
+                  const value = card.cached_value;
+                  const rounded = Math.round(value * 100) / 100;
+                  return rounded % 1 === 0
+                    ? rounded.toLocaleString(undefined, {
+                        minimumFractionDigits: 0,
+                        maximumFractionDigits: 0,
+                      })
+                    : rounded.toLocaleString(undefined, {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      });
+                })()
+              : "-"}
           </p>
 
           <p

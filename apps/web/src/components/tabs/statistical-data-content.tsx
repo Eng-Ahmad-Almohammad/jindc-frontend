@@ -10,7 +10,7 @@ export function StatisticalDataContent() {
 
   const statisticalDataContent = [
     {
-      name: statisticalServices.AccountRemovalService,
+      name: statisticalServices.AccountChangeService,
       link: WebRoutes.UNDER_PROCESS_PAGE,
     },
     {
