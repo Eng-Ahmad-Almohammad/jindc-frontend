@@ -166,7 +166,6 @@ export function TrendChartCard({
           seriesColor={card?.cached_trend_color}
           maxHeight={150}
           disableZoom
-          showAxisLabels
         />
       </CardFooter>
     </Card>
