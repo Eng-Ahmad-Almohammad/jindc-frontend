@@ -3,60 +3,17 @@
 import { useGetMainIndicators } from "@/hooks";
 import { Card, CardBody, CardFooter, CardHeader, Divider } from "@heroui/react";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
-import { Lang, localize, useI18n } from "@workspace/i18n";
+import { localize, useI18n } from "@workspace/i18n";
+import { RefreshPeriod } from "@workspace/types";
 import { Carousel, CarouselSlide, WebTitle, cn } from "@workspace/ui";
-import { getLucideIconComponent } from "@workspace/utils";
+import {
+  getCurrentPeriod,
+  getLucideIconComponent,
+  getPreviousPeriod,
+} from "@workspace/utils";
 import { ArrowUp, Circle } from "lucide-react";
 import { useParams } from "next/navigation";
 import React, { useMemo } from "react";
-
-const getCurrentPeriod = (period: "year" | "quarter" | "month", lang: Lang) => {
-  const now = new Date();
-  const locale = lang === "ar" ? "ar-EG" : "en-US";
-
-  if (period === "year") {
-    const year = now.getFullYear().toString();
-    return lang === "ar" ? `سنة ${year}` : `year ${year}`;
-  }
-
-  if (period === "quarter") {
-    const quarter = Math.floor(now.getMonth() / 3) + 1;
-    const year = now.getFullYear();
-    return lang === "ar"
-      ? `سنة ${year} الربع ${quarter}`
-      : `year ${year} Q${quarter}`;
-  }
-
-  // month
-  return now.toLocaleDateString(locale, { month: "long" });
-};
-
-const getPreviousPeriod = (
-  period: "year" | "quarter" | "month",
-  lang: Lang,
-) => {
-  const now = new Date();
-  const locale = lang === "ar" ? "ar-EG" : "en-US";
-
-  if (period === "year") {
-    const year = (now.getFullYear() - 1).toString();
-    return lang === "ar" ? `سنة ${year}` : `year ${year}`;
-  }
-
-  if (period === "quarter") {
-    const currentQuarter = Math.floor(now.getMonth() / 3) + 1;
-    const previousQuarter = currentQuarter === 1 ? 4 : currentQuarter - 1;
-    const previousYear =
-      currentQuarter === 1 ? now.getFullYear() - 1 : now.getFullYear();
-    return lang === "ar"
-      ? `سنة ${previousYear} الربع ${previousQuarter}`
-      : `year ${previousYear} Q${previousQuarter}`;
-  }
-
-  // month
-  const previousMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-  return previousMonth.toLocaleDateString(locale, { month: "long" });
-};
 
 const visibleSlides: Record<WindowSize, number> = {
   base: 1,
@@ -106,14 +63,14 @@ export function MainIndicators({
   });
 
   const getCurrentPeriodValue = useMemo(() => {
-    return (period: "year" | "quarter" | "month" | undefined) => {
+    return (period: RefreshPeriod) => {
       if (!period) return "";
       return getCurrentPeriod(period, lang);
     };
   }, [lang]);
 
   const getPreviousPeriodValue = useMemo(() => {
-    return (period: "year" | "quarter" | "month" | undefined) => {
+    return (period: RefreshPeriod) => {
       if (!period) return "";
       return getPreviousPeriod(period, lang);
     };
