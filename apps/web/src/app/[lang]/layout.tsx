@@ -1,5 +1,6 @@
 import { Footer, Header } from "@/components";
 import { Providers } from "@/providers";
+import { PortalId } from "@workspace/constants";
 import { LayoutCustomProps } from "@workspace/types";
 import { cn } from "@workspace/ui";
 import { Metadata } from "next";
@@ -48,6 +49,8 @@ export default async function RootLayout({
         )}
       >
         <Providers>
+          <div id={PortalId.LANDING_TABS_OVERLAY} />
+
           <Header />
           {children}
           <Footer />

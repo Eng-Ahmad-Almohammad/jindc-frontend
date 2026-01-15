@@ -7,3 +7,5 @@ export * from "./map";
 export * from "./topics";
 export * from "./search";
 export * from "./charts";
+export * from "./tabs";
+export * from "./kpis";

@@ -73,8 +73,8 @@ export function ContentsSlider({
             }}
           >
             {resources?.map((resource) => {
-              const LucideIcon = resource?.icon
-                ? getLucideIconComponent(resource?.icon)
+              const LucideIcon = resource?.metadata?.icon
+                ? getLucideIconComponent(resource?.metadata?.icon)
                 : null;
 
               return (

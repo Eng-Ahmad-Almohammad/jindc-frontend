@@ -6,13 +6,13 @@ export const tabsKeys: TabKey[] = [
   "modeling",
   "platforms",
   "statisticalServices",
-  "maps",
+  "selectiveIndicators",
 ];
 
 export const tabsMapping: Record<TabKey, string> = {
   main: cn("bg-green-1"),
   modeling: cn("bg-gray-1"),
   platforms: cn("bg-gray-7"),
-  maps: cn("bg-gray-2"),
+  selectiveIndicators: cn("bg-gray-2"),
   statisticalServices: cn("bg-gray-3"),
 };

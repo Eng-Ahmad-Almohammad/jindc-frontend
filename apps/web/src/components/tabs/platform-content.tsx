@@ -1,12 +1,12 @@
 "use client";
-import { Button } from "@heroui/react";
-import { useCustomRouter } from "@workspace/hooks";
+
 import { useI18n } from "@workspace/i18n";
+import { MultilingualLink } from "@workspace/ui";
 
 export function PlatformContent() {
-  const { locale } = useI18n();
+  const { locale, lang } = useI18n();
+
   const { platform } = locale.web.landingPage;
-  const { push } = useCustomRouter();
 
   const platforms = [
     {
@@ -28,17 +28,16 @@ export function PlatformContent() {
 
   return (
     <div className="flex gap-3 justify-between text-lg">
-      {platforms?.map((platformItem) => (
-        <div key={platformItem.name} className="w-full">
-          <Button
-            variant="light"
-            onPress={() =>
-              push({ href: platformItem.link, options: { isExternal: true } })
-            }
-            className="hover:bg-white/80 transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-lg"
+      {platforms?.map(({ name, link, isExternal }) => (
+        <div key={name} className="w-full">
+          <MultilingualLink
+            lang={lang}
+            href={link}
+            isExternal={isExternal}
+            className="hover:underline transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-lg"
           >
-            {platformItem.name}
-          </Button>
+            {name}
+          </MultilingualLink>
         </div>
       ))}
     </div>
