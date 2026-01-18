@@ -68,6 +68,5 @@ export function useGovernoratePopulationCalculation(
 
     return population.toNumber();
   }, [governorateData]);
-
   return governoratePopulation;
 }

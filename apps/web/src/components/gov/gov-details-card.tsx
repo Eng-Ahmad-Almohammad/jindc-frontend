@@ -1,7 +1,6 @@
 "use client";
 
 import { useGetGovernorateByCode } from "@/hooks";
-import { useGovernoratePopulationCalculation } from "@/hooks/helpers";
 import { Card, CardBody, CardHeader, Spinner, cn } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { localize, useI18n } from "@workspace/i18n";
@@ -22,21 +21,6 @@ export function GovDetailsCard({ className }: { className?: string }) {
     isError,
   } = useGetGovernorateByCode(governorateCode);
 
-  // Calculate population using the hook
-  const governoratePopulation = useGovernoratePopulationCalculation(
-    governorate
-      ? {
-          growthRate: governorate.growth_rate_of_population,
-          populationEndOf2024: governorate.number_of_population_in_end_of_year,
-          area: governorate.area,
-          population: 0, // Not used in calculation
-          density: 0, // Not used in calculation
-          unemploymentRate: 0, // Not used in calculation
-          water: 0, // Not used in calculation
-        }
-      : null,
-  );
-
   const demographicInformation: {
     title: string;
     value: ReactNode;
@@ -50,12 +34,12 @@ export function GovDetailsCard({ className }: { className?: string }) {
     const formattedArea = governorate.area
       ? `${governorate.area.toLocaleString("en-US")} ${locale.web.landingPage.populationClock.populationData.units.km2}`
       : "-";
-
-    // Format population
-    const formattedPopulation = governoratePopulation
-      ? `${governoratePopulation.toLocaleString("en-US")} ${locale.web.landingPage.populationClock.populationData.units.people}`
-      : "-";
-
+    const formattedPopulation =
+      governorate?.number_of_population_in_end_of_year?.toLocaleString(
+        "en-US",
+      ) +
+      " " +
+      locale.web.landingPage.populationClock.populationData.units.people;
     return [
       {
         title: gov.totalArea,
@@ -116,7 +100,7 @@ export function GovDetailsCard({ className }: { className?: string }) {
         icon: "users",
       },
     ];
-  }, [governorate, governoratePopulation, lang, locale, gov]);
+  }, [governorate, lang, locale, gov]);
 
   if (isLoading) {
     return (
