@@ -43,7 +43,7 @@ export function TrendChartDetailedCard({
     isEnabled: !!selectedChart?.id,
   });
   const [chartType, setChartType] = useState<ChartType>("area");
-  const [showValues, setShowValues] = useState(false);
+  const [showValues, setShowValues] = useState(true);
   const chartRef = useRef<TrendChartRef>(null);
   const { theme } = useTheme();
 
