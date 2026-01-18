@@ -31,7 +31,6 @@ export function GovPopulationClock() {
   const governorateData = selectedGovernorateId
     ? (GOVERNORATE[selectedGovernorateId as CityCode] ?? null)
     : null;
-  console.log("governorateDataGOV", governorateData);
   // Calculate governorate population using exponential growth formula
   const governoratePopulation = useGovernoratePopulationCalculation(
     governorateData ?? null,
