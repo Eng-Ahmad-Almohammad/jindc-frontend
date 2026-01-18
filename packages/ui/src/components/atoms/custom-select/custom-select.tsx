@@ -34,6 +34,7 @@ export function CustomSelect({
           className={cn(className)}
           classNames={{ label: "font-bold text-sm", ...classNames }}
           selectedKeys={[value]}
+          labelPlacement="outside"
           onSelectionChange={(keys: SharedSelection) => {
             if ([...keys]?.length > 0) {
               onChangeField([...keys][0] as string);

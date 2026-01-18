@@ -9,6 +9,7 @@ export type MultilingualInputProps = Omit<AccordionProps, "children"> & {
   label?: string;
   className?: string;
   classNames?: InputProps["classNames"] | TextAreaProps["classNames"];
+  titleClassNames?: string;
   defaultValueAr?: string | null | undefined;
   defaultValueEn?: string | null | undefined;
   description?: string;
@@ -18,4 +19,7 @@ export type MultilingualInputProps = Omit<AccordionProps, "children"> & {
   inputType: "input" | "textarea";
   onChangeAr?: (value: string) => void;
   onChangeEn?: (value: string) => void;
+  inputProps?: InputProps;
+  textareaProps?: TextAreaProps;
+  withCounter?: boolean;
 };

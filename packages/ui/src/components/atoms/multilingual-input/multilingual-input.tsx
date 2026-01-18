@@ -15,12 +15,16 @@ export function MultilingualInput({
   defaultValueEn,
   className,
   classNames,
+  titleClassNames,
   isRequiredAr = true,
   isRequiredEn = false,
   label,
   inputType,
   errorMessage,
   description,
+  inputProps,
+  textareaProps,
+  withCounter = false,
   onChangeAr,
   onChangeEn,
   ...props
@@ -34,10 +38,11 @@ export function MultilingualInput({
     errorMessage,
     classNames: {
       label: "opacity-60",
-      helperWrapper: "!hidden",
+      helperWrapper: withCounter ? "!text-end" : "!hidden",
       errorMessage: "!hidden",
       ...classNames,
     },
+    ...inputProps,
   };
 
   const textareaSharedProps: TextAreaProps = {
@@ -47,10 +52,11 @@ export function MultilingualInput({
     errorMessage,
     classNames: {
       label: "opacity-60",
-      helperWrapper: "!hidden",
+      helperWrapper: withCounter ? "!text-end" : "!hidden",
       errorMessage: "!hidden",
       ...classNames,
     },
+    ...textareaProps,
   };
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -109,6 +115,14 @@ export function MultilingualInput({
     onChange(englishOnly);
   };
 
+  const getCounterDescription = (value: string) => {
+    if (withCounter) {
+      return `${value?.length || 0} / ${textareaProps?.maxLength || 1000}`;
+    }
+
+    return undefined;
+  };
+
   return (
     <div className={cn("flex flex-col gap-1", className)}>
       <Accordion {...props}>
@@ -116,7 +130,7 @@ export function MultilingualInput({
           key="lang"
           title={
             <div className="flex flex-col gap-2 justify-start">
-              <h3 className="font-bold">{label}</h3>
+              <h3 className={cn("font-bold", titleClassNames)}>{label}</h3>
 
               {description && (
                 <p className="text-xs opacity-70">{description}</p>
@@ -143,6 +157,7 @@ export function MultilingualInput({
                     handleArabicInputChange(value, fieldOnChange);
                     onChangeAr?.(value);
                   }}
+                  // description={getCounterDescription(field?.value as string)}
                   {...field}
                   {...arSharedProps}
                 />
@@ -154,6 +169,7 @@ export function MultilingualInput({
                     handleArabicInputChange(value, fieldOnChange);
                     onChangeAr?.(value);
                   }}
+                  description={getCounterDescription(field?.value as string)}
                   {...field}
                   {...arSharedProps}
                 />
@@ -177,6 +193,7 @@ export function MultilingualInput({
                     onChangeEn?.(value);
                   }}
                   dir="ltr"
+                  description={getCounterDescription(field?.value as string)}
                   {...field}
                   {...enSharedProps}
                 />
@@ -189,6 +206,7 @@ export function MultilingualInput({
                     onChangeEn?.(value);
                   }}
                   dir="ltr"
+                  description={getCounterDescription(field?.value as string)}
                   {...field}
                   {...enSharedProps}
                 />

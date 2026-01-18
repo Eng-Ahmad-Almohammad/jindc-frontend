@@ -82,6 +82,7 @@ export const globalAr = {
     copy: "نسخ",
     close: "إغلاق",
     resetZoom: "إعادة تعيين",
+    add: "إضافة",
   },
   numbers: {
     billion: "مليار",
@@ -100,5 +101,14 @@ export const globalAr = {
     title: "هذه الصفحة قيد التطوير حاليًا",
     soon: "سيتم إطلاقها قريبًا.",
     backHome: "العودة إلى الصفحة الرئيسية",
+  },
+  days: {
+    sunday: "الأحد",
+    monday: "الإثنين",
+    tuesday: "الثلاثاء",
+    wednesday: "الأربعاء",
+    thursday: "الخميس",
+    friday: "الجمعة",
+    saturday: "السبت",
   },
 };

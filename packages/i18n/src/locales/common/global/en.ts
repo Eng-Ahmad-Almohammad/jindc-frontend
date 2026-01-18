@@ -82,6 +82,7 @@ export const globalEn = {
     copy: "Copy",
     close: "Close",
     resetZoom: "Reset Zoom",
+    add: "Add",
   },
   numbers: {
     billion: "Billion",
@@ -100,5 +101,14 @@ export const globalEn = {
     title: "This page is under development",
     soon: "It will be launched soon.",
     backHome: "Back to home page",
+  },
+  days: {
+    sunday: "Sunday",
+    monday: "Monday",
+    tuesday: "Tuesday",
+    wednesday: "Wednesday",
+    thursday: "Thursday",
+    friday: "Friday",
+    saturday: "Saturday",
   },
 };

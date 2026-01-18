@@ -5,18 +5,18 @@ import { cn } from "@heroui/react";
 import React from "react";
 import { Control, Controller, FieldValues, Path } from "react-hook-form";
 
-type CustomInputProps = InputProps & {
-  control: Control<FieldValues>;
-  name: Path<FieldValues>;
+type CustomInputProps<T extends FieldValues> = InputProps & {
+  control: Control<T>;
+  name: Path<T>;
 };
 
-export function CustomInput({
+export function CustomInput<T extends FieldValues>({
   control,
   name,
   className,
   classNames,
   ...props
-}: CustomInputProps) {
+}: CustomInputProps<T>) {
   return (
     <Controller
       control={control}

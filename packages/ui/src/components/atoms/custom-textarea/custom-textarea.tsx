@@ -5,18 +5,18 @@ import { cn } from "@heroui/react";
 import React from "react";
 import { Control, Controller, FieldValues, Path } from "react-hook-form";
 
-type CustomTextareaProps = TextAreaProps & {
-  control: Control<FieldValues>;
-  name: Path<FieldValues>;
+type CustomTextareaProps<T extends FieldValues> = TextAreaProps & {
+  control: Control<T>;
+  name: Path<T>;
 };
 
-export function CustomTextarea({
+export function CustomTextarea<T extends FieldValues>({
   control,
   name,
   className,
   classNames,
   ...props
-}: CustomTextareaProps) {
+}: CustomTextareaProps<T>) {
   return (
     <Controller
       control={control}

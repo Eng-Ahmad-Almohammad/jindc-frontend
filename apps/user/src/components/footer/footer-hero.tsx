@@ -51,6 +51,7 @@ export function FooterHero() {
     <Tabs
       color="primary"
       variant="underlined"
+      size="lg"
       className="my-3"
       isVertical={isSmallDevice}
       selectedKey={selectedKey}

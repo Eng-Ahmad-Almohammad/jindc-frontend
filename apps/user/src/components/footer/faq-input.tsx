@@ -1,0 +1,126 @@
+"use client";
+
+import { FooterToolsSchema } from "@/schemas";
+import { Button, Card, CardBody, CardFooter } from "@heroui/react";
+import { useI18n } from "@workspace/i18n";
+import { MultilingualInput } from "@workspace/ui";
+import { Trash2 } from "lucide-react";
+import React from "react";
+import { Control, UseFormSetValue, UseFormWatch } from "react-hook-form";
+
+interface FaqInputProps {
+  watch: UseFormWatch<FooterToolsSchema>;
+  control: Control<FooterToolsSchema, FooterToolsSchema>;
+  faqs: FooterToolsSchema["faqs"];
+  setValue: UseFormSetValue<FooterToolsSchema>;
+}
+
+export function FaqInput({ watch, control, faqs, setValue }: FaqInputProps) {
+  const { locale } = useI18n();
+
+  const { buttons } = locale.common.global;
+  const { faq, question, answer } = locale.user.footer;
+
+  const { question_ar, question_en, answer_ar, answer_en } = watch();
+
+  const faqsIsDisabled =
+    !question_ar || !question_en || !answer_ar || !answer_en;
+
+  const handleAddFaq = () => {
+    if (!question_ar || !question_en || !answer_ar || !answer_en) return;
+
+    setValue("faqs", [
+      ...(faqs || []),
+      {
+        id: crypto.randomUUID(),
+        question_ar,
+        question_en,
+        answer_ar,
+        answer_en,
+      },
+    ]);
+
+    setValue("question_ar", "");
+    setValue("question_en", "");
+    setValue("answer_ar", "");
+    setValue("answer_en", "");
+  };
+
+  return (
+    <div className="grid md:grid-cols-2 gap-5">
+      <div className="flex flex-wrap items-center justify-between col-span-full">
+        <p className="text-lg font-bold text-gray-500">{faq}</p>
+
+        <Button
+          color="primary"
+          variant="bordered"
+          size="sm"
+          onPress={handleAddFaq}
+          isDisabled={faqsIsDisabled}
+          disabled={faqsIsDisabled}
+        >
+          {buttons?.add}
+        </Button>
+      </div>
+
+      <MultilingualInput
+        control={control}
+        nameAr="question_ar"
+        nameEn="question_en"
+        label={question}
+        inputType="input"
+        isRequiredAr
+        isRequiredEn
+        defaultExpandedKeys={["lang"]}
+        titleClassNames="font-bold text-gray-500"
+      />
+
+      <MultilingualInput
+        control={control}
+        nameAr="answer_ar"
+        nameEn="answer_en"
+        label={answer}
+        inputType="input"
+        isRequiredAr
+        isRequiredEn
+        defaultExpandedKeys={["lang"]}
+        titleClassNames="font-bold text-gray-500"
+      />
+
+      <ul className="flex flex-wrap gap-3 items-center col-span-full">
+        {faqs?.map((faq) => (
+          <Card
+            key={faq?.id}
+            shadow="none"
+            className="h-full min-w-32 max-w-64"
+          >
+            <CardBody className="flex flex-col gap-2">
+              <p className="text-start text-lg font-bold text-gray-500">
+                {faq?.question_ar}
+              </p>
+              <p className="text-start text-sm text-gray-500">
+                {faq?.answer_ar}
+              </p>
+            </CardBody>
+
+            <CardFooter className="flex items-center justify-end">
+              <Button
+                startContent={<Trash2 className="size-4" />}
+                size="sm"
+                isIconOnly
+                variant="flat"
+                color="danger"
+                onPress={() => {
+                  setValue(
+                    "faqs",
+                    faqs?.filter((f) => f?.id !== faq?.id),
+                  );
+                }}
+              />
+            </CardFooter>
+          </Card>
+        ))}
+      </ul>
+    </div>
+  );
+}
