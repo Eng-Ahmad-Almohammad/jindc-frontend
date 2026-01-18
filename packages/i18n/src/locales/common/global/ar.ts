@@ -101,4 +101,9 @@ export const globalAr = {
     soon: "سيتم إطلاقها قريبًا.",
     backHome: "العودة إلى الصفحة الرئيسية",
   },
+  sidebar: {
+    sendNote: "إرسال ملاحظة",
+    login: "تسجيل دخول",
+    logout: "تسجيل خروج",
+  },
 };

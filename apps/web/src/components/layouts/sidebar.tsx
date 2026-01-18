@@ -9,13 +9,15 @@ import {
   Drawer,
   DrawerBody,
   DrawerContent,
+  DrawerFooter,
   DrawerHeader,
   useDisclosure,
 } from "@heroui/react";
+import { WebRoutes } from "@workspace/constants";
 import { localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
+import { MultilingualLink } from "@workspace/ui";
 import { Menu } from "lucide-react";
-import Link from "next/link";
 import React, { Fragment } from "react";
 
 export function Sidebar() {
@@ -74,13 +76,17 @@ export function Sidebar() {
                         textValue={topicName}
                         title={
                           <h3 className="font-bold">
-                            <Link
-                              href={`/${lang}/topic/${topicId}`}
+                            <MultilingualLink
+                              lang={lang}
+                              href={WebRoutes.TOPIC_PAGE.replace(
+                                "TOPIC_ID",
+                                topicId as string,
+                              )}
                               className="hover:bg-white/80 transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block"
                               onClick={onClose}
                             >
                               {topicName}
-                            </Link>
+                            </MultilingualLink>
                           </h3>
                         }
                       >
@@ -94,14 +100,21 @@ export function Sidebar() {
                                   key: "name",
                                 });
                                 return (
-                                  <Link
+                                  <MultilingualLink
+                                    lang={lang}
                                     key={sectionId}
-                                    href={`/${lang}/topic/${topicId}/${sectionId}`}
+                                    href={WebRoutes.SECTION_PAGE.replace(
+                                      "TOPIC_ID",
+                                      topicId as string,
+                                    ).replace(
+                                      "SECTION_ID",
+                                      sectionId as string,
+                                    )}
                                     className="hover:bg-white/80 transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block opacity-80"
                                     onClick={onClose}
                                   >
                                     {sectionName}
-                                  </Link>
+                                  </MultilingualLink>
                                 );
                               },
                             )
@@ -117,6 +130,29 @@ export function Sidebar() {
                 )}
               </Accordion>
             </DrawerBody>
+            <DrawerFooter>
+              <div className="flex flex-col gap-2 w-full">
+                <Divider />
+                <MultilingualLink
+                  lang={lang}
+                  href={WebRoutes.SEND_NOTES_PAGE}
+                  className="font-bold  inline-block cursor-pointer"
+                  onClick={onClose}
+                >
+                  {locale.common.global.sidebar.sendNote}
+                </MultilingualLink>
+
+                <Divider />
+                <MultilingualLink
+                  lang={lang}
+                  href="/"
+                  className="font-bold  inline-block cursor-pointer"
+                  onClick={onClose}
+                >
+                  {locale.common.global.sidebar.login}
+                </MultilingualLink>
+              </div>
+            </DrawerFooter>
           </>
         </DrawerContent>
       </Drawer>

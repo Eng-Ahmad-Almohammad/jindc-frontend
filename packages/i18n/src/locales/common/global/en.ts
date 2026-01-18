@@ -101,4 +101,9 @@ export const globalEn = {
     soon: "It will be launched soon.",
     backHome: "Back to home page",
   },
+  sidebar: {
+    sendNote: "Send note",
+    login: "Login",
+    logout: "Logout",
+  },
 };

@@ -1,0 +1,26 @@
+export const sendNotesAr = {
+  name: "الاسم",
+  email: "البريد الإلكتروني",
+  subject: "الموضوع",
+  noteText: "نص الملاحظة",
+  send: "إرسال",
+  cancel: "إلغاء",
+  breadcrumbs: {
+    home: "الصفحة الرئيسية",
+    sendNotes: "إرسال ملاحظة",
+  },
+  subjectType: "نوع الملاحظة",
+  errorMessages: {
+    required: "هذا الحقل مطلوب",
+    invalidEmail: "البريد الإلكتروني غير صالح",
+    subjectType: "يجب اختيار نوع الملاحظة",
+    minCharacters: "الحد الأدنى 2 أحرف",
+    maxCharacters: "الحد الأقصى 200 حرف",
+    maxNoteText: "نص الملاحظة يجب أن يكون على الأقل 500 حرف",
+  },
+  subjectsTypesItems: {
+    suggestion: "اقتراح",
+    technicalError: "خطأ فني",
+    inaccurateData: "بيانات غير دقيقة",
+  },
+};
