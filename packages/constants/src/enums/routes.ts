@@ -41,4 +41,10 @@ export enum UserRoutes {
   DATASETS_CREATE_PAGE_STEP_2 = "/datasets/create/columns",
   DATASETS_CREATE_PAGE_STEP_3 = "/datasets/create/folder",
   DATASETS_CREATE_PAGE_STEP_4 = "/datasets/create/name",
+
+  // footer
+  FOOTER_TOOLS_PAGE = "/footer",
+  FOOTER_POLICIES_PAGE = "/footer/policies",
+  FOOTER_CONTACT_US_PAGE = "/footer/contact-us",
+  FOOTER_CONTACTS_PAGE = "/footer/contacts",
 }

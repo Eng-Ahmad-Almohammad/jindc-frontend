@@ -17,6 +17,7 @@ import {
   Hash,
   LayoutDashboard,
   Menu,
+  Settings2,
   Table,
 } from "lucide-react";
 import React, { Fragment, ReactNode } from "react";
@@ -25,7 +26,7 @@ export function Sidebar() {
   const { isOpen, onOpen, onOpenChange, onClose } = useDisclosure();
   const { isRtl, lang, locale } = useI18n();
 
-  const { charts, clock, dashboards, kpis, tables, topics } =
+  const { charts, clock, dashboards, kpis, tables, topics, footer } =
     locale.user.header;
 
   const iconsClassName = "size-5";
@@ -64,6 +65,11 @@ export function Sidebar() {
       label: clock,
       href: UserRoutes.CLOCK_PAGE,
       icon: <Hash className={iconsClassName} />,
+    },
+    {
+      label: footer,
+      href: UserRoutes.FOOTER_TOOLS_PAGE,
+      icon: <Settings2 className={iconsClassName} />,
     },
   ];
 
