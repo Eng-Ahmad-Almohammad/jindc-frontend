@@ -24,10 +24,15 @@ export function PlatformContent() {
       link: "https://enhancedietsanalytics.wfp.org/",
       isExternal: true,
     },
+    {
+      name: platform.womenStatistics,
+      link: "https://women.jo/ar",
+      isExternal: true,
+    },
   ];
 
   return (
-    <div className="flex gap-3 justify-between text-lg">
+    <div className="grid grid-cols-3 lg:grid-cols-4 gap-3 justify-between text-lg">
       {platforms?.map(({ name, link, isExternal }) => (
         <div key={name} className="w-full">
           <MultilingualLink
