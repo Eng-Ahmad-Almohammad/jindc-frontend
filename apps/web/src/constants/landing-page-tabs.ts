@@ -10,9 +10,9 @@ export const tabsKeys: TabKey[] = [
 ];
 
 export const tabsMapping: Record<TabKey, string> = {
-  main: cn("bg-green-1"),
+  main: cn("bg-gray-14"),
   modeling: cn("bg-gray-1"),
   platforms: cn("bg-gray-7"),
-  selectiveIndicators: cn("bg-gray-2"),
-  statisticalServices: cn("bg-gray-3"),
+  selectiveIndicators: cn("bg-gray-3"),
+  statisticalServices: cn("bg-gray-2"),
 };
