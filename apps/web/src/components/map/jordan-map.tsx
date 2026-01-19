@@ -4,12 +4,13 @@ import { useJordanMapHelper } from "@/hooks";
 import { useMapStore } from "@/stores";
 import { CityCode, MapProps } from "@/types";
 import { Spinner } from "@heroui/react";
+import Image from "next/image";
 import React from "react";
 
 export function JordanMap({ className = "", ...props }: MapProps) {
   const { selectedGovernorateId, setSelectedGovernorateId } = useMapStore();
 
-  const { mapReady, mapContainer, theme } = useJordanMapHelper({
+  const { mapReady, mapContainer, theme, overlayImage } = useJordanMapHelper({
     onSegmentClick: (isoCode: CityCode) => {
       setSelectedGovernorateId(isoCode);
     },
@@ -48,6 +49,18 @@ export function JordanMap({ className = "", ...props }: MapProps) {
           backgroundColor: theme.background,
         }}
       />
+
+      {mapReady && overlayImage && (
+        <div className="absolute bottom-8 right-8 pointer-events-none">
+          <Image
+            src={overlayImage.src}
+            alt={overlayImage.alt || "Map overlay"}
+            width={overlayImage.width || 60}
+            height={overlayImage.height || 60}
+            className="object-contain"
+          />
+        </div>
+      )}
     </div>
   );
 }

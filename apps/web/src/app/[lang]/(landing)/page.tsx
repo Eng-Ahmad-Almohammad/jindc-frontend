@@ -17,7 +17,14 @@ export default function Page() {
           boxShadow: "0 0px 24px 9px rgba(0, 0, 0, 0.1)",
         }}
       >
-        <JordanMap />
+        <JordanMap
+          overlayImage={{
+            src: "/map/compass.png",
+            alt: "Compass",
+            width: 150,
+            height: 150,
+          }}
+        />
       </section>
     </section>
   );
