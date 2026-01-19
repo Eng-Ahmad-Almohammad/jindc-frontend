@@ -5,4 +5,5 @@ export const headerEn = {
   tables: "Tables",
   charts: "Charts",
   clock: "Population Clock",
+  noteManagement: "Note Management",
 };

@@ -1,31 +1,28 @@
 "use client";
 
-import {
-  Button,
-  Drawer,
-  DrawerBody,
-  DrawerContent,
-  useDisclosure,
-} from "@heroui/react";
+import { Button, Drawer, DrawerBody, DrawerContent, useDisclosure } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { MultilingualLink, cn } from "@workspace/ui";
-import {
-  ChartNoAxesCombined,
-  ChartPie,
-  ClosedCaption,
-  Hash,
-  LayoutDashboard,
-  Menu,
-  Table,
-} from "lucide-react";
+import { ChartNoAxesCombined, ChartPie, ClosedCaption, FileText, Hash, LayoutDashboard, Menu, Table } from "lucide-react";
 import React, { Fragment, ReactNode } from "react";
+
+
+
+
+
+
+
+
+
+
+
 
 export function Sidebar() {
   const { isOpen, onOpen, onOpenChange, onClose } = useDisclosure();
   const { isRtl, lang, locale } = useI18n();
 
-  const { charts, clock, dashboards, kpis, tables, topics } =
+  const { charts, clock, dashboards, kpis, tables, topics, noteManagement } =
     locale.user.header;
 
   const iconsClassName = "size-5";
@@ -64,6 +61,11 @@ export function Sidebar() {
       label: clock,
       href: UserRoutes.CLOCK_PAGE,
       icon: <Hash className={iconsClassName} />,
+    },
+    {
+      label: noteManagement,
+      href: UserRoutes.NOTE_MANAGEMENT_PAGE,
+      icon: <FileText className={iconsClassName} />,
     },
   ];
 

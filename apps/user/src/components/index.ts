@@ -6,3 +6,4 @@ export * from "./dashboards";
 export * from "./home";
 export * from "./govs";
 export * from "./kingdom";
+export * from "./notes";

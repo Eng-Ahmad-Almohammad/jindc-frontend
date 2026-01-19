@@ -5,4 +5,5 @@ export const headerAr = {
   tables: "الجداول الاحصائية",
   charts: "الرسوم البيانية",
   clock: "ساعة السكان",
+  noteManagement: "إدارة الملاحظات",
 };
