@@ -12,6 +12,9 @@ export const useGetSearchHelper = () => {
 
   const searchTerm = searchParams.get(PreservedKeys.SEARCH_TERM_QUERY);
   const searchCategory = searchParams.get(PreservedKeys.SEARCH_CATEGORY_QUERY);
+  const searchContentId = searchParams.get(
+    PreservedKeys.SEARCH_CONTENT_ID_QUERY,
+  );
 
   const { searchPage } = locale.common.global.search;
 
@@ -61,5 +64,6 @@ export const useGetSearchHelper = () => {
     searchTerm,
     searchCategory,
     searchCategories,
+    searchContentId,
   };
 };

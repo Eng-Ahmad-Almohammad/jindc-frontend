@@ -12,6 +12,8 @@ import { Search } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
 
+import { SearchContentIdSelect } from "./search-content-id-select";
+
 export interface SearchInputProps {
   className?: string;
   onSearch?: (query: string) => void;
@@ -94,7 +96,12 @@ export function SearchInput({
       size="sm"
       variant="flat"
       dir={isRtl ? "rtl" : "ltr"}
-      startContent={<SearchSuggestionsBox onSelect={handleSearch} />}
+      startContent={
+        <>
+          <SearchContentIdSelect />
+          <SearchSuggestionsBox onSelect={handleSearch} />
+        </>
+      }
       endContent={
         <Button
           onPress={() => handleSearch()}
@@ -122,8 +129,6 @@ export function SearchInput({
           "h-fit border-none shadow-none bg-white",
           "data-[hover=true]:bg-bg-gray-4 shadow-sm border border-gray-200",
           "!cursor-text",
-          isRtl && "!pr-2 !pl-0",
-          !isRtl && "!pl-2 !pr-0",
           className,
         ),
       }}
