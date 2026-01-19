@@ -3,6 +3,7 @@ import { MapColors, MapProps } from "@/types";
 import {
   fetchGeoJsonData,
   getGovBordersSource,
+  getJordanShadowSource,
   getWhiteMaskSource,
   govOnClick,
   mapOnMouseEnter,
@@ -58,43 +59,11 @@ export async function mapLoader({
       getGovBordersSource({ features: governorateData?.features ?? [] }),
     );
 
-    // Create a source for Jordan's outer boundary shadow
-    // Merge all governorate features into a single outline for the shadow
-    const jordanOuterBoundary = governorateData?.features?.flatMap(
-      (feature: any) => {
-        const coords = feature.geometry?.coordinates;
-        if (!coords) return [];
-        // Handle both Polygon and MultiPolygon
-        if (feature.geometry.type === "MultiPolygon") {
-          return coords.map((polygon: any) => ({
-            type: "Feature" as const,
-            geometry: {
-              type: "LineString" as const,
-              coordinates: polygon[0],
-            },
-            properties: {},
-          }));
-        }
-        return [
-          {
-            type: "Feature" as const,
-            geometry: {
-              type: "LineString" as const,
-              coordinates: coords[0],
-            },
-            properties: {},
-          },
-        ];
-      },
+    // Add shadow source using unified Jordan boundary
+    mapRef.current.addSource(
+      "jordan-shadow",
+      getJordanShadowSource({ features: governorateData?.features ?? [] }),
     );
-
-    mapRef.current.addSource("jordan-shadow", {
-      type: "geojson",
-      data: {
-        type: "FeatureCollection" as const,
-        features: jordanOuterBoundary ?? [],
-      },
-    });
   }
 
   mapRef.current.addLayer({
@@ -107,17 +76,74 @@ export async function mapLoader({
     },
   });
 
-  // Add shadow layer around Jordan's outer boundary
-  mapRef.current.addLayer({
-    id: "jordan-shadow-layer",
-    type: "line",
-    source: "jordan-shadow",
-    paint: {
-      "line-color": themeColors.shadowColor,
-      "line-width": 20,
-      "line-opacity": 0.3,
-      "line-blur": 15,
+  // ---- Shadow layers for backdrop blur effect ----
+  // Multiple layers with decreasing opacity create a smooth shadow gradient
+  // Shadow is applied to the unified Jordan shape to avoid stacking on internal borders
+  const fillTranslate: [number, number] = [0.4, 0.3];
+
+  const shadowLayers: {
+    id: string;
+    blur: number;
+    opacity: number;
+    fillTranslate: [number, number];
+  }[] = [
+    {
+      id: "jordan-shadow-7",
+      blur: 14,
+      opacity: 0.05,
+      fillTranslate,
     },
+    {
+      id: "jordan-shadow-6",
+      blur: 8,
+      opacity: 0.08,
+      fillTranslate,
+    },
+    {
+      id: "jordan-shadow-5",
+      blur: 4,
+      opacity: 0.12,
+      fillTranslate,
+    },
+    {
+      id: "jordan-shadow-4",
+      blur: 20,
+      opacity: 0.03,
+      fillTranslate,
+    },
+    {
+      id: "jordan-shadow-3",
+      blur: 14,
+      opacity: 0.05,
+      fillTranslate,
+    },
+    {
+      id: "jordan-shadow-2",
+      blur: 8,
+      opacity: 0.08,
+      fillTranslate,
+    },
+    {
+      id: "jordan-shadow-1",
+      blur: 4,
+      opacity: 0.12,
+      fillTranslate,
+    },
+  ];
+
+  shadowLayers.forEach(({ id, blur, opacity, fillTranslate }) => {
+    if (!mapRef.current) return;
+
+    mapRef.current.addLayer({
+      id,
+      type: "fill",
+      source: "jordan-shadow",
+      paint: {
+        "fill-color": themeColors.shadowColor,
+        "fill-opacity": opacity,
+        "fill-translate": [blur * fillTranslate[0], blur * fillTranslate[1]], // Offset for depth effect
+      },
+    });
   });
 
   // Wait for the layer to be rendered before showing the map
