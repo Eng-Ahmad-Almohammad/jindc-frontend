@@ -46,6 +46,7 @@ export interface MapColors {
   background: string;
   jordanFill: string;
   borderColor: string;
+  shadowColor: string;
   textColor: string;
   textHalo: string;
   hoverFill: string;
