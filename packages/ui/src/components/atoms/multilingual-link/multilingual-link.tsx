@@ -15,6 +15,7 @@ export function MultilingualLink({
   return (
     <Link
       href={isExternal ? href : join(`/${lang}/`, href)}
+      target={isExternal ? "_blank" : undefined}
       className={className}
       {...props}
     >
