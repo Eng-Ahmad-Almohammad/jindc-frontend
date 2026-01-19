@@ -2,6 +2,7 @@
 
 import { Input, InputProps } from "@heroui/react";
 import { cn } from "@heroui/react";
+import { useI18n } from "@workspace/i18n";
 import React from "react";
 import { Control, Controller, FieldValues, Path } from "react-hook-form";
 
@@ -17,6 +18,10 @@ export function CustomInput<T extends FieldValues>({
   classNames,
   ...props
 }: CustomInputProps<T>) {
+  const { locale } = useI18n();
+
+  const { validation } = locale.common.global;
+
   return (
     <Controller
       control={control}
@@ -31,7 +36,9 @@ export function CustomInput<T extends FieldValues>({
           type="text"
           className={cn(className)}
           isInvalid={invalid}
-          errorMessage={error?.message || "The value is invalid!"}
+          errorMessage={
+            error?.message || validation?.required || "The value is invalid!"
+          }
           classNames={{ label: "font-bold", ...classNames }}
           value={value}
           onValueChange={onChange}

@@ -111,4 +111,10 @@ export const globalAr = {
     friday: "الجمعة",
     saturday: "السبت",
   },
+  validation: {
+    timeToAfterTimeFrom: "يجب أن يكون وقت الانتهاء بعد وقت البدء",
+    required: "هذا الحقل مطلوب",
+    phone: "رقم الهاتف غير صالح",
+    email: "البريد الإلكتروني غير صالح",
+  },
 };

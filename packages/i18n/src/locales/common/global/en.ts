@@ -111,4 +111,10 @@ export const globalEn = {
     friday: "Friday",
     saturday: "Saturday",
   },
+  validation: {
+    timeToAfterTimeFrom: "End time must be after start time",
+    required: "This field is required",
+    phone: "Phone number is invalid",
+    email: "Email is invalid",
+  },
 };

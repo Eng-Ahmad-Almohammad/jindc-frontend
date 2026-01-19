@@ -27,6 +27,7 @@ export function FooterContactUsPage() {
     workingDays,
     workingHours,
   } = locale.user.footer;
+
   const { buttons } = locale.common.global;
 
   const { control, handleSubmit } = useForm({
@@ -98,11 +99,30 @@ export function FooterContactUsPage() {
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
-        <p className="font-bold col-span-full">{workingHours}:</p>
+      <div className="flex flex-col gap-3">
+        <p className="font-bold">{workingHours}:</p>
 
-        <CustomTimeInput control={control} name="timeFrom" label={timeFrom} />
-        <CustomTimeInput control={control} name="timeTo" label={timeTo} />
+        <div dir="ltr" className="grid grid-cols-2 gap-3">
+          <CustomTimeInput
+            control={control}
+            name="timeTo"
+            label={timeTo}
+            dir="ltr"
+            classNames={{
+              label: "font-bold text-end",
+            }}
+          />
+
+          <CustomTimeInput
+            control={control}
+            name="timeFrom"
+            label={timeFrom}
+            dir="ltr"
+            classNames={{
+              label: "font-bold text-end",
+            }}
+          />
+        </div>
       </div>
 
       <Button
