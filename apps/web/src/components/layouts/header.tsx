@@ -10,17 +10,29 @@ import {
   ResizeFont,
   ThemeSwitcher,
 } from "@workspace/ui";
-import { LogIn } from "lucide-react";
+import { Home, LogIn } from "lucide-react";
 import React from "react";
 
 import "../../styles/header.css";
+import { WebRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 
 export function Header() {
+  const { push } = useCustomRouter();
   return (
     <HeaderWrapper>
       <Sidebar />
 
       <section className="flex items-center">
+         <Button
+          variant="light"
+          endContent={<Home className="size-4" />}
+          size="sm"
+          isIconOnly
+          onPress={() => {
+            push({ href: WebRoutes.HOME_PAGE });
+          }}
+        />
         <ThemeSwitcher />
         <ResizeFont />
         <GrayScale />
@@ -35,6 +47,7 @@ export function Header() {
         >
           {/* <p className="hidden md:flex">{locale?.web?.header?.login}</p> */}
         </Button>
+       
       </section>
     </HeaderWrapper>
   );
