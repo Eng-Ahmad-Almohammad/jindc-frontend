@@ -21,3 +21,4 @@ export * from "./right-to-access-information";
 export * from "./faq";
 export * from "./social-media-link";
 export * from "./select-option";
+export * from "./notes";
