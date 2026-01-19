@@ -60,6 +60,7 @@ export enum BackendEndpoints {
   CREATE_FOLDER_API = "/superset/dataset-configurations/",
 
   GET_SEARCH = "/search/",
+  GET_SEARCH_SUGGESTIONS = "/search/autocomplete/",
   GET_MAIN_INDICATORS = "/indicators/main/",
   GET_TOPIC_BY_ID = "/content/topics/TOPIC_ID/",
   GET_SECTIONS = "/content/topics/TOPIC_ID/sections/",

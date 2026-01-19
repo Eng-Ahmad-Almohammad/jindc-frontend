@@ -50,6 +50,7 @@ export default async function RootLayout({
       >
         <Providers>
           <div id={PortalId.LANDING_TABS_OVERLAY} />
+          <div id={PortalId.SEARCH_SUGGESTIONS_BOX_OVERLAY} />
 
           <Header />
           {children}

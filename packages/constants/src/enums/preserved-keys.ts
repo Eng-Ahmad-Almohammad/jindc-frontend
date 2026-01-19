@@ -5,4 +5,5 @@ export enum PreservedKeys {
   SEARCH_TERM_QUERY = "searchTerm",
   SEARCH_CATEGORY_QUERY = "searchCategory",
   MAP_STORAGE_KEY = "map-storage-key",
+  SEARCH_STORAGE_KEY = "search-storage-key",
 }

@@ -1,12 +1,14 @@
 "use client";
 
+import { SearchSuggestionsBox } from "@/components";
 import { useGetSearchHelper } from "@/hooks";
+import { useSearchStore } from "@/stores";
 import { SearchCategory } from "@/types";
 import { Button, Input, Tab, Tabs } from "@heroui/react";
 import { PreservedKeys } from "@workspace/constants";
 import { useSearchParamsHandler } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { SearchIcon, XIcon } from "lucide-react";
+import { XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
 
@@ -14,7 +16,7 @@ export function SearchFilter({ count }: { count?: number }) {
   const { locale } = useI18n();
   const { appendQueryString } = useSearchParamsHandler();
   const { searchTerm, searchCategory, searchCategories } = useGetSearchHelper();
-
+  const { setIsSearchSuggestionsOpen } = useSearchStore();
   const [searchTermState, setSearchTermState] = useState<string | undefined>(
     searchTerm ?? "",
   );
@@ -54,6 +56,12 @@ export function SearchFilter({ count }: { count?: number }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSelectedSearchCategory]);
 
+  useEffect(() => {
+    if (searchTerm && searchTerm?.trim() !== "")
+      setIsSearchSuggestionsOpen(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchTerm]);
+
   return (
     <div className="mb-6 flex flex-col gap-5">
       <Input
@@ -64,12 +72,20 @@ export function SearchFilter({ count }: { count?: number }) {
         label={`${searchResultsFor} "${searchTerm ?? ""}"`}
         description={resultCount.replace("NUMBER", count?.toString() ?? "0")}
         classNames={{
-          base: "w-full md:w-92",
+          base: "relative w-full md:w-92",
           label: "text-lg md:text-xl font-semibold text-gray-800",
           input: "w-full",
           description: "text-medium text-black",
         }}
-        startContent={<SearchIcon className="size-5 text-gray-600" />}
+        startContent={
+          <>
+            <SearchSuggestionsBox
+              onSelect={(suggestion) => {
+                setSearchTermState(suggestion);
+              }}
+            />
+          </>
+        }
         endContent={
           <Button
             isIconOnly
