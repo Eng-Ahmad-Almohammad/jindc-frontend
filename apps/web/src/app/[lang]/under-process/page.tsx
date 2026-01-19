@@ -1,13 +1,15 @@
 "use client";
 import { LandingHero } from "@/components";
 import { Button } from "@heroui/react";
+import { WebRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Wrench } from "lucide-react";
-import Link from "next/link";
 
 export default function Page() {
   const { locale } = useI18n();
   const { title, soon, backHome } = locale.common.global.underProcess;
+  const { push } = useCustomRouter();
   return (
     <div>
       <LandingHero />
@@ -22,8 +24,11 @@ export default function Page() {
           {title}
         </h1>
         <p className="text-md text-gray-8 dark:text-neutral-white/70">{soon}</p>
-        <Button className="mt-4 bg-orange-1 text-white hover:bg-brand-blue/70 hover:text-white dark:bg-brand-blue dark:text-white dark:hover:bg-brand-blue/70 dark:hover:text-white">
-          <Link href="/">{backHome}</Link>
+        <Button
+          onPress={() => push({ href: WebRoutes.HOME_PAGE })}
+          className="mt-4 bg-orange-1 text-white hover:bg-brand-blue/70 hover:text-white dark:bg-brand-blue dark:text-white dark:hover:bg-brand-blue/70 dark:hover:text-white"
+        >
+          {backHome}
         </Button>
       </div>
     </div>

@@ -5,15 +5,14 @@ import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 
 export function SelectiveIndicatorsContent() {
-  const { locale, lang } = useI18n();
+  const { locale } = useI18n();
   const { push } = useCustomRouter();
   const { maps } = locale.web.landingPage;
 
   const mapContent = [
     {
       name: maps.racingIndicators,
-      link: `${lang}/${WebRoutes.KPIS_PAGE}`,
-      isExternal: true,
+      link: WebRoutes.KPIS_PAGE,
     },
     {
       name: maps.inistryPlanningIndicators,
