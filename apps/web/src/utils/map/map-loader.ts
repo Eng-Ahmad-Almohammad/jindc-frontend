@@ -57,6 +57,44 @@ export async function mapLoader({
       "governorate-outlines",
       getGovBordersSource({ features: governorateData?.features ?? [] }),
     );
+
+    // Create a source for Jordan's outer boundary shadow
+    // Merge all governorate features into a single outline for the shadow
+    const jordanOuterBoundary = governorateData?.features?.flatMap(
+      (feature: any) => {
+        const coords = feature.geometry?.coordinates;
+        if (!coords) return [];
+        // Handle both Polygon and MultiPolygon
+        if (feature.geometry.type === "MultiPolygon") {
+          return coords.map((polygon: any) => ({
+            type: "Feature" as const,
+            geometry: {
+              type: "LineString" as const,
+              coordinates: polygon[0],
+            },
+            properties: {},
+          }));
+        }
+        return [
+          {
+            type: "Feature" as const,
+            geometry: {
+              type: "LineString" as const,
+              coordinates: coords[0],
+            },
+            properties: {},
+          },
+        ];
+      },
+    );
+
+    mapRef.current.addSource("jordan-shadow", {
+      type: "geojson",
+      data: {
+        type: "FeatureCollection" as const,
+        features: jordanOuterBoundary ?? [],
+      },
+    });
   }
 
   mapRef.current.addLayer({
@@ -66,6 +104,19 @@ export async function mapLoader({
     paint: {
       "fill-color": themeColors.background,
       "fill-opacity": 0.7,
+    },
+  });
+
+  // Add shadow layer around Jordan's outer boundary
+  mapRef.current.addLayer({
+    id: "jordan-shadow-layer",
+    type: "line",
+    source: "jordan-shadow",
+    paint: {
+      "line-color": themeColors.shadowColor,
+      "line-width": 20,
+      "line-opacity": 0.3,
+      "line-blur": 15,
     },
   });
 
