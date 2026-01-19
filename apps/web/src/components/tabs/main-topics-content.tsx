@@ -11,11 +11,11 @@ export function MainTopicsContent() {
   const { data } = useGetTreeRange({ from: 1, to: 2 });
   const { lang, locale } = useI18n();
 
-  const topics = Array.isArray(data) ? (data as Topic[]) : [];
+  const topics = (Array.isArray(data?.data) ? data?.data : []) as Topic[];
 
   return (
     <section className="grid grid-cols-4 lg:grid-cols-5 gap-x-3 gap-y-9">
-      {topics.map(({ id, sections, children_hierarchy, ...topic }) => {
+      {topics?.map(({ id, sections, children_hierarchy, ...topic }) => {
         // Use sections from API response, fallback to children_hierarchy for backward compatibility
         const sectionsList = sections || children_hierarchy || [];
         const topicId = id;
@@ -24,22 +24,20 @@ export function MainTopicsContent() {
 
         return (
           <div key={id} className="flex flex-col gap-3 text-lg">
-            <h3 className="font-bold">
-              <MultilingualLink
-                lang={lang}
-                href={WebRoutes.TOPIC_PAGE.replace("TOPIC_ID", topicId || "")}
-                className="transition-colors rounded px-2 py-1 -mx-2 -my-1 hover:underline"
-              >
-                {localize({
-                  object: topic,
-                  lang,
-                  key: "name",
-                })}
-              </MultilingualLink>
-            </h3>
+            <MultilingualLink
+              lang={lang}
+              href={WebRoutes.TOPIC_PAGE.replace("TOPIC_ID", topicId || "")}
+              className="font-bold transition-colors rounded px-2 py-1 -mx-2 -my-1 hover:underline"
+            >
+              {localize({
+                object: topic,
+                lang,
+                key: "name",
+              })}
+            </MultilingualLink>
 
             <ul className="flex flex-col gap-2">
-              {displayedSections.map(({ id: sectionId, ...section }) => (
+              {displayedSections?.map(({ id: sectionId, ...section }) => (
                 <li key={sectionId}>
                   <MultilingualLink
                     lang={lang}

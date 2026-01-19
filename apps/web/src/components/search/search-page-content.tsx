@@ -33,7 +33,6 @@ export function SearchPageContent() {
 
   const crumbs = [
     { route: WebRoutes.HOME_PAGE, title: home },
-
     {
       route: WebRoutes.SEARCH_PAGE,
       title: title,
@@ -62,7 +61,7 @@ export function SearchPageContent() {
 
           {!isEmpty &&
             !isLoading &&
-            searchResults.map((searchObject) => (
+            searchResults?.map((searchObject) => (
               <SearchResultCard
                 key={searchObject?.id}
                 searchObject={searchObject}
