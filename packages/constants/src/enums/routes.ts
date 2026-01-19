@@ -58,4 +58,6 @@ export enum UserRoutes {
   // auth
   LOGIN_PAGE = "/auth/login",
   LOCAL_SPLASH_PAGE = "/auth/splash",
+  // note management
+  NOTE_MANAGEMENT_PAGE = "/note-management",
 }

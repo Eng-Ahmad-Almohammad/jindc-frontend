@@ -6,4 +6,5 @@ export const headerEn = {
   charts: "Charts",
   clock: "Population Clock",
   logout: "Logout",
+  noteManagement: "Note Management",
 };

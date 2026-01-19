@@ -7,3 +7,4 @@ export * from "./home";
 export * from "./govs";
 export * from "./kingdom";
 export * from "./auth";
+export * from "./notes";

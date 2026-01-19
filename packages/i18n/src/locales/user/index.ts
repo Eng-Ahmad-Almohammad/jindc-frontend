@@ -6,6 +6,7 @@ import { headerAr, headerEn } from "./header";
 import { homeAr, homeEn } from "./home";
 import { kingdomAr, kingdomEn } from "./kingdom";
 import { kpisAr, kpisEn } from "./kpis";
+import { noteManagementAr, noteManagementEn } from "./note-management";
 import { topicsAr, topicsEn } from "./topics";
 
 export const userAr = {
@@ -18,6 +19,7 @@ export const userAr = {
   datasets: datasetsAr,
   kpis: kpisAr,
   dashboards: dashboardsAr,
+  noteManagement: noteManagementAr,
 };
 
 export const userEn = {
@@ -30,4 +32,5 @@ export const userEn = {
   datasets: datasetsEn,
   kpis: kpisEn,
   dashboards: dashboardsEn,
+  noteManagement: noteManagementEn,
 };

@@ -6,4 +6,5 @@ export const headerAr = {
   charts: "الرسوم البيانية",
   clock: "ساعة السكان",
   logout: "تسجيل الخروج",
+  noteManagement: "إدارة الملاحظات",
 };

@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 // eslint-disable-next-line no-undef
-const basePath = process.env.BASE_PATH || "";
+const basePathEnv = process.env.BASE_PATH || "";
+// Convert "/" to empty string as Next.js doesn't allow basePath to be "/"
+const basePath = basePathEnv === "/" ? "" : basePathEnv;
 
 const nextConfig = {
   output: "standalone",
