@@ -1,5 +1,6 @@
 "use client";
 import { Button } from "@heroui/react";
+import { useI18n } from "@workspace/i18n";
 import { Note } from "@workspace/types";
 import { CustomTextarea } from "@workspace/ui";
 import React from "react";
@@ -14,7 +15,14 @@ export function ExpendCell({
   replies: Record<number, string>;
   handleSubmitReply: (id: number) => void;
 }) {
-  const { control } = useForm();
+  const { locale } = useI18n();
+  const { control, watch } = useForm<{ reply: string }>({
+    defaultValues: {
+      reply: replies[note.id] || "",
+    },
+  });
+  const replyValue = watch("reply");
+  const { sendNote } = locale.user.noteManagement;
   return (
     <div
       className="bg-default-100 rounded-lg p-4 space-y-5"
@@ -22,22 +30,32 @@ export function ExpendCell({
     >
       {/* Note Content */}
       <div>
-        <p className="text-sm font-semibold mb-1">نص الملاحظة</p>
+        <p className="text-sm font-semibold mb-1">{sendNote.noteText}</p>
         <p className="text-sm leading-relaxed">{note.note}</p>
       </div>
 
       {/* Reply Section */}
       <div className="space-y-2">
-        <CustomTextarea control={control} label="الرد" name="reply" />
+        <CustomTextarea
+          control={control}
+          size="lg"
+          maxLength={5000}
+          classNames={{
+            inputWrapper: "bg-white",
+          }}
+          minRows={10}
+          label={sendNote.reply}
+          name="reply"
+        />
 
         <div className="flex justify-end">
           <Button
             color="primary"
             size="sm"
-            isDisabled={!replies[note.id]?.trim()}
+            isDisabled={!replyValue?.trim()}
             onPress={() => handleSubmitReply(note.id)}
           >
-            إرسال الرد
+            {sendNote.sendReply}
           </Button>
         </div>
       </div>
