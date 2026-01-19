@@ -8,6 +8,8 @@ import { cn } from "@workspace/ui";
 import { Search } from "lucide-react";
 import React, { useState } from "react";
 
+import { SearchContentIdSelect } from "./search-content-id-select";
+
 export interface SearchInputProps {
   className?: string;
   onSearch?: (query: string) => void;
@@ -67,6 +69,7 @@ export function SearchInput({
       placeholder={finalPlaceholder}
       radius="sm"
       size="sm"
+      startContent={<SearchContentIdSelect />}
       endContent={
         <Button
           onPress={handleSearch}
@@ -92,10 +95,8 @@ export function SearchInput({
         innerWrapper: "h-8",
         inputWrapper: cn(
           "h-fit border-none  shadow-none bg-white overflow-hidden",
-          "data-[hover=true]:bg-bg-gray-4 shadow-sm  border border-gray-200",
-          "!cursor-text",
-          isRtl && "!pr-2 !pl-0",
-          !isRtl && "!pl-2 !pr-0",
+          "data-[hover=true]:bg-bg-gray-4 shadow-sm border border-gray-200",
+          "!cursor-text p-0",
           className,
         ),
       }}

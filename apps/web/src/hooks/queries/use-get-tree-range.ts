@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CustomResponse, apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { Dataset, Folder, Section, Topic } from "@workspace/types";
+import { ContentResource } from "@workspace/types";
 
 export type TreeRangeParams = {
   from?: number;
@@ -13,17 +13,13 @@ export type TreeRangeParams = {
   node_id?: string;
 };
 
-export type ContentNode = Topic | Section | Folder | Dataset;
-
 export function useGetTreeRange(params?: TreeRangeParams) {
   const { lang } = useI18n();
 
-  return useQuery<ContentNode[] | ContentNode | null>({
+  return useQuery<CustomResponse<ContentResource[] | ContentResource>>({
     queryKey: ["GetTreeRange", params, lang],
     queryFn: async () => {
-      const response = await apiGet<
-        CustomResponse<ContentNode[] | ContentNode>
-      >({
+      const response = await apiGet<ContentResource[] | ContentResource>({
         baseUrl: BASE_BACKEND_API,
         endpoint: BackendEndpoints.GET_TREE_RANGE,
         lang,
@@ -34,11 +30,7 @@ export function useGetTreeRange(params?: TreeRangeParams) {
         },
       });
 
-      if (response.success && response.data) {
-        return response.data as ContentNode[] | ContentNode;
-      }
-
-      return null;
+      return response;
     },
   });
 }
