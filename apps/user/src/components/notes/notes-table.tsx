@@ -15,7 +15,7 @@ import { Note } from "@workspace/types";
 import { PaginationComponent } from "@workspace/ui";
 import React, { Fragment, useState } from "react";
 
-import { ExpendCell } from "./expend-cell";
+import { ExpendCell } from "@/components";
 
 export function NotesTable({ notes }: { notes: Note[] }) {
   const [expandedId, setExpandedId] = useState<number | null>(null);
@@ -43,6 +43,7 @@ export function NotesTable({ notes }: { notes: Note[] }) {
   // };
 
   const handleSubmitReply = (id: number) => {
+    toggleExpand(id);
     console.log("Reply sent:", {
       noteId: id,
       reply: replies[id],
@@ -79,7 +80,7 @@ export function NotesTable({ notes }: { notes: Note[] }) {
                 <TableCell>{note.sender}</TableCell>
 
                 <TableCell>
-                  <p className="max-w-[260px] truncate">{note.note}</p>
+                  <p className="max-w-[260px] truncate">{note.subject}</p>
                 </TableCell>
                 <TableCell>{note.email}</TableCell>
                 <TableCell>{note.date}</TableCell>
