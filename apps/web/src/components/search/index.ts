@@ -5,4 +5,5 @@ export * from "./search-result-card";
 export * from "./content-chain-links";
 export * from "./card-governorates";
 export * from "./search-input";
+export * from "./search-suggestions-box";
 export * from "./search-content-id-select";
