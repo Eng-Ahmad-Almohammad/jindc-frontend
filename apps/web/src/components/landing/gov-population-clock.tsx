@@ -25,14 +25,12 @@ export function GovPopulationClock() {
   const [selectedDate] = useState(new Date());
   const { totalPopulation } = usePopulationCalculation(selectedDate);
   const { push } = useCustomRouter();
-
   const { populationClock } = locale.web.landingPage;
 
   // Get governorate data if cityId is provided
   const governorateData = selectedGovernorateId
     ? (GOVERNORATE[selectedGovernorateId as CityCode] ?? null)
     : null;
-
   // Calculate governorate population using exponential growth formula
   const governoratePopulation = useGovernoratePopulationCalculation(
     governorateData ?? null,

@@ -89,9 +89,9 @@ export function SectionContent({ data }: { data?: Section | null }) {
 
         <MainIndicators place="section" />
 
-        <FolderAccordion data={data?.children_hierarchy || ([] as Folder[])} />
-
         <SectionDashboards sectionId={(sectionId as string) || ""} />
+
+        <FolderAccordion data={data?.children_hierarchy || ([] as Folder[])} />
       </section>
     </div>
   );
