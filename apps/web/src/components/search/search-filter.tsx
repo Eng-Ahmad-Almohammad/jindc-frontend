@@ -6,13 +6,15 @@ import { Button, Input, Tab, Tabs } from "@heroui/react";
 import { PreservedKeys } from "@workspace/constants";
 import { useSearchParamsHandler } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { SearchIcon, XIcon } from "lucide-react";
+import { XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
 
+import { SearchContentIdSelect } from "./search-content-id-select";
+
 export function SearchFilter({ count }: { count?: number }) {
   const { locale } = useI18n();
-  const { appendQueryString } = useSearchParamsHandler();
+  const { appendQueryString, removeSearchParam } = useSearchParamsHandler();
   const { searchTerm, searchCategory, searchCategories } = useGetSearchHelper();
 
   const [searchTermState, setSearchTermState] = useState<string | undefined>(
@@ -54,6 +56,14 @@ export function SearchFilter({ count }: { count?: number }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSelectedSearchCategory]);
 
+  const handleReset = () => {
+    setSearchTermState(undefined);
+    setSelectedSearchCategory("all");
+    removeSearchParam(PreservedKeys.SEARCH_TERM_QUERY);
+    removeSearchParam(PreservedKeys.SEARCH_CONTENT_ID_QUERY);
+    appendQueryString({ [PreservedKeys.SEARCH_CATEGORY_QUERY]: "all" });
+  };
+
   return (
     <div className="mb-6 flex flex-col gap-5">
       <Input
@@ -64,19 +74,18 @@ export function SearchFilter({ count }: { count?: number }) {
         label={`${searchResultsFor} "${searchTerm ?? ""}"`}
         description={resultCount.replace("NUMBER", count?.toString() ?? "0")}
         classNames={{
-          base: "w-full md:w-92",
+          base: "w-full md:w-[50vw]",
           label: "text-lg md:text-xl font-semibold text-gray-800",
           input: "w-full",
           description: "text-medium text-black",
+          inputWrapper: "bg-white p-1",
         }}
-        startContent={<SearchIcon className="size-5 text-gray-600" />}
+        startContent={<SearchContentIdSelect />}
         endContent={
           <Button
             isIconOnly
             variant="bordered"
-            onPress={() => {
-              setSearchTermState(undefined);
-            }}
+            onPress={handleReset}
             size="sm"
             startContent={<XIcon className="size-4 text-gray-600" />}
             className="p-1 min-w-fit size-fit"

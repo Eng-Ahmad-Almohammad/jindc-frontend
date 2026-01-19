@@ -11,7 +11,7 @@ import React, { useEffect, useState } from "react";
 export function SectionsSlider({ topicId }: { topicId: string }) {
   const { locale } = useI18n();
 
-  const { data: sections, isLoading } = useGetTreeRange({
+  const { data: resources, isLoading } = useGetTreeRange({
     node_id: topicId,
   });
   const [selectedSectionId, setSelectedSectionId] = useState<string | null>(
@@ -19,6 +19,8 @@ export function SectionsSlider({ topicId }: { topicId: string }) {
   );
   const { currentScreen } = useWindowSize();
   const { push } = useCustomRouter();
+
+  const topic = resources?.data as Topic;
 
   const { subTopics } = locale.web.mainTopics;
   const { buttons } = locale.common.global;
@@ -33,15 +35,17 @@ export function SectionsSlider({ topicId }: { topicId: string }) {
   };
 
   useEffect(() => {
-    if ((sections as Topic)?.sections?.[0]?.id) {
-      setSelectedSectionId((sections as Topic)?.sections?.[0]?.id || null);
+    const topicId = topic?.sections?.[0]?.id;
+
+    if (topicId) {
+      setSelectedSectionId(topicId || null);
     }
-  }, [sections]);
+  }, [topic]);
 
   return (
     <section className="w-full flex flex-col gap-4 pt-5 pb-10">
       <ContentsSlider
-        resources={(sections as Topic)?.sections || []}
+        resources={topic?.sections || []}
         selectedKey={selectedSectionId}
         setSelectedKey={setSelectedSectionId}
         visibleSlides={visibleSlides}
