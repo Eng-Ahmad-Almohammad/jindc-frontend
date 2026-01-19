@@ -1,6 +1,8 @@
 "use client";
 
+import { SearchSuggestionsBox } from "@/components";
 import { useGetSearchHelper } from "@/hooks";
+import { useSearchStore } from "@/stores";
 import { SearchCategory } from "@/types";
 import { Button, Input, Tab, Tabs } from "@heroui/react";
 import { PreservedKeys } from "@workspace/constants";
@@ -16,7 +18,7 @@ export function SearchFilter({ count }: { count?: number }) {
   const { locale } = useI18n();
   const { appendQueryString, removeSearchParam } = useSearchParamsHandler();
   const { searchTerm, searchCategory, searchCategories } = useGetSearchHelper();
-
+  const { setIsSearchSuggestionsOpen } = useSearchStore();
   const [searchTermState, setSearchTermState] = useState<string | undefined>(
     searchTerm ?? "",
   );
@@ -56,6 +58,11 @@ export function SearchFilter({ count }: { count?: number }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSelectedSearchCategory]);
 
+  useEffect(() => {
+    if (searchTerm && searchTerm?.trim() !== "")
+      setIsSearchSuggestionsOpen(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchTerm]);
   const handleReset = () => {
     setSearchTermState(undefined);
     setSelectedSearchCategory("all");
@@ -74,13 +81,22 @@ export function SearchFilter({ count }: { count?: number }) {
         label={`${searchResultsFor} "${searchTerm ?? ""}"`}
         description={resultCount.replace("NUMBER", count?.toString() ?? "0")}
         classNames={{
-          base: "w-full md:w-[50vw]",
+          base: "relative w-full md:w-92 md:w-[50vw]",
           label: "text-lg md:text-xl font-semibold text-gray-800",
           input: "w-full",
           description: "text-medium text-black",
           inputWrapper: "bg-white p-1",
         }}
-        startContent={<SearchContentIdSelect />}
+        startContent={
+          <>
+            <SearchSuggestionsBox
+              onSelect={(suggestion) => {
+                setSearchTermState(suggestion);
+              }}
+            />
+            <SearchContentIdSelect />
+          </>
+        }
         endContent={
           <Button
             isIconOnly
