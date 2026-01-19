@@ -32,6 +32,7 @@ export function useJordanMapHelper({
   enablePopups = true,
   onSegmentClick,
   selectedSegmentId,
+  overlayImage,
 }: MapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -161,5 +162,6 @@ export function useJordanMapHelper({
     mapReady,
     mapContainer,
     theme: themeColors,
+    overlayImage,
   };
 }

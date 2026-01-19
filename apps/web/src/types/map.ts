@@ -14,6 +14,13 @@ export type CityCode =
 
 export type WardCode = `${CityCode}-${string}`;
 
+export interface MapOverlayImage {
+  src: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+}
+
 export interface MapProps {
   geoJsonPaths?: string[];
   geoJsonBorderedPaths?: string[];
@@ -32,6 +39,7 @@ export interface MapProps {
   selectedSegmentId?: string;
   lang?: "ar" | "en";
   className?: string;
+  overlayImage?: MapOverlayImage;
 }
 
 export interface MapColors {
