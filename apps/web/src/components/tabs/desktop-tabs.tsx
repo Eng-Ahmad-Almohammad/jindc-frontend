@@ -9,7 +9,7 @@ import {
 } from "@/components";
 import { tabsKeys, tabsMapping } from "@/constants";
 import { TabKey } from "@/types";
-import { PortalId } from "@workspace/constants";
+import { PortalId, ZIndexLayer } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Portal, cn } from "@workspace/ui";
 import React, { ReactNode, useState } from "react";
@@ -49,10 +49,11 @@ export function DesktopTabs() {
 
       <div
         className={cn(
-          "absolute w-full z-50 top-full overflow-hidden transition-all",
+          "absolute w-full top-full overflow-hidden transition-all",
           selectedKey && "bg-green-1",
           selectedKey ? "grid grid-cols-1 max-h-[1000px] p-8" : "max-h-0 p-0",
         )}
+        style={{ zIndex: ZIndexLayer.LAYER_2 }}
       >
         {selectedKey && tabsContentMapping[selectedKey]}
       </div>
@@ -61,7 +62,8 @@ export function DesktopTabs() {
         {!!selectedKey && (
           <div
             onClick={() => setSelectedKey(null)}
-            className="fixed z-50 top-0 left-0 w-screen h-screen cursor-pointer"
+            className="fixed top-0 left-0 w-screen h-screen cursor-pointer"
+            style={{ zIndex: ZIndexLayer.LAYER_2 }}
           />
         )}
       </Portal>

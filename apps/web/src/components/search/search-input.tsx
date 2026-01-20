@@ -1,10 +1,9 @@
 "use client";
 
 import { SearchSuggestionsBox } from "@/components";
-import { useGetSearchHelper } from "@/hooks";
 import { useSearchStore } from "@/stores";
 import { Button, Input } from "@heroui/react";
-import { PreservedKeys, WebRoutes } from "@workspace/constants";
+import { PreservedKeys, WebRoutes, ZIndexLayer } from "@workspace/constants";
 import { useCustomRouter, useSearchParamsHandler } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { cn } from "@workspace/ui";
@@ -39,7 +38,6 @@ export function SearchInput({
   const [debouncedSearchTerm] = useDebounce(searchTermState, 700);
   const { appendQueryString } = useSearchParamsHandler();
   const { setIsSearchSuggestionsOpen } = useSearchStore();
-  const { searchTerm } = useGetSearchHelper();
 
   const searchTexts = locale?.common?.global?.search;
   const finalPlaceholder =
@@ -52,12 +50,6 @@ export function SearchInput({
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearchTerm]);
-
-  useEffect(() => {
-    if (searchTerm && searchTerm?.trim() !== "")
-      setIsSearchSuggestionsOpen(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchTerm]);
 
   const handleSearch = (newTerm?: string) => {
     // Call custom onSearch handler if provided
@@ -85,12 +77,21 @@ export function SearchInput({
     }
   };
 
+  const handleInputClick = () => {
+    setIsSearchSuggestionsOpen(true);
+  };
+
+  const handleSuggestionSelect = (suggestion: string) => {
+    handleSearch(suggestion);
+  };
+
   return (
     <Input
       type="text"
       value={searchTermState}
       onValueChange={setSearchTermState}
       onKeyDown={handleKeyPress}
+      onClick={handleInputClick}
       placeholder={finalPlaceholder}
       radius="sm"
       size="sm"
@@ -99,36 +100,28 @@ export function SearchInput({
       startContent={
         <>
           <SearchContentIdSelect />
-          <SearchSuggestionsBox onSelect={handleSearch} />
+          <SearchSuggestionsBox onSelect={handleSuggestionSelect} />
         </>
       }
       endContent={
         <Button
           onPress={() => handleSearch()}
-          variant="light"
+          variant="flat"
           isIconOnly
-          className={cn(
-            "h-full rounded-none bg-gray-10",
-            "min-w-fit px-4 rounded-lg",
-            "hover:bg-gray-50 border-l border-gray-200",
-            "flex  p-3",
-
-            isRtl && "order-1 border-l-0 border-r",
-          )}
+          className={cn("h-full min-w-fit px-4 rounded-lg flex p-3")}
           aria-label={finalButtonText}
         >
           <Search className="size-4" />
         </Button>
       }
+      style={{ zIndex: ZIndexLayer.LAYER_3 }}
       classNames={{
         base: "relative w-full h-fit",
         mainWrapper: "h-fit items-end",
         input: "text-sm h-fit md:text-base",
         innerWrapper: "h-8",
         inputWrapper: cn(
-          "h-fit border-none shadow-none bg-white",
-          "data-[hover=true]:bg-bg-gray-4 shadow-sm border border-gray-200",
-          "!cursor-text",
+          "h-fit border-none p-0 shadow-none !cursor-text",
           className,
         ),
       }}

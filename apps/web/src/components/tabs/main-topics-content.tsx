@@ -28,6 +28,7 @@ export function MainTopicsContent() {
               lang={lang}
               href={WebRoutes.TOPIC_PAGE.replace("TOPIC_ID", topicId || "")}
               className="font-bold transition-colors rounded px-2 py-1 -mx-2 -my-1 hover:underline"
+              preserveParams={false}
             >
               {localize({
                 object: topic,
@@ -41,6 +42,7 @@ export function MainTopicsContent() {
                 <li key={sectionId}>
                   <MultilingualLink
                     lang={lang}
+                    preserveParams={false}
                     href={WebRoutes.SECTION_PAGE.replace(
                       "TOPIC_ID",
                       topicId || "",
@@ -65,6 +67,7 @@ export function MainTopicsContent() {
                       topicId || "",
                     )}
                     className="opacity-80 hover:underline transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block text-green-2 font-medium"
+                    preserveParams={false}
                   >
                     {locale.common.global.buttons.showMore}
                   </MultilingualLink>
