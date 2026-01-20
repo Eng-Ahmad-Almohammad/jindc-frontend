@@ -32,6 +32,7 @@ export function ModelingContent() {
       {modalContent?.map(({ name, link, isExternal }) => (
         <div key={name} className="w-full">
           <MultilingualLink
+            preserveParams={false}
             lang={lang}
             href={link}
             isExternal={isExternal}
