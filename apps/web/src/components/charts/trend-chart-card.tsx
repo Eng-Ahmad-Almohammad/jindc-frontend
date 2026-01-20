@@ -120,7 +120,7 @@ export function TrendChartCard({
         </div>
 
         <div className="flex items-center gap-1 mt-4 sm:ps-10 flex-wrap">
-          <p className="text-start text-lg font-bold truncate text-ellipsis">
+          <p className="text-start text-xl font-bold truncate text-ellipsis">
             {card?.cached_value != null
               ? (() => {
                   const value = card.cached_value;
@@ -140,7 +140,7 @@ export function TrendChartCard({
 
           <p
             className={cn(
-              "text-start text-lg font-light truncate text-ellipsis",
+              "text-start text-xl font-bold truncate text-ellipsis",
               isDark ? "text-white" : "text-gray-13",
             )}
           >
