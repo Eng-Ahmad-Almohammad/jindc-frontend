@@ -1,6 +1,6 @@
 "use client";
 
-import { FooterToolsSchema } from "@/schemas";
+import { FaqFooterSchema, faqFooterSchema } from "@/schemas";
 import {
   Accordion,
   AccordionItem,
@@ -9,26 +9,24 @@ import {
   CardBody,
   CardFooter,
 } from "@heroui/react";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
 import { MultilingualInput } from "@workspace/ui";
 import { Trash2 } from "lucide-react";
 import React from "react";
-import { Control, UseFormSetValue, UseFormWatch } from "react-hook-form";
+import { useForm } from "react-hook-form";
 
-interface FaqInputProps {
-  watch: UseFormWatch<FooterToolsSchema>;
-  control: Control<FooterToolsSchema, FooterToolsSchema>;
-  faqs: FooterToolsSchema["faqs"];
-  setValue: UseFormSetValue<FooterToolsSchema>;
-}
-
-export function FaqInput({ watch, control, faqs, setValue }: FaqInputProps) {
+export function FaqInput() {
   const { locale } = useI18n();
+
+  const { control, setValue, watch, handleSubmit } = useForm<FaqFooterSchema>({
+    resolver: zodResolver(faqFooterSchema()),
+  });
 
   const { buttons } = locale.common.global;
   const { faq, question, answer } = locale.user.footer;
 
-  const { question_ar, question_en, answer_ar, answer_en } = watch();
+  const { question_ar, question_en, answer_ar, answer_en, faqs } = watch();
 
   const faqsIsDisabled =
     !question_ar || !question_en || !answer_ar || !answer_en;
@@ -53,11 +51,16 @@ export function FaqInput({ watch, control, faqs, setValue }: FaqInputProps) {
     setValue("answer_en", "");
   };
 
+  const onSubmit = () => {};
+
   return (
-    <Accordion variant="bordered">
+    <Accordion variant="bordered" as="form" onSubmit={handleSubmit(onSubmit)}>
       <AccordionItem
         key="faq"
         title={<p className="font-semibold text-gray-500">{faq}</p>}
+        classNames={{
+          content: "flex flex-col gap-3",
+        }}
       >
         <Button
           color="primary"
@@ -66,7 +69,7 @@ export function FaqInput({ watch, control, faqs, setValue }: FaqInputProps) {
           onPress={handleAddFaq}
           isDisabled={faqsIsDisabled}
           disabled={faqsIsDisabled}
-          className="w-fit ms-auto"
+          className="w-fit"
         >
           {buttons?.add}
         </Button>
@@ -131,6 +134,10 @@ export function FaqInput({ watch, control, faqs, setValue }: FaqInputProps) {
             ))}
           </ul>
         </div>
+
+        <Button type="submit" color="primary" className="w-fit self-end">
+          {buttons?.save}
+        </Button>
       </AccordionItem>
     </Accordion>
   );

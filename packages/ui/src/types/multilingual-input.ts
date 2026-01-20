@@ -1,4 +1,5 @@
 import { AccordionProps, InputProps, TextAreaProps } from "@heroui/react";
+import { ReactNode } from "react";
 import { Control } from "react-hook-form";
 
 export type MultilingualInputProps = Omit<AccordionProps, "children"> & {
@@ -22,4 +23,5 @@ export type MultilingualInputProps = Omit<AccordionProps, "children"> & {
   inputProps?: InputProps;
   textareaProps?: TextAreaProps;
   withCounter?: boolean;
+  endContent?: ReactNode;
 };

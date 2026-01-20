@@ -27,6 +27,7 @@ export function MultilingualInput({
   withCounter = false,
   onChangeAr,
   onChangeEn,
+  endContent,
   ...props
 }: MultilingualInputProps) {
   const { locale } = useI18n();
@@ -213,6 +214,8 @@ export function MultilingualInput({
               )
             }
           />
+
+          {endContent}
         </AccordionItem>
       </Accordion>
     </div>

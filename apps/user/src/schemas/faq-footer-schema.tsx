@@ -1,10 +1,7 @@
 import * as z from "zod";
 
-export const footerToolsSchema = () =>
+export const faqFooterSchema = () =>
   z.object({
-    generalInstructionsForStatisticalDataRequest: z.string().min(2).max(5000),
-    generalInstructionsForTransferToResearcher: z.string().min(2).max(5000),
-    assistance: z.string().min(2).max(5000),
     question_en: z.string().optional(),
     question_ar: z.string().optional(),
     answer_en: z.string().optional(),
@@ -20,4 +17,4 @@ export const footerToolsSchema = () =>
     ),
   });
 
-export type FooterToolsSchema = z.infer<ReturnType<typeof footerToolsSchema>>;
+export type FaqFooterSchema = z.infer<ReturnType<typeof faqFooterSchema>>;
