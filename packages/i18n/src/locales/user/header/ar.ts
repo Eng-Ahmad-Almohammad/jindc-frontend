@@ -4,7 +4,7 @@ export const headerAr = {
   topics: "المواضيع والمحتويات",
   tables: "الجداول الاحصائية",
   charts: "الرسوم البيانية",
-  clock: "ساعة السكان",
   logout: "تسجيل الخروج",
+  clock: "اعدادات الساعة السكانية",
   noteManagement: "إدارة الملاحظات",
 };

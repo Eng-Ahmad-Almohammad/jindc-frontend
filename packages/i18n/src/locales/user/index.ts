@@ -8,6 +8,7 @@ import { kingdomAr, kingdomEn } from "./kingdom";
 import { kpisAr, kpisEn } from "./kpis";
 import { noteManagementAr, noteManagementEn } from "./note-management";
 import { topicsAr, topicsEn } from "./topics";
+import { clockManagementAr, clockManagementEn } from "./clock-management";
 
 export const userAr = {
   auth: authAr,
@@ -20,6 +21,7 @@ export const userAr = {
   kpis: kpisAr,
   dashboards: dashboardsAr,
   noteManagement: noteManagementAr,
+  clockManagement: clockManagementAr,
 };
 
 export const userEn = {
@@ -33,4 +35,5 @@ export const userEn = {
   kpis: kpisEn,
   dashboards: dashboardsEn,
   noteManagement: noteManagementEn,
+  clockManagement: clockManagementEn,
 };
