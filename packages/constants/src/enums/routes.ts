@@ -38,6 +38,7 @@ export enum UserRoutes {
 
   // clock
   CLOCK_PAGE = "/clock",
+  CLOCK_GOV_PAGE = "/clock/gov",
 
   // contents
   TOPICS_PAGE = "/topics",
