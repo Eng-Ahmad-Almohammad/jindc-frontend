@@ -140,7 +140,7 @@ export function TrendChartCard({
 
           <p
             className={cn(
-              "text-start text-xs font-light truncate text-ellipsis",
+              "text-start text-lg font-light truncate text-ellipsis",
               isDark ? "text-white" : "text-gray-13",
             )}
           >
