@@ -3,6 +3,7 @@
 import { useGenerateSupersetEmbedToken } from "@/hooks";
 import { Skeleton } from "@heroui/react";
 import { embedDashboard } from "@superset-ui/embedded-sdk";
+import { useI18n } from "@workspace/i18n";
 import { iframeResizer } from "iframe-resizer";
 import { AlertCircle } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -17,10 +18,12 @@ export function EmbedDashboard({
   dashboardId,
   height = "600px",
 }: EmbedDashboardProps) {
+  const { locale } = useI18n();
   const [isEmbedding, setIsEmbedding] = useState(false);
   const [embedError, setEmbedError] = useState<string | null>(null);
   const refreshTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isEmbeddedRef = useRef(false);
+  const { empty } = locale.common.global;
 
   const finalContainerId = `superset-dashboard-${dashboardId}`;
 
@@ -272,7 +275,7 @@ export function EmbedDashboard({
   }
 
   if (!tokenData?.data?.dashboard_id) {
-    return <p className="text-sm">No dashboard ID found.</p>;
+    return <p className="mx-auto my-5 text-gray-500 w-full text-center">{empty.dashboards}</p>;
   }
 
   return (

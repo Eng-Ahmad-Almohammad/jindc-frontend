@@ -53,12 +53,15 @@ export function SectionsSlider({ topicId }: { topicId: string }) {
         title={subTopics}
         isLoading={isLoading}
       />
-
-      <TrendChartsListings
+      {!!topic?.sections?.length && topic?.sections?.length > 0 && (
+         <TrendChartsListings
         resourceId={selectedSectionId || undefined}
         place="topic"
         placeId={topicId}
       />
+      )}
+
+    
 
       {selectedSectionId && (
         <Button
