@@ -96,7 +96,10 @@ export function ContentsSlider({
                   )}
                 >
                   {LucideIcon && <LucideIcon className="size-7" />}
-                  <Tooltip content={localize({ lang, object: resource, key: "name" })}>
+                  <Tooltip content={
+                        <div className="max-w-xs whitespace-normal wrap-break-word">
+
+                    { localize({ lang, object: resource, key: "name" }) }</div>}>
                   <h3
                     className={cn(
                       "text-start text-xl font-bold line-clamp-2",
