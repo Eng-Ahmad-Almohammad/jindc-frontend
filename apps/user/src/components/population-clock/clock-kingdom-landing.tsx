@@ -1,18 +1,19 @@
 'use client';
-import React from "react";
-import { Button } from "@heroui/react";
+import React, { useEffect } from "react";
+import { addToast, Button } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import { Path, SubmitHandler, useForm } from "react-hook-form";
-import { clockKingdomSchema } from "@/schemas";
+import { ClockKingdomSchema, clockKingdomSchema } from "@/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CustomInput } from "@workspace/ui";
 import { z } from "zod";
-
+import { useGetClockKingdom } from "@/hooks/queries";
+import { useCreateKingdomClock } from "@/hooks/mutations";
 // Use input type (strings) since the schema transforms strings to numbers
 type ClockKingdomFormData = z.input<ReturnType<typeof clockKingdomSchema>>;
-
 export function ClockLanding() {
   const { locale } = useI18n();
+  const { mutateAsync: createKingdomClock } = useCreateKingdomClock();
   const {
     title,
     malePercentage,
@@ -22,8 +23,9 @@ export function ClockLanding() {
     jordanianGrowthRate,
     nonJordanianGrowthRate,
   } = locale.user.clockManagement.kingdom;
-
-  const { control, handleSubmit } = useForm<ClockKingdomFormData>({
+  const { save } = locale.common.global.buttons;
+  const { data: clockKingdomData } = useGetClockKingdom();
+  const { control, handleSubmit, reset, watch, setValue } = useForm<ClockKingdomFormData>({
     mode: "all",
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     resolver: zodResolver(clockKingdomSchema({ locale })) as any,
@@ -36,6 +38,48 @@ export function ClockLanding() {
       nonJordanianGrowthRate: "",
     },
   });
+
+  // Watch male percentage and auto-update female percentage
+  const malePercentageValue = watch("malePercentage");
+    const femalePercentageValue = watch("femalePercentage");
+const fixed = (num: number, decimals = 2) =>
+  Number(num.toFixed(decimals));
+useEffect(() => {
+  if (malePercentageValue !== undefined && malePercentageValue !== "") {
+    const maleNum = Number(malePercentageValue);
+
+    if (!isNaN(maleNum) && maleNum >= 0 && maleNum <= 1) {
+      const femaleValue = fixed(1 - maleNum, 2).toString();
+      setValue("femalePercentage", femaleValue, { shouldValidate: true });
+    }
+  }
+}, [malePercentageValue, setValue]);
+
+useEffect(() => {
+  if (femalePercentageValue !== undefined && femalePercentageValue !== "") {
+    const femaleNum = Number(femalePercentageValue);
+
+    if (!isNaN(femaleNum) && femaleNum >= 0 && femaleNum <= 1) {
+      const maleValue = fixed(1 - femaleNum, 2).toString();
+      setValue("malePercentage", maleValue, { shouldValidate: true });
+    }
+  }
+}, [femalePercentageValue, setValue]);
+  // Populate form when data is loaded
+  useEffect(() => {
+    if (clockKingdomData) {
+      reset({
+        malePercentage: clockKingdomData.male_population_percentage?.toString() || "",
+        femalePercentage: clockKingdomData.male_population_percentage !== undefined 
+          ? (1 - clockKingdomData.male_population_percentage).toString() 
+          : "",
+        jordanianNumber: clockKingdomData.number_of_jordanian_population_in_end_of_year?.toString() || "",
+        nonJordanianNumber: clockKingdomData.number_of_non_jordanian_population_in_end_of_year?.toString() || "",
+        jordanianGrowthRate: clockKingdomData.growth_rate_of_jordanian_population?.toString() || "",
+        nonJordanianGrowthRate: clockKingdomData.growth_rate_of_non_jordanian_population?.toString() || "",
+      });
+    }
+  }, [clockKingdomData, reset]);
 
   const inputsData: {
     label: string;
@@ -73,10 +117,29 @@ export function ClockLanding() {
       placeholder: femalePercentage,
     },
   ];
-  const onSubmit: SubmitHandler<ClockKingdomFormData> = (data) => {
-    // The schema will transform strings to numbers automatically
-    // const transformedData = clockKingdomSchema({ locale }).parse(data);
-    console.log(data);
+  const onSubmit: SubmitHandler<ClockKingdomFormData> = async (data) => {
+    // Transform form data to match API structure
+    const apiData = {
+      male_population_percentage: data.malePercentage,
+      female_population_percentage: data.femalePercentage,
+      number_of_jordanian_population_in_end_of_year: data.jordanianNumber,
+      number_of_non_jordanian_population_in_end_of_year: data.nonJordanianNumber,
+      growth_rate_of_jordanian_population: data.jordanianGrowthRate,
+      growth_rate_of_non_jordanian_population: data.nonJordanianGrowthRate,
+    };
+    
+    const response = await createKingdomClock({ data: apiData as unknown as Partial<ClockKingdomSchema> });
+    if (response.success) {
+      addToast({
+        title: response.message,
+        color: "success",
+      });
+    } else {
+      addToast({
+        title: response.message,
+        color: "danger",
+      });
+    }
   };
 
   return (
@@ -101,7 +164,7 @@ export function ClockLanding() {
           ))}
           <div className="col-span-full flex justify-end">
             <Button className="my-5" type="submit" color="primary">
-              Submit
+              {save}
             </Button>
           </div>
         </form>
