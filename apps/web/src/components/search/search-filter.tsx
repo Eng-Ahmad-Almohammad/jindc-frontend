@@ -5,7 +5,7 @@ import { useGetSearchHelper } from "@/hooks";
 import { useSearchStore } from "@/stores";
 import { SearchCategory } from "@/types";
 import { Button, Input, Tab, Tabs } from "@heroui/react";
-import { PreservedKeys } from "@workspace/constants";
+import { PreservedKeys, ZIndexLayer } from "@workspace/constants";
 import { useSearchParamsHandler } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { XIcon } from "lucide-react";
@@ -18,7 +18,8 @@ export function SearchFilter({ count }: { count?: number }) {
   const { locale } = useI18n();
   const { appendQueryString, removeSearchParam } = useSearchParamsHandler();
   const { searchTerm, searchCategory, searchCategories } = useGetSearchHelper();
-  const { setIsSearchSuggestionsOpen } = useSearchStore();
+  const { setIsSearchSuggestionsOpen, isSearchSuggestionsOpen } =
+    useSearchStore();
   const [searchTermState, setSearchTermState] = useState<string | undefined>(
     searchTerm ?? "",
   );
@@ -33,6 +34,7 @@ export function SearchFilter({ count }: { count?: number }) {
 
   const { searchResultsFor, resultCount } =
     locale.common.global.search.searchPage;
+  const placeholder = locale?.common?.global?.search?.placeholder;
 
   useEffect(() => {
     if (!searchCategory) {
@@ -58,17 +60,17 @@ export function SearchFilter({ count }: { count?: number }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSelectedSearchCategory]);
 
-  useEffect(() => {
-    if (searchTerm && searchTerm?.trim() !== "")
-      setIsSearchSuggestionsOpen(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchTerm]);
   const handleReset = () => {
     setSearchTermState(undefined);
     setSelectedSearchCategory("all");
     removeSearchParam(PreservedKeys.SEARCH_TERM_QUERY);
     removeSearchParam(PreservedKeys.SEARCH_CONTENT_ID_QUERY);
     appendQueryString({ [PreservedKeys.SEARCH_CATEGORY_QUERY]: "all" });
+    setIsSearchSuggestionsOpen(false);
+  };
+
+  const handleInputClick = () => {
+    setIsSearchSuggestionsOpen(true);
   };
 
   return (
@@ -76,16 +78,21 @@ export function SearchFilter({ count }: { count?: number }) {
       <Input
         value={searchTermState ?? ""}
         onValueChange={setSearchTermState}
+        onClick={handleInputClick}
         variant="faded"
         labelPlacement="outside"
         label={`${searchResultsFor} "${searchTerm ?? ""}"`}
         description={resultCount.replace("NUMBER", count?.toString() ?? "0")}
+        placeholder={placeholder}
         classNames={{
           base: "relative w-full md:w-92 md:w-[50vw]",
-          label: "text-lg md:text-xl font-semibold text-gray-800",
+          label: "text-lg md:text-xl font-semibold text-gray-800 z-10",
           input: "w-full",
-          description: "text-medium text-black",
-          inputWrapper: "bg-white p-1",
+          description: "text-medium",
+          inputWrapper: "p-1",
+        }}
+        style={{
+          zIndex: isSearchSuggestionsOpen ? ZIndexLayer.LAYER_3 : undefined,
         }}
         startContent={
           <>
@@ -100,7 +107,7 @@ export function SearchFilter({ count }: { count?: number }) {
         endContent={
           <Button
             isIconOnly
-            variant="bordered"
+            variant="flat"
             onPress={handleReset}
             size="sm"
             startContent={<XIcon className="size-4 text-gray-600" />}

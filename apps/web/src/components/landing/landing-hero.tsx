@@ -36,7 +36,10 @@ export function LandingHero({
           height={100}
           className="cursor-pointer"
           onClick={() => {
-            push({ href: WebRoutes.HOME_PAGE });
+            push({
+              href: WebRoutes.HOME_PAGE,
+              options: { preserveParams: false },
+            });
           }}
         />
 

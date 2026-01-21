@@ -17,22 +17,27 @@ export function SearchResultCard({
 
   const { sourceLabels } = locale.common.global.search.searchPage;
 
-  const { title, name, description, LucideIcon, diff, unit } = useMemo(() => {
-    return {
-      title: localize({ key: "title", lang, object: searchObject }),
-      name: localize({ key: "name", lang, object: searchObject }),
-      description: localize({
-        key: "description",
-        lang,
-        object: searchObject,
-      }),
-      unit: localize({ key: "unit", lang, object: searchObject }),
-      LucideIcon: getLucideIconComponent(searchObject?.icon || "") || null,
-      diff:
-        Number(searchObject?.current_value || 0) -
-        Number(searchObject?.previous_value || 0),
-    };
-  }, [searchObject, lang]);
+  const { title, name, description, LucideIcon, diff, unit, chipText } =
+    useMemo(() => {
+      return {
+        title: localize({ key: "title", lang, object: searchObject }),
+        name: localize({ key: "name", lang, object: searchObject }),
+        description: localize({
+          key: "description",
+          lang,
+          object: searchObject,
+        }),
+        unit: localize({ key: "unit", lang, object: searchObject }),
+        LucideIcon: getLucideIconComponent(searchObject?.icon || "") || null,
+        diff:
+          Number(searchObject?.current_value || 0) -
+          Number(searchObject?.previous_value || 0),
+        chipText:
+          searchObject?.source === "content_nodes"
+            ? sourceLabels[searchObject?.type as keyof typeof sourceLabels]
+            : sourceLabels[searchObject?.source as keyof typeof sourceLabels],
+      };
+    }, [searchObject, lang, sourceLabels]);
 
   return (
     <Card shadow="none" className="px-2 flex flex-col">
@@ -47,7 +52,7 @@ export function SearchResultCard({
         <h3 className="text-lg font-semibold">{title || name}</h3>
 
         <Chip color="primary" variant="bordered" size="sm">
-          {sourceLabels[searchObject?.source as keyof typeof sourceLabels]}
+          {chipText}
         </Chip>
 
         <p className="text-start text-sm text-gray-500 w-full">

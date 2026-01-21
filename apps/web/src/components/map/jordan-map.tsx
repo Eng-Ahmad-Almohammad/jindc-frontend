@@ -4,11 +4,14 @@ import { useJordanMapHelper } from "@/hooks";
 import { useMapStore } from "@/stores";
 import { CityCode, MapProps } from "@/types";
 import { Spinner } from "@heroui/react";
+import { useTheme } from "next-themes";
 import Image from "next/image";
 import React from "react";
 
 export function JordanMap({ className = "", ...props }: MapProps) {
   const { selectedGovernorateId, setSelectedGovernorateId } = useMapStore();
+  const { theme: themeColor } = useTheme();
+  const isDark = themeColor === "dark";
 
   const { mapReady, mapContainer, theme, overlayImage } = useJordanMapHelper({
     onSegmentClick: (isoCode: CityCode) => {
@@ -30,6 +33,12 @@ export function JordanMap({ className = "", ...props }: MapProps) {
       "/data/JO-MN.json",
     ],
     geoJsonBorderedPaths: ["/data/governorates.json"],
+    overlayImage: {
+      src: isDark ? "/map/compass-dark.png" : "/map/compass.png",
+      alt: "Compass",
+      width: 150,
+      height: 150,
+    },
     ...props,
   });
 

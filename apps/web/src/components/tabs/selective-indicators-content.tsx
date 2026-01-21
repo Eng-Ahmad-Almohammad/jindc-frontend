@@ -30,7 +30,7 @@ export function SelectiveIndicatorsContent() {
             onPress={() =>
               push({
                 href: link,
-                options: { isExternal },
+                options: { isExternal, preserveParams: false },
               })
             }
             className="hover:bg-transparent hover:underline transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-lg"
