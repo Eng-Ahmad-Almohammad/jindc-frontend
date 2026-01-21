@@ -6,6 +6,7 @@ import { Section, Topic } from "@workspace/types";
 import { Carousel, CarouselSlide, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import React, { Dispatch, SetStateAction } from "react";
+import { Tooltip } from "@heroui/react";
 
 export type ContentsSliderProps = {
   resources: (Topic | Section)[];
@@ -95,15 +96,19 @@ export function ContentsSlider({
                   )}
                 >
                   {LucideIcon && <LucideIcon className="size-7" />}
+                  <Tooltip content={
+                        <div className="max-w-xs whitespace-normal wrap-break-word">
 
+                    { localize({ lang, object: resource, key: "name" }) }</div>}>
                   <h3
                     className={cn(
-                      "text-start text-xl font-bold",
+                      "text-start text-xl font-bold line-clamp-2",
                       !LucideIcon && "col-span-2",
                     )}
                   >
                     {localize({ lang, object: resource, key: "name" })}
-                  </h3>
+                    </h3>
+                  </Tooltip>
 
                   <p className="text-start text-xs text-gray-500 col-span-full">
                     {(

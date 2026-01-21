@@ -12,4 +12,5 @@ export const sectionEn = {
   chooseLabel: "Choose Criteria",
   selectedTable: "Selected Table",
   MetadataTitle: "View Metadata",
+  dashboardTitle: "Dashboards"
 };

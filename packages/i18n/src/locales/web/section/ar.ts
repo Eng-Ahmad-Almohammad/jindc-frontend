@@ -12,4 +12,5 @@ export const sectionAr = {
   chooseLabel: "اختر المعايير",
   selectedTable: "الجدول المحدد",
   MetadataTitle: "عرض البيانات وصفية",
+  dashboardTitle: "لوحة المعلومات"
 };
