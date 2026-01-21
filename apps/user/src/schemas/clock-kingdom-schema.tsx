@@ -9,12 +9,14 @@ export const clockKingdomSchema = ({ locale}: { locale: Locale   }) =>
         isOptional: false,
         min: 0,
       }),
+    
       femalePercentage: numberSchema({
         type: "percentage",
         locale: locale,
         isOptional: false,
         min: 0,
-      }),
+      })
+    ,
 jordanianNumber:  numberSchema({
         type: "integer",
         locale: locale,
@@ -41,6 +43,15 @@ nonJordanianGrowthRate: numberSchema({
         isOptional: false,
         min: 0,
       }),
-})
+  })
+//     .superRefine((data, ctx) => {
+//   if (data.malePercentage + data.femalePercentage !== 1) {
+//     ctx.addIssue({
+//     path: ["malePercentage", "femalePercentage"],
+//     code: "custom",
+//       message: "Male and female percentage must sum to 100",
+//     });
+//   }
+// });
 
 export type ClockKingdomSchema = z.infer<ReturnType<typeof clockKingdomSchema>>;
