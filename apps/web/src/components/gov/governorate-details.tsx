@@ -1,10 +1,10 @@
 "use client";
 
 import { GovDetailsCard, GovMapCard } from "@/components";
-import { GOVERNORATE } from "@/constants";
-import { CityCode } from "@/types";
+import { GOVERNORATE } from "@workspace/constants";
 import { WebRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
+import { CityCode } from "@workspace/types";
 import { Breadcrumb, BreadcrumbsComponent } from "@workspace/ui";
 import { useParams } from "next/navigation";
 import React from "react";

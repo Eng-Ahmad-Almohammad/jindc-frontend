@@ -1,10 +1,10 @@
 "use client";
 
 import { GovMap } from "@/components";
-import { GOVERNORATE } from "@/constants";
-import { CityCode } from "@/types";
 import { Card, CardBody, CardFooter, cn } from "@heroui/react";
+import { GOVERNORATE } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
+import { CityCode } from "@workspace/types";
 import { useParams } from "next/navigation";
 import React from "react";
 

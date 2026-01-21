@@ -2,11 +2,11 @@
 
 import { ContentsSlider, TrendChartsListings } from "@/components";
 import { useGetTreeRange } from "@/hooks";
-import { CityCode } from "@/types";
 import { Button } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { WindowSize, useCustomRouter, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
+import { CityCode } from "@workspace/types";
 import { Topic } from "@workspace/types";
 import { useParams } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";

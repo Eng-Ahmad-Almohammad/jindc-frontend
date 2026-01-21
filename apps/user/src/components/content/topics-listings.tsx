@@ -7,21 +7,34 @@ import { UserRoutes, paginationLimit } from "@workspace/constants";
 import { useGetTopics } from "@workspace/hooks";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { ContentCard, HeroCard } from "@workspace/ui";
+import { BreadcrumbsComponent, ContentCard, HeroCard } from "@workspace/ui";
 import { Plus } from "lucide-react";
 import React from "react";
 
 export function TopicsListings() {
   const { locale } = useI18n();
-  const { mainTopics, addNewTopic } = locale.user.topics;
   const { data, isPending, isRefetching } = useGetTopics({
     BASE_BACKEND_API,
   });
   const createTopicDisclosure = useDisclosure();
   const { push } = useCustomRouter();
 
+  const { mainTopics, addNewTopic } = locale.user.topics;
+  const { home } = locale.common.global.breadcrumbs;
+
+  const crumbs = [
+    {
+      route: UserRoutes.HOME_PAGE,
+      title: home,
+    },
+    {
+      route: UserRoutes.TOPICS_PAGE,
+      title: mainTopics,
+    },
+  ];
+
   return (
-    <div className="flex flex-col gap-4 p-5">
+    <div className="flex flex-col gap-4 p-10">
       <HeroCard
         endContent={
           <Button
@@ -37,6 +50,8 @@ export function TopicsListings() {
       >
         <h1 className="text-xl font-bold text-brand-steel">{mainTopics}</h1>
       </HeroCard>
+
+      <BreadcrumbsComponent crumbs={crumbs} />
 
       <menu className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {(isPending || isRefetching) && (
