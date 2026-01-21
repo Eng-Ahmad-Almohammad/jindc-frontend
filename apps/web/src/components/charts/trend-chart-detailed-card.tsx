@@ -159,7 +159,7 @@ export function TrendChartDetailedCard({
                 : "0"}
             </span>
 
-            <span className="text-start text-xl font-light ms-2">{unit}</span>
+            <span className="text-start text-2xl font-bold ms-2">{unit}</span>
           </p>
 
           <p className="text-start mt-3">
