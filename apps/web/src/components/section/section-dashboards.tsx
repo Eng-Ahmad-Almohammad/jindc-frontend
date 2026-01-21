@@ -3,11 +3,12 @@
 import { EmbedDashboard } from "@/components";
 import { useGetSectionDashboards } from "@/hooks";
 import { useI18n } from "@workspace/i18n";
+import { WebTitle } from "@workspace/ui";
 import React from "react";
 
 export function SectionDashboards({ sectionId }: { sectionId: string }) {
   const { locale } = useI18n();
-
+  const { dashboardTitle } = locale.web.section;
   const { data: dashboards } = useGetSectionDashboards({
     sectionId,
   });
@@ -15,7 +16,10 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
   const { empty } = locale.common.global;
 
   return (
-    <section className="w-full flex flex-col gap-4 pt-5 pb-10">
+    <div className="bg-gray-4 rounded-lg  py-5 w-full">
+            <WebTitle title={dashboardTitle} />
+
+    <section className="w-full flex flex-col gap-4 ">
       {dashboards?.data?.length === 0 && (
         <p className="mx-auto">{empty?.dashboards}</p>
       )}
@@ -23,6 +27,7 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
       {dashboards?.data?.map((dashboard) => (
         <EmbedDashboard key={dashboard?.id} dashboardId={dashboard?.id || ""} />
       ))}
-    </section>
+      </section>
+      </div>
   );
 }
