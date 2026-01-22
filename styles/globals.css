@@ -28,7 +28,9 @@
   --color-gray-13: #384250;
   --color-gray-14: #131615;
   --color-dark-gray: #222;
+
   --color-black-1: #061210;
+  --color-black-2: #18181a;
 }
 
 @theme {
@@ -57,7 +59,9 @@
   --color-gray-13: var(--color-gray-13);
   --color-gray-14: var(--color-gray-14);
   --color-dark-gray: var(--color-dark-gray);
+
   --color-black-1: var(--color-black-1);
+  --color-black-2: var(--color-black-2);
 }
 
 html,

@@ -4,7 +4,7 @@ import { Button, Input } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter, useSearchParamsHandler } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { HeroCard } from "@workspace/ui";
+import { BreadcrumbsComponent, HeroCard } from "@workspace/ui";
 import { Plus, Search } from "lucide-react";
 import React, { Fragment, useEffect } from "react";
 import { useState } from "react";
@@ -19,6 +19,12 @@ export function KPIsHero() {
 
   const { hero, addNewKPI } = locale.user.kpis;
   const { search: searchTexts } = locale.common.global;
+  const { home } = locale.common.global.breadcrumbs;
+
+  const crumbs = [
+    { route: UserRoutes.HOME_PAGE, title: home },
+    { route: UserRoutes.KPIS_PAGE, title: hero?.title },
+  ];
 
   useEffect(() => {
     appendQueryString({
@@ -55,6 +61,8 @@ export function KPIsHero() {
       >
         <h1 className="text-xl font-bold text-brand-steel">{hero?.title}</h1>
       </HeroCard>
+
+      <BreadcrumbsComponent crumbs={crumbs} />
     </Fragment>
   );
 }

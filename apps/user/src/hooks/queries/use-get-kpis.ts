@@ -8,19 +8,31 @@ import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { KPI } from "@workspace/types";
 
-export function useGetKPIs() {
+export function useGetKPIs({
+  page,
+  pageSize = paginationLimit?.kpis,
+  govId,
+  isDetailsKpi = false,
+}: {
+  page: number;
+  pageSize?: number;
+  govId?: string;
+  isDetailsKpi?: boolean;
+}) {
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedSupersetResponse<KPI>>({
-    queryKey: ["GetKPIs"],
+    queryKey: ["GetKPIs", page, govId, isDetailsKpi],
     queryFn: async () => {
       const kpis = await apiGetPaginated<KPI>({
         baseUrl: BASE_BACKEND_API,
         endpoint: BackendEndpoints.GET_KPIS,
         lang,
         params: {
-          limit: paginationLimit?.kpis,
-          offset: 0,
+          limit: pageSize,
+          offset: (page - 1) * pageSize,
+          ...(govId ? { gov_id: govId } : {}),
+          ...(isDetailsKpi ? { is_main: isDetailsKpi } : {}),
         },
       });
 

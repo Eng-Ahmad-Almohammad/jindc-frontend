@@ -12,8 +12,15 @@ type CustomSelectProps = Omit<SelectProps, "children" | "onChange"> & {
   options: {
     id: string;
     label: string;
+    [key: string]: unknown;
   }[];
   onChange?: (value: string) => void;
+  renderItem?: (option: {
+    id: string;
+    label: string;
+    [key: string]: unknown;
+  }) => React.ReactNode;
+  renderValue?: SelectProps["renderValue"];
 };
 
 export function CustomSelect({
@@ -23,6 +30,8 @@ export function CustomSelect({
   classNames,
   options,
   onChange,
+  renderItem,
+  renderValue,
   ...props
 }: CustomSelectProps) {
   return (
@@ -41,11 +50,14 @@ export function CustomSelect({
             }
           }}
           variant="flat"
+          renderValue={renderValue}
           {...field}
           {...props}
         >
           {options?.map((option) => (
-            <SelectItem key={option?.id}>{option?.label}</SelectItem>
+            <SelectItem key={option?.id}>
+              {renderItem ? renderItem(option) : option?.label}
+            </SelectItem>
           ))}
         </Select>
       )}

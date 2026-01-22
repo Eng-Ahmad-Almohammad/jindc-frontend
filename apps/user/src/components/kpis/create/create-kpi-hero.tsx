@@ -1,15 +1,15 @@
 "use client";
 
+import { CreateKPIPreviewBox } from "@/components";
 import { useCreateKPI } from "@/hooks";
 import { useKPIsStore } from "@/stores";
-import { Button, Chip, addToast } from "@heroui/react";
+import { Button, addToast } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter, useStepsHelper } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { HeroCard, PreviewBox } from "@workspace/ui";
-import { getLucideIconComponent } from "@workspace/utils";
+import { BreadcrumbsComponent, HeroCard } from "@workspace/ui";
 import { ArrowLeft, ArrowRight, XIcon } from "lucide-react";
-import React, { useMemo } from "react";
+import React, { Fragment } from "react";
 
 export function CreateKPIHero() {
   const { locale, isRtl } = useI18n();
@@ -18,96 +18,15 @@ export function CreateKPIHero() {
     useKPIsStore();
   const { mutateAsync: createKPI } = useCreateKPI();
 
-  const { addNewKPI } = locale.user.kpis;
+  const { hero, addNewKPI } = locale.user.kpis;
   const { buttons } = locale.common.global;
+  const { home } = locale.common.global.breadcrumbs;
 
-  const LucideIcon = getLucideIconComponent(kpiDraft?.icon || "");
-
-  const previewBoxes = useMemo(
-    () => [
-      {
-        title: addNewKPI.selectedBigNumber,
-        content: kpiDraft?.superset_chart_id,
-      },
-      {
-        title: addNewKPI.selectedName,
-        content:
-          kpiDraft?.name_en && kpiDraft?.name_ar ? (
-            <div className="flex flex-wrap gap-1">
-              <p>{kpiDraft?.name_en}</p>
-              <span>{"-"}</span>
-              <p>{kpiDraft?.name_ar}</p>
-            </div>
-          ) : null,
-      },
-      {
-        title: addNewKPI.selectedUnit,
-        content:
-          kpiDraft?.unit_en && kpiDraft?.unit_ar ? (
-            <div className="flex flex-wrap gap-1">
-              <p>{kpiDraft?.unit_en}</p>
-              <span>{"-"}</span>
-              <p>{kpiDraft?.unit_ar}</p>
-            </div>
-          ) : null,
-      },
-      {
-        title: addNewKPI.selectedPeriod,
-        content: kpiDraft?.refresh_period ? (
-          <p>{kpiDraft?.refresh_period}</p>
-        ) : null,
-      },
-      {
-        title: addNewKPI.selectedIcon,
-        content:
-          kpiDraft?.icon && LucideIcon ? (
-            <LucideIcon className="size-4" />
-          ) : null,
-      },
-      {
-        title: addNewKPI.selectedPositiveChangeColor,
-        content: kpiDraft?.positive_change_color ? (
-          <div
-            className="size-3 rounded-sm"
-            style={{
-              backgroundColor: kpiDraft?.positive_change_color,
-            }}
-          />
-        ) : null,
-      },
-      {
-        title: addNewKPI.selectedNegativeChangeColor,
-        content: kpiDraft?.negative_change_color ? (
-          <div
-            className="size-3 rounded-sm"
-            style={{
-              backgroundColor: kpiDraft?.negative_change_color,
-            }}
-          />
-        ) : null,
-      },
-      {
-        title: addNewKPI.selectedPlacements,
-        content:
-          kpiDraft?.placements?.length && kpiDraft?.placements?.length > 0 ? (
-            <menu className="flex gap-1 flex-wrap">
-              {kpiDraft?.placements?.map((placement) => (
-                <Chip
-                  key={placement.id}
-                  color="primary"
-                  variant="bordered"
-                  size="sm"
-                >
-                  {placement.place}
-                </Chip>
-              ))}
-            </menu>
-          ) : null,
-      },
-    ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [kpiDraft],
-  );
+  const crumbs = [
+    { route: UserRoutes.HOME_PAGE, title: home },
+    { route: UserRoutes.KPIS_PAGE, title: hero?.title },
+    { route: UserRoutes.KPI_CREATE_PAGE_STEP_1, title: addNewKPI.title },
+  ];
 
   const handleCreateKPI = async () => {
     const response = await createKPI({ data: kpiDraft });
@@ -153,78 +72,76 @@ export function CreateKPIHero() {
   });
 
   return (
-    <HeroCard
-      endContent={
-        <section className="w-full flex items-center gap-2 flex-wrap">
-          {!isFirstStep && (
+    <Fragment>
+      <HeroCard
+        endContent={
+          <section className="w-full flex items-center gap-2 flex-wrap">
+            {!isFirstStep && (
+              <Button
+                size="sm"
+                variant="ghost"
+                startContent={
+                  isRtl ? (
+                    <ArrowRight className="size-4" />
+                  ) : (
+                    <ArrowLeft className="size-4" />
+                  )
+                }
+                color="primary"
+                onPress={() => {
+                  setIsSafeToNavigate(false);
+                  prev();
+                }}
+              >
+                <p>{buttons?.previous}</p>
+              </Button>
+            )}
+
             <Button
               size="sm"
-              variant="ghost"
-              startContent={
-                isRtl ? (
-                  <ArrowRight className="size-4" />
-                ) : (
-                  <ArrowLeft className="size-4" />
-                )
-              }
+              isDisabled={!isSafeToNavigate}
+              disabled={!isSafeToNavigate}
               color="primary"
               onPress={() => {
                 setIsSafeToNavigate(false);
-                prev();
+                next();
+              }}
+              endContent={
+                isRtl ? (
+                  <ArrowLeft className="size-4" />
+                ) : (
+                  <ArrowRight className="size-4" />
+                )
+              }
+            >
+              <p>{isLastStep ? buttons?.save : buttons?.next}</p>
+            </Button>
+
+            <Button
+              variant="flat"
+              size="sm"
+              startContent={<XIcon className="size-4" />}
+              color="danger"
+              className="ms-auto"
+              onPress={() => {
+                clearKpiDraft();
+                setIsSafeToNavigate(false);
+                push({ href: UserRoutes.KPIS_PAGE });
               }}
             >
-              <p>{buttons?.previous}</p>
+              <p>{buttons?.cancel}</p>
             </Button>
-          )}
+          </section>
+        }
+      >
+        <h1 className="text-xl font-bold text-brand-steel">
+          {addNewKPI.title}
+        </h1>
 
-          <Button
-            size="sm"
-            isDisabled={!isSafeToNavigate}
-            disabled={!isSafeToNavigate}
-            color="primary"
-            onPress={() => {
-              setIsSafeToNavigate(false);
-              next();
-            }}
-            endContent={
-              isRtl ? (
-                <ArrowLeft className="size-4" />
-              ) : (
-                <ArrowRight className="size-4" />
-              )
-            }
-          >
-            <p>{isLastStep ? buttons?.save : buttons?.next}</p>
-          </Button>
+        <CreateKPIPreviewBox />
+      </HeroCard>
 
-          <Button
-            variant="flat"
-            size="sm"
-            startContent={<XIcon className="size-4" />}
-            color="danger"
-            className="ms-auto"
-            onPress={() => {
-              clearKpiDraft();
-              setIsSafeToNavigate(false);
-              push({ href: UserRoutes.KPIS_PAGE });
-            }}
-          >
-            <p>{buttons?.cancel}</p>
-          </Button>
-        </section>
-      }
-    >
-      <h1 className="text-xl font-bold text-brand-steel">{addNewKPI.title}</h1>
-
-      <menu className="flex gap-x-6 gap-y-2 flex-wrap">
-        {previewBoxes.map((box) => (
-          <PreviewBox
-            key={box.title}
-            title={box.title}
-            content={box?.content}
-          />
-        ))}
-      </menu>
-    </HeroCard>
+      <BreadcrumbsComponent crumbs={crumbs} />
+    </Fragment>
   );
 }

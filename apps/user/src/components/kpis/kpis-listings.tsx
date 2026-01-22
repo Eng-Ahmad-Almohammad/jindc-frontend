@@ -5,11 +5,26 @@ import { useGetKPIs } from "@/hooks";
 import { Skeleton } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import React from "react";
+import { PaginationComponent } from "@workspace/ui";
+import React, { useState } from "react";
 
-export function KPIsListings() {
+export function KPIsListings({
+  pageSize = paginationLimit?.kpis,
+  govId,
+  isDetailsKpi = false,
+}: {
+  pageSize?: number;
+  govId?: string;
+  isDetailsKpi?: boolean;
+}) {
   const { locale } = useI18n();
-  const { isPending, isRefetching, data } = useGetKPIs();
+  const [page, setPage] = useState(1);
+  const { isPending, isRefetching, data } = useGetKPIs({
+    page,
+    pageSize,
+    govId,
+    isDetailsKpi,
+  });
 
   const { empty } = locale.common.global;
 
@@ -30,6 +45,13 @@ export function KPIsListings() {
       {data?.data?.results?.map((kpi) => (
         <KPICard key={kpi?.id} kpi={kpi} />
       ))}
+
+      <PaginationComponent
+        totalRecords={data?.data?.count || 0}
+        page={page}
+        pageSize={paginationLimit?.kpis}
+        setPage={setPage}
+      />
     </menu>
   );
 }

@@ -1,6 +1,7 @@
 export const dashboardsEn = {
   hero: {
     title: "Dashboards",
+    dashboards: "Dashboards",
     published: "Published Dashboards",
     unpublished: "Unpublished Dashboards",
     search: "Search in Dashboards",
