@@ -90,6 +90,7 @@ export enum BackendEndpoints {
   // feedback
   GET_FEEDBACK_ADMIN = "/cms/feedback/admin/",
   GET_CATEGORIES = "/cms/feedback/categories/",
+  CREATE_REPLY_FEEDBACK="/cms/feedback/admin/FEEDBACK_ID/reply/",
   //population clock
   GET_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
   CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",

@@ -15,7 +15,8 @@ import { Note } from "@workspace/types";
 import { PaginationComponent } from "@workspace/ui";
 import React, { Fragment, useState } from "react";
 import { format } from "date-fns";
-
+import { useQueryClient } from "@tanstack/react-query";
+import { useReplyFeedback } from "@/hooks";
 import { ExpendCell } from "@/components";
 
 export function NotesTable({ 
@@ -29,29 +30,36 @@ export function NotesTable({
   page: number;
   onPageChange: (page: number) => void;
 }) {
-  const [expandedId, setExpandedId] = useState<number | null>(null);
-  const [replies] = useState<Record<number, string>>({});
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [replies] = useState<Record<string, string>>({});
   const { locale } = useI18n();
+  const queryClient = useQueryClient();
   const recordsPerPage = paginationLimit.notes;
   const totalPages = Math.ceil(count / recordsPerPage);
-
+  const { mutateAsync: createReply } = useReplyFeedback();
   const { id, category, sender, note, date, status, email } =
     locale.user.noteManagement.tableHeader;
 
   const tableHeader = [id, category, sender, note, email, date, status];
 
-  const toggleExpand = (id: number) => {
+  const toggleExpand = (id: string) => {
     setExpandedId((prev) => (prev === id ? null : id));
   };
 
 
 
-  const handleSubmitReply = (id: number) => {
-    toggleExpand(id);
-    console.log("Reply sent:", {
-      noteId: id,
-      reply: replies[id],
-    });
+  const handleSubmitReply = async (id: string, replyValue: string) => {
+    try {
+      await createReply({
+        feedbackId: id,
+        data: { reply: replyValue }
+      });
+      // Invalidate and refetch the feedback query to show updated data
+      await queryClient.invalidateQueries({ queryKey: ["GetFeedback"] });
+      toggleExpand(id);
+    } catch (error) {
+      console.error("Failed to submit reply:", error);
+    }
   };
 
 
@@ -69,7 +77,9 @@ export function NotesTable({
           {notes.map((note) => (
             <Fragment key={note.id}>
               <TableRow
-                onClick={() => toggleExpand(note.id)}
+                onClick={() => {
+                  toggleExpand(String(note.id))
+                }}
                 className="cursor-pointer hover:bg-default-100 transition-colors"
               >
                 <TableCell>{note.reference_number}</TableCell>
@@ -84,12 +94,12 @@ export function NotesTable({
 
                 <TableCell> 
                   <Chip size="sm">
-                    {note.status}
+                    {locale.user.noteManagement.status[note.status as keyof typeof locale.user.noteManagement.status]}
                   </Chip>
                 </TableCell>
               </TableRow>
 
-              {expandedId === note.id && (
+              {expandedId === String(note.id) && (
                 <TableRow>
                   <TableCell colSpan={7}>
                     <ExpendCell
