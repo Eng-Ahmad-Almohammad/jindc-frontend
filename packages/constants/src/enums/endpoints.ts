@@ -104,5 +104,5 @@ export enum BackendEndpoints {
   DELETE_GOV_INDICATOR = "",
   //population clock
   GET_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
-  CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
+  CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/admin/",
 }
