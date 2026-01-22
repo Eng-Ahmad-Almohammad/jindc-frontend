@@ -31,7 +31,7 @@ export function ExpendCell({
       {/* Note Content */}
       <div>
         <p className="text-sm font-semibold mb-1">{sendNote.noteText}</p>
-        <p className="text-sm leading-relaxed">{note.note}</p>
+        <p className="text-sm leading-relaxed">{note.feedback}</p>
       </div>
 
       {/* Reply Section */}

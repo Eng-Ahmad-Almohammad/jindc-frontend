@@ -5,3 +5,5 @@ export * from "./use-get-datasets";
 export * from "./use-get-kpis";
 export * from "./use-get-dashboards";
 export * from "./use-get-clock-kingdom";
+export * from "./use-get-feedback";
+export * from "./use-get-categories";

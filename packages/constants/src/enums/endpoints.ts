@@ -87,6 +87,9 @@ export enum BackendEndpoints {
   // superset
   GENERATE_SUPERSET_EMBED_TOKEN = "/superset/dashboards/DASHBOARD_ID/embed-token/",
 
+  // feedback
+  GET_FEEDBACK_ADMIN = "/cms/feedback/admin/",
+  GET_CATEGORIES = "/cms/feedback/categories/",
   //population clock
   GET_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
   CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
