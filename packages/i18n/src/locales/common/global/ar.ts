@@ -85,6 +85,7 @@ export const globalAr = {
     copy: "نسخ",
     close: "إغلاق",
     resetZoom: "إعادة تعيين",
+    reset: "إعادة تعيين",
   },
   numbers: {
     billion: "مليار",

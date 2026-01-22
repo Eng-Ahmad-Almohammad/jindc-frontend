@@ -1,5 +1,6 @@
 "use client";
 
+import { ExpendCell } from "@/components";
 import {
   Chip,
   Table,
@@ -13,20 +14,16 @@ import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Note } from "@workspace/types";
 import { PaginationComponent } from "@workspace/ui";
+import { format } from "date-fns";
 import React, { Fragment, useState } from "react";
 
-import { ExpendCell } from "@/components";
-
-export function NotesTable({ notes }: { notes: Note[] }) {
+export function NotesTable({ notes, count }: { notes: Note[]; count: number }) {
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [replies] = useState<Record<number, string>>({});
   const [currentPage, setCurrentPage] = useState(1);
   const { locale } = useI18n();
-
   const recordsPerPage = paginationLimit.notes;
-  const startIndex = (currentPage - 1) * recordsPerPage;
-  const endIndex = startIndex + recordsPerPage;
-  const paginatedNotes = notes.slice(startIndex, endIndex);
+  const totalPages = Math.ceil(count / recordsPerPage);
 
   const { id, category, sender, note, date, status, email } =
     locale.user.noteManagement.tableHeader;
@@ -37,23 +34,12 @@ export function NotesTable({ notes }: { notes: Note[] }) {
     setExpandedId((prev) => (prev === id ? null : id));
   };
 
- 
-
   const handleSubmitReply = (id: number) => {
     toggleExpand(id);
     console.log("Reply sent:", {
       noteId: id,
       reply: replies[id],
     });
-  };
-
-  const statusColor = (status: Note["status"]) => {
-    switch (status) {
-      case "مفتوحة":
-        return "success";
-      case "مغلقة":
-        return "warning";
-    }
   };
 
   return (
@@ -66,26 +52,26 @@ export function NotesTable({ notes }: { notes: Note[] }) {
         </TableHeader>
 
         <TableBody>
-          {paginatedNotes.map((note) => (
+          {notes.map((note) => (
             <Fragment key={note.id}>
               <TableRow
                 onClick={() => toggleExpand(note.id)}
                 className="cursor-pointer hover:bg-default-100 transition-colors"
               >
-                <TableCell>{note.id}</TableCell>
-                <TableCell>{note.category}</TableCell>
-                <TableCell>{note.sender}</TableCell>
+                <TableCell>{note.reference_number}</TableCell>
+                <TableCell>{note.category.name_ar}</TableCell>
+                <TableCell>{note.name}</TableCell>
 
                 <TableCell>
                   <p className="max-w-[260px] truncate">{note.subject}</p>
                 </TableCell>
                 <TableCell>{note.email}</TableCell>
-                <TableCell>{note.date}</TableCell>
+                <TableCell>
+                  {format(new Date(note.created_at), "yyyy-MM-dd")}
+                </TableCell>
 
                 <TableCell>
-                  <Chip size="sm" color={statusColor(note.status)}>
-                    {note.status}
-                  </Chip>
+                  <Chip size="sm">{note.status}</Chip>
                 </TableCell>
               </TableRow>
 
@@ -104,7 +90,7 @@ export function NotesTable({ notes }: { notes: Note[] }) {
           ))}
         </TableBody>
       </Table>
-      {notes.length > recordsPerPage && (
+      {totalPages > 1 && (
         <PaginationComponent
           totalRecords={notes.length}
           pageSize={recordsPerPage}
