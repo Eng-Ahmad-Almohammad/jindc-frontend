@@ -1,4 +1,4 @@
-import { CityCode } from "@/types";
+import { CityCode } from "@workspace/types";
 import { cleanProperties } from "@/utils";
 import { MapGeoJSONFeature, MapMouseEvent } from "maplibre-gl";
 import { RefObject } from "react";

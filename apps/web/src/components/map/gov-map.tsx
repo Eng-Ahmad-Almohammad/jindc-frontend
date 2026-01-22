@@ -1,10 +1,11 @@
 "use client";
 
-import { GOVERNORATE } from "@/constants";
 import { useJordanMapHelper } from "@/hooks";
 import { useMapStore } from "@/stores/map-store";
-import { CityCode, MapProps } from "@/types";
+import { MapProps } from "@/types";
 import { Spinner } from "@heroui/react";
+import { GOVERNORATE } from "@workspace/constants";
+import { CityCode } from "@workspace/types";
 import { useParams } from "next/navigation";
 import React from "react";
 

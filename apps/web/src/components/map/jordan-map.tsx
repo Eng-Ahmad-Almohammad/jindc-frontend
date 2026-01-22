@@ -2,8 +2,9 @@
 
 import { useJordanMapHelper } from "@/hooks";
 import { useMapStore } from "@/stores";
-import { CityCode, MapProps } from "@/types";
+import { MapProps } from "@/types";
 import { Spinner } from "@heroui/react";
+import { CityCode } from "@workspace/types";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 import React from "react";

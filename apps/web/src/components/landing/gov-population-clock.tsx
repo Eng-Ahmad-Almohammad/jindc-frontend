@@ -1,16 +1,16 @@
 "use client";
 
-import { GOVERNORATE } from "@/constants";
 import {
   useGovernoratePopulationCalculation,
   usePopulationCalculation,
 } from "@/hooks";
 import { useMapStore } from "@/stores";
-import { CityCode } from "@/types";
 import { Button, Card } from "@heroui/react";
+import { GOVERNORATE } from "@workspace/constants";
 import { WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
+import { CityCode } from "@workspace/types";
 import { NumericClock, cn } from "@workspace/ui";
 import { ArrowRightIcon, XIcon } from "lucide-react";
 import React, { useState } from "react";
