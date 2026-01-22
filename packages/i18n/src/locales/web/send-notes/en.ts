@@ -24,4 +24,8 @@ export const sendNotesEn = {
     technicalError: "Technical error",
     inaccurateData: "Inaccurate data",
   },
+  toastMessages: {
+    success: "The note has been sent\nThe reference number is",
+    error: "An error occurred\nPlease try again",
+  },
 };

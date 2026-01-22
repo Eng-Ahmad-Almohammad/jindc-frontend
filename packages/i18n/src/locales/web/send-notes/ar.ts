@@ -23,4 +23,8 @@ export const sendNotesAr = {
     technicalError: "خطأ فني",
     inaccurateData: "بيانات غير دقيقة",
   },
+  toastMessages: {
+    success: " تم ارسال الملاحظة\nالرقم المرجعي هو",
+    error: "حدث خطأ ما\nيرجى المحاولة مرة أخرى",
+  },
 };
