@@ -72,7 +72,10 @@ export function GovernorateClockForm({
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="grid md:grid-cols-2 gap-6"
+    >
       <CustomInput<GovernorateClockSchema>
         control={control}
         name="number_of_population_in_end_of_year"
@@ -91,7 +94,7 @@ export function GovernorateClockForm({
         size="sm"
         isLoading={isPending}
         isDisabled={isPending || !formState.isValid}
-        className="ms-auto"
+        className="ms-auto col-span-full"
       >
         {buttons.save}
       </Button>

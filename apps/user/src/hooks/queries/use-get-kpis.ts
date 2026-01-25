@@ -11,18 +11,20 @@ import { KPI } from "@workspace/types";
 export function useGetKPIs({
   page,
   pageSize = paginationLimit?.kpis,
-  govId,
+  entityId,
   isDetailsKpi = false,
+  place = "main",
 }: {
   page: number;
   pageSize?: number;
-  govId?: string;
+  entityId?: string;
   isDetailsKpi?: boolean;
+  place?: "main" | "gov" | "topic" | "section";
 }) {
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedSupersetResponse<KPI>>({
-    queryKey: ["GetKPIs", page, govId, isDetailsKpi],
+    queryKey: ["GetKPIs", page, place, entityId, isDetailsKpi],
     queryFn: async () => {
       const kpis = await apiGetPaginated<KPI>({
         baseUrl: BASE_BACKEND_API,
@@ -31,7 +33,8 @@ export function useGetKPIs({
         params: {
           limit: pageSize,
           offset: (page - 1) * pageSize,
-          ...(govId ? { gov_id: govId } : {}),
+          place,
+          ...(entityId ? { id: entityId } : {}),
           ...(isDetailsKpi ? { is_main: isDetailsKpi } : {}),
         },
       });

@@ -10,20 +10,23 @@ import React, { useState } from "react";
 
 export function KPIsListings({
   pageSize = paginationLimit?.kpis,
-  govId,
+  entityId,
   isDetailsKpi = false,
+  place = "main",
 }: {
   pageSize?: number;
-  govId?: string;
+  entityId?: string;
   isDetailsKpi?: boolean;
+  place?: "main" | "gov" | "topic" | "section";
 }) {
   const { locale } = useI18n();
   const [page, setPage] = useState(1);
   const { isPending, isRefetching, data } = useGetKPIs({
     page,
     pageSize,
-    govId,
+    entityId,
     isDetailsKpi,
+    place,
   });
 
   const { empty } = locale.common.global;

@@ -2,6 +2,7 @@
 
 import { RouterCardItem, RouterCards } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
+import { Spinner } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useGetGovernorates } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
@@ -59,7 +60,11 @@ export function GovsPage() {
 
       <BreadcrumbsComponent crumbs={crumbs} />
 
-      {isPending ? <div>Loading...</div> : <RouterCards items={items} />}
+      {isPending ? (
+        <Spinner className="mx-auto my-20" color="primary" size="lg" />
+      ) : (
+        <RouterCards items={items} />
+      )}
     </div>
   );
 }
