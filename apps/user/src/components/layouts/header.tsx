@@ -1,6 +1,6 @@
 "use client";
 
-import { Sidebar } from "@/components";
+import { LogoutButton, Sidebar } from "@/components";
 import { HeaderWrapper, LangSwitcher, ThemeSwitcher } from "@workspace/ui";
 import React from "react";
 
@@ -12,6 +12,7 @@ export function Header() {
       <section className="flex items-center gap-2">
         <LangSwitcher />
         <ThemeSwitcher />
+        <LogoutButton />
       </section>
     </HeaderWrapper>
   );

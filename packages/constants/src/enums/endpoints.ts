@@ -1,5 +1,11 @@
 /* eslint-disable @typescript-eslint/no-duplicate-enum-values */
 export enum BackendEndpoints {
+  // auth
+  LOGIN = "/auth/accounts/oidc/keycloak/login/",
+  LOGOUT = "/auth/keycloak/sso-logout/",
+  REFRESH_TOKEN = "/auth/refresh/",
+  GET_USER_INFO = "/auth/profile/",
+
   // datasets
   GET_DATASETS = "/superset/datasets/",
   GET_AVAILABLE_DATASETS = "/superset/datasets/available/",
