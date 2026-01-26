@@ -21,7 +21,7 @@ export function SelectiveIndicatorsContent() {
     },
     {
       name: maps.statisticalBook,
-      link: "/",
+      link: WebRoutes.HOME_PAGE,
     },
   ];
 
