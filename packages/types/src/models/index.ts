@@ -22,3 +22,4 @@ export * from "./faq";
 export * from "./social-media-link";
 export * from "./select-option";
 export * from "./notes";
+export * from "./platforms";

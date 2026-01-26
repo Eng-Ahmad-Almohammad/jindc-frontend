@@ -13,3 +13,4 @@ export * from "./use-get-feedback";
 export * from "./use-get-categories";
 export * from "./use-get-right-to-access-information";
 export * from "./use-get-social-media-links";
+export * from "./use-get-platforms";
