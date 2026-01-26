@@ -38,6 +38,7 @@ export enum UserRoutes {
 
   // clock
   CLOCK_PAGE = "/clock",
+  CLOCK_GOV_PAGE = "/clock/gov",
 
   // contents
   TOPICS_PAGE = "/topics",
@@ -58,4 +59,6 @@ export enum UserRoutes {
   // auth
   LOGIN_PAGE = "/auth/login",
   LOCAL_SPLASH_PAGE = "/auth/splash",
+  // note management
+  NOTE_MANAGEMENT_PAGE = "/note-management",
 }
