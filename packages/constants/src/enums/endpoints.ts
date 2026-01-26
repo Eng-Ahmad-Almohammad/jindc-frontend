@@ -15,6 +15,8 @@ export enum BackendEndpoints {
   GET_TOPICS_TREE = "/content/tree/",
   GET_TREE_RANGE = "/content/tree-range/",
   GET_GOVERNORATES = "/content/governorate/",
+  GET_GOVERNORATE_BY_ID = "/content/governorate/GOV_ID/",
+  UPDATE_GOVERNORATE = "/content/governorate/GOV_ID/",
 
   // trends
   GET_TRENDS = "/kpis/with-trends/public/topics/",
@@ -88,4 +90,9 @@ export enum BackendEndpoints {
 
   CREATE_FEEDBACK = "/cms/feedback/",
   GET_CATEGORIES = "/cms/feedback/categories/",
+  // governorate indicators
+  GET_GOV_INDICATORS = "",
+  GET_AVAILABLE_INDICATORS = "",
+  CREATE_GOV_INDICATOR = "",
+  DELETE_GOV_INDICATOR = "",
 }

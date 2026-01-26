@@ -6,7 +6,7 @@ export default async function Layout({
   children,
 }: Readonly<LayoutCustomProps>) {
   return (
-    <main className="container mx-auto flex flex-col gap-4 p-5">
+    <main className="container mx-auto flex flex-col gap-4 p-10">
       <KPIsHero />
       {children}
     </main>
