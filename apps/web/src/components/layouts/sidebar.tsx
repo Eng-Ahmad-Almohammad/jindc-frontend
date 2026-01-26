@@ -9,6 +9,7 @@ import {
   Drawer,
   DrawerBody,
   DrawerContent,
+  DrawerFooter,
   DrawerHeader,
   useDisclosure,
 } from "@heroui/react";
@@ -122,6 +123,29 @@ export function Sidebar() {
                 )}
               </Accordion>
             </DrawerBody>
+            <DrawerFooter>
+              <div className="flex flex-col gap-2 w-full">
+                <Divider />
+                <MultilingualLink
+                  lang={lang}
+                  href={WebRoutes.SEND_NOTES_PAGE}
+                  className="font-bold  inline-block cursor-pointer"
+                  onClick={onClose}
+                >
+                  {locale.common.global.sidebar.sendNote}
+                </MultilingualLink>
+
+                <Divider />
+                <MultilingualLink
+                  lang={lang}
+                  href="/"
+                  className="font-bold  inline-block cursor-pointer"
+                  onClick={onClose}
+                >
+                  {locale.common.global.sidebar.login}
+                </MultilingualLink>
+              </div>
+            </DrawerFooter>
           </>
         </DrawerContent>
       </Drawer>

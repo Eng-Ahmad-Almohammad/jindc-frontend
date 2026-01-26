@@ -9,3 +9,4 @@ export * from "./search";
 export * from "./charts";
 export * from "./tabs";
 export * from "./kpis";
+export * from "./send-notes";

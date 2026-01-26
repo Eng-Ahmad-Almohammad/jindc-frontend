@@ -85,10 +85,11 @@ export enum BackendEndpoints {
   CREATE_DASHBOARD = "/superset/dashboards/",
   // config
   GET_POPULATION_GLOBAL_VARIABLES = "/config/population-global-variables/",
-
   // superset
   GENERATE_SUPERSET_EMBED_TOKEN = "/superset/dashboards/DASHBOARD_ID/embed-token/",
 
+  CREATE_FEEDBACK = "/cms/feedback/",
+  GET_CATEGORIES = "/cms/feedback/categories/",
   // governorate indicators
   GET_GOV_INDICATORS = "",
   GET_AVAILABLE_INDICATORS = "",
