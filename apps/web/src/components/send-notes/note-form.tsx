@@ -20,9 +20,10 @@ export function NoteForm() {
   const { errorMessages, toastMessages } = locale.web.sendNotes;
   const { control, handleSubmit } = useForm<NotesSchema>({
     mode: "all",
-    resolver: zodResolver(notesSchema(errorMessages)),
+    resolver: zodResolver(notesSchema({ errorMessages })),
   });
-  const { data: categories } = useGetCategories();
+  const { data: categoriesData } = useGetCategories();
+  const categories = categoriesData?.data || [];
   const { mutateAsync: createFeedback } = useCreateFeedback();
   const onSubmit = (data: NotesSchema) => {
     createFeedback({ data }).then((response) => {
@@ -47,66 +48,64 @@ export function NoteForm() {
     });
   };
   return (
-    <section className="w-full flex flex-col gap-4 p-5 bg-white rounded-lg  justify-center">
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="w-full grid md:grid-cols-1 lg:grid-cols-2 items-start gap-9"
-      >
-        <CustomInput
-          control={control}
-          name="name"
-          label={name}
-          placeholder={name}
-        />
-        <CustomInput
-          control={control}
-          name="email"
-          label={email}
-          placeholder={email}
-        />
-        <CustomInput
-          control={control}
-          name="subject"
-          label={subject}
-          maxLength={200}
-          placeholder={subject}
-        />
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="w-full grid md:grid-cols-1 lg:grid-cols-2 items-start p-8 bg-white rounded-lg gap-9"
+    >
+      <CustomInput
+        control={control}
+        name="name"
+        label={name}
+        placeholder={name}
+      />
+      <CustomInput
+        control={control}
+        name="email"
+        label={email}
+        placeholder={email}
+      />
+      <CustomInput
+        control={control}
+        name="subject"
+        label={subject}
+        maxLength={200}
+        placeholder={subject}
+      />
 
-        <CustomDropdown
-          label={subjectType}
-          control={control}
-          name="category"
-          options={
-            categories?.map((category) => ({
-              id: category.id,
-              label:
-                localize({ lang: lang, key: "name", object: category }) || "",
-            })) as unknown as SelectOption[]
-          }
-        />
-        <CustomTextarea
-          className="col-span-2"
-          control={control}
-          name="feedback"
-          label={noteText}
-          minRows={10}
-          maxLength={5000}
-          placeholder={noteText}
-        />
+      <CustomDropdown
+        label={subjectType}
+        control={control}
+        name="category"
+        options={
+          categories?.map((category) => ({
+            id: category.id,
+            label:
+              localize({ lang: lang, key: "name", object: category }) || "",
+          })) as SelectOption[]
+        }
+      />
+      <CustomTextarea
+        className="col-span-2"
+        control={control}
+        name="feedback"
+        label={noteText}
+        minRows={10}
+        maxLength={5000}
+        placeholder={noteText}
+      />
 
-        <div className="flex gap-2">
-          <Button variant="solid" color="primary" type="submit">
-            {send}
-          </Button>
-          <Button
-            variant="solid"
-            type="button"
-            onPress={() => push({ href: WebRoutes.HOME_PAGE })}
-          >
-            {cancel}
-          </Button>
-        </div>
-      </form>
-    </section>
+      <div className="flex gap-2">
+        <Button variant="solid" color="primary" type="submit">
+          {send}
+        </Button>
+        <Button
+          variant="solid"
+          type="button"
+          onPress={() => push({ href: WebRoutes.HOME_PAGE })}
+        >
+          {cancel}
+        </Button>
+      </div>
+    </form>
   );
 }
