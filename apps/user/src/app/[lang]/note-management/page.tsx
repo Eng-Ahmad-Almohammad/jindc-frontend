@@ -1,4 +1,4 @@
-import { NotesLanding } from "@/components/notes/notes-landing";
+import { NotesLanding } from "@/components";
 import React from "react";
 
 export default function Page() {

@@ -35,14 +35,12 @@ export function CustomDropdown<T extends FieldValues = FieldValues>({
         field: { onChange, value, ...field },
         fieldState: { invalid, error },
       }) => (
-        <div className="flex flex-col ">
-          <label htmlFor={name} className="font-bold text-sm pb-[8px]">
-            {label}
-          </label>
           <Select
             className={cn(className)}
             variant="faded"
-            classNames={{ ...classNames }}
+            classNames={{ label: "font-bold text-sm pb-[8px]", ...classNames }}
+            labelPlacement="outside-top"
+            label={label}
             selectedKeys={value ? [value] : []}
             isInvalid={invalid}
             errorMessage={error?.message}
@@ -63,7 +61,6 @@ export function CustomDropdown<T extends FieldValues = FieldValues>({
               <SelectItem key={option?.id}>{option?.label}</SelectItem>
             ))}
           </Select>
-        </div>
       )}
     />
   );

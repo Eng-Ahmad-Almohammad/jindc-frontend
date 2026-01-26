@@ -12,16 +12,14 @@ export function PaginationComponent({
   onChange: (page: number) => void;
 }) {
   return (
-    <div className="flex justify-center items-center">
-      <Pagination
-        color="primary"
-        isCompact
-        showShadow
-        className="mx-auto my-5"
-        page={page}
-        total={total}
-        onChange={onChange}
-      />
-    </div>
+    <Pagination
+      color="primary"
+      isCompact
+      showShadow
+      className="mx-auto my-5 flex justify-center items-center"
+      page={page}
+      total={total}
+      onChange={onChange}
+    />
   );
 }

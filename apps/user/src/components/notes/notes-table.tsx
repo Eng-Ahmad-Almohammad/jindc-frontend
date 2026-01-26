@@ -38,9 +38,7 @@ export function NotesTable({ notes }: { notes: Note[] }) {
     setExpandedId((prev) => (prev === id ? null : id));
   };
 
-  // const handleReplyChange = (id: number, value: string) => {
-  //   setReplies((prev) => ({ ...prev, [id]: value }));
-  // };
+ 
 
   const handleSubmitReply = (id: number) => {
     toggleExpand(id);
