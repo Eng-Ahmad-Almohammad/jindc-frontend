@@ -1,3 +1,4 @@
+import { authAr, authEn } from "./auth";
 import { dashboardsAr, dashboardsEn } from "./dashboards";
 import { datasetsAr, datasetsEn } from "./datasets";
 import { govsAr, govsEn } from "./govs";
@@ -10,6 +11,7 @@ import { topicsAr, topicsEn } from "./topics";
 import { clockManagementAr, clockManagementEn } from "./clock-management";
 
 export const userAr = {
+  auth: authAr,
   header: headerAr,
   home: homeAr,
   govs: govsAr,
@@ -23,6 +25,7 @@ export const userAr = {
 };
 
 export const userEn = {
+  auth: authEn,
   header: headerEn,
   home: homeEn,
   govs: govsEn,

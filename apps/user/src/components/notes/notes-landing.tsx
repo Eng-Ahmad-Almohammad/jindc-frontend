@@ -1,28 +1,41 @@
 "use client";
 
-import React, { useState } from "react";
+import { useGetFeedback } from "@/hooks/queries";
 import { formatDateForAPI } from "@workspace/utils";
+import React, { useState } from "react";
 
 import { NotesTable } from "./notes-table";
 import { SearchBanner, SearchItems } from "./search-banner";
-import { useGetFeedback } from "@/hooks/queries";
 
 export function NotesLanding() {
   const [page, setPage] = useState(1);
   const [activeSearchFilters, setActiveSearchFilters] = useState<SearchItems>({
-    textSearch: '',
-    typeSearch: '',
-    statusSearch: '',
+    textSearch: "",
+    typeSearch: "",
+    statusSearch: "",
     fromDate: null,
     toDate: null,
   });
-  const { data: feedback } = useGetFeedback({ 
+  const { data: feedback } = useGetFeedback({
     page,
     textSearch: activeSearchFilters.textSearch || undefined,
     typeSearch: activeSearchFilters.typeSearch || undefined,
     statusSearch: activeSearchFilters.statusSearch || undefined,
-    fromDate: formatDateForAPI(activeSearchFilters.fromDate as { year: number; month: number; day: number } | null),
-    toDate: formatDateForAPI(activeSearchFilters.toDate as { year: number; month: number; day: number } | null, true), // Add one day for toDate
+    fromDate: formatDateForAPI(
+      activeSearchFilters.fromDate as {
+        year: number;
+        month: number;
+        day: number;
+      } | null,
+    ),
+    toDate: formatDateForAPI(
+      activeSearchFilters.toDate as {
+        year: number;
+        month: number;
+        day: number;
+      } | null,
+      true,
+    ), // Add one day for toDate
     category: activeSearchFilters.typeSearch || undefined,
   });
 

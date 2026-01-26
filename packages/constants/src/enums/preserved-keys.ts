@@ -7,4 +7,8 @@ export enum PreservedKeys {
   SEARCH_CONTENT_ID_QUERY = "searchContentId",
   MAP_STORAGE_KEY = "map-storage-key",
   SEARCH_STORAGE_KEY = "search-storage-key",
+  ACCESS_TOKEN = "access-token",
+  REFRESH_TOKEN = "refresh-token",
+  ERROR_MESSAGE = "error-message",
+  LANG = "lang",
 }

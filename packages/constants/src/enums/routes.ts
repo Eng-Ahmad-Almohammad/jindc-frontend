@@ -56,6 +56,9 @@ export enum UserRoutes {
   DATASETS_CREATE_PAGE_STEP_3 = "/datasets/create/folder",
   DATASETS_CREATE_PAGE_STEP_4 = "/datasets/create/name",
 
+  // auth
+  LOGIN_PAGE = "/auth/login",
+  LOCAL_SPLASH_PAGE = "/auth/splash",
   // note management
   NOTE_MANAGEMENT_PAGE = "/note-management",
 }

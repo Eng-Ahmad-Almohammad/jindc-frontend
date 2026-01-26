@@ -12,13 +12,13 @@ export function ExpendCell({
   handleSubmitReply,
 }: {
   note: Note;
-  replies: Record<string, string>;
-  handleSubmitReply: (id: string, note: string) => void;
+  replies: Record<number, string>;
+  handleSubmitReply: (id: number) => void;
 }) {
   const { locale } = useI18n();
   const { control, watch } = useForm<{ reply: string }>({
     defaultValues: {
-      reply: replies[String(note.id)] || "",
+      reply: replies[note.id] || "",
     },
   });
   const replyValue = watch("reply");
@@ -46,23 +46,18 @@ export function ExpendCell({
           minRows={10}
           label={sendNote.reply}
           name="reply"
-          value={note.reply}
-          isDisabled={note.status === "closed"}
         />
-        {note.status !== "closed" && (
-          <div className="flex justify-end">
-            <Button
-              color="primary"
-              size="sm"
-              isDisabled={!replyValue?.trim()}
-              onPress={() => {
-                handleSubmitReply(String(note.id), replyValue || "");
-              }}
-            >
-              {sendNote.sendReply}
-            </Button>
-          </div>
-        )}
+
+        <div className="flex justify-end">
+          <Button
+            color="primary"
+            size="sm"
+            isDisabled={!replyValue?.trim()}
+            onPress={() => handleSubmitReply(note.id)}
+          >
+            {sendNote.sendReply}
+          </Button>
+        </div>
       </div>
     </div>
   );

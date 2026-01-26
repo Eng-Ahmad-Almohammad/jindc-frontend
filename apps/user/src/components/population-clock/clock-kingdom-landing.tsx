@@ -1,14 +1,15 @@
-'use client';
-import React, { useEffect } from "react";
-import { addToast, Button } from "@heroui/react";
-import { useI18n } from "@workspace/i18n";
-import { Path, SubmitHandler, useForm } from "react-hook-form";
-import { ClockKingdomSchema, clockKingdomSchema } from "@/schemas";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { CustomInput } from "@workspace/ui";
-import { z } from "zod";
-import { useGetClockKingdom } from "@/hooks/queries";
+"use client";
 import { useCreateKingdomClock } from "@/hooks/mutations";
+import { useGetClockKingdom } from "@/hooks/queries";
+import { ClockKingdomSchema, clockKingdomSchema } from "@/schemas";
+import { Button, addToast } from "@heroui/react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useI18n } from "@workspace/i18n";
+
+import { CustomInput } from "@workspace/ui";
+import React, { useEffect } from "react";
+import { Path, SubmitHandler, useForm } from "react-hook-form";
+import { z } from "zod";
 // Use input type (strings) since the schema transforms strings to numbers
 type ClockKingdomFormData = z.input<ReturnType<typeof clockKingdomSchema>>;
 export function ClockLanding() {
@@ -24,47 +25,76 @@ export function ClockLanding() {
     nonJordanianGrowthRate,
   } = locale.user.clockManagement.kingdom;
   const { save } = locale.common.global.buttons;
-  const { data: clockKingdomData } = useGetClockKingdom();
-  const { control, handleSubmit, reset, watch, setValue } = useForm<ClockKingdomFormData>({
-    mode: "all",
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(clockKingdomSchema({ locale })) as any,
-    defaultValues: {
-      malePercentage: "",
-      femalePercentage: "",
-      jordanianNumber: "",
-      nonJordanianNumber: "",
-      jordanianGrowthRate: "",
-      nonJordanianGrowthRate: "",
-    },
-  });
+  const { data: clockKingdom } = useGetClockKingdom();
+  const clockKingdomData = clockKingdom?.data?.[0];
+  const { control, handleSubmit, reset, watch, setValue } =
+    useForm<ClockKingdomFormData>({
+      mode: "all",
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      resolver: zodResolver(clockKingdomSchema({ locale })) as any,
+      defaultValues: {
+        malePercentage: "",
+        femalePercentage: "",
+        jordanianNumber: "",
+        nonJordanianNumber: "",
+        jordanianGrowthRate: "",
+        nonJordanianGrowthRate: "",
+      },
+    });
 
   // Watch male percentage and auto-update female percentage
   const malePercentageValue = watch("malePercentage");
-    const femalePercentageValue = watch("femalePercentage");
-const fixed = (num: number, decimals = 2) =>
-  Number(num.toFixed(decimals));
-useEffect(() => {
-  if (malePercentageValue !== undefined && malePercentageValue !== "") {
-    const maleNum = Number(malePercentageValue);
+  const femalePercentageValue = watch("femalePercentage");
+  const fixed = (num: number, decimals = 2) => Number(num.toFixed(decimals));
+  useEffect(() => {
+    if (malePercentageValue !== undefined && malePercentageValue !== "") {
+      const maleNum = Number(malePercentageValue);
 
-    if (!isNaN(maleNum) && maleNum >= 0 && maleNum <= 1) {
-      const femaleValue = fixed(1 - maleNum, 2).toString();
-      setValue("femalePercentage", femaleValue, { shouldValidate: true });
+      if (!isNaN(maleNum) && maleNum >= 0 && maleNum <= 1) {
+        const femaleValue = fixed(1 - maleNum, 2).toString();
+        setValue("femalePercentage", femaleValue, { shouldValidate: true });
+      }
     }
-  }
-}, [malePercentageValue, setValue]);
+  }, [malePercentageValue, setValue]);
 
-useEffect(() => {
-  if (femalePercentageValue !== undefined && femalePercentageValue !== "") {
-    const femaleNum = Number(femalePercentageValue);
+  useEffect(() => {
+    if (femalePercentageValue !== undefined && femalePercentageValue !== "") {
+      const femaleNum = Number(femalePercentageValue);
 
-    if (!isNaN(femaleNum) && femaleNum >= 0 && femaleNum <= 1) {
-      const maleValue = fixed(1 - femaleNum, 2).toString();
-      setValue("malePercentage", maleValue, { shouldValidate: true });
+      if (!isNaN(femaleNum) && femaleNum >= 0 && femaleNum <= 1) {
+        const maleValue = fixed(1 - femaleNum, 2).toString();
+        setValue("malePercentage", maleValue, { shouldValidate: true });
+      }
     }
-  }
-}, [femalePercentageValue, setValue]);
+  }, [femalePercentageValue, setValue]);
+  // Populate form when data is loaded
+  useEffect(() => {
+    if (clockKingdomData) {
+      reset({
+        malePercentage:
+          clockKingdomData.male_population_percentage?.toString() || "",
+        femalePercentage:
+          clockKingdomData.male_population_percentage !== undefined
+            ? (1 - clockKingdomData.male_population_percentage).toString()
+            : "",
+        jordanianNumber:
+          clockKingdomData.number_of_jordanian_population_in_end_of_year?.toString() ||
+          "",
+        nonJordanianNumber:
+          clockKingdomData.number_of_non_jordanian_population_in_end_of_year?.toString() ||
+          "",
+        jordanianGrowthRate:
+          clockKingdomData.growth_rate_of_jordanian_population?.toString() ||
+          "",
+        nonJordanianGrowthRate:
+          clockKingdomData.growth_rate_of_non_jordanian_population?.toString() ||
+          "",
+      });
+    }
+  }, [clockKingdomData, reset]);
+
+  // Watch male percentage and auto-update female percentage
+ 
   // Populate form when data is loaded
   useEffect(() => {
     if (clockKingdomData) {
@@ -123,12 +153,15 @@ useEffect(() => {
       male_population_percentage: data.malePercentage,
       female_population_percentage: data.femalePercentage,
       number_of_jordanian_population_in_end_of_year: data.jordanianNumber,
-      number_of_non_jordanian_population_in_end_of_year: data.nonJordanianNumber,
+      number_of_non_jordanian_population_in_end_of_year:
+        data.nonJordanianNumber,
       growth_rate_of_jordanian_population: data.jordanianGrowthRate,
       growth_rate_of_non_jordanian_population: data.nonJordanianGrowthRate,
     };
-    
-    const response = await createKingdomClock({ data: apiData as unknown as Partial<ClockKingdomSchema> });
+
+    const response = await createKingdomClock({
+      data: apiData as unknown as Partial<ClockKingdomSchema>,
+    });
     if (response.success) {
       addToast({
         title: response.message,

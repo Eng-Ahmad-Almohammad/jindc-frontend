@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Input, Tab, Tabs } from "@heroui/react";
+import { Button, Divider, Input, Tab, Tabs } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import {
   useCustomRouter,
@@ -8,7 +8,7 @@ import {
   useWindowSize,
 } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { HeroCard } from "@workspace/ui";
+import { BreadcrumbsComponent, HeroCard } from "@workspace/ui";
 import { Plus, Search } from "lucide-react";
 import { usePathname } from "next/navigation";
 import React, { Fragment, useEffect } from "react";
@@ -24,6 +24,13 @@ export function DashboardsHero() {
   const [debouncedSearchValue] = useDebounce(searchValue, 700);
   const { isSmallDevice } = useWindowSize();
   const pathname = usePathname();
+
+  const { home } = locale.common.global.breadcrumbs;
+
+  const crumbs = [
+    { route: UserRoutes.HOME_PAGE, title: home },
+    { route: UserRoutes.DASHBOARDS_UNPUBLISHED_PAGE, title: hero?.dashboards },
+  ];
 
   useEffect(() => {
     appendQueryString({
@@ -63,6 +70,10 @@ export function DashboardsHero() {
         <h1 className="text-xl font-bold text-brand-steel">{hero?.title}</h1>
         <p className="text-sm text-gray-500">{hero?.searchDescription}</p>
       </HeroCard>
+
+      <BreadcrumbsComponent crumbs={crumbs} />
+
+      <Divider />
 
       <Tabs
         color="primary"

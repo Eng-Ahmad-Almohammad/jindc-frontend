@@ -4,6 +4,7 @@ export const headerEn = {
   topics: "Topics",
   tables: "Tables",
   charts: "Charts",
-  clock: "Population Clock",
+  clock: "Population Clock Settings",
+  logout: "Logout",
   noteManagement: "Note Management",
 };

@@ -14,7 +14,7 @@ export const landingPageAr = {
     main: "المواضيع الإحصائية",
     modeling: "النمذجة",
     platforms: "المنصات",
-    selectiveIndicators: "مؤشرات مختارة",
+    selectiveIndicators: "راصد",
     statisticalServices: "الخدمات الإحصائية",
   },
   banner: {
@@ -74,7 +74,8 @@ export const landingPageAr = {
   },
   maps: {
     racingIndicators: "المؤشرات السباقية",
-    inistryPlanningIndicators: "مؤشرات وزارة التخطيط ",
+    inistryPlanningIndicators: "بوصلة الإقتصاد ",
+    statisticalBook: "الكتاب الإحصائي",
   },
   statisticalServices: {
     AccountChangeService: "خدمة تحويل نوع الحساب",

@@ -6,10 +6,16 @@ import { HeroCard } from "@workspace/ui";
 import {
   BookOpen,
   Calendar,
+  ChartNoAxesCombined,
+  ChartPie,
   Crown,
+  FileText,
+  Hash,
+  LayoutDashboard,
   LayoutTemplate,
   LucideIcon,
   MapPin,
+  Table,
 } from "lucide-react";
 import React from "react";
 
@@ -20,7 +26,13 @@ type RouteKey =
   | "calendarConfig"
   | "kingdomDetails"
   | "governorates"
-  | "topics";
+  | "topics"
+  | "kpis"
+  | "dashboards"
+  | "tables"
+  | "charts"
+  | "clock"
+  | "noteManagement";
 
 interface RouteConfig {
   key: RouteKey;
@@ -29,11 +41,6 @@ interface RouteConfig {
 }
 
 const routeConfigs: RouteConfig[] = [
-  {
-    key: "topics",
-    route: UserRoutes.TOPICS_PAGE,
-    icon: BookOpen,
-  },
   {
     key: "kingdomDetails",
     route: UserRoutes.KINGDOM_KPIS_PAGE,
@@ -53,6 +60,41 @@ const routeConfigs: RouteConfig[] = [
     key: "calendarConfig",
     route: UserRoutes.CALENDAR_CONFIG_PAGE,
     icon: Calendar,
+  },
+  {
+    key: "topics",
+    route: UserRoutes.TOPICS_PAGE,
+    icon: BookOpen,
+  },
+  {
+    key: "kpis",
+    route: UserRoutes.KPIS_PAGE,
+    icon: ChartPie,
+  },
+  {
+    key: "dashboards",
+    route: UserRoutes.DASHBOARDS_UNPUBLISHED_PAGE,
+    icon: LayoutDashboard,
+  },
+  {
+    key: "tables",
+    route: UserRoutes.DATASETS_UNPUBLISHED_PAGE,
+    icon: Table,
+  },
+  {
+    key: "charts",
+    route: UserRoutes.LINEAR_DASHBOARDS_PAGE,
+    icon: ChartNoAxesCombined,
+  },
+  {
+    key: "clock",
+    route: UserRoutes.CLOCK_PAGE,
+    icon: Hash,
+  },
+  {
+    key: "noteManagement",
+    route: UserRoutes.NOTE_MANAGEMENT_PAGE,
+    icon: FileText,
   },
 ];
 

@@ -105,7 +105,7 @@ export function NotesTable({
                     <ExpendCell
                       note={note}
                       replies={replies}
-                      handleSubmitReply={handleSubmitReply}
+                      handleSubmitReply={(id: number) => handleSubmitReply(String(id), replies[String(id)] || "")}
                     />
                   </TableCell>
                 </TableRow>
@@ -116,9 +116,11 @@ export function NotesTable({
       </Table>
       {totalPages > 1 && (
         <PaginationComponent
-          total={totalPages}
+          totalRecords={count}
+          pageSize={recordsPerPage}
+          className="flex justify-center items-center"
+          setPage={onPageChange}
           page={page}
-          onChange={onPageChange}
         />
       )}
     </>

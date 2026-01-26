@@ -11,6 +11,8 @@ export interface KPIsStoreState {
   setKpiDraft: (data: Partial<CreateKPISchema>) => void;
   isSafeToNavigate: boolean;
   setIsSafeToNavigate: (value: boolean) => void;
+  isPlacementsLocked: boolean;
+  setIsPlacementsLocked: (value: boolean) => void;
   isHydrated: boolean;
   setIsHydrated: (value: boolean) => void;
 }
@@ -50,6 +52,10 @@ const getInitialState = (set: {
   isHydrated: false,
   setIsHydrated: (isHydrated) => {
     set((state) => ({ ...state, isHydrated }));
+  },
+  isPlacementsLocked: false,
+  setIsPlacementsLocked: (isPlacementsLocked) => {
+    set((state) => ({ ...state, isPlacementsLocked }));
   },
 });
 

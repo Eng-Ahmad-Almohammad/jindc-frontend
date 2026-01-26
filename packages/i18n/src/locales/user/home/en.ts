@@ -5,6 +5,12 @@ export const homeEn = {
     calendarConfig: "Calendar Config",
     kingdomDetails: "Kingdom Details",
     governorates: "Governorates",
+    dashboards: "Dashboards",
+    kpis: "KPIs",
     topics: "Topics",
+    tables: "Tables",
+    charts: "Charts",
+    clock: "Population Clock Settings",
+    noteManagement: "Note Management",
   },
 };

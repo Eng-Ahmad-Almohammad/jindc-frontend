@@ -5,6 +5,12 @@ export const homeAr = {
     calendarConfig: "إعدادات التقويم",
     kingdomDetails: "تفاصيل المملكة",
     governorates: "المحافظات",
-    topics: "المواضيع",
+    dashboards: "لوحات التحكم",
+    kpis: "مؤشرات الأداء الرئيسية",
+    topics: "المواضيع والمحتويات",
+    tables: "الجداول الاحصائية",
+    charts: "الرسوم البيانية",
+    clock: "اعدادات الساعة السكانية",
+    noteManagement: "إدارة الملاحظات",
   },
 };

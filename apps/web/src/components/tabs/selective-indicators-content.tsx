@@ -19,6 +19,10 @@ export function SelectiveIndicatorsContent() {
       link: "https://fsmis.dos.gov.jo/superset/dashboard/f6939a35-1620-4538-81e4-703199797a69/?standalone=1&native_filters_key=OGJ53trHxrtp7nf0DQSI17RQOiJgMMtcL_r9XQ5VQ6mhg2RJa7x8zR4oJjDkkT1G",
       isExternal: true,
     },
+    {
+      name: maps.statisticalBook,
+      link: WebRoutes.HOME_PAGE,
+    },
   ];
 
   return (

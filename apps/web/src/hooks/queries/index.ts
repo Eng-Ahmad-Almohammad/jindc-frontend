@@ -14,3 +14,4 @@ export * from "./use-get-sections-trends";
 export * from "./use-get-section-dashboards";
 export * from "./use-generate-superset-embed-token";
 export * from "./use-get-search-suggestions";
+export * from "./use-get-category";

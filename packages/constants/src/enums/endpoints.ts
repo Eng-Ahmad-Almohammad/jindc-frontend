@@ -1,5 +1,11 @@
 /* eslint-disable @typescript-eslint/no-duplicate-enum-values */
 export enum BackendEndpoints {
+  // auth
+  LOGIN = "/auth/accounts/oidc/keycloak/login/",
+  LOGOUT = "/auth/keycloak/sso-logout/",
+  REFRESH_TOKEN = "/auth/refresh/",
+  GET_USER_INFO = "/auth/profile/",
+
   // datasets
   GET_DATASETS = "/superset/datasets/",
   GET_AVAILABLE_DATASETS = "/superset/datasets/available/",
@@ -15,6 +21,8 @@ export enum BackendEndpoints {
   GET_TOPICS_TREE = "/content/tree/",
   GET_TREE_RANGE = "/content/tree-range/",
   GET_GOVERNORATES = "/content/governorate/",
+  GET_GOVERNORATE_BY_ID = "/content/governorate/GOV_ID/",
+  UPDATE_GOVERNORATE = "/content/governorate/GOV_ID/",
 
   // trends
   GET_TRENDS = "/kpis/with-trends/public/topics/",
@@ -83,14 +91,21 @@ export enum BackendEndpoints {
   CREATE_DASHBOARD = "/superset/dashboards/",
   // config
   GET_POPULATION_GLOBAL_VARIABLES = "/config/population-global-variables/",
-
   // superset
   GENERATE_SUPERSET_EMBED_TOKEN = "/superset/dashboards/DASHBOARD_ID/embed-token/",
 
   // feedback
-  GET_FEEDBACK_ADMIN = "/cms/feedback/admin/",
-  GET_CATEGORIES = "/cms/feedback/categories/",
   CREATE_REPLY_FEEDBACK="/cms/feedback/admin/FEEDBACK_ID/reply/",
+  CREATE_FEEDBACK = "/cms/feedback/",
+  GET_CATEGORIES = "/cms/feedback/categories/",
+  
+  // governorate indicators
+  GET_GOV_INDICATORS = "",
+  GET_AVAILABLE_INDICATORS = "",
+  CREATE_GOV_INDICATOR = "",
+  DELETE_GOV_INDICATOR = "",
+
+  GET_FEEDBACK_ADMIN = "/cms/feedback/admin/",
   //population clock
   GET_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
   CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",

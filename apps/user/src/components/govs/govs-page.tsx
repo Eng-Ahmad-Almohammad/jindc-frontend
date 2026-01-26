@@ -1,16 +1,21 @@
 "use client";
 
-import { GOVERNORATE, UserRoutes } from "@workspace/constants";
-import { useI18n } from "@workspace/i18n";
-import { CityCode } from "@workspace/types";
+import { RouterCardItem, RouterCards } from "@/components";
+import { BASE_BACKEND_API } from "@/constants";
+import { Spinner } from "@heroui/react";
+import { UserRoutes } from "@workspace/constants";
+import { useGetGovernorates } from "@workspace/hooks";
+import { localize, useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent, HeroCard } from "@workspace/ui";
 import { MapPin } from "lucide-react";
-import React from "react";
-
-import { RouterCardItem, RouterCards } from "../home/router-cards";
+import React, { useMemo } from "react";
 
 export function GovsPage() {
   const { locale, lang } = useI18n();
+
+  const { data: governoratesData, isPending } = useGetGovernorates({
+    BASE_BACKEND_API,
+  });
 
   const { governorates } = locale.common.global.content;
   const { title } = locale.user.govs;
@@ -27,17 +32,25 @@ export function GovsPage() {
     },
   ];
 
-  const items: RouterCardItem[] = Object.entries(GOVERNORATE).map(
-    ([code, gov]) => ({
-      key: code,
-      route: UserRoutes.GOVERNORATE_DETAILS_PAGE.replace(
-        "GOV_ID",
-        code as CityCode,
-      ),
-      icon: MapPin,
-      label: gov[lang],
-    }),
-  );
+  const items: RouterCardItem[] = useMemo(() => {
+    if (!governoratesData?.data) {
+      return [];
+    }
+
+    return governoratesData.data
+      .filter((gov) => gov?.id)
+      .map((gov) => ({
+        key: gov.id!,
+        route: UserRoutes.GOVERNORATE_DETAILS_PAGE.replace("GOV_ID", gov.id!),
+        icon: MapPin,
+        label:
+          localize({
+            object: gov,
+            lang,
+            key: "name",
+          }) || "",
+      }));
+  }, [governoratesData, lang]);
 
   return (
     <div className="flex flex-col gap-4 p-10">
@@ -47,7 +60,11 @@ export function GovsPage() {
 
       <BreadcrumbsComponent crumbs={crumbs} />
 
-      <RouterCards items={items} />
+      {isPending ? (
+        <Spinner className="mx-auto my-20" color="primary" size="lg" />
+      ) : (
+        <RouterCards items={items} />
+      )}
     </div>
   );
 }
