@@ -24,7 +24,6 @@ export function NotesTable({ notes }: { notes: Note[] }) {
   const { locale } = useI18n();
 
   const recordsPerPage = paginationLimit.notes;
-  const totalPages = Math.ceil(notes.length / recordsPerPage);
   const startIndex = (currentPage - 1) * recordsPerPage;
   const endIndex = startIndex + recordsPerPage;
   const paginatedNotes = notes.slice(startIndex, endIndex);
@@ -107,7 +106,9 @@ export function NotesTable({ notes }: { notes: Note[] }) {
       </Table>
       {notes.length > recordsPerPage && (
         <PaginationComponent
-          total={totalPages}
+          totalRecords={notes.length}
+          pageSize={recordsPerPage}
+          setPage={setCurrentPage}
           page={currentPage}
           onChange={(page) => setCurrentPage(page)}
         />
