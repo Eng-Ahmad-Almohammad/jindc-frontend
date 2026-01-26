@@ -17,10 +17,19 @@ import { PaginationComponent } from "@workspace/ui";
 import { format } from "date-fns";
 import React, { Fragment, useState } from "react";
 
-export function NotesTable({ notes, count }: { notes: Note[]; count: number }) {
+export function NotesTable({
+  notes,
+  count,
+  page,
+  onPageChange,
+}: {
+  notes: Note[];
+  count: number;
+  page: number;
+  onPageChange: (page: number) => void;
+}) {
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [replies] = useState<Record<number, string>>({});
-  const [currentPage, setCurrentPage] = useState(1);
   const { locale } = useI18n();
   const recordsPerPage = paginationLimit.notes;
   const totalPages = Math.ceil(count / recordsPerPage);
@@ -92,11 +101,11 @@ export function NotesTable({ notes, count }: { notes: Note[]; count: number }) {
       </Table>
       {totalPages > 1 && (
         <PaginationComponent
-          totalRecords={notes.length}
+          totalRecords={count}
           pageSize={recordsPerPage}
-          setPage={setCurrentPage}
-          page={currentPage}
-          onChange={(page) => setCurrentPage(page)}
+          className="flex justify-center items-center"
+          setPage={onPageChange}
+          page={page}
         />
       )}
     </>

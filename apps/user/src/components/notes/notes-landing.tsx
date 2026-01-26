@@ -1,28 +1,41 @@
 "use client";
 
-import React, { useState } from "react";
+import { useGetFeedback } from "@/hooks/queries";
 import { formatDateForAPI } from "@workspace/utils";
+import React, { useState } from "react";
 
 import { NotesTable } from "./notes-table";
 import { SearchBanner, SearchItems } from "./search-banner";
-import { useGetFeedback } from "@/hooks/queries";
 
 export function NotesLanding() {
   const [page, setPage] = useState(1);
   const [activeSearchFilters, setActiveSearchFilters] = useState<SearchItems>({
-    textSearch: '',
-    typeSearch: '',
-    statusSearch: '',
+    textSearch: "",
+    typeSearch: "",
+    statusSearch: "",
     fromDate: null,
     toDate: null,
   });
-  const { data: feedback } = useGetFeedback({ 
+  const { data: feedback } = useGetFeedback({
     page,
     textSearch: activeSearchFilters.textSearch || undefined,
     typeSearch: activeSearchFilters.typeSearch || undefined,
     statusSearch: activeSearchFilters.statusSearch || undefined,
-    fromDate: formatDateForAPI(activeSearchFilters.fromDate as { year: number; month: number; day: number } | null),
-    toDate: formatDateForAPI(activeSearchFilters.toDate as { year: number; month: number; day: number } | null, true), // Add one day for toDate
+    fromDate: formatDateForAPI(
+      activeSearchFilters.fromDate as {
+        year: number;
+        month: number;
+        day: number;
+      } | null,
+    ),
+    toDate: formatDateForAPI(
+      activeSearchFilters.toDate as {
+        year: number;
+        month: number;
+        day: number;
+      } | null,
+      true,
+    ), // Add one day for toDate
     category: activeSearchFilters.typeSearch || undefined,
   });
 
@@ -34,14 +47,18 @@ export function NotesLanding() {
     setPage(1); // Reset to first page when searching
   };
 
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+  };
+
   return (
     <div className="space-y-4 m-7 rounded-2xl p-4 shadow-md bg-white">
       <SearchBanner onSearch={handleSearch} />
-      <NotesTable 
-        notes={notes} 
+      <NotesTable
+        notes={notes}
         count={count}
         page={page}
-        onPageChange={setPage}
+        onPageChange={handlePageChange}
       />
     </div>
   );

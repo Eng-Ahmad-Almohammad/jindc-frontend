@@ -1,3 +1,5 @@
+import { Category } from "@workspace/types";
+
 export type Note = {
   id: number;
   category: Category;
@@ -15,13 +17,4 @@ export type Note = {
   reference_number: string;
   replied_at: string;
   reply: string;
-
-};
-export type Category = {
-  id: string;
-  name_ar: string;
-  name_en: string;
-  description_ar: string;
-  description_en: string;
-
 };
