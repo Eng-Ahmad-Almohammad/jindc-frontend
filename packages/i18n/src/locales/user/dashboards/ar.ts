@@ -1,6 +1,7 @@
 export const dashboardsAr = {
   hero: {
     title: "لوحات البيانات",
+    dashboards: "لوحات البيانات",
     published: "لوحات البيانات المنشورة",
     unpublished: "لوحات البيانات غير المنشورة",
     search: "ابحث في لوحات البيانات",

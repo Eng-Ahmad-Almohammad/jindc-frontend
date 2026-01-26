@@ -7,5 +7,7 @@ export * from "./breadcrumbs";
 export * from "./topic-chip";
 export * from "./custom-pickers";
 export * from "./custom-select";
+export * from "./custom-input";
 export * from "./web-title";
 export * from "./portal";
+export * from "./pagination-component";
