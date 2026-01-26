@@ -54,4 +54,8 @@ export enum UserRoutes {
   DATASETS_CREATE_PAGE_STEP_2 = "/datasets/create/columns",
   DATASETS_CREATE_PAGE_STEP_3 = "/datasets/create/folder",
   DATASETS_CREATE_PAGE_STEP_4 = "/datasets/create/name",
+
+  // auth
+  LOGIN_PAGE = "/auth/login",
+  LOCAL_SPLASH_PAGE = "/auth/splash",
 }

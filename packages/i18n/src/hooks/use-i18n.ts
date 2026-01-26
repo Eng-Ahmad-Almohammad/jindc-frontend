@@ -1,5 +1,7 @@
 "use client";
 
+import { setCookieAction } from "@workspace/i18n";
+import { PreservedKeys } from "@workspace/constants";
 import { Lang, Locale, ar, getLocales } from "@workspace/i18n";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { useMemo } from "react";
@@ -21,15 +23,22 @@ export function useI18n() {
     [lang],
   );
 
-  const toggleLang = () => {
+  const toggleLang = async () => {
     const parts = pathName.split("/");
-    parts[1] = lang === "ar" ? "en" : "ar";
+    const newLang = lang === "ar" ? "en" : "ar";
+    parts[1] = newLang;
+
+    await setCookieAction(PreservedKeys.LANG, newLang);
+
     router.push(`${parts.join("/")}`);
   };
 
-  const switchLang = (lang: Lang) => {
+  const switchLang = async (lang: Lang) => {
     const parts = pathName.split("/");
     parts[1] = lang;
+
+    await setCookieAction(PreservedKeys.LANG, lang);
+
     router.push(`${parts.join("/")}`);
   };
 
