@@ -11,3 +11,6 @@ export * from "./governorate";
 export * from "./content";
 export * from "./population-global-variables";
 export * from "./user";
+export * from "./select-option";
+export * from "./category";
+export * from "./feedback-response";

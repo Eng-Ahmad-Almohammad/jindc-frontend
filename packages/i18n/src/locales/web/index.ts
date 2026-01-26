@@ -4,6 +4,7 @@ import { headerAr, headerEn } from "./header";
 import { landingPageAr, landingPageEn } from "./landing-page";
 import { mainTopicsAr, mainTopicsEn } from "./main-topic";
 import { sectionAr, sectionEn } from "./section";
+import { sendNotesAr, sendNotesEn } from "./send-notes";
 
 export const webAr = {
   header: headerAr,
@@ -12,6 +13,7 @@ export const webAr = {
   mainTopics: mainTopicsAr,
   section: sectionAr,
   gov: govAr,
+  sendNotes: sendNotesAr,
 };
 
 export const webEn = {
@@ -21,4 +23,5 @@ export const webEn = {
   mainTopics: mainTopicsEn,
   section: sectionEn,
   gov: govEn,
+  sendNotes: sendNotesEn,
 };

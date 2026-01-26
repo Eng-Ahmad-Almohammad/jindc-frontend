@@ -7,6 +7,7 @@ export enum WebRoutes {
   FLEXMONSTER_PAGE = "/flexmonster/DASHBOARD_ID",
   UNDER_PROCESS_PAGE = "/under-process",
   KPIS_PAGE = "/kpis",
+  SEND_NOTES_PAGE = "/send-notes",
 }
 
 export enum UserRoutes {
