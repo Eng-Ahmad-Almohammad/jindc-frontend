@@ -2,7 +2,7 @@
 
 import { TrendChartCard, TrendChartDetailedCard } from "@/components";
 import { useGetTrendCharts } from "@/hooks";
-import { CityCode } from "@/types";
+import { CityCode } from "@workspace/types";
 import { Spinner } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import { TopicTrendChartType } from "@workspace/types";

@@ -2,14 +2,14 @@
 
 import { ContentsSlider, TrendChartsListings } from "@/components";
 import { useGetTreeRange } from "@/hooks";
-import { CityCode } from "@/types";
 import { Button } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { WindowSize, useCustomRouter, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
+import { CityCode } from "@workspace/types";
 import { Topic } from "@workspace/types";
 import { useParams } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 const visibleSlides: Record<WindowSize, number> = {
   base: 1,
@@ -31,25 +31,26 @@ export function TopicsSlider({
   const { currentScreen } = useWindowSize();
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
 
-  const { data: topics, isLoading } = useGetTreeRange({ from: 1, to: 2 });
+  const { data, isLoading } = useGetTreeRange({ from: 1, to: 2 });
+
+  const topics = useMemo(
+    () => (Array.isArray(data?.data) ? data?.data : []) as Topic[],
+    [data],
+  );
 
   const { mainTopics } = locale.web.landingPage;
   const { buttons } = locale.common.global;
 
   useEffect(() => {
-    if (
-      (topics as Topic[])?.length &&
-      !selectedTopicId &&
-      (topics as Topic[])?.[0]?.id
-    ) {
-      setSelectedTopicId((topics as Topic[])?.[0]?.id || null);
+    if (topics?.length && !selectedTopicId && topics?.[0]?.id) {
+      setSelectedTopicId(topics?.[0]?.id);
     }
   }, [topics, selectedTopicId]);
 
   return (
     <section className="w-full flex flex-col gap-4 py-5">
       <ContentsSlider
-        resources={(topics as Topic[]) || []}
+        resources={topics || []}
         isLoading={isLoading}
         selectedKey={selectedTopicId}
         setSelectedKey={setSelectedTopicId}

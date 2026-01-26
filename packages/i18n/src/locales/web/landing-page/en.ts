@@ -69,6 +69,7 @@ export const landingPageEn = {
     DOS: "Department of Statistics",
     jordanianDevelopmentPortal: "Jordanian Development Portal",
     foodSecurity: "Food Security Platform",
+    womenStatistics: "Women Statistics Platform",
   },
   maps: {
     racingIndicators: "Racing Indicators",

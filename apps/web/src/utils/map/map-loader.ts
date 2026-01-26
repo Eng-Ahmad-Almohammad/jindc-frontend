@@ -3,6 +3,7 @@ import { MapColors, MapProps } from "@/types";
 import {
   fetchGeoJsonData,
   getGovBordersSource,
+  getJordanShadowSource,
   getWhiteMaskSource,
   govOnClick,
   mapOnMouseEnter,
@@ -57,6 +58,12 @@ export async function mapLoader({
       "governorate-outlines",
       getGovBordersSource({ features: governorateData?.features ?? [] }),
     );
+
+    // Add shadow source using unified Jordan boundary
+    mapRef.current.addSource(
+      "jordan-shadow",
+      getJordanShadowSource({ features: governorateData?.features ?? [] }),
+    );
   }
 
   mapRef.current.addLayer({
@@ -67,6 +74,76 @@ export async function mapLoader({
       "fill-color": themeColors.background,
       "fill-opacity": 0.7,
     },
+  });
+
+  // ---- Shadow layers for backdrop blur effect ----
+  // Multiple layers with decreasing opacity create a smooth shadow gradient
+  // Shadow is applied to the unified Jordan shape to avoid stacking on internal borders
+  const fillTranslate: [number, number] = [0.4, 0.3];
+
+  const shadowLayers: {
+    id: string;
+    blur: number;
+    opacity: number;
+    fillTranslate: [number, number];
+  }[] = [
+    {
+      id: "jordan-shadow-7",
+      blur: 14,
+      opacity: 0.05,
+      fillTranslate,
+    },
+    {
+      id: "jordan-shadow-6",
+      blur: 8,
+      opacity: 0.08,
+      fillTranslate,
+    },
+    {
+      id: "jordan-shadow-5",
+      blur: 4,
+      opacity: 0.12,
+      fillTranslate,
+    },
+    {
+      id: "jordan-shadow-4",
+      blur: 20,
+      opacity: 0.03,
+      fillTranslate,
+    },
+    {
+      id: "jordan-shadow-3",
+      blur: 14,
+      opacity: 0.05,
+      fillTranslate,
+    },
+    {
+      id: "jordan-shadow-2",
+      blur: 8,
+      opacity: 0.08,
+      fillTranslate,
+    },
+    {
+      id: "jordan-shadow-1",
+      blur: 4,
+      opacity: 0.12,
+      fillTranslate,
+    },
+  ];
+
+  shadowLayers.forEach(({ id, blur, opacity, fillTranslate }) => {
+    if (!mapRef.current) return;
+
+    mapRef.current.addLayer({
+      id,
+      type: "fill",
+      source: "jordan-shadow",
+      paint: {
+        "fill-color": themeColors.shadowColor,
+        "fill-opacity": opacity,
+        "fill-translate": [blur * fillTranslate[0], blur * fillTranslate[1]], // Offset for depth effect
+      },
+    });
   });
 
   // Wait for the layer to be rendered before showing the map

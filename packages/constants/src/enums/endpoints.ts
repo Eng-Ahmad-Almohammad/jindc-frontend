@@ -15,6 +15,8 @@ export enum BackendEndpoints {
   GET_TOPICS_TREE = "/content/tree/",
   GET_TREE_RANGE = "/content/tree-range/",
   GET_GOVERNORATES = "/content/governorate/",
+  GET_GOVERNORATE_BY_ID = "/content/governorate/GOV_ID/",
+  UPDATE_GOVERNORATE = "/content/governorate/GOV_ID/",
 
   // trends
   GET_TRENDS = "/kpis/with-trends/public/topics/",
@@ -60,6 +62,7 @@ export enum BackendEndpoints {
   CREATE_FOLDER_API = "/superset/dataset-configurations/",
 
   GET_SEARCH = "/search/",
+  GET_SEARCH_SUGGESTIONS = "/search/autocomplete/",
   GET_MAIN_INDICATORS = "/indicators/main/",
   GET_TOPIC_BY_ID = "/content/topics/TOPIC_ID/",
   GET_SECTIONS = "/content/topics/TOPIC_ID/sections/",
@@ -85,4 +88,10 @@ export enum BackendEndpoints {
 
   // superset
   GENERATE_SUPERSET_EMBED_TOKEN = "/superset/dashboards/DASHBOARD_ID/embed-token/",
+
+  // governorate indicators
+  GET_GOV_INDICATORS = "",
+  GET_AVAILABLE_INDICATORS = "",
+  CREATE_GOV_INDICATOR = "",
+  DELETE_GOV_INDICATOR = "",
 }

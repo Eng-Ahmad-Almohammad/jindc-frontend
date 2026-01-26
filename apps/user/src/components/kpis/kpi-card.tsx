@@ -66,8 +66,12 @@ export function KPICard({
     const valueDiff =
       Number(kpi?.current_value || 0) - Number(kpi?.previous_value || 0) + 10;
 
-    const valueDiffPercentage =
-      (valueDiff / Number(kpi?.previous_value || 0)) * 100;
+    const previousValue = Number(kpi?.previous_value || 0);
+    const calculatedPercentage =
+      previousValue === 0 ? 0 : (valueDiff / previousValue) * 100;
+    const valueDiffPercentage = !isFinite(calculatedPercentage)
+      ? 0
+      : calculatedPercentage;
 
     const valueDiffColor =
       (valueDiff > 0
@@ -111,17 +115,19 @@ export function KPICard({
   return (
     <Card shadow="sm" className={cn("", className)} {...props}>
       <CardHeader className="w-full flex items-center gap-2 flex-wrap">
-        <div className="flex items-center gap-2">
-          {LucideIcon && <LucideIcon className="size-5 m-auto" />}
+        <div className="flex items-center gap-2 min-w-0">
+          {LucideIcon && <LucideIcon className="size-5 m-auto shrink-0" />}
 
-          <h3
-            className={cn(
-              "text-start text-lg font-semibold",
-              !LucideIcon && "col-span-2",
-            )}
-          >
-            {name}
-          </h3>
+          <Tooltip content={name}>
+            <h3
+              className={cn(
+                "text-start text-lg font-semibold truncate min-w-0 max-w-full whitespace-nowrap overflow-hidden",
+                !LucideIcon && "col-span-2",
+              )}
+            >
+              {name}
+            </h3>
+          </Tooltip>
 
           <Chip
             size="sm"
@@ -158,21 +164,34 @@ export function KPICard({
           <span className="text-sm text-gray-500">{unit}</span>
         </p>
 
-        <menu className="flex flex-wrap items-center justify-start gap-2">
-          {kpi?.placements?.map((placement) => (
-            <Chip
-              key={placement?.id}
-              size="sm"
-              variant="bordered"
-              color="primary"
-            >
-              {localize({
-                object: placement?.entity_info,
-                lang: lang,
-                key: "name",
-              }) || "--"}
-            </Chip>
-          ))}
+        <menu className="w-full max-w-full flex items-center justify-start gap-2 overflow-hidden">
+          {kpi?.placements?.map((placement) => {
+            const placementName = localize({
+              object: placement?.entity_info,
+              lang: lang,
+              key: "name",
+            });
+
+            if (!placementName) return null;
+
+            return (
+              <Tooltip key={placement?.id} content={placementName}>
+                <Chip
+                  size="sm"
+                  variant="bordered"
+                  color="primary"
+                  className="max-w-[200px] min-w-0"
+                  classNames={{
+                    content:
+                      "min-w-0 truncate overflow-hidden text-ellipsis whitespace-nowrap",
+                    base: "max-w-[200px] min-w-0",
+                  }}
+                >
+                  {placementName}
+                </Chip>
+              </Tooltip>
+            );
+          })}
         </menu>
       </CardBody>
 

@@ -22,7 +22,8 @@ export const useSearchParamsHandler = () => {
         }
       });
 
-      return newParams.toString();
+      // Replace + with %20 for proper URL encoding of spaces
+      return newParams.toString().replace(/\+/g, "%20");
     },
     [searchParams],
   );
@@ -37,7 +38,10 @@ export const useSearchParamsHandler = () => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete(key);
 
-    router.replace(`?${params.toString()}`, { scroll: false });
+    // Replace + with %20 for proper URL encoding of spaces
+    router.replace(`?${params.toString().replace(/\+/g, "%20")}`, {
+      scroll: false,
+    });
   };
 
   // Function to remove a searchParam

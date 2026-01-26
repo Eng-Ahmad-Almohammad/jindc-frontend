@@ -6,3 +6,4 @@ export * from "./chart-picker";
 export * from "./placement-picker";
 export * from "./dashboard-picker";
 export * from "./portal";
+export * from "./pagination";

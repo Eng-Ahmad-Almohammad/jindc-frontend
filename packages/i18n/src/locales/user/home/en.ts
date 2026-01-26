@@ -1,0 +1,15 @@
+export const homeEn = {
+  title: "Home Page",
+  routes: {
+    footerConfig: "Footer Config",
+    calendarConfig: "Calendar Config",
+    kingdomDetails: "Kingdom Details",
+    governorates: "Governorates",
+    dashboards: "Dashboards",
+    kpis: "KPIs",
+    topics: "Topics",
+    tables: "Tables",
+    charts: "Charts",
+    clock: "Population Clock",
+  },
+};

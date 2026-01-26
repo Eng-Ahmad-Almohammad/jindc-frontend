@@ -12,10 +12,11 @@ import {
   DrawerHeader,
   useDisclosure,
 } from "@heroui/react";
+import { WebRoutes } from "@workspace/constants";
 import { localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
+import { MultilingualLink } from "@workspace/ui";
 import { Menu } from "lucide-react";
-import Link from "next/link";
 import React, { Fragment } from "react";
 
 export function Sidebar() {
@@ -23,10 +24,10 @@ export function Sidebar() {
   const { isRtl, locale, lang } = useI18n();
   const { data } = useGetTreeRange({ from: 1, to: 2 });
 
-  // Ensure data is an array and filter to only Topic types
-  const topics = Array.isArray(data) ? (data as Topic[]) : [];
+  const topics = (Array.isArray(data?.data) ? data?.data : []) as Topic[];
 
   const { mainPage } = locale.web.header.sidebar;
+  const { empty } = locale.common.global;
 
   return (
     <Fragment>
@@ -60,54 +61,58 @@ export function Sidebar() {
                   trigger: "py-2",
                 }}
               >
-                {topics.map(
-                  ({ id, sections, children_hierarchy, ...topic }) => {
-                    const topicId = id;
-                    // Use sections from API response, fallback to children_hierarchy for backward compatibility
+                {topics?.map(
+                  ({ id: topicId, sections, children_hierarchy, ...topic }) => {
                     const sectionsList = sections || children_hierarchy || [];
+                    const isSectionsEmpty = sectionsList?.length === 0;
 
                     const topicName =
                       localize({ object: topic, lang, key: "name" }) || "";
+
                     return (
                       <AccordionItem
-                        key={id}
+                        key={topicId}
                         textValue={topicName}
                         title={
-                          <h3 className="font-bold">
-                            <Link
-                              href={`/${lang}/topic/${topicId}`}
-                              className="hover:bg-white/80 transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block"
-                              onClick={onClose}
-                            >
-                              {topicName}
-                            </Link>
-                          </h3>
+                          <MultilingualLink
+                            lang={lang}
+                            href={WebRoutes.TOPIC_PAGE.replace(
+                              "TOPIC_ID",
+                              topicId as string,
+                            )}
+                            className="font-bold hover:bg-white/80 transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block"
+                            onClick={onClose}
+                          >
+                            {topicName}
+                          </MultilingualLink>
                         }
                       >
                         <div className="flex flex-col gap-2 py-2">
-                          {sectionsList.length > 0 ? (
-                            sectionsList.map(
-                              ({ id: sectionId, ...section }) => {
-                                const sectionName = localize({
-                                  object: section,
-                                  lang,
-                                  key: "name",
-                                });
-                                return (
-                                  <Link
-                                    key={sectionId}
-                                    href={`/${lang}/topic/${topicId}/${sectionId}`}
-                                    className="hover:bg-white/80 transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block opacity-80"
-                                    onClick={onClose}
-                                  >
-                                    {sectionName}
-                                  </Link>
-                                );
-                              },
-                            )
-                          ) : (
+                          {!isSectionsEmpty &&
+                            sectionsList?.map(
+                              ({ id: sectionId, ...section }) => (
+                                <MultilingualLink
+                                  lang={lang}
+                                  key={sectionId}
+                                  href={WebRoutes.SECTION_PAGE.replace(
+                                    "SECTION_ID",
+                                    sectionId as string,
+                                  ).replace("TOPIC_ID", topicId as string)}
+                                  className="hover:bg-white/80 transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block opacity-80"
+                                  onClick={onClose}
+                                >
+                                  {localize({
+                                    object: section,
+                                    lang,
+                                    key: "name",
+                                  })}
+                                </MultilingualLink>
+                              ),
+                            )}
+
+                          {isSectionsEmpty && (
                             <span className="text-sm text-gray-500 py-2">
-                              No sections available
+                              {empty?.sections}
                             </span>
                           )}
                         </div>

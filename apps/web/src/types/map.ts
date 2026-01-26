@@ -1,18 +1,11 @@
-export type CityCode =
-  | "JO-AJ"
-  | "JO-AM"
-  | "JO-AQ"
-  | "JO-AT"
-  | "JO-AZ"
-  | "JO-BA"
-  | "JO-IR"
-  | "JO-JA"
-  | "JO-KA"
-  | "JO-MA"
-  | "JO-MD"
-  | "JO-MN";
+import { CityCode } from "@workspace/types";
 
-export type WardCode = `${CityCode}-${string}`;
+export interface MapOverlayImage {
+  src: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+}
 
 export interface MapProps {
   geoJsonPaths?: string[];
@@ -32,12 +25,14 @@ export interface MapProps {
   selectedSegmentId?: string;
   lang?: "ar" | "en";
   className?: string;
+  overlayImage?: MapOverlayImage;
 }
 
 export interface MapColors {
   background: string;
   jordanFill: string;
   borderColor: string;
+  shadowColor: string;
   textColor: string;
   textHalo: string;
   hoverFill: string;

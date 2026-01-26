@@ -20,10 +20,17 @@ export const useGetSearchResults = ({
   page?: number;
 }) => {
   const { lang } = useI18n();
-  const { searchTerm, searchCategory } = useGetSearchHelper();
+  const { searchTerm, searchCategory, searchContentId } = useGetSearchHelper();
 
   return useQuery<CustomPaginatedSupersetResponse<SearchObject>>({
-    queryKey: ["GetSearchResults", searchTerm, searchCategory, pageSize, page],
+    queryKey: [
+      "GetSearchResults",
+      searchTerm,
+      searchCategory,
+      searchContentId,
+      pageSize,
+      page,
+    ],
     queryFn: async () => {
       const response = await apiGetPaginated<SearchObject>({
         baseUrl: BASE_BACKEND_API,
@@ -33,13 +40,14 @@ export const useGetSearchResults = ({
           limit: pageSize,
           offset: (page - 1) * pageSize,
           ...(searchTerm ? { q: normalizeArabicText(searchTerm?.trim()) } : {}),
-          ...(!searchCategory || searchCategory === "all"
-            ? {}
-            : { providers: searchCategory }),
+          ...(searchContentId && searchContentId !== "all"
+            ? { categories: searchContentId }
+            : {}),
+          ...(searchCategory && searchCategory !== "all"
+            ? { providers: searchCategory }
+            : {}),
         },
       });
-
-      console.log(response);
 
       return response as unknown as CustomPaginatedSupersetResponse<SearchObject>;
     },

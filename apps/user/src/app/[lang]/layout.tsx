@@ -22,7 +22,6 @@ export default async function RootLayout({
       >
         <Providers>
           <Header />
-
           <main className="container mx-auto">{children}</main>
         </Providers>
       </body>

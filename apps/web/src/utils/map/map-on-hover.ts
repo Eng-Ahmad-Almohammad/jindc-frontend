@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { GOVERNORATE, GOVERNORATE_MAIN_WARD } from "@/constants/map";
-import { CityCode, WardCode } from "@/types";
 import { cleanProperties } from "@/utils";
+import { GOVERNORATE, GOVERNORATE_MAIN_WARD } from "@workspace/constants";
+import { CityCode, WardCode } from "@workspace/types";
 import { RefObject } from "react";
 
 // Get or create tooltip element

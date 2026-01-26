@@ -2,14 +2,19 @@
 
 import { useJordanMapHelper } from "@/hooks";
 import { useMapStore } from "@/stores";
-import { CityCode, MapProps } from "@/types";
+import { MapProps } from "@/types";
 import { Spinner } from "@heroui/react";
+import { CityCode } from "@workspace/types";
+import { useTheme } from "next-themes";
+import Image from "next/image";
 import React from "react";
 
 export function JordanMap({ className = "", ...props }: MapProps) {
   const { selectedGovernorateId, setSelectedGovernorateId } = useMapStore();
+  const { theme: themeColor } = useTheme();
+  const isDark = themeColor === "dark";
 
-  const { mapReady, mapContainer, theme } = useJordanMapHelper({
+  const { mapReady, mapContainer, theme, overlayImage } = useJordanMapHelper({
     onSegmentClick: (isoCode: CityCode) => {
       setSelectedGovernorateId(isoCode);
     },
@@ -29,6 +34,12 @@ export function JordanMap({ className = "", ...props }: MapProps) {
       "/data/JO-MN.json",
     ],
     geoJsonBorderedPaths: ["/data/governorates.json"],
+    overlayImage: {
+      src: isDark ? "/map/compass-dark.png" : "/map/compass.png",
+      alt: "Compass",
+      width: 150,
+      height: 150,
+    },
     ...props,
   });
 
@@ -48,6 +59,18 @@ export function JordanMap({ className = "", ...props }: MapProps) {
           backgroundColor: theme.background,
         }}
       />
+
+      {mapReady && overlayImage && (
+        <div className="absolute bottom-8 right-8 pointer-events-none">
+          <Image
+            src={overlayImage.src}
+            alt={overlayImage.alt || "Map overlay"}
+            width={overlayImage.width || 60}
+            height={overlayImage.height || 60}
+            className="object-contain"
+          />
+        </div>
+      )}
     </div>
   );
 }

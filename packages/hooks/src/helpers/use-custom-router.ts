@@ -9,7 +9,7 @@ interface CustomRouterOptions {
   isFullUrl?: boolean;
   isExternal?: boolean;
   params?: Record<string, string>;
-  preserveSearch?: boolean; // new flag to explicitly preserve current params
+  preserveParams?: boolean; // new flag to explicitly preserve current params
 }
 
 export function useCustomRouter() {
@@ -19,7 +19,7 @@ export function useCustomRouter() {
 
   const push = ({
     href,
-    options = { preserveSearch: true },
+    options = { preserveParams: true },
     event,
   }: {
     href: string;
@@ -35,7 +35,7 @@ export function useCustomRouter() {
       });
     }
 
-    if (options?.preserveSearch || options?.params) {
+    if (options?.preserveParams || options?.params) {
       const queryString = currentParams.toString();
       if (queryString) finalHref += `?${queryString}`;
     }

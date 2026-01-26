@@ -70,6 +70,7 @@ export const landingPageAr = {
     DOS: "دائرة الإحصاءات العامة",
     jordanianDevelopmentPortal: "البوابة الاردنية للتنمية",
     foodSecurity: "منصة الأمن الغذائي",
+    womenStatistics: "منصة إحصاءات المرأة",
   },
   maps: {
     racingIndicators: "المؤشرات السباقية",

@@ -10,12 +10,23 @@ export enum WebRoutes {
 }
 
 export enum UserRoutes {
+  // home page
+  HOME_PAGE = "/",
+  CALENDAR_CONFIG_PAGE = "/calendar",
+  KINGDOM_KPIS_PAGE = "/kingdom",
+  KINGDOM_POPULATION_CLOCK_PAGE = "/kingdom/clock",
+  GOVERNORATES_PAGE = "/govs",
+  GOVERNORATE_DETAILS_PAGE = "/govs/GOV_ID",
+  GOVERNORATE_KPIS_PAGE = "/govs/GOV_ID/kpis",
+  GOVERNORATE_TREND_CHARTS_PAGE = "/govs/GOV_ID/trends",
+  GOVERNORATE_POPULATION_CLOCK_PAGE = "/govs/GOV_ID/clock",
+
   // dashboards
-  DASHBOARDS_UNPUBLISHED_PAGE = "/",
-  DASHBOARDS_PUBLISHED_PAGE = "/published",
-  DASHBOARDS_CREATE_PAGE_STEP_1 = "/create",
-  DASHBOARDS_CREATE_PAGE_STEP_2 = "/create/place",
-  DASHBOARDS_CREATE_PAGE_STEP_3 = "/create/info",
+  DASHBOARDS_UNPUBLISHED_PAGE = "/dashboards",
+  DASHBOARDS_PUBLISHED_PAGE = "/dashboards/published",
+  DASHBOARDS_CREATE_PAGE_STEP_1 = "/dashboards/create",
+  DASHBOARDS_CREATE_PAGE_STEP_2 = "/dashboards/create/place",
+  DASHBOARDS_CREATE_PAGE_STEP_3 = "/dashboards/create/info",
 
   // kpis
   KPIS_PAGE = "/kpis",
@@ -26,7 +37,7 @@ export enum UserRoutes {
   // clock
   CLOCK_PAGE = "/clock",
 
-  // topics & contents
+  // contents
   TOPICS_PAGE = "/topics",
   TOPIC_DETAILS_PAGE = "/topics/TOPIC_ID",
   SECTION_DETAILS_PAGE = "/topics/TOPIC_ID/SECTION_ID",

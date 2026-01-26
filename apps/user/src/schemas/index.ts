@@ -7,3 +7,5 @@ export * from "./footer-policies-schema";
 export * from "./footer-contact-us-schema";
 export * from "./footer-contacts-schema";
 export * from "./multilingual-text-schema";
+export * from "./gov-indicator-schema";
+export * from "./governorate-clock-schema";

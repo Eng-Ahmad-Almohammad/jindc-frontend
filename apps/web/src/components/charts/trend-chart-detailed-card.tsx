@@ -43,7 +43,7 @@ export function TrendChartDetailedCard({
     isEnabled: !!selectedChart?.id,
   });
   const [chartType, setChartType] = useState<ChartType>("area");
-  const [showValues, setShowValues] = useState(false);
+  const [showValues, setShowValues] = useState(true);
   const chartRef = useRef<TrendChartRef>(null);
   const { theme } = useTheme();
 
@@ -159,7 +159,7 @@ export function TrendChartDetailedCard({
                 : "0"}
             </span>
 
-            <span className="text-start text-xl font-light ms-2">{unit}</span>
+            <span className="text-start text-2xl font-bold ms-2">{unit}</span>
           </p>
 
           <p className="text-start mt-3">

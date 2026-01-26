@@ -24,6 +24,7 @@ export function StatisticalDataContent() {
       {statisticalDataContent?.map(({ name, link }) => (
         <div key={name} className="w-full">
           <MultilingualLink
+            preserveParams={false}
             lang={lang}
             href={link}
             className="hover:underline transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-lg"
