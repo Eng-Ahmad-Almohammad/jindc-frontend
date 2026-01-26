@@ -36,33 +36,4 @@ export const { handlers, signOut, auth } = NextAuth({
       },
     }),
   ],
-  // callbacks: {
-  //   // called after the authorize function is finished
-  //   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  //   jwt: async ({ token, user }: { token: any; user: any }) => {
-  //     if (user) {
-  //       return {
-  //         ...token,
-  //         ...user,
-  //       };
-  //     }
-
-  //     return token;
-  //   },
-  //   // called after the jwt function is finished
-  //   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  //   session: ({ session, token }: { session: any; token: any }) => {
-  //     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  //     const { sub, image, ...restToken } = token;
-
-  //     return {
-  //       ...session,
-  //       user: {
-  //         ...session.user,
-  //         ...restToken,
-  //       },
-  //       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  //     } as any;
-  //   },
-  // },
 });

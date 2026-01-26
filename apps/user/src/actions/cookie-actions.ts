@@ -14,6 +14,7 @@ export async function setCookieAction(
 
     cookieStore.set(key, value, {
       secure: isProd,
+      httpOnly: true,
       sameSite: "lax",
       path: "/",
       maxAge: 60 * 60 * 24 * 7, // 1 week

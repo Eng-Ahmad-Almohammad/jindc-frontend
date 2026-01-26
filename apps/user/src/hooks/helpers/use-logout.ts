@@ -1,13 +1,37 @@
 "use client";
 
 import { deleteCookieAction } from "@/actions";
+import { BASE_BACKEND_API } from "@/constants";
 import { useMutation } from "@tanstack/react-query";
-import { PreservedKeys, UserRoutes } from "@workspace/constants";
+import { apiPost } from "@workspace/api";
+import {
+  BackendEndpoints,
+  PreservedKeys,
+  UserRoutes,
+} from "@workspace/constants";
+import { getCookieAction, useI18n } from "@workspace/i18n";
 import { signOut } from "next-auth/react";
 
 export function useLogout() {
+  const { lang } = useI18n();
+
   return useMutation({
     mutationFn: async () => {
+      const accessToken = await getCookieAction(PreservedKeys.ACCESS_TOKEN);
+      const refreshToken = await getCookieAction(PreservedKeys.REFRESH_TOKEN);
+
+      await apiPost({
+        baseUrl: BASE_BACKEND_API,
+        endpoint: BackendEndpoints.LOGOUT,
+        lang,
+        headers: {
+          Authorization: `Bearer ${accessToken?.value}`,
+        },
+        body: {
+          refresh_token: refreshToken?.value,
+        },
+      });
+
       await deleteCookieAction(PreservedKeys.ACCESS_TOKEN);
       await deleteCookieAction(PreservedKeys.REFRESH_TOKEN);
       await deleteCookieAction(PreservedKeys.LANG);
