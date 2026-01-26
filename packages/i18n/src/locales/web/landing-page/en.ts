@@ -13,7 +13,7 @@ export const landingPageEn = {
     main: "Main Topics",
     modeling: "Modeling",
     platforms: "Platforms",
-    selectiveIndicators: "Selective Indicators",
+    selectiveIndicators: "Observer",
     statisticalServices: "Statistical Services",
   },
   banner: {
@@ -73,7 +73,8 @@ export const landingPageEn = {
   },
   maps: {
     racingIndicators: "Racing Indicators",
-    inistryPlanningIndicators: "Ministry of Planning Indicators",
+    inistryPlanningIndicators: "Economic Compass",
+    statisticalBook: "Statistical Book",
   },
   statisticalServices: {
     AccountChangeService: "Account Change Transfer Service",
