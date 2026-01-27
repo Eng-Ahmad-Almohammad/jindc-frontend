@@ -11,16 +11,22 @@ export async function setCookieAction(
   try {
     const cookieStore = await cookies();
 
+    // Check if we're on HTTPS - only set secure flag if actually using HTTPS
+    // This allows cookies to work on HTTP test servers
+    const isHttps = (process.env.NEXT_PUBLIC_USE_HTTPS || "false") === "true";
     const isProd = process.env.NODE_ENV === "production";
+    // Only use secure in production AND if explicitly using HTTPS
+    const secure = isProd && isHttps;
 
     cookieStore.set(key, value, {
-      secure: isProd,
+      secure,
+      httpOnly: true,
       sameSite: "lax",
       path: "/",
       maxAge: 60 * 60 * 24 * 7, // 1 week
     });
   } catch (error) {
-    console.error(error);
+    console.error("Error setting cookie:", error);
   }
 }
 

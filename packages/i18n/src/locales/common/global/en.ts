@@ -109,4 +109,10 @@ export const globalEn = {
     login: "Login",
     logout: "Logout",
   },
+  validation: {
+    invalidDecimal: "The input must be a decimal number",
+    invalidInteger: "The input must be an integer number",
+    invalidPercentage: "The input must be between 0 and 1",
+    requiredField: "This field is required",
+  },
 };

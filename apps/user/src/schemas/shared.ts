@@ -1,0 +1,44 @@
+import { Locale } from "@workspace/i18n";
+import { z } from "zod";
+
+export const decimalNumberRegex = (value: string) =>
+  /^-?\d+(\.\d+)?$/.test(value);
+ 
+export const integerNumberRegex = (value: string) => /^-?\d+$/.test(value);
+ 
+export const percentageRegex = (value: string) =>
+  /^(0(\.\d+)?|1(\.0+)?)$/.test(value);
+ 
+export const numberSchema = ({
+  type,
+  isOptional = false,
+  locale,
+  min,
+}: {
+  locale: Locale;
+  type: "integer" | "decimal" | "percentage";
+  isOptional?: boolean;
+  min?: number;
+}) =>
+  z
+    .string({
+      message: locale.common.global.validation.requiredField,
+    })
+    .refine((value) => {
+      if (!value && isOptional) return true;
+      if (type === "integer") return integerNumberRegex(value);
+      if (min && Number(value) < min) return false;
+      return true;
+    }, locale.common.global.validation.invalidInteger)
+    .refine((value) => {
+      if (!value && isOptional) return true;
+      if (type === "decimal") return decimalNumberRegex(value);
+      if (min && Number(value) < min) return false;
+      return true;
+    }, locale.common.global.validation.invalidDecimal)
+    .refine((value) => {
+      if (!value && isOptional) return true;
+      if (type === "percentage") return percentageRegex(value);
+      return true;
+    }, locale.common.global.validation.invalidPercentage)
+    .transform((value) => Number(value));
