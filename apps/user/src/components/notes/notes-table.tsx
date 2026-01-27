@@ -13,7 +13,7 @@ import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Note } from "@workspace/types";
 import { PaginationComponent } from "@workspace/ui";
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useState ,useMemo } from "react";
 import { format } from "date-fns";
 import { useQueryClient } from "@tanstack/react-query";
 import { useReplyFeedback } from "@/hooks";
@@ -33,10 +33,16 @@ export function NotesTable({
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [replies] = useState<Record<string, string>>({});
   const { locale } = useI18n();
+
+  const { recordsPerPage } = useMemo(() => {
+    const recordsPerPage = paginationLimit.notes;
+    const totalPages = Math.ceil(count / recordsPerPage);
+    return { recordsPerPage, totalPages };
+  }, [count]);
+
+    const { mutateAsync: createReply } = useReplyFeedback();
   const queryClient = useQueryClient();
-  const recordsPerPage = paginationLimit.notes;
-  const totalPages = Math.ceil(count / recordsPerPage);
-  const { mutateAsync: createReply } = useReplyFeedback();
+
   const { id, category, sender, note, date, status, email } =
     locale.user.noteManagement.tableHeader;
 
@@ -74,7 +80,7 @@ export function NotesTable({
         </TableHeader>
 
         <TableBody>
-          {notes.map((note) => (
+          {notes?.map((note) => (
             <Fragment key={note.id}>
               <TableRow
                 onClick={() => {
@@ -114,15 +120,13 @@ export function NotesTable({
           ))}
         </TableBody>
       </Table>
-      {totalPages > 1 && (
-        <PaginationComponent
-          totalRecords={count}
-          pageSize={recordsPerPage}
-          className="flex justify-center items-center"
-          setPage={onPageChange}
-          page={page}
-        />
-      )}
+      <PaginationComponent
+        totalRecords={count}
+        pageSize={recordsPerPage}
+        className="flex justify-center items-center"
+        setPage={onPageChange}
+        page={page}
+      />
     </>
   );
 }
