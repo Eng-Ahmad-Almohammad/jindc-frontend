@@ -1,6 +1,5 @@
 "use client";
 
-import { deleteCookieAction } from "@/actions";
 import { BASE_BACKEND_API } from "@/constants";
 import { useMutation } from "@tanstack/react-query";
 import { apiPost } from "@workspace/api";
@@ -9,7 +8,8 @@ import {
   PreservedKeys,
   UserRoutes,
 } from "@workspace/constants";
-import { getCookieAction, useI18n } from "@workspace/i18n";
+import { useI18n } from "@workspace/i18n";
+import { deleteCookieAction, getCookieAction } from "@workspace/utils";
 import { signOut } from "next-auth/react";
 
 export function useLogout() {
