@@ -5,9 +5,9 @@ export const footerAr = {
   contacts: "تواصل معنا",
   disclaimer: "إخلاء المسؤولية",
   rightToAccessInformation: "حق الوصول إلى المعلومات",
-  generalInstructionsForStatisticalDataRequest:
+  transferToResearcher:
     "ارشادات عامة لخدمة طلب بيانات احصائية",
-  generalInstructionsForTransferToResearcher:
+    statisticalDataRequest:
     "ارشادات عامة لخدمة تحويل إلى باحث",
   assistance: "المساعدة",
   faq: "الاسئلة الشائعة",

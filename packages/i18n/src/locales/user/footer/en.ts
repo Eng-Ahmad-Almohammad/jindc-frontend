@@ -5,10 +5,8 @@ export const footerEn = {
   contacts: "Contacts",
   disclaimer: "Disclaimer",
   rightToAccessInformation: "Right to Access Information",
-  generalInstructionsForStatisticalDataRequest:
-    "General Instructions for Statistical Data Request",
-  generalInstructionsForTransferToResearcher:
-    "General Instructions for Transfer to Search",
+  transferToResearcher: "General Instructions for Statistical Data Request",
+  statisticalDataRequest: "General Instructions for Transfer to Search",
   assistance: "Assistance",
   faq: "FAQ",
   privacyPolicy: "Privacy Policy",
