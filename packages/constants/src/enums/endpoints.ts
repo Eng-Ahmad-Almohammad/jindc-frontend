@@ -95,8 +95,10 @@ export enum BackendEndpoints {
   GENERATE_SUPERSET_EMBED_TOKEN = "/superset/dashboards/DASHBOARD_ID/embed-token/",
 
   // feedback
+  CREATE_REPLY_FEEDBACK="/cms/feedback/admin/FEEDBACK_ID/reply/",
   CREATE_FEEDBACK = "/cms/feedback/",
   GET_CATEGORIES = "/cms/feedback/categories/",
+  
   // governorate indicators
   GET_GOV_INDICATORS = "",
   GET_AVAILABLE_INDICATORS = "",

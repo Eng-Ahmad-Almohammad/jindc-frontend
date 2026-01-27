@@ -12,13 +12,13 @@ export function ExpendCell({
   handleSubmitReply,
 }: {
   note: Note;
-  replies: Record<number, string>;
-  handleSubmitReply: (id: number) => void;
+  replies: string;
+  handleSubmitReply: (id: string, replyValue: string) => void;
 }) {
   const { locale } = useI18n();
   const { control, watch } = useForm<{ reply: string }>({
     defaultValues: {
-      reply: replies[note.id] || "",
+      reply: replies || "",
     },
   });
   const replyValue = watch("reply");
@@ -35,29 +35,30 @@ export function ExpendCell({
       </div>
 
       {/* Reply Section */}
-      <div className="space-y-2">
+      <div className="space-y-2 flex flex-col items-end">
         <CustomTextarea
           control={control}
           size="lg"
-          maxLength={5000}
           classNames={{
-            inputWrapper: "bg-white",
+            inputWrapper: `${note.status !== "open" ? "bg-gray-100" : "bg-white"}`,
           }}
           minRows={10}
           label={sendNote.reply}
+          readOnly={note.status !== "open"}
           name="reply"
         />
-
-        <div className="flex justify-end">
+        {note.status === "open" && (
           <Button
             color="primary"
             size="sm"
             isDisabled={!replyValue?.trim()}
-            onPress={() => handleSubmitReply(note.id)}
+            onPress={() => {
+              handleSubmitReply(String(note.id), replyValue || "");
+            }}
           >
             {sendNote.sendReply}
           </Button>
-        </div>
+        )}
       </div>
     </div>
   );

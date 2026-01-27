@@ -47,18 +47,14 @@ export function NotesLanding() {
     setPage(1); // Reset to first page when searching
   };
 
-  const handlePageChange = (newPage: number) => {
-    setPage(newPage);
-  };
-
   return (
     <div className="space-y-4 m-7 rounded-2xl p-4 shadow-md bg-white">
       <SearchBanner onSearch={handleSearch} />
-      <NotesTable
-        notes={notes}
+      <NotesTable 
+        notes={notes} 
         count={count}
         page={page}
-        onPageChange={handlePageChange}
+        onPageChange={setPage}
       />
     </div>
   );

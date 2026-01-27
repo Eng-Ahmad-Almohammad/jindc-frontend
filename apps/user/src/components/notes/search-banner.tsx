@@ -20,7 +20,8 @@ export function SearchBanner({
 }: { 
   onSearch: (items: SearchItems) => void;
 }) {
-  const { data: categories } = useGetCategories();
+  const { data: categoriesData } = useGetCategories();
+  const categories = categoriesData?.data || [];
   const { locale , lang } = useI18n();
   const { search,status } =
     locale.user.noteManagement;
