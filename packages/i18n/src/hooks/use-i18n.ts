@@ -1,8 +1,8 @@
 "use client";
 
-import { setCookieAction } from "@workspace/i18n";
 import { PreservedKeys } from "@workspace/constants";
 import { Lang, Locale, ar, getLocales } from "@workspace/i18n";
+import { setCookieAction } from "@workspace/utils";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { useMemo } from "react";
 

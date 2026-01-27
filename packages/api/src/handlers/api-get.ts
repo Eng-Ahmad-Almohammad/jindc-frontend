@@ -4,6 +4,7 @@ import {
   ApiClientProps,
   CustomResponse,
   refineRequest,
+  refreshAccessToken,
   responseInterceptor,
 } from "@workspace/api";
 
@@ -27,6 +28,22 @@ export async function apiGet<ResType>(
       cache,
       //   next,
     });
+
+    if (!response?.status || response?.status === 401) {
+      const tokens = await refreshAccessToken({
+        baseUrl: props.baseUrl,
+      });
+
+      if (tokens) {
+        return await apiGet<ResType>(props);
+      } else {
+        return {
+          data: null,
+          success: false,
+          message: "ERROR_OCCURRED",
+        };
+      }
+    }
 
     const parsedResponse = await response?.json();
 

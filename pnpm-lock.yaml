@@ -310,6 +310,9 @@ importers:
       '@workspace/types':
         specifier: workspace:*
         version: link:../types
+      '@workspace/utils':
+        specifier: workspace:*
+        version: link:../utils
       next:
         specifier: ^16.0.7
         version: 16.1.4(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -504,6 +507,9 @@ importers:
       '@workspace/types':
         specifier: workspace:*
         version: link:../types
+      '@workspace/utils':
+        specifier: workspace:*
+        version: link:../utils
       next:
         specifier: ^16.0.7
         version: 16.1.4(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -659,9 +665,9 @@ importers:
 
   packages/utils:
     dependencies:
-      '@workspace/i18n':
+      '@workspace/constants':
         specifier: workspace:*
-        version: link:../i18n
+        version: link:../constants
       '@workspace/types':
         specifier: workspace:*
         version: link:../types

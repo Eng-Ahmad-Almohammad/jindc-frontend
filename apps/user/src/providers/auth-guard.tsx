@@ -1,9 +1,9 @@
 "use client";
 
-import { getCookieAction } from "@/actions";
 import { useLogout } from "@/hooks/helpers";
 import { Spinner } from "@heroui/react";
 import { PreservedKeys } from "@workspace/constants";
+import { getCookieAction } from "@workspace/utils";
 import { useSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import React, { Fragment, useEffect } from "react";

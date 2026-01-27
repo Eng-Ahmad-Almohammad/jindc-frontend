@@ -43,7 +43,9 @@ export function ColorPicker({
               radius="sm"
               variant="bordered"
               className="size-7 min-w-7 p-0!"
-              onPress={() => copyToClipboard(fieldValue, locale)}
+              onPress={() =>
+                copyToClipboard(fieldValue, locale.toasts.COPIED_TO_CLIPBOARD)
+              }
             />
           }
           startContent={

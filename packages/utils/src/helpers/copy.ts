@@ -1,11 +1,12 @@
-import { addToast } from "@heroui/react";
-import { Locale } from "@workspace/i18n";
+"use client";
 
-export function copyToClipboard(text: string, locale: Locale): void {
+import { addToast } from "@heroui/react";
+
+export function copyToClipboard(text: string, toastMessage: string): void {
   navigator.clipboard.writeText(text);
 
   addToast({
-    title: locale.toasts.COPIED_TO_CLIPBOARD,
+    title: toastMessage,
     color: "success",
   });
 }
