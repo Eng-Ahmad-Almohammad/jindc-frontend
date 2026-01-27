@@ -117,4 +117,8 @@ export enum BackendEndpoints {
   CREATE_SERVICE_INSTRUCTION = "/cms/service-instructions/admin/",
   UPDATE_SERVICE_INSTRUCTION = "/cms/service-instructions/admin/SERVICE_INSTRUCTION_ID/",
   DELETE_SERVICE_INSTRUCTION = "/cms/service-instructions/admin/SERVICE_INSTRUCTION_ID/",
+
+  // contact us
+  GET_CONTACT_US = "/cms/contact-us/",
+  UPDATE_CONTACT_US = "/cms/contact-us/admin/",
 }

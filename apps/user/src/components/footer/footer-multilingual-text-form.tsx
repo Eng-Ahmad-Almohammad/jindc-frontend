@@ -1,48 +1,49 @@
 "use client";
 
-import { useUpdateInstructions } from "@/hooks";
 import { MultilingualTextSchema, multilingualTextSchema } from "@/schemas";
 import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
+import { CustomResponse } from "@workspace/api";
 import { useI18n } from "@workspace/i18n";
 import { Instruction } from "@workspace/types";
 import { MultilingualInput } from "@workspace/ui";
 import React from "react";
 import { useForm } from "react-hook-form";
 
-type FooterMultilingualTextFormProps = {
+type FooterMultilingualTextFormProps<T> = {
   label: string;
   instruction: Instruction;
+  isUpdating?: boolean;
+  updateFn: (data: {
+    id: string;
+    data: MultilingualTextSchema;
+  }) => Promise<CustomResponse<T>>;
 };
 
-export function FooterMultilingualTextForm({
+export function FooterMultilingualTextForm<T>({
   label,
   instruction,
-}: FooterMultilingualTextFormProps) {
+  isUpdating = false,
+  updateFn,
+}: FooterMultilingualTextFormProps<T>) {
   const { locale } = useI18n();
   const queryClient = useQueryClient();
-
-  const { mutateAsync: updateInstruction, isPending: isUpdating } =
-    useUpdateInstructions();
 
   const { control, handleSubmit } = useForm<MultilingualTextSchema>({
     resolver: zodResolver(multilingualTextSchema({})),
     defaultValues: {
-      textAr: instruction?.text_ar,
-      textEn: instruction?.text_en,
+      text_ar: instruction?.text_ar,
+      text_en: instruction?.text_en,
     },
   });
 
   const { buttons } = locale.common.global;
 
   const onSubmit = async (data: MultilingualTextSchema) => {
-    const response = await updateInstruction({
-      instructionId: instruction.id,
-      data: {
-        textAr: data.textAr,
-        textEn: data.textEn,
-      },
+    const response = await updateFn({
+      id: instruction.id,
+      data,
     });
 
     addToast({
@@ -61,8 +62,8 @@ export function FooterMultilingualTextForm({
     <form onSubmit={handleSubmit(onSubmit)}>
       <MultilingualInput
         control={control}
-        nameAr="textAr"
-        nameEn="textEn"
+        nameAr="text_ar"
+        nameEn="text_en"
         label={label}
         variant="bordered"
         inputType="textarea"

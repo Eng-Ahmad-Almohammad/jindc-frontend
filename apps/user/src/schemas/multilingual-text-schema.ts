@@ -8,8 +8,8 @@ export const multilingualTextSchema = ({
   minLength?: number;
 }) =>
   z.object({
-    textEn: z.string().min(minLength).max(maxLength),
-    textAr: z.string().min(minLength).max(maxLength),
+    text_en: z.string().min(minLength).max(maxLength),
+    text_ar: z.string().min(minLength).max(maxLength),
   });
 
 export type MultilingualTextSchema = z.infer<

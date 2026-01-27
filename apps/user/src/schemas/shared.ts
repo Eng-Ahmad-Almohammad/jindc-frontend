@@ -3,12 +3,12 @@ import { z } from "zod";
 
 export const decimalNumberRegex = (value: string) =>
   /^-?\d+(\.\d+)?$/.test(value);
- 
+
 export const integerNumberRegex = (value: string) => /^-?\d+$/.test(value);
- 
+
 export const percentageRegex = (value: string) =>
   /^(0(\.\d+)?|1(\.0+)?)$/.test(value);
- 
+
 export const numberSchema = ({
   type,
   isOptional = false,
@@ -42,3 +42,17 @@ export const numberSchema = ({
       return true;
     }, locale.common.global.validation.invalidPercentage)
     .transform((value) => Number(value));
+
+export const timeSchema = z.object({
+  hour: z.number(),
+  minute: z.number(),
+});
+
+export const compareTime = (
+  from: { hour: number; minute: number },
+  to: { hour: number; minute: number },
+) => {
+  if (to.hour > from.hour) return true;
+  if (to.hour === from.hour && to.minute > from.minute) return true;
+  return false;
+};
