@@ -1,12 +1,13 @@
-/* eslint-disable prefer-const */
 import { ApiClientProps, CacheProps } from "@workspace/api";
+import { PreservedKeys } from "@workspace/constants";
 import { getLocales } from "@workspace/i18n";
+import { getCookieAction } from "@workspace/utils";
 
 export async function refineRequest({
   baseUrl,
   lang,
   headers,
-  //   withAuth = true,
+  withAuth = true,
   endpointReplacements,
   endpoint,
   params,
@@ -17,7 +18,6 @@ export async function refineRequest({
 
   let refinedHeaders: Record<string, string> = {
     "content-type": "application/json",
-    // [PreservedKeys.ACCEPT_LANG]: lang,
     ...headers,
   };
   let refinedParams: Record<string, string> = {};
@@ -25,16 +25,15 @@ export async function refineRequest({
   let refinedQueryString: string = "";
   let cacheProps: CacheProps = {};
 
-  // TODO: Provide auth bearer token if needed
-  //   if (withAuth) {
-  //     const accessToken = await getCookieAction(PreservedKeys.ACCESS_TOKEN);
+  // Check for access token from cookies and add it to Authorization header
+  const accessToken = await getCookieAction(PreservedKeys.ACCESS_TOKEN);
 
-  //     if (accessToken)
-  //       refinedHeaders = {
-  //         ...refinedHeaders,
-  //         Authorization: `Bearer ${accessToken?.value || ""}`,
-  //       };
-  //   }
+  if (withAuth && accessToken?.value) {
+    refinedHeaders = {
+      ...refinedHeaders,
+      Authorization: `Bearer ${accessToken.value}`,
+    };
+  }
 
   if (endpointReplacements)
     refinedEndpoint = Object.entries(endpointReplacements).reduce(

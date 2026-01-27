@@ -10,6 +10,7 @@ export const homeEn = {
     topics: "Topics",
     tables: "Tables",
     charts: "Charts",
-    clock: "Population Clock",
+    clock: "Population Clock Settings",
+    noteManagement: "Note Management",
   },
 };

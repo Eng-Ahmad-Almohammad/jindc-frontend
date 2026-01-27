@@ -9,6 +9,7 @@ import {
   ChartNoAxesCombined,
   ChartPie,
   Crown,
+  FileText,
   Hash,
   LayoutDashboard,
   LayoutTemplate,
@@ -30,7 +31,8 @@ type RouteKey =
   | "dashboards"
   | "tables"
   | "charts"
-  | "clock";
+  | "clock"
+  | "noteManagement";
 
 interface RouteConfig {
   key: RouteKey;
@@ -88,6 +90,11 @@ const routeConfigs: RouteConfig[] = [
     key: "clock",
     route: UserRoutes.CLOCK_PAGE,
     icon: Hash,
+  },
+  {
+    key: "noteManagement",
+    route: UserRoutes.NOTE_MANAGEMENT_PAGE,
+    icon: FileText,
   },
 ];
 

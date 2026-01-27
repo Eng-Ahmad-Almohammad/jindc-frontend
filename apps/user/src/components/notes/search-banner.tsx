@@ -1,66 +1,150 @@
 "use client";
 
-import { DatePicker, Input, Select, SelectItem } from "@heroui/react";
-import { useI18n } from "@workspace/i18n";
-import React from "react";
+import { Button, DatePicker, Input, Select, SelectItem } from "@heroui/react";
+import { localize, useI18n } from "@workspace/i18n";
+import React, { useState } from "react";
+import { useGetCategories } from "@/hooks";
+import { Category } from "@workspace/types";
+import { Search , RotateCcw  } from "lucide-react";
 
-export function SearchBanner() {
-  const { locale } = useI18n();
-  const { textSearch, typeSearch, fromDateSearch, toDateSearch, statusSearch } =
-    locale.user.noteManagement.search;
-  const types = [
-    { value: "suggestion", label: "Suggestion" },
-    { value: "technical_error", label: "Technical Error" },
-    { value: "inaccurate_data", label: "Inaccurate Data" },
-  ];
+export type SearchItems = {
+  textSearch: string;
+  typeSearch: string;
+  statusSearch: string;
+  fromDate: React.ComponentProps<typeof DatePicker>["value"];
+  toDate: React.ComponentProps<typeof DatePicker>["value"];
+};
+
+export function SearchBanner({ 
+  onSearch
+}: { 
+  onSearch: (items: SearchItems) => void;
+}) {
+  const { data: categoriesData } = useGetCategories();
+  const categories = categoriesData?.data || [];
+  const { locale , lang } = useI18n();
+  const { search,status } =
+    locale.user.noteManagement;
+  
+  const [searchItems, setSearchItems] = useState<SearchItems>({
+    textSearch: '',
+    typeSearch: '',
+    statusSearch: '',
+    fromDate: null,
+    toDate: null,
+  });
+
   const statuses = [
-    { value: "open", label: "Open" },
-    { value: "closed", label: "Closed" },
+    { value: "open", label: status.open },
+    { value: "closed", label: status.closed },
   ];
+  
+  const handleSearch = () => {
+    onSearch(searchItems);
+  };
+  const handleReset = () => {
+    const resetItems: SearchItems = {
+      textSearch: '',
+      typeSearch: '',
+      statusSearch: '',
+      fromDate: null,
+      toDate: null,
+    };
+    setSearchItems(resetItems);
+    onSearch(resetItems); // Call API with reset values
+  };
   return (
-    <div className=" p-4 grid grid-cols-1 md:grid-cols-5 gap-4">
+    <div className=" p-4 flex items-end gap-4">
       <Input
         type="text"
         variant="bordered"
         labelPlacement="outside-top"
-        label={textSearch}
-        placeholder={textSearch}
+        label={search.textSearch}
+        placeholder={search.textSearch}
         className="w-full"
+        value={searchItems.textSearch}
+        onValueChange={(value) => setSearchItems(prev => ({...prev, textSearch: value}))}
       />
       <Select
         labelPlacement="outside-top"
         variant="bordered"
-        label={typeSearch}
-        placeholder={typeSearch}
+        label={search.typeSearch}
+        placeholder={search.typeSearch}
         className="w-full"
+        selectedKeys={searchItems.typeSearch ? [String(searchItems.typeSearch)] : []}
+        onSelectionChange={(keys) => {
+          const selectedValue = Array.from(keys)[0] as string;
+          setSearchItems(prev => ({ ...prev, typeSearch: selectedValue || "" }));
+        }}
       >
-        {types.map((type) => (
-          <SelectItem key={type.value}>{type.label}</SelectItem>
-        ))}
+        <>
+        <SelectItem key=""></SelectItem>
+        
+            {categories?.map((category: Category) => (
+              <SelectItem key={String(category.id)}>
+                {localize({key: "name", lang, object: category})}
+              </SelectItem>
+            )) || []}</>
       </Select>
       <Select
         labelPlacement="outside-top"
         variant="bordered"
-        label={statusSearch}
-        placeholder={statusSearch}
+        label={search.statusSearch}
+        placeholder={search.statusSearch}
         className="w-full"
+        selectedKeys={searchItems.statusSearch ? [searchItems.statusSearch] : []}
+        onSelectionChange={(keys) => {
+          const selectedValue = Array.from(keys)[0] as string;
+          setSearchItems(prev => ({...prev, statusSearch: selectedValue || ""}));
+        }}
       >
+          <>
+        <SelectItem key=""></SelectItem>
+        
         {statuses.map((status) => (
           <SelectItem key={status.value}>{status.label}</SelectItem>
         ))}
+        </>
       </Select>
       <DatePicker
         labelPlacement="outside-top"
         variant="bordered"
-        label={fromDateSearch}
+        label={search.fromDateSearch}
         className="w-full"
-      />
+        value={searchItems.fromDate}
+        onChange={(date) => {
+          setSearchItems(prev => ({ ...prev, fromDate: date }));
+        }}
+      />  
       <DatePicker
         labelPlacement="outside-top"
         variant="bordered"
-        label={toDateSearch}
+        label={search.toDateSearch}
         className="w-full"
+        value={searchItems.toDate}
+          minValue={searchItems.fromDate} // هنا نمنع اختيار تاريخ قبل fromDate
+
+        onChange={(date) => {
+          setSearchItems(prev => ({ ...prev, toDate: date }));
+        }}
       />
+      <div className="flex items-center gap-2">
+        <Button color="primary"
+          size="md"
+          onPress={handleSearch}
+          startContent={<Search className="size-5" />}
+          isIconOnly
+        ></Button>
+        <Button
+          color="danger"
+          size="md"
+          onPress={handleReset}
+          startContent={<RotateCcw className="size-5" />}
+          isIconOnly>
+          
+          </Button>
+        
+      </div>
     </div>
   );
 }

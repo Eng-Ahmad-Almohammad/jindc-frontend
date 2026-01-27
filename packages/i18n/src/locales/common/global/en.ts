@@ -86,6 +86,7 @@ export const globalEn = {
     close: "Close",
     resetZoom: "Reset Zoom",
     add: "Add",
+    reset: "Reset",
   },
   numbers: {
     billion: "Billion",

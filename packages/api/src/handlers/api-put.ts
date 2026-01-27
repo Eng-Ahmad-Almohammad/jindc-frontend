@@ -3,6 +3,7 @@ import {
   CustomResponse,
   refineBody,
   refineRequest,
+  refreshAccessToken,
   responseInterceptor,
 } from "@workspace/api";
 
@@ -28,6 +29,22 @@ export async function apiPut<ResType, ReqType>({
       // next,
       body: await refineBody<ReqType>({ body }),
     });
+
+    if (!response?.status || response?.status === 401) {
+      const tokens = await refreshAccessToken({
+        baseUrl: props.baseUrl,
+      });
+
+      if (tokens) {
+        return await apiPut<ResType, ReqType>(props);
+      } else {
+        return {
+          data: null,
+          success: false,
+          message: "ERROR_OCCURRED",
+        };
+      }
+    }
 
     const parsedResponse = await response?.json();
 

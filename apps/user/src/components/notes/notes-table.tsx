@@ -1,5 +1,7 @@
 "use client";
 
+import { ExpendCell } from "@/components";
+import { useReplyFeedback } from "@/hooks";
 import {
   Chip,
   Table,
@@ -9,50 +11,65 @@ import {
   TableHeader,
   TableRow,
 } from "@heroui/react";
+import { addToast } from "@heroui/react";
+import { useQueryClient } from "@tanstack/react-query";
 import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Note } from "@workspace/types";
 import { PaginationComponent } from "@workspace/ui";
-import React, { Fragment, useState } from "react";
+import { format } from "date-fns";
+import React, { Fragment, useMemo, useState } from "react";
 
-import { ExpendCell } from "@/components";
-
-export function NotesTable({ notes }: { notes: Note[] }) {
-  const [expandedId, setExpandedId] = useState<number | null>(null);
-  const [replies] = useState<Record<number, string>>({});
-  const [currentPage, setCurrentPage] = useState(1);
+export function NotesTable({
+  notes,
+  count,
+  page,
+  onPageChange,
+}: {
+  notes: Note[];
+  count: number;
+  page: number;
+  onPageChange: (page: number) => void;
+}) {
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const { locale } = useI18n();
 
-  const recordsPerPage = paginationLimit.notes;
-  const startIndex = (currentPage - 1) * recordsPerPage;
-  const endIndex = startIndex + recordsPerPage;
-  const paginatedNotes = notes.slice(startIndex, endIndex);
+  const { recordsPerPage } = useMemo(() => {
+    const recordsPerPage = paginationLimit.notes;
+    const totalPages = Math.ceil(count / recordsPerPage);
+    return { recordsPerPage, totalPages };
+  }, [count]);
+  const { mutateAsync: createReply } = useReplyFeedback();
+  const queryClient = useQueryClient();
 
   const { id, category, sender, note, date, status, email } =
     locale.user.noteManagement.tableHeader;
-
+  const { replySuccess, replyError } = locale.user.noteManagement.errorMessages;
   const tableHeader = [id, category, sender, note, email, date, status];
 
-  const toggleExpand = (id: number) => {
+  const toggleExpand = (id: string) => {
     setExpandedId((prev) => (prev === id ? null : id));
   };
 
- 
-
-  const handleSubmitReply = (id: number) => {
-    toggleExpand(id);
-    console.log("Reply sent:", {
-      noteId: id,
-      reply: replies[id],
+  const handleSubmitReply = async (id: string, replyValue: string) => {
+    const response = await createReply({
+      feedbackId: id,
+      data: { reply: replyValue },
     });
-  };
-
-  const statusColor = (status: Note["status"]) => {
-    switch (status) {
-      case "مفتوحة":
-        return "success";
-      case "مغلقة":
-        return "warning";
+    if (response.success) {
+      addToast({
+        title: replySuccess,
+        color: "success",
+      });
+      // Refresh the table data
+      queryClient.invalidateQueries({ queryKey: ["GetFeedback"] });
+      // Close the expanded row
+      toggleExpand(id);
+    } else {
+      addToast({
+        title: replyError,
+        color: "danger",
+      });
     }
   };
 
@@ -66,35 +83,43 @@ export function NotesTable({ notes }: { notes: Note[] }) {
         </TableHeader>
 
         <TableBody>
-          {paginatedNotes.map((note) => (
+          {notes?.map((note) => (
             <Fragment key={note.id}>
               <TableRow
-                onClick={() => toggleExpand(note.id)}
+                onClick={() => {
+                  toggleExpand(String(note.id));
+                }}
                 className="cursor-pointer hover:bg-default-100 transition-colors"
               >
-                <TableCell>{note.id}</TableCell>
-                <TableCell>{note.category}</TableCell>
-                <TableCell>{note.sender}</TableCell>
+                <TableCell>{note.reference_number}</TableCell>
+                <TableCell>{note.category.name_ar}</TableCell>
+                <TableCell>{note.name}</TableCell>
 
                 <TableCell>
                   <p className="max-w-[260px] truncate">{note.subject}</p>
                 </TableCell>
                 <TableCell>{note.email}</TableCell>
-                <TableCell>{note.date}</TableCell>
+                <TableCell>
+                  {format(new Date(note.created_at), "yyyy-MM-dd")}
+                </TableCell>
 
                 <TableCell>
-                  <Chip size="sm" color={statusColor(note.status)}>
-                    {note.status}
+                  <Chip size="sm">
+                    {
+                      locale.user.noteManagement.status[
+                        note.status as keyof typeof locale.user.noteManagement.status
+                      ]
+                    }
                   </Chip>
                 </TableCell>
               </TableRow>
 
-              {expandedId === note.id && (
+              {expandedId === String(note.id) && (
                 <TableRow>
                   <TableCell colSpan={7}>
                     <ExpendCell
                       note={note}
-                      replies={replies}
+                      replies={note.reply}
                       handleSubmitReply={handleSubmitReply}
                     />
                   </TableCell>
@@ -104,15 +129,13 @@ export function NotesTable({ notes }: { notes: Note[] }) {
           ))}
         </TableBody>
       </Table>
-      {notes.length > recordsPerPage && (
-        <PaginationComponent
-          totalRecords={notes.length}
-          pageSize={recordsPerPage}
-          setPage={setCurrentPage}
-          page={currentPage}
-          onChange={(page) => setCurrentPage(page)}
-        />
-      )}
+      <PaginationComponent
+        totalRecords={count}
+        pageSize={recordsPerPage}
+        className="flex justify-center items-center"
+        setPage={onPageChange}
+        page={page}
+      />
     </>
   );
 }
