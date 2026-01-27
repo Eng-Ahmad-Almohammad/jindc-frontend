@@ -1,7 +1,7 @@
 "use client";
 
 import { BASE_BACKEND_API } from "@/constants";
-import { CreateReplySchema } from "@/schemas";
+import {  CreateReplySchema } from "@/schemas";
 import { useMutation } from "@tanstack/react-query";
 import { CustomResponse, apiPatch } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
@@ -19,7 +19,7 @@ export function useReplyFeedback() {
       feedbackId: string;
     }) => {
       const response = await apiPatch<
-        CustomResponse<CreateReplySchema>,
+          CustomResponse<CreateReplySchema>,
         Partial<CreateReplySchema>
       >({
         baseUrl: BASE_BACKEND_API,
