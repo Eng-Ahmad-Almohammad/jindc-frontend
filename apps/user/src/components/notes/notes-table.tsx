@@ -15,7 +15,7 @@ import { useI18n } from "@workspace/i18n";
 import { Note } from "@workspace/types";
 import { PaginationComponent } from "@workspace/ui";
 import { format } from "date-fns";
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useMemo, useState } from "react";
 
 export function NotesTable({
   notes,
@@ -31,8 +31,12 @@ export function NotesTable({
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [replies] = useState<Record<number, string>>({});
   const { locale } = useI18n();
-  const recordsPerPage = paginationLimit.notes;
-  const totalPages = Math.ceil(count / recordsPerPage);
+
+  const { recordsPerPage } = useMemo(() => {
+    const recordsPerPage = paginationLimit.notes;
+    const totalPages = Math.ceil(count / recordsPerPage);
+    return { recordsPerPage, totalPages };
+  }, [count]);
 
   const { id, category, sender, note, date, status, email } =
     locale.user.noteManagement.tableHeader;
@@ -61,7 +65,7 @@ export function NotesTable({
         </TableHeader>
 
         <TableBody>
-          {notes.map((note) => (
+          {notes?.map((note) => (
             <Fragment key={note.id}>
               <TableRow
                 onClick={() => toggleExpand(note.id)}
@@ -99,15 +103,13 @@ export function NotesTable({
           ))}
         </TableBody>
       </Table>
-      {totalPages > 1 && (
-        <PaginationComponent
-          totalRecords={count}
-          pageSize={recordsPerPage}
-          className="flex justify-center items-center"
-          setPage={onPageChange}
-          page={page}
-        />
-      )}
+      <PaginationComponent
+        totalRecords={count}
+        pageSize={recordsPerPage}
+        className="flex justify-center items-center"
+        setPage={onPageChange}
+        page={page}
+      />
     </>
   );
 }
