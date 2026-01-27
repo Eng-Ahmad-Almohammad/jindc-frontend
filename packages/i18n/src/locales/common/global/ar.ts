@@ -114,10 +114,19 @@ export const globalAr = {
     friday: "الجمعة",
     saturday: "السبت",
   },
+  sidebar: {
+    sendNote: "إرسال ملاحظة",
+    login: "تسجيل دخول",
+    logout: "تسجيل خروج",
+  },
   validation: {
     timeToAfterTimeFrom: "يجب أن يكون وقت الانتهاء بعد وقت البدء",
     required: "هذا الحقل مطلوب",
     phone: "رقم الهاتف غير صالح",
     email: "البريد الإلكتروني غير صالح",
+    invalidDecimal: "الرقم المدخل يجب أن يكون رقم عشري",
+    invalidInteger: "الرقم المدخل يجب أن يكون رقم صحيح",
+    invalidPercentage: "الرقم المدخل يجب أن يكون بين 0 و 1",
+    requiredField: "هذا الحقل مطلوب",
   },
 };

@@ -7,6 +7,7 @@ export enum WebRoutes {
   FLEXMONSTER_PAGE = "/flexmonster/DASHBOARD_ID",
   UNDER_PROCESS_PAGE = "/under-process",
   KPIS_PAGE = "/kpis",
+  SEND_NOTES_PAGE = "/send-notes",
 }
 
 export enum UserRoutes {
@@ -36,6 +37,7 @@ export enum UserRoutes {
 
   // clock
   CLOCK_PAGE = "/clock",
+  CLOCK_GOV_PAGE = "/clock/gov",
 
   // contents
   TOPICS_PAGE = "/topics",
@@ -58,4 +60,9 @@ export enum UserRoutes {
   FOOTER_POLICIES_PAGE = "/footer/policies",
   FOOTER_CONTACT_US_PAGE = "/footer/contact-us",
   FOOTER_CONTACTS_PAGE = "/footer/contacts",
+  // auth
+  LOGIN_PAGE = "/auth/login",
+  LOCAL_SPLASH_PAGE = "/auth/splash",
+  // note management
+  NOTE_MANAGEMENT_PAGE = "/note-management",
 }

@@ -1,5 +1,11 @@
 /* eslint-disable @typescript-eslint/no-duplicate-enum-values */
 export enum BackendEndpoints {
+  // auth
+  LOGIN = "/auth/accounts/oidc/keycloak/login/",
+  LOGOUT = "/auth/keycloak/sso-logout/",
+  REFRESH_TOKEN = "/auth/refresh/",
+  GET_USER_INFO = "/auth/profile/",
+
   // datasets
   GET_DATASETS = "/superset/datasets/",
   GET_AVAILABLE_DATASETS = "/superset/datasets/available/",
@@ -85,13 +91,18 @@ export enum BackendEndpoints {
   CREATE_DASHBOARD = "/superset/dashboards/",
   // config
   GET_POPULATION_GLOBAL_VARIABLES = "/config/population-global-variables/",
-
   // superset
   GENERATE_SUPERSET_EMBED_TOKEN = "/superset/dashboards/DASHBOARD_ID/embed-token/",
 
+  // feedback
+  CREATE_FEEDBACK = "/cms/feedback/",
+  GET_CATEGORIES = "/cms/feedback/categories/",
   // governorate indicators
   GET_GOV_INDICATORS = "",
   GET_AVAILABLE_INDICATORS = "",
   CREATE_GOV_INDICATOR = "",
   DELETE_GOV_INDICATOR = "",
+  //population clock
+  GET_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
+  CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/admin/",
 }

@@ -114,10 +114,19 @@ export const globalEn = {
     friday: "Friday",
     saturday: "Saturday",
   },
+  sidebar: {
+    sendNote: "Send note",
+    login: "Login",
+    logout: "Logout",
+  },
   validation: {
     timeToAfterTimeFrom: "End time must be after start time",
     required: "This field is required",
     phone: "Phone number is invalid",
     email: "Email is invalid",
+    invalidDecimal: "The input must be a decimal number",
+    invalidInteger: "The input must be an integer number",
+    invalidPercentage: "The input must be between 0 and 1",
+    requiredField: "This field is required",
   },
 };
