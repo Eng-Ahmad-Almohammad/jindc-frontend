@@ -8,7 +8,7 @@ export const noteManagementAr = {
     id: " رقم الملاحظة",
     category: "نوع الملاحظة ",
     sender: "المرسل",
-    note: "اسم الملاحظة",
+    note: "الموضوع",
     date: "تاريخ الارسال",
     status: "حالة الملاحظة",
     email: "البريد الإلكتروني",
@@ -28,7 +28,7 @@ export const noteManagementAr = {
     closed: "مغلقة",
   },
   search: {
-    textSearch: "بحث باسم الملاحظة",
+    textSearch: "بحث",
     typeSearch: "بحث بنوع الملاحظة",
     fromDateSearch: "بحث من تاريخ ",
     toDateSearch: "بحث إلى تاريخ ",

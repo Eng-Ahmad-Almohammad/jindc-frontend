@@ -2,7 +2,6 @@
 
 import { TextAreaProps, Textarea } from "@heroui/react";
 import { cn } from "@heroui/react";
-import { useI18n } from "@workspace/i18n";
 import React from "react";
 import { Control, Controller, FieldValues, Path } from "react-hook-form";
 
@@ -16,30 +15,56 @@ export function CustomTextarea<T extends FieldValues>({
   name,
   className,
   classNames,
+  description,
   ...props
 }: CustomTextareaProps<T>) {
-  const { locale } = useI18n();
 
-  const { validation } = locale.common.global;
 
   return (
     <Controller
       control={control}
       name={name}
       render={({ field, fieldState: { invalid, error } }) => (
-        <Textarea
-          labelPlacement="outside-top"
-          variant="faded"
-          className={cn(className)}
-          isInvalid={invalid}
-          errorMessage={
-            error?.message || validation?.required || "The value is invalid!"
-          }
-          classNames={{ label: "font-bold", ...classNames }}
-          isClearable
-          {...field}
-          {...props}
-        />
+        <>
+          <Textarea
+            labelPlacement="outside-top"
+            isClearable={false}
+            variant="faded"
+            className={cn(className)}
+            isInvalid={invalid}
+            errorMessage={undefined}
+            description={undefined}
+            classNames={{
+              label: "font-bold",
+              ...classNames,
+            }}
+            {...field}
+            {...props}
+          />
+          {(description || error?.message) && (
+            <div className="flex justify-between w-full items-center text-xs px-2">
+              <div>
+                {error?.message && (
+                  <span
+                    className={cn(
+                      "text-right text-danger",
+                      classNames?.errorMessage,
+                    )}
+                  >
+                    {error.message}
+                  </span>
+                )}
+              </div>
+              <div>
+                {description && (
+                  <span className={cn("text-left", classNames?.description)}>
+                    {description}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+        </>
       )}
     />
   );

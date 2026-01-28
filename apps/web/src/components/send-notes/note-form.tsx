@@ -18,13 +18,22 @@ export function NoteForm() {
   const { name, email, subject, noteText, send, cancel, subjectType } =
     locale.web.sendNotes;
   const { errorMessages, toastMessages } = locale.web.sendNotes;
-  const { control, handleSubmit } = useForm<NotesSchema>({
+  const { control, handleSubmit, watch } = useForm<NotesSchema>({
     mode: "all",
     resolver: zodResolver(notesSchema({ errorMessages })),
   });
+  const feedbackValue = watch("feedback") || "";
   const { data: categoriesData } = useGetCategories();
   const categories = categoriesData?.data || [];
   const { mutateAsync: createFeedback } = useCreateFeedback();
+
+  const requiredLabel = (text: string) => (
+    <span className="inline-flex items-center gap-1">
+      <span>{text}</span>
+      <span className="text-danger">*</span>
+    </span>
+  );
+
   const onSubmit = (data: NotesSchema) => {
     createFeedback({ data }).then((response) => {
       if (response.success) {
@@ -55,25 +64,26 @@ export function NoteForm() {
       <CustomInput
         control={control}
         name="name"
-        label={name}
+        label={requiredLabel(name)}
         placeholder={name}
       />
       <CustomInput
         control={control}
         name="email"
-        label={email}
+        label={requiredLabel(email)}
         placeholder={email}
       />
       <CustomInput
         control={control}
         name="subject"
-        label={subject}
-        maxLength={200}
+        label={requiredLabel(subject)}
         placeholder={subject}
+        maxLength={200}
+        description={`${(watch("subject") || "").length}/200`}
       />
 
       <CustomDropdown
-        label={subjectType}
+        label={requiredLabel(subjectType)}
         control={control}
         name="category"
         options={
@@ -84,16 +94,22 @@ export function NoteForm() {
           })) as SelectOption[]
         }
       />
-      <CustomTextarea
-        className="col-span-2"
-        control={control}
-        name="feedback"
-        label={noteText}
-        minRows={10}
-        maxLength={5000}
-        placeholder={noteText}
-      />
-
+      <div className="col-span-2">
+        <CustomTextarea
+          control={control}
+          name="feedback"
+          label={requiredLabel(noteText)}
+          minRows={10}
+          placeholder={noteText}
+          maxLength={500}
+          description={`${feedbackValue.length}/500`}
+          classNames={{
+            description: "text-xs text-left",
+            errorMessage: "text-xs text-right",
+            helperWrapper: "flex justify-between items-center",
+          }}
+        />
+      </div>
       <div className="flex gap-2">
         <Button variant="solid" color="primary" type="submit">
           {send}

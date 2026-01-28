@@ -1,11 +1,11 @@
 "use client";
 
+import { useGetCategories } from "@/hooks";
 import { Button, DatePicker, Input, Select, SelectItem } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
-import React, { useState } from "react";
-import { useGetCategories } from "@/hooks";
 import { Category } from "@workspace/types";
-import { Search , RotateCcw  } from "lucide-react";
+import { RotateCcw, Search } from "lucide-react";
+import React, { useState } from "react";
 
 export type SearchItems = {
   textSearch: string;
@@ -15,21 +15,20 @@ export type SearchItems = {
   toDate: React.ComponentProps<typeof DatePicker>["value"];
 };
 
-export function SearchBanner({ 
-  onSearch
-}: { 
+export function SearchBanner({
+  onSearch,
+}: {
   onSearch: (items: SearchItems) => void;
 }) {
   const { data: categoriesData } = useGetCategories();
   const categories = categoriesData?.data || [];
-  const { locale , lang } = useI18n();
-  const { search,status } =
-    locale.user.noteManagement;
-  
+  const { locale, lang } = useI18n();
+  const { search, status } = locale.user.noteManagement;
+
   const [searchItems, setSearchItems] = useState<SearchItems>({
-    textSearch: '',
-    typeSearch: '',
-    statusSearch: '',
+    textSearch: "",
+    typeSearch: "",
+    statusSearch: "",
     fromDate: null,
     toDate: null,
   });
@@ -38,15 +37,15 @@ export function SearchBanner({
     { value: "open", label: status.open },
     { value: "closed", label: status.closed },
   ];
-  
+
   const handleSearch = () => {
     onSearch(searchItems);
   };
   const handleReset = () => {
     const resetItems: SearchItems = {
-      textSearch: '',
-      typeSearch: '',
-      statusSearch: '',
+      textSearch: "",
+      typeSearch: "",
+      statusSearch: "",
       fromDate: null,
       toDate: null,
     };
@@ -63,7 +62,9 @@ export function SearchBanner({
         placeholder={search.textSearch}
         className="w-full"
         value={searchItems.textSearch}
-        onValueChange={(value) => setSearchItems(prev => ({...prev, textSearch: value}))}
+        onValueChange={(value) =>
+          setSearchItems((prev) => ({ ...prev, textSearch: value }))
+        }
       />
       <Select
         labelPlacement="outside-top"
@@ -71,20 +72,26 @@ export function SearchBanner({
         label={search.typeSearch}
         placeholder={search.typeSearch}
         className="w-full"
-        selectedKeys={searchItems.typeSearch ? [String(searchItems.typeSearch)] : []}
+        selectedKeys={
+          searchItems.typeSearch ? [String(searchItems.typeSearch)] : []
+        }
         onSelectionChange={(keys) => {
           const selectedValue = Array.from(keys)[0] as string;
-          setSearchItems(prev => ({ ...prev, typeSearch: selectedValue || "" }));
+          setSearchItems((prev) => ({
+            ...prev,
+            typeSearch: selectedValue || "",
+          }));
         }}
       >
         <>
-        <SelectItem key=""></SelectItem>
-        
-            {categories?.map((category: Category) => (
-              <SelectItem key={String(category.id)}>
-                {localize({key: "name", lang, object: category})}
-              </SelectItem>
-            )) || []}</>
+          <SelectItem key=""></SelectItem>
+
+          {categories?.map((category: Category) => (
+            <SelectItem key={String(category.id)}>
+              {localize({ key: "name", lang, object: category })}
+            </SelectItem>
+          )) || []}
+        </>
       </Select>
       <Select
         labelPlacement="outside-top"
@@ -92,18 +99,23 @@ export function SearchBanner({
         label={search.statusSearch}
         placeholder={search.statusSearch}
         className="w-full"
-        selectedKeys={searchItems.statusSearch ? [searchItems.statusSearch] : []}
+        selectedKeys={
+          searchItems.statusSearch ? [searchItems.statusSearch] : []
+        }
         onSelectionChange={(keys) => {
           const selectedValue = Array.from(keys)[0] as string;
-          setSearchItems(prev => ({...prev, statusSearch: selectedValue || ""}));
+          setSearchItems((prev) => ({
+            ...prev,
+            statusSearch: selectedValue || "",
+          }));
         }}
       >
-          <>
-        <SelectItem key=""></SelectItem>
-        
-        {statuses.map((status) => (
-          <SelectItem key={status.value}>{status.label}</SelectItem>
-        ))}
+        <>
+          <SelectItem key=""></SelectItem>
+
+          {statuses.map((status) => (
+            <SelectItem key={status.value}>{status.label}</SelectItem>
+          ))}
         </>
       </Select>
       <DatePicker
@@ -112,24 +124,25 @@ export function SearchBanner({
         label={search.fromDateSearch}
         className="w-full"
         value={searchItems.fromDate}
+        maxValue={searchItems.toDate} // هنا نمنع اختيار تاريخ قبل toDate
         onChange={(date) => {
-          setSearchItems(prev => ({ ...prev, fromDate: date }));
+          setSearchItems((prev) => ({ ...prev, fromDate: date }));
         }}
-      />  
+      />
       <DatePicker
         labelPlacement="outside-top"
         variant="bordered"
         label={search.toDateSearch}
         className="w-full"
         value={searchItems.toDate}
-          minValue={searchItems.fromDate} // هنا نمنع اختيار تاريخ قبل fromDate
-
+        minValue={searchItems.fromDate} // هنا نمنع اختيار تاريخ قبل fromDate
         onChange={(date) => {
-          setSearchItems(prev => ({ ...prev, toDate: date }));
+          setSearchItems((prev) => ({ ...prev, toDate: date }));
         }}
       />
       <div className="flex items-center gap-2">
-        <Button color="primary"
+        <Button
+          color="primary"
           size="md"
           onPress={handleSearch}
           startContent={<Search className="size-5" />}
@@ -140,10 +153,8 @@ export function SearchBanner({
           size="md"
           onPress={handleReset}
           startContent={<RotateCcw className="size-5" />}
-          isIconOnly>
-          
-          </Button>
-        
+          isIconOnly
+        ></Button>
       </div>
     </div>
   );

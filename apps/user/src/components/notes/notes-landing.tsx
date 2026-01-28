@@ -1,6 +1,9 @@
 "use client";
 
 import { useGetFeedback } from "@/hooks/queries";
+import { UserRoutes } from "@workspace/constants";
+import { useI18n } from "@workspace/i18n";
+import { BreadcrumbsComponent } from "@workspace/ui";
 import { formatDateForAPI } from "@workspace/utils";
 import React, { useState } from "react";
 
@@ -9,6 +12,18 @@ import { SearchBanner, SearchItems } from "./search-banner";
 
 export function NotesLanding() {
   const [page, setPage] = useState(1);
+  const { locale } = useI18n();
+  const { breadcrumbs } = locale.user.noteManagement;
+  const crumbs = [
+    {
+      title: breadcrumbs.home,
+      route: UserRoutes.HOME_PAGE,
+    },
+    {
+      title: breadcrumbs.noteManagement,
+      route: UserRoutes.NOTE_MANAGEMENT_PAGE,
+    },
+  ];
   const [activeSearchFilters, setActiveSearchFilters] = useState<SearchItems>({
     textSearch: "",
     typeSearch: "",
@@ -48,14 +63,17 @@ export function NotesLanding() {
   };
 
   return (
-    <div className="space-y-4 m-7 rounded-2xl p-4 shadow-md bg-white">
-      <SearchBanner onSearch={handleSearch} />
-      <NotesTable 
-        notes={notes} 
-        count={count}
-        page={page}
-        onPageChange={setPage}
-      />
-    </div>
+    <section className="   p-4 m-7">
+      <BreadcrumbsComponent crumbs={crumbs} className="my-6" />
+      <div className="items-center space-y-4  rounded-2xl  shadow-md bg-white">
+        <SearchBanner onSearch={handleSearch} />
+        <NotesTable
+          notes={notes}
+          count={count}
+          page={page}
+          onPageChange={setPage}
+        />
+      </div>
+    </section>
   );
 }

@@ -15,8 +15,8 @@ export const sendNotesAr = {
     invalidEmail: "البريد الإلكتروني غير صالح",
     subjectType: "يجب اختيار نوع الملاحظة",
     minCharacters: "الحد الأدنى 2 أحرف",
-    maxCharacters: "الحد الأقصى 200 حرف",
-    maxNoteText: "نص الملاحظة يجب أن يكون على الأقل 500 حرف",
+    maxCharacters: "الموضوع  يجب أن يكون الحد الاقصى 200 حرف",
+    maxNoteText: "نص الملاحظة يجب أن يكون الحد الاقصى 500 حرف",
   },
   subjectsTypesItems: {
     suggestion: "اقتراح",
