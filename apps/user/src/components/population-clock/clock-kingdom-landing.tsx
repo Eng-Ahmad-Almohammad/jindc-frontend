@@ -5,11 +5,11 @@ import { ClockKingdomSchema, clockKingdomSchema } from "@/schemas";
 import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
+
 import { CustomInput } from "@workspace/ui";
 import React, { useEffect } from "react";
 import { Path, SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
-
 // Use input type (strings) since the schema transforms strings to numbers
 type ClockKingdomFormData = z.input<ReturnType<typeof clockKingdomSchema>>;
 export function ClockLanding() {
@@ -89,6 +89,24 @@ export function ClockLanding() {
         nonJordanianGrowthRate:
           clockKingdomData.growth_rate_of_non_jordanian_population?.toString() ||
           "",
+      });
+    }
+  }, [clockKingdomData, reset]);
+
+  // Watch male percentage and auto-update female percentage
+ 
+  // Populate form when data is loaded
+  useEffect(() => {
+    if (clockKingdomData) {
+      reset({
+        malePercentage: clockKingdomData.male_population_percentage?.toString() || "",
+        femalePercentage: clockKingdomData.male_population_percentage !== undefined 
+          ? (1 - clockKingdomData.male_population_percentage).toString() 
+          : "",
+        jordanianNumber: clockKingdomData.number_of_jordanian_population_in_end_of_year?.toString() || "",
+        nonJordanianNumber: clockKingdomData.number_of_non_jordanian_population_in_end_of_year?.toString() || "",
+        jordanianGrowthRate: clockKingdomData.growth_rate_of_jordanian_population?.toString() || "",
+        nonJordanianGrowthRate: clockKingdomData.growth_rate_of_non_jordanian_population?.toString() || "",
       });
     }
   }, [clockKingdomData, reset]);

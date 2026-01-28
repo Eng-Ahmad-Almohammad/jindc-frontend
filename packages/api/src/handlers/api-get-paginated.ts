@@ -2,6 +2,7 @@ import {
   ApiClientProps,
   CustomPaginatedResponse,
   refineRequest,
+  refreshAccessToken,
   responseInterceptor,
 } from "@workspace/api";
 
@@ -25,6 +26,26 @@ export async function apiGetPaginated<ResType>(
       cache,
       //   next,
     });
+
+    if (!response?.status || response?.status === 401) {
+      const tokens = await refreshAccessToken({
+        baseUrl: props.baseUrl,
+      });
+
+      if (tokens) {
+        return await apiGetPaginated<ResType>(props);
+      } else {
+        return {
+          data: [],
+          success: false,
+          message: "ERROR_OCCURRED",
+          count: 0,
+          next: null,
+          pagesCount: 0,
+          previous: null,
+        };
+      }
+    }
 
     const parsedResponse = await response?.json();
 

@@ -1,4 +1,3 @@
-import { Lang } from "@workspace/i18n";
 import { RefreshPeriod } from "@workspace/types";
 
 const getArabicQuarterOrdinal = (quarter: number): string => {
@@ -13,7 +12,7 @@ const getArabicQuarterOrdinal = (quarter: number): string => {
 
 export const getCurrentPeriod = (
   period: Exclude<RefreshPeriod, undefined>,
-  lang: Lang,
+  lang: "ar" | "en",
 ): string => {
   const now = new Date();
   const locale = lang === "ar" ? "ar-EG" : "en-US";
@@ -37,7 +36,7 @@ export const getCurrentPeriod = (
 
 export const getPreviousPeriod = (
   period: Exclude<RefreshPeriod, undefined>,
-  lang: Lang,
+  lang: "ar" | "en",
 ): string => {
   const now = new Date();
   const locale = lang === "ar" ? "ar-EG" : "en-US";

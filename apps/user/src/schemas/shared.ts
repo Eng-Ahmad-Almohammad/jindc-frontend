@@ -56,3 +56,37 @@ export const compareTime = (
   if (to.hour === from.hour && to.minute > from.minute) return true;
   return false;
 };
+export const textFieldSchema = ({
+  locale,
+  maxLength = 500,
+  minLength = 2,
+}: {
+  locale: Locale;
+  maxLength?: number;
+  minLength?: number;
+}) =>
+  z
+    .string({
+      message: locale.common.global.validation.required,
+    })
+    .min(minLength, {
+      message: locale.common.global.validation.minLength?.replace(
+        "NUMBER",
+        minLength.toString(),
+      ),
+    })
+    .max(maxLength, {
+      message: locale.common.global.validation.maxLength?.replace(
+        "NUMBER",
+        maxLength.toString(),
+      ),
+    });
+
+export const phoneNumberSchema = ({ locale }: { locale: Locale }) =>
+  z
+    .string({
+      message: locale.common.global.validation.required,
+    })
+    .refine((value) => /^\+962(79|78|77)\d{7}$/.test(value), {
+      message: locale.common.global.validation.phone,
+    });

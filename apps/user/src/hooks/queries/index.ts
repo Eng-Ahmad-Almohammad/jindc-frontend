@@ -8,3 +8,5 @@ export * from "./use-get-clock-kingdom";
 export * from "./use-get-instructions";
 export * from "./use-get-policies";
 export * from "./use-get-contact-us";
+export * from "./use-get-feedback";
+export * from "./use-get-categories";

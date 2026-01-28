@@ -20,7 +20,7 @@ export function FaqInput() {
   const { locale } = useI18n();
 
   const { control, setValue, watch, handleSubmit } = useForm<FaqFooterSchema>({
-    resolver: zodResolver(faqFooterSchema()),
+    resolver: zodResolver(faqFooterSchema({ locale })),
   });
 
   const { buttons } = locale.common.global;

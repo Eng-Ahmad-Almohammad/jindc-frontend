@@ -40,7 +40,7 @@ export function FooterContactUsPage() {
     useUpdateContactUs();
 
   const { control, handleSubmit, reset } = useForm({
-    resolver: zodResolver(footerContactUsSchema(locale)),
+    resolver: zodResolver(footerContactUsSchema({ locale })),
     defaultValues: {
       dayFrom: Object.keys(locale.common.global.days)[0],
       dayTo: Object.keys(locale.common.global.days)[4],
@@ -152,6 +152,7 @@ export function FooterContactUsPage() {
         className="col-span-full"
         isRequiredAr
         isRequiredEn
+        withAccordion={false}
       />
 
       <CustomInput

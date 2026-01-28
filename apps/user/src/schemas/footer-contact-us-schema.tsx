@@ -2,14 +2,14 @@ import { compareTime, timeSchema } from "@/schemas";
 import { Locale } from "@workspace/i18n";
 import * as z from "zod";
 
-export const footerContactUsSchema = (locale: Locale) =>
+import { phoneNumberSchema, textFieldSchema } from "./shared";
+
+export const footerContactUsSchema = ({ locale }: { locale: Locale }) =>
   z
     .object({
-      address_ar: z.string().min(2).max(255),
-      address_en: z.string().min(2).max(255),
-      phone_number: z.string().refine((value) => /^\+9627\d{8}$/.test(value), {
-        message: locale.common.global.validation.phone,
-      }),
+      address_ar: textFieldSchema({ locale, minLength: 2, maxLength: 500 }),
+      address_en: textFieldSchema({ locale, minLength: 2, maxLength: 500 }),
+      phone_number: phoneNumberSchema({ locale }),
       email: z.email({ message: locale.common.global.validation.email }),
       timeFrom: timeSchema,
       timeTo: timeSchema,

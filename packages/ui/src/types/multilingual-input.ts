@@ -24,4 +24,5 @@ export type MultilingualInputProps = Omit<AccordionProps, "children"> & {
   textareaProps?: TextAreaProps;
   withCounter?: boolean;
   endContent?: ReactNode;
+  withAccordion?: boolean;
 };
