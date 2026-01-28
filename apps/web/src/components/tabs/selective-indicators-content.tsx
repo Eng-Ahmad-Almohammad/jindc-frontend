@@ -21,7 +21,8 @@ export function SelectiveIndicatorsContent() {
     },
     {
       name: maps.statisticalBook,
-      link: "/",
+      link: "https://dos-yearbook.netlify.app/",
+      isExternal: true,
     },
   ];
 
