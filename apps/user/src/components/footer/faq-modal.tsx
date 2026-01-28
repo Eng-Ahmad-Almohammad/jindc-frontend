@@ -57,7 +57,12 @@ export function FaqModal({
     });
 
     if (response?.success) {
-      reset();
+      reset({
+        question_ar: "",
+        question_en: "",
+        answer_ar: "",
+        answer_en: "",
+      });
       onClose();
 
       setTimeout(() => {
@@ -80,6 +85,12 @@ export function FaqModal({
     });
 
     if (response?.success) {
+      reset({
+        question_ar: "",
+        question_en: "",
+        answer_ar: "",
+        answer_en: "",
+      });
       onClose();
 
       setTimeout(() => {
@@ -91,7 +102,12 @@ export function FaqModal({
   };
 
   const handleCancel = () => {
-    reset();
+    reset({
+      question_ar: "",
+      question_en: "",
+      answer_ar: "",
+      answer_en: "",
+    });
     onClose();
   };
 
@@ -167,4 +183,3 @@ export function FaqModal({
     </Modal>
   );
 }
-
