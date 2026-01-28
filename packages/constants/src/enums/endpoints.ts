@@ -120,6 +120,10 @@ export enum BackendEndpoints {
   UPDATE_CONTACT_US = "/cms/contact-us/admin/",
 
   // policies
+  GET_FAQS = "/cms/faq/admin/",
+  CREATE_FAQ = "/cms/faq/admin/",
+  UPDATE_FAQ = "/cms/faq/admin/FAQ_ID/",
+  DELETE_FAQ = "/cms/faq/admin/FAQ_ID/",
   GET_POLICIES = "/cms/policies/",
   CREATE_POLICY = "/cms/policies/admin/",
   UPDATE_POLICY = "/cms/policies/admin/POLICY_ID/",

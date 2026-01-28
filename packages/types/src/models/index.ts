@@ -18,3 +18,4 @@ export * from "./notes";
 export * from "./instructions";
 export * from "./policy";
 export * from "./right-to-access-information";
+export * from "./faq";
