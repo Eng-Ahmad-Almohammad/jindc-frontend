@@ -1,99 +1,67 @@
 "use client";
 
-import { FooterPoliciesSchema, footerPoliciesSchema } from "@/schemas";
-import { Button } from "@heroui/react";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { FooterPolicy, PolicyModal } from "@/components";
+import { useGetPolicies } from "@/hooks";
+import { Button, Spinner } from "@heroui/react";
+import { useDisclosure } from "@heroui/react";
+import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { MultilingualInput } from "@workspace/ui";
-import React from "react";
-import { useForm } from "react-hook-form";
+import { PaginationComponent } from "@workspace/ui";
+import { Plus } from "lucide-react";
+import React, { useState } from "react";
 
 export function FooterPoliciesPage() {
   const { locale } = useI18n();
+  const addModalDisclosure = useDisclosure();
+  const [page, setPage] = useState(1);
 
-  const { control, handleSubmit } = useForm<FooterPoliciesSchema>({
-    resolver: zodResolver(footerPoliciesSchema()),
+  const { data: policies, isPending } = useGetPolicies({
+    page,
+    pageSize: paginationLimit?.policies,
   });
 
-  const {
-    publishPolicy,
-    accessPolicy,
-    termsConditions,
-    privacyPolicy,
-    usagePolicy,
-    portalBrief,
-    disclaimer,
-    rightToAccessInformation,
-  } = locale.user.footer;
+  const { addPolicy, emptyPolicies } = locale.user.footer;
 
-  const { buttons } = locale.common.global;
+  const isEmpty = policies?.data?.length === 0;
 
-  const fields = [
-    {
-      name: "publishPolicy",
-      label: publishPolicy,
-    },
-    {
-      name: "accessPolicy",
-      label: accessPolicy,
-    },
-    {
-      name: "termsConditions",
-      label: termsConditions,
-    },
-    {
-      name: "privacyPolicy",
-      label: privacyPolicy,
-    },
-    {
-      name: "usagePolicy",
-      label: usagePolicy,
-    },
-    {
-      name: "portalBrief",
-      label: portalBrief,
-    },
-    {
-      name: "rightToAccessInformation",
-      label: rightToAccessInformation,
-    },
-    {
-      name: "disclaimer",
-      label: disclaimer,
-    },
-  ];
-
-  const onSubmit = () => {};
+  if (isPending)
+    return <Spinner color="primary" size="lg" className="mx-auto my-20" />;
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-7 px-5"
-    >
-      {fields?.map(({ name, label }) => (
-        <MultilingualInput
-          key={name}
-          control={control}
-          nameAr={`${name}_ar`}
-          nameEn={`${name}_en`}
-          label={label}
-          inputType="textarea"
-          variant="bordered"
-          isRequiredAr
-          isRequiredEn
-          withCounter
-          textareaProps={{
-            minRows: 10,
-            maxRows: 10,
-            minLength: 2,
-            maxLength: 5000,
-          }}
-        />
-      ))}
-
-      <Button type="submit" color="primary" className="w-fit ms-auto">
-        {buttons?.save}
+    <section className="flex flex-col gap-7 px-5">
+      <Button
+        size="sm"
+        color="primary"
+        className="ms-auto"
+        startContent={<Plus className="size-4" />}
+        onPress={addModalDisclosure.onOpen}
+      >
+        {addPolicy}
       </Button>
-    </form>
+
+      {isEmpty && (
+        <p className="my-10 text-center text-gray-500">{emptyPolicies}</p>
+      )}
+
+      {!isEmpty &&
+        policies?.data?.map((policy) => (
+          <FooterPolicy key={policy.id} policy={policy} />
+        ))}
+
+      <PaginationComponent
+        className="mx-auto my-5"
+        page={page}
+        totalRecords={policies?.count ?? 0}
+        pageSize={paginationLimit?.policies}
+        setPage={setPage}
+      />
+
+      <PolicyModal
+        isOpen={addModalDisclosure.isOpen}
+        onOpenChange={addModalDisclosure.onOpenChange}
+        onClose={addModalDisclosure.onClose}
+        action="create"
+      />
+    </section>
   );
 }

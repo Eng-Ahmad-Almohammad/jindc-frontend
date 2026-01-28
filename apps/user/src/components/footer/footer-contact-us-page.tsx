@@ -1,20 +1,25 @@
 "use client";
 
-import { footerContactUsSchema } from "@/schemas";
-import { Button } from "@heroui/react";
+import { useGetContactUs, useUpdateContactUs } from "@/hooks";
+import { FooterContactUsSchema, footerContactUsSchema } from "@/schemas";
+import { Button, Spinner, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useI18n } from "@workspace/i18n";
+import { useQueryClient } from "@tanstack/react-query";
+import { ar, en, useI18n } from "@workspace/i18n";
 import {
   CustomInput,
   CustomSelect,
   CustomTimeInput,
   MultilingualInput,
 } from "@workspace/ui";
-import React from "react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
+type DayKey = keyof typeof en.common.global.days;
+
 export function FooterContactUsPage() {
-  const { locale } = useI18n();
+  const { locale, lang } = useI18n();
+  const queryClient = useQueryClient();
 
   const {
     address,
@@ -30,7 +35,11 @@ export function FooterContactUsPage() {
 
   const { buttons } = locale.common.global;
 
-  const { control, handleSubmit } = useForm({
+  const { data: contactUsResponse, isPending } = useGetContactUs();
+  const { mutateAsync: updateContactUs, isPending: isUpdating } =
+    useUpdateContactUs();
+
+  const { control, handleSubmit, reset } = useForm({
     resolver: zodResolver(footerContactUsSchema({ locale })),
     defaultValues: {
       dayFrom: Object.keys(locale.common.global.days)[0],
@@ -38,7 +47,95 @@ export function FooterContactUsPage() {
     },
   });
 
-  const onSubmit = () => {};
+  useEffect(() => {
+    const contactUsInfo = contactUsResponse?.data?.[0];
+
+    if (!contactUsInfo) return;
+
+    const { working_days_en, working_days_ar, working_hours, ...data } =
+      contactUsInfo;
+
+    const daysEntries = Object.entries(locale.common.global.days);
+
+    const [fromDayLabel, toDayLabel] = {
+      en: working_days_en?.split(" - ").map((value) => value.trim()) ?? [],
+      ar: working_days_ar?.split(" - ").map((value) => value.trim()) ?? [],
+    }[lang];
+
+    const defaultDayFrom = Object.keys(en.common.global.days)[0] as DayKey;
+    const defaultDayTo = Object.keys(en.common.global.days)[4] as DayKey;
+
+    const fromDayEntry = daysEntries.find(
+      ([, label]) => label === fromDayLabel,
+    );
+
+    const toDayEntry = daysEntries.find(([, label]) => label === toDayLabel);
+
+    const [fromTime, toTime] =
+      working_hours?.split(" - ").map((value) => value.trim()) ?? [];
+
+    const parseTime = (time?: string) => {
+      if (!time) return { hour: 0, minute: 0 };
+      const [hour, minute] = time.split(":").map(Number);
+      return {
+        hour: Number.isNaN(hour) ? 0 : hour,
+        minute: Number.isNaN(minute) ? 0 : minute,
+      };
+    };
+
+    reset({
+      ...data,
+      dayFrom: (fromDayEntry?.[0] ?? defaultDayFrom) as DayKey,
+      dayTo: (toDayEntry?.[0] ?? defaultDayTo) as DayKey,
+      timeFrom: parseTime(fromTime),
+      timeTo: parseTime(toTime),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [contactUsResponse]);
+
+  const onSubmit = async (data: FooterContactUsSchema) => {
+    const formatTime = (time: { hour: number; minute: number }) =>
+      `${time.hour.toString().padStart(2, "0")}:${time.minute
+        .toString()
+        .padStart(2, "0")}`;
+
+    const timeFromValue = formatTime(data?.timeFrom ?? { hour: 0, minute: 0 });
+    const timeToValue = formatTime(data?.timeTo ?? { hour: 0, minute: 0 });
+
+    const englishDays = en.common.global.days;
+    const arabicDays = ar.common.global.days;
+
+    const workingDaysEn = `${englishDays[data.dayFrom as DayKey]} - ${
+      englishDays[data.dayTo as DayKey]
+    }`;
+    const workingDaysAr = `${arabicDays[data.dayFrom as DayKey]} - ${
+      arabicDays[data.dayTo as DayKey]
+    }`;
+
+    const response = await updateContactUs({
+      data: {
+        ...data,
+        working_days_en: workingDaysEn,
+        working_days_ar: workingDaysAr,
+        working_hours: `${timeFromValue} - ${timeToValue}`,
+      },
+    });
+
+    addToast({
+      title: response?.message,
+      color: response?.success ? "success" : "danger",
+    });
+
+    if (response?.success) {
+      queryClient.invalidateQueries({
+        queryKey: ["GetContactUs"],
+      });
+    }
+  };
+
+  if (isPending) {
+    return <Spinner color="primary" size="lg" className="mx-auto my-20" />;
+  }
 
   return (
     <form
@@ -60,9 +157,10 @@ export function FooterContactUsPage() {
 
       <CustomInput
         control={control}
-        name="phone"
+        name="phone_number"
         label={phone}
         placeholder={phone}
+        dir="ltr"
       />
 
       <CustomInput
@@ -70,9 +168,10 @@ export function FooterContactUsPage() {
         name="email"
         label={email}
         placeholder={email}
+        dir="ltr"
       />
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 col-span-full">
         <p className="font-bold col-span-full">{workingDays}:</p>
 
         <CustomSelect
@@ -100,7 +199,7 @@ export function FooterContactUsPage() {
         />
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 col-span-full">
         <p className="font-bold">{workingHours}:</p>
 
         <div dir="ltr" className="grid grid-cols-2 gap-3">
@@ -129,7 +228,8 @@ export function FooterContactUsPage() {
       <Button
         type="submit"
         color="primary"
-        className="w-fit ms-auto col-span-full"
+        className="w-fit mt-10 ms-auto col-span-full"
+        isLoading={isUpdating}
       >
         {buttons?.save}
       </Button>

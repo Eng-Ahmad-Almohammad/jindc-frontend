@@ -43,6 +43,19 @@ export const numberSchema = ({
     }, locale.common.global.validation.invalidPercentage)
     .transform((value) => Number(value));
 
+export const timeSchema = z.object({
+  hour: z.number(),
+  minute: z.number(),
+});
+
+export const compareTime = (
+  from: { hour: number; minute: number },
+  to: { hour: number; minute: number },
+) => {
+  if (to.hour > from.hour) return true;
+  if (to.hour === from.hour && to.minute > from.minute) return true;
+  return false;
+};
 export const textFieldSchema = ({
   locale,
   maxLength = 500,

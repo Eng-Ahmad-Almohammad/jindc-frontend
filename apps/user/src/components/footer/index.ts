@@ -4,4 +4,6 @@ export * from "./footer-policies-page";
 export * from "./footer-contact-us-page";
 export * from "./footer-contacts-page";
 export * from "./faq-input";
-export * from "./instruction-details-form";
+export * from "./footer-instruction-form";
+export * from "./policy-modal";
+export * from "./footer-policy";
