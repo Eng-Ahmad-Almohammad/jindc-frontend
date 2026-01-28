@@ -43,7 +43,7 @@ export function PolicyModal({
     useUpdatePolicy();
 
   const { control, handleSubmit, reset } = useForm<FooterPolicySchema>({
-    resolver: zodResolver(footerPolicySchema()),
+    resolver: zodResolver(footerPolicySchema({ locale })),
     defaultValues: policy,
   });
 

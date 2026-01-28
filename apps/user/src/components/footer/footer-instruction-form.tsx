@@ -25,7 +25,7 @@ export function FooterInstructionForm({
     useUpdateInstructions();
 
   const { control, handleSubmit } = useForm<FooterInstructionSchema>({
-    resolver: zodResolver(footerInstructionSchema()),
+    resolver: zodResolver(footerInstructionSchema({ locale })),
     defaultValues: instruction,
   });
 
