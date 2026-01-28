@@ -13,7 +13,6 @@ export enum WebRoutes {
 export enum UserRoutes {
   // home page
   HOME_PAGE = "/",
-  FOOTER_CONFIG_PAGE = "/footer",
   CALENDAR_CONFIG_PAGE = "/calendar",
   KINGDOM_KPIS_PAGE = "/kingdom",
   KINGDOM_POPULATION_CLOCK_PAGE = "/kingdom/clock",
@@ -56,6 +55,11 @@ export enum UserRoutes {
   DATASETS_CREATE_PAGE_STEP_3 = "/datasets/create/folder",
   DATASETS_CREATE_PAGE_STEP_4 = "/datasets/create/name",
 
+  // footer
+  FOOTER_TOOLS_PAGE = "/footer",
+  FOOTER_POLICIES_PAGE = "/footer/policies",
+  FOOTER_CONTACT_US_PAGE = "/footer/contact-us",
+  FOOTER_CONTACTS_PAGE = "/footer/contacts",
   // auth
   LOGIN_PAGE = "/auth/login",
   LOCAL_SPLASH_PAGE = "/auth/splash",

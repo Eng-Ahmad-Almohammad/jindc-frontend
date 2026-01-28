@@ -10,5 +10,6 @@ export * from "./use-create-gov-indicator";
 export * from "./use-delete-gov-indicator";
 export * from "./use-update-governorate";
 export * from "./use-create-kingdom-clock";
+export * from "./use-update-instructions";
 export * from "./use-create-reply";
 

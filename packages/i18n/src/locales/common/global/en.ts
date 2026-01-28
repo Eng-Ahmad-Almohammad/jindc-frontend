@@ -85,6 +85,7 @@ export const globalEn = {
     copy: "Copy",
     close: "Close",
     resetZoom: "Reset Zoom",
+    add: "Add",
     reset: "Reset",
   },
   numbers: {
@@ -105,15 +106,30 @@ export const globalEn = {
     soon: "It will be launched soon.",
     backHome: "Back to home page",
   },
+  days: {
+    sunday: "Sunday",
+    monday: "Monday",
+    tuesday: "Tuesday",
+    wednesday: "Wednesday",
+    thursday: "Thursday",
+    friday: "Friday",
+    saturday: "Saturday",
+  },
   sidebar: {
     sendNote: "Send note",
     login: "Login",
     logout: "Logout",
   },
   validation: {
+    timeToAfterTimeFrom: "End time must be after start time",
+    required: "This field is required",
+    phone: "Phone number is invalid",
+    email: "Email is invalid",
     invalidDecimal: "The input must be a decimal number",
     invalidInteger: "The input must be an integer number",
     invalidPercentage: "The input must be between 0 and 1",
     requiredField: "This field is required",
+    minLength: "The field must be longer than NUMBER characters",
+    maxLength: "The field must be shorter than NUMBER characters",
   },
 };
