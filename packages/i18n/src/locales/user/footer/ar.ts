@@ -20,6 +20,13 @@ export const footerAr = {
     "ارشادات عامة لخدمة تحويل إلى باحث",
   assistance: "المساعدة",
   faq: "الاسئلة الشائعة",
+  deleteFaq: {
+    title: "حذف سؤال شائع",
+    description: "هل أنت متأكد أنك تريد حذف هذا السؤال الشائع؟",
+  },
+  addFaq: "إضافة سؤال شائع",
+  editFaq: "تعديل سؤال شائع",
+  emptyFaqs: "لا توجد أسئلة شائعة بعد. أضف واحدًا للبدء.",
   privacyPolicy: "سياسة الخصوصية",
   usagePolicy: "سياسة الاستخدام",
   publishPolicy: "سياسة النشر",

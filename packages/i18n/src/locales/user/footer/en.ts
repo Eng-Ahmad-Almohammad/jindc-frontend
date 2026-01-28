@@ -18,6 +18,13 @@ export const footerEn = {
   statisticalDataRequest: "General Instructions for Transfer to Search",
   assistance: "Assistance",
   faq: "FAQ",
+  deleteFaq: {
+    title: "Delete FAQ",
+    description: "Are you sure you want to delete this FAQ?",
+  },
+  addFaq: "Add FAQ",
+  editFaq: "Edit FAQ",
+  emptyFaqs: "No FAQs yet. Add one to get started.",
   privacyPolicy: "Privacy Policy",
   usagePolicy: "Usage Policy",
   publishPolicy: "Publish Policy",
