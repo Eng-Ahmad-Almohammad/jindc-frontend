@@ -27,6 +27,7 @@
   "dependencies": {
     "@tanstack/react-query": "^5.90.12",
     "@tanstack/react-query-devtools": "^5.91.1",
+    "@workspace/utils": "workspace:*",
     "@workspace/types": "workspace:*",
     "@workspace/i18n": "workspace:*",
     "@workspace/constants": "workspace:*",

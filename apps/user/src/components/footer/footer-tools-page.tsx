@@ -45,8 +45,6 @@ export function FooterToolsPage() {
         />
       ))}
 
-      {/* <FooterMultilingualTextForm keyName="assistance" label={assistance} /> */}
-
       <FaqInput />
     </section>
   );

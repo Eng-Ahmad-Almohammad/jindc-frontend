@@ -1,30 +1,13 @@
 "use client";
 
-import { setCookieAction } from "@/actions";
-import { BASE_BACKEND_API } from "@/constants";
-import { Button, addToast } from "@heroui/react";
-import { BackendEndpoints, PreservedKeys } from "@workspace/constants";
-import { useRunOnce } from "@workspace/hooks";
+import { useLogin } from "@/hooks";
+import { Button } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
-import { useSearchParams } from "next/navigation";
 import React from "react";
 
 export function LoginPage() {
-  const { lang, locale } = useI18n();
-  const searchParams = useSearchParams();
-
-  useRunOnce(() => {
-    const authParam = searchParams.get("auth");
-
-    if (authParam === "failed") {
-      addToast({ title: locale.toasts.AUTH_FAILED, color: "danger" });
-    }
-  });
-
-  const handleLogin = async () => {
-    await setCookieAction(PreservedKeys.LANG, lang);
-    window.location.href = `${BASE_BACKEND_API}/api/v1${BackendEndpoints.LOGIN}`;
-  };
+  const { locale } = useI18n();
+  const { handleLogin } = useLogin();
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen gap-10">

@@ -97,6 +97,7 @@ export enum BackendEndpoints {
   GENERATE_SUPERSET_EMBED_TOKEN = "/superset/dashboards/DASHBOARD_ID/embed-token/",
 
   // feedback
+  CREATE_REPLY_FEEDBACK = "/cms/feedback/admin/FEEDBACK_ID/reply/",
   CREATE_FEEDBACK = "/cms/feedback/",
   GET_CATEGORIES = "/cms/feedback/categories/",
 
@@ -105,10 +106,6 @@ export enum BackendEndpoints {
   GET_AVAILABLE_INDICATORS = "",
   CREATE_GOV_INDICATOR = "",
   DELETE_GOV_INDICATOR = "",
-
-  //population clock
-  GET_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
-  CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/admin/",
 
   // services instructions
   GET_PUBLIC_SERVICES_INSTRUCTIONS = "/cms/service-instructions/",
@@ -121,4 +118,9 @@ export enum BackendEndpoints {
   // contact us
   GET_CONTACT_US = "/cms/contact-us/",
   UPDATE_CONTACT_US = "/cms/contact-us/admin/",
+  GET_FEEDBACK_ADMIN = "/cms/feedback/admin/",
+
+  //population clock
+  GET_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
+  CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
 }
