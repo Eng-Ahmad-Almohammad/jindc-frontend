@@ -1,6 +1,6 @@
 "use client";
 
-import { FaqInput, FooterInstructionForm } from "@/components";
+import { FaqSection, FooterInstructionForm } from "@/components";
 import { useGetInstructions } from "@/hooks";
 import { Spinner } from "@heroui/react";
 import React from "react";
@@ -19,7 +19,7 @@ export function FooterToolsPage() {
         <FooterInstructionForm key={instruction.id} instruction={instruction} />
       ))}
 
-      <FaqInput />
+      <FaqSection />
     </section>
   );
 }
