@@ -1,6 +1,6 @@
 "use client";
 
-import { FaqSection, FooterInstructionForm } from "@/components";
+import { FaqSection, FooterInstructionForm, FooterLinks } from "@/components";
 import { useGetInstructions } from "@/hooks";
 import { Spinner } from "@heroui/react";
 import React from "react";
@@ -20,6 +20,8 @@ export function FooterToolsPage() {
       ))}
 
       <FaqSection />
+
+      <FooterLinks />
     </section>
   );
 }

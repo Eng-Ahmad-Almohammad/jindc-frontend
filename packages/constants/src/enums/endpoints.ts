@@ -130,6 +130,10 @@ export enum BackendEndpoints {
   DELETE_POLICY = "/cms/policies/admin/POLICY_ID/",
   GET_FEEDBACK_ADMIN = "/cms/feedback/admin/",
 
+  // right to access information
+  GET_RIGHT_TO_ACCESS_INFORMATION = "/cms/right-to-access-information/",
+  UPDATE_RIGHT_TO_ACCESS_INFORMATION = "/cms/right-to-access-information/admin/",
+
   //population clock
   GET_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
   CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/admin/",
