@@ -1,6 +1,7 @@
 import { authAr, authEn } from "./auth";
 import { dashboardsAr, dashboardsEn } from "./dashboards";
 import { datasetsAr, datasetsEn } from "./datasets";
+import { footerAr, footerEn } from "./footer";
 import { govsAr, govsEn } from "./govs";
 import { headerAr, headerEn } from "./header";
 import { homeAr, homeEn } from "./home";
@@ -20,6 +21,7 @@ export const userAr = {
   datasets: datasetsAr,
   kpis: kpisAr,
   dashboards: dashboardsAr,
+  footer: footerAr,
   noteManagement: noteManagementAr,
   clockManagement: clockManagementAr,
 };
@@ -34,6 +36,7 @@ export const userEn = {
   datasets: datasetsEn,
   kpis: kpisEn,
   dashboards: dashboardsEn,
+  footer: footerEn,
   noteManagement: noteManagementEn,
   clockManagement: clockManagementEn,
 };

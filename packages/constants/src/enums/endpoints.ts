@@ -89,24 +89,34 @@ export enum BackendEndpoints {
   DELETE_DASHBOARD = "/superset/dashboards/DASHBOARD_ID/",
   UPDATE_DASHBOARD = "/superset/dashboards/DASHBOARD_ID/",
   CREATE_DASHBOARD = "/superset/dashboards/",
+
   // config
   GET_POPULATION_GLOBAL_VARIABLES = "/config/population-global-variables/",
+
   // superset
   GENERATE_SUPERSET_EMBED_TOKEN = "/superset/dashboards/DASHBOARD_ID/embed-token/",
 
   // feedback
-  CREATE_REPLY_FEEDBACK="/cms/feedback/admin/FEEDBACK_ID/reply/",
+  CREATE_REPLY_FEEDBACK = "/cms/feedback/admin/FEEDBACK_ID/reply/",
   CREATE_FEEDBACK = "/cms/feedback/",
   GET_CATEGORIES = "/cms/feedback/categories/",
-  
+
   // governorate indicators
   GET_GOV_INDICATORS = "",
   GET_AVAILABLE_INDICATORS = "",
   CREATE_GOV_INDICATOR = "",
   DELETE_GOV_INDICATOR = "",
 
+  // services instructions
+  GET_PUBLIC_SERVICES_INSTRUCTIONS = "/cms/service-instructions/",
+  GET_ADMIN_SERVICES_INSTRUCTIONS = "/cms/service-instructions/admin/",
+  GET_SERVICE_INSTRUCTION_DETAILS = "/cms/service-instructions/admin/SERVICE_INSTRUCTION_ID/",
+  CREATE_SERVICE_INSTRUCTION = "/cms/service-instructions/admin/",
+  UPDATE_SERVICE_INSTRUCTION = "/cms/service-instructions/admin/SERVICE_INSTRUCTION_ID/",
+  DELETE_SERVICE_INSTRUCTION = "/cms/service-instructions/admin/SERVICE_INSTRUCTION_ID/",
   GET_FEEDBACK_ADMIN = "/cms/feedback/admin/",
+
   //population clock
   GET_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
-  CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
+  CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/admin/",
 }

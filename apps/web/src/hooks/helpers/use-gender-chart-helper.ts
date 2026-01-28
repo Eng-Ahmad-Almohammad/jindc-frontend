@@ -17,10 +17,10 @@ export function useGenderChartHelper({ selectedDate }: { selectedDate: Date }) {
 
     // Get gender percentages from API data, fallback to defaults if not available
     const malePercentage = new Decimal(
-      populationGlobalVariables?.male_population_percentage || 0.529,
+      populationGlobalVariables?.male_population_percentage || 0,
     );
     const femalePercentage = new Decimal(
-      populationGlobalVariables?.female_population_percentage || 0.471,
+      populationGlobalVariables?.female_population_percentage || 0,
     );
 
     // Calculate male and female populations using Decimal.js for precision

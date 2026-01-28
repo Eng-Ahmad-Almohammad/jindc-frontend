@@ -53,7 +53,7 @@ const routeConfigs: RouteConfig[] = [
   },
   {
     key: "footerConfig",
-    route: UserRoutes.FOOTER_CONFIG_PAGE,
+    route: UserRoutes.FOOTER_TOOLS_PAGE,
     icon: LayoutTemplate,
   },
   {

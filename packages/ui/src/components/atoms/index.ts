@@ -12,5 +12,6 @@ export * from "./web-title";
 export * from "./portal";
 export * from "./custom-input";
 export * from "./custom-textarea";
+export * from "./custom-time-input";
 export * from "./custom-dropdown";
 export * from "./pagination-component";

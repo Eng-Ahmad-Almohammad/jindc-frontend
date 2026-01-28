@@ -5,5 +5,6 @@ export * from "./use-get-kpis";
 export * from "./use-get-dashboards";
 export * from "./use-get-governorate";
 export * from "./use-get-clock-kingdom";
+export * from "./use-get-instructions";
 export * from "./use-get-feedback";
 export * from "./use-get-categories";
