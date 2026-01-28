@@ -16,6 +16,7 @@ export function CustomTextarea<T extends FieldValues = FieldValues>({
   name,
   className,
   classNames,
+  description,
   ...props
 }: CustomTextareaProps<T>) {
   return (
@@ -23,17 +24,46 @@ export function CustomTextarea<T extends FieldValues = FieldValues>({
       control={control}
       name={name}
       render={({ field, fieldState: { invalid, error } }) => (
-        <Textarea
-          labelPlacement="outside-top"
-          variant="faded"
-          className={cn(className)}
-          isInvalid={invalid}
-          errorMessage={error?.message || "The value is invalid!"}
-          classNames={{ label: "font-bold", ...classNames }}
-          isClearable
-          {...field}
-          {...props}
-        />
+        <>
+          <Textarea
+            labelPlacement="outside-top"
+            isClearable={false}
+            variant="faded"
+            className={cn(className)}
+            isInvalid={invalid}
+            errorMessage={undefined}
+            description={undefined}
+            classNames={{
+              label: "font-bold",
+              ...classNames,
+            }}
+            {...field}
+            {...props}
+          />
+          {(description || error?.message) && (
+            <div className="flex justify-between w-full items-center text-xs px-2">
+              <div>
+                {error?.message && (
+                  <span
+                    className={cn(
+                      "text-right text-danger",
+                      classNames?.errorMessage,
+                    )}
+                  >
+                    {error.message}
+                  </span>
+                )}
+              </div>
+              <div>
+                {description && (
+                  <span className={cn("text-left", classNames?.description)}>
+                    {description}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+        </>
       )}
     />
   );

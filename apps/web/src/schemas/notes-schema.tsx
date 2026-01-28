@@ -11,11 +11,11 @@ export const notesSchema = ({
     subject: z
       .string(errorMessages.required)
       .min(2, errorMessages.minCharacters)
-      .max(200, errorMessages.maxCharacters),
+      .max(199, errorMessages.maxCharacters),
     feedback: z
       .string(errorMessages.required)
       .min(2, errorMessages.minCharacters)
-      .max(500, errorMessages.maxNoteText),
+      .max(499, errorMessages.maxNoteText),
     category: z.string(errorMessages.required).min(1),
   });
 

@@ -46,6 +46,8 @@ export function ExpendCell({
           label={sendNote.reply}
           readOnly={note.status !== "open"}
           name="reply"
+          maxLength={5000}
+          description={`${replyValue?.length}/5000`}
         />
         {note.status === "open" && (
           <Button

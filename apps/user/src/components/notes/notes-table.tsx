@@ -75,7 +75,12 @@ export function NotesTable({
 
   return (
     <>
-      <Table aria-label="جدول الملاحظات">
+      <Table
+        aria-label="جدول الملاحظات"
+        classNames={{
+          wrapper: " shadow-none",
+        }}
+      >
         <TableHeader>
           {tableHeader.map((header) => (
             <TableColumn key={header}>{header}</TableColumn>
