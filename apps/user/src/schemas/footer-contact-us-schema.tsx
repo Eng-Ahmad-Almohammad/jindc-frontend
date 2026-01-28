@@ -1,6 +1,8 @@
 import { Locale } from "@workspace/i18n";
 import * as z from "zod";
 
+import { phoneNumberSchema, textFieldSchema } from "./shared";
+
 const timeSchema = z.object({
   hour: z.number(),
   minute: z.number(),
@@ -15,14 +17,12 @@ const compareTime = (
   return false;
 };
 
-export const footerContactUsSchema = (locale: Locale) =>
+export const footerContactUsSchema = ({ locale }: { locale: Locale }) =>
   z
     .object({
-      address_ar: z.string().min(2).max(255),
-      address_en: z.string().min(2).max(255),
-      phone: z.string().refine((value) => /^\+9627\d{8}$/.test(value), {
-        message: locale.common.global.validation.phone,
-      }),
+      address_ar: textFieldSchema({ locale, minLength: 2, maxLength: 500 }),
+      address_en: textFieldSchema({ locale, minLength: 2, maxLength: 500 }),
+      phone: phoneNumberSchema({ locale }),
       email: z.email({ message: locale.common.global.validation.email }),
       timeFrom: timeSchema,
       timeTo: timeSchema,

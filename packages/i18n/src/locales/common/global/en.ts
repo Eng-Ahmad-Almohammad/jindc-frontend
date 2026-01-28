@@ -129,5 +129,7 @@ export const globalEn = {
     invalidInteger: "The input must be an integer number",
     invalidPercentage: "The input must be between 0 and 1",
     requiredField: "This field is required",
+    minLength: "The field must be longer than NUMBER characters",
+    maxLength: "The field must be shorter than NUMBER characters",
   },
 };

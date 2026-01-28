@@ -129,5 +129,7 @@ export const globalAr = {
     invalidInteger: "الرقم المدخل يجب أن يكون رقم صحيح",
     invalidPercentage: "الرقم المدخل يجب أن يكون بين 0 و 1",
     requiredField: "هذا الحقل مطلوب",
+    minLength: "يجب أن يكون الحقل أطول من NUMBER حرف",
+    maxLength: "يجب أن يكون الحقل أقصر من NUMBER حرف",
   },
 };

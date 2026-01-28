@@ -3,12 +3,12 @@ import { z } from "zod";
 
 export const decimalNumberRegex = (value: string) =>
   /^-?\d+(\.\d+)?$/.test(value);
- 
+
 export const integerNumberRegex = (value: string) => /^-?\d+$/.test(value);
- 
+
 export const percentageRegex = (value: string) =>
   /^(0(\.\d+)?|1(\.0+)?)$/.test(value);
- 
+
 export const numberSchema = ({
   type,
   isOptional = false,
@@ -42,3 +42,38 @@ export const numberSchema = ({
       return true;
     }, locale.common.global.validation.invalidPercentage)
     .transform((value) => Number(value));
+
+export const textFieldSchema = ({
+  locale,
+  maxLength = 500,
+  minLength = 2,
+}: {
+  locale: Locale;
+  maxLength?: number;
+  minLength?: number;
+}) =>
+  z
+    .string({
+      message: locale.common.global.validation.required,
+    })
+    .min(minLength, {
+      message: locale.common.global.validation.minLength?.replace(
+        "NUMBER",
+        minLength.toString(),
+      ),
+    })
+    .max(maxLength, {
+      message: locale.common.global.validation.maxLength?.replace(
+        "NUMBER",
+        maxLength.toString(),
+      ),
+    });
+
+export const phoneNumberSchema = ({ locale }: { locale: Locale }) =>
+  z
+    .string({
+      message: locale.common.global.validation.required,
+    })
+    .refine((value) => /^\+962(79|78|77)\d{7}$/.test(value), {
+      message: locale.common.global.validation.phone,
+    });

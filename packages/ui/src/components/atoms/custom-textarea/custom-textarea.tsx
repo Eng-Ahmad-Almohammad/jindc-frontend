@@ -28,7 +28,7 @@ export function CustomTextarea<T extends FieldValues>({
       name={name}
       render={({ field, fieldState: { invalid, error } }) => (
         <Textarea
-          labelPlacement="outside"
+          labelPlacement="outside-top"
           variant="faded"
           className={cn(className)}
           isInvalid={invalid}
