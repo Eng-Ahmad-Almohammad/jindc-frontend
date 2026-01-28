@@ -1,6 +1,15 @@
 export const footerAr = {
   tools: "الأدوات والخدمات",
   policies: "السياسات",
+  deletePolicy: {
+    title: "حذف السياسة",
+    description: "هل أنت متأكد أنك تريد حذف هذه السياسة؟",
+  },
+  addPolicy: "إضافة سياسة",
+  editPolicy: "تعديل السياسة",
+  policyTitle: "عنوان السياسة",
+  policyDescription: "وصف السياسة",
+  emptyPolicies: "لا توجد سياسات بعد. أضف واحدة للبدء.",
   contactUs: "اتصل بنا",
   contacts: "تواصل معنا",
   disclaimer: "إخلاء المسؤولية",

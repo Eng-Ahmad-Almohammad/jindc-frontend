@@ -1,6 +1,15 @@
 export const footerEn = {
   tools: "Tools and Services",
   policies: "Policies",
+  deletePolicy: {
+    title: "Delete policy",
+    description: "Are you sure you want to delete this policy?",
+  },
+  addPolicy: "Add policy",
+  editPolicy: "Edit policy",
+  policyTitle: "Policy title",
+  policyDescription: "Policy description",
+  emptyPolicies: "No policies yet. Add one to get started.",
   contactUs: "Contact Us",
   contacts: "Contacts",
   disclaimer: "Disclaimer",

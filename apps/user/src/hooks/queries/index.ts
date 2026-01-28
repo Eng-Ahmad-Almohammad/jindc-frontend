@@ -6,4 +6,5 @@ export * from "./use-get-dashboards";
 export * from "./use-get-governorate";
 export * from "./use-get-clock-kingdom";
 export * from "./use-get-instructions";
+export * from "./use-get-policies";
 export * from "./use-get-contact-us";

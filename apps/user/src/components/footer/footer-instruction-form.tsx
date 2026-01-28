@@ -1,48 +1,39 @@
 "use client";
 
-import { MultilingualTextSchema, multilingualTextSchema } from "@/schemas";
+import { useUpdateInstructions } from "@/hooks";
+import { FooterInstructionSchema, footerInstructionSchema } from "@/schemas";
 import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { CustomResponse } from "@workspace/api";
-import { useI18n } from "@workspace/i18n";
+import { localize, useI18n } from "@workspace/i18n";
 import { Instruction } from "@workspace/types";
 import { MultilingualInput } from "@workspace/ui";
 import React from "react";
 import { useForm } from "react-hook-form";
 
-type FooterMultilingualTextFormProps<T> = {
-  label: string;
+type FooterInstructionFormProps = {
   instruction: Instruction;
-  isUpdating?: boolean;
-  updateFn: (data: {
-    id: string;
-    data: MultilingualTextSchema;
-  }) => Promise<CustomResponse<T>>;
 };
 
-export function FooterMultilingualTextForm<T>({
-  label,
+export function FooterInstructionForm({
   instruction,
-  isUpdating = false,
-  updateFn,
-}: FooterMultilingualTextFormProps<T>) {
-  const { locale } = useI18n();
+}: FooterInstructionFormProps) {
+  const { locale, lang } = useI18n();
   const queryClient = useQueryClient();
 
-  const { control, handleSubmit } = useForm<MultilingualTextSchema>({
-    resolver: zodResolver(multilingualTextSchema({})),
-    defaultValues: {
-      text_ar: instruction?.text_ar,
-      text_en: instruction?.text_en,
-    },
+  const { mutateAsync: updateInstruction, isPending: isUpdating } =
+    useUpdateInstructions();
+
+  const { control, handleSubmit } = useForm<FooterInstructionSchema>({
+    resolver: zodResolver(footerInstructionSchema()),
+    defaultValues: instruction,
   });
 
   const { buttons } = locale.common.global;
 
-  const onSubmit = async (data: MultilingualTextSchema) => {
-    const response = await updateFn({
-      id: instruction.id,
+  const onSubmit = async (data: FooterInstructionSchema) => {
+    const response = await updateInstruction({
+      id: instruction?.id,
       data,
     });
 
@@ -64,7 +55,13 @@ export function FooterMultilingualTextForm<T>({
         control={control}
         nameAr="text_ar"
         nameEn="text_en"
-        label={label}
+        label={
+          localize({
+            object: instruction,
+            key: "text",
+            lang,
+          }) || ""
+        }
         variant="bordered"
         inputType="textarea"
         defaultValueAr={instruction?.text_ar}
@@ -81,7 +78,14 @@ export function FooterMultilingualTextForm<T>({
         }}
         isDisabled={isUpdating}
         endContent={
-          <Button type="submit" color="primary" className="w-fit ms-auto">
+          <Button
+            type="submit"
+            size="sm"
+            color="primary"
+            className="w-fit ms-auto"
+            isDisabled={isUpdating}
+            isLoading={isUpdating}
+          >
             {buttons?.save}
           </Button>
         }

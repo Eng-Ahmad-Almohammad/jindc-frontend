@@ -16,3 +16,4 @@ export * from "./category";
 export * from "./feedback-response";
 export * from "./notes";
 export * from "./instructions";
+export * from "./policy";
