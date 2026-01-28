@@ -128,6 +128,16 @@ export function Sidebar() {
                 <Divider />
                 <MultilingualLink
                   lang={lang}
+                  href="https://dos-yearbook.netlify.app/"
+                  isExternal={true}
+                  className="font-bold  inline-block cursor-pointer"
+                  onClick={onClose}
+                >
+                  {locale.web.landingPage.maps.statisticalBook}
+                </MultilingualLink>
+                <Divider />
+                <MultilingualLink
+                  lang={lang}
                   href={WebRoutes.SEND_NOTES_PAGE}
                   className="font-bold  inline-block cursor-pointer"
                   onClick={onClose}

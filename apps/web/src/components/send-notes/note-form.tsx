@@ -18,12 +18,11 @@ export function NoteForm() {
   const { name, email, subject, noteText, send, cancel, subjectType } =
     locale.web.sendNotes;
   const { errorMessages, toastMessages } = locale.web.sendNotes;
-  const { control, handleSubmit, watch, formState } = useForm<NotesSchema>({
+  const { control, handleSubmit, watch } = useForm<NotesSchema>({
     mode: "all",
     resolver: zodResolver(notesSchema({ errorMessages })),
   });
   const feedbackValue = watch("feedback") || "";
-  const feedbackError = formState.errors.feedback?.message;
   const { data: categoriesData } = useGetCategories();
   const categories = categoriesData?.data || [];
   const { mutateAsync: createFeedback } = useCreateFeedback();

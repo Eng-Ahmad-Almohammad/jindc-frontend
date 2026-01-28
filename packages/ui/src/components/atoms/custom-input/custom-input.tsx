@@ -2,7 +2,6 @@
 
 import { Input, InputProps } from "@heroui/react";
 import { cn } from "@heroui/react";
-import { useI18n } from "@workspace/i18n";
 import React from "react";
 import { Control, Controller, FieldValues, Path } from "react-hook-form";
 
@@ -25,7 +24,6 @@ export function CustomInput<T extends FieldValues>({
   classNames,
   ...props
 }: CustomInputProps<T>) {
-  const { locale } = useI18n();
 
 
   return (

@@ -2,7 +2,6 @@
 
 import { TextAreaProps, Textarea } from "@heroui/react";
 import { cn } from "@heroui/react";
-import { useI18n } from "@workspace/i18n";
 import React from "react";
 import { Control, Controller, FieldValues, Path } from "react-hook-form";
 
@@ -19,9 +18,7 @@ export function CustomTextarea<T extends FieldValues>({
   description,
   ...props
 }: CustomTextareaProps<T>) {
-  const { locale } = useI18n();
 
-  const { validation } = locale.common.global;
 
   return (
     <Controller
