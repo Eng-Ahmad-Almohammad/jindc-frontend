@@ -16,3 +16,4 @@ export * from "./use-delete-policy";
 export * from "./use-create-policy";
 export * from "./use-update-contact-us";
 export * from "./use-create-reply";
+export * from "./use-update-right-to-access-information";

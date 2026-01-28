@@ -7,3 +7,5 @@ export * from "./faq-input";
 export * from "./footer-instruction-form";
 export * from "./policy-modal";
 export * from "./footer-policy";
+export * from "./footer-links";
+export * from "./right-to-access-info-form";
