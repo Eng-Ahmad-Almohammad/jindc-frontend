@@ -118,5 +118,5 @@ export enum BackendEndpoints {
 
   //population clock
   GET_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
-  CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/",
+  CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/admin/",
 }
