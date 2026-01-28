@@ -125,7 +125,7 @@ export function MultilingualInput({
     return undefined;
   };
 
-  const title = () => (
+  const Title = () => (
     <div className="flex flex-col gap-2 justify-start">
       <h3 className={cn("font-bold", titleClassNames)}>{label}</h3>
 
@@ -133,10 +133,8 @@ export function MultilingualInput({
     </div>
   );
 
-  const content = () => (
-    <section className={cn("flex flex-col gap-5", className)}>
-      {title()}
-
+  const Content = () => (
+    <section className={cn("flex flex-col gap-5")}>
       <Controller
         control={control}
         name={nameAr}
@@ -214,7 +212,12 @@ export function MultilingualInput({
   );
 
   if (!withAccordion) {
-    return content();
+    return (
+      <div className={cn("flex flex-col gap-5", className)}>
+        <Title />
+        <Content />
+      </div>
+    );
   }
 
   return (
@@ -222,13 +225,13 @@ export function MultilingualInput({
       <Accordion {...props}>
         <AccordionItem
           key="lang"
-          title={title()}
+          title={<Title />}
           classNames={{
             content: "flex flex-col gap-3",
             trigger: "cursor-pointer",
           }}
         >
-          {content()}
+          <Content />
         </AccordionItem>
       </Accordion>
     </div>
