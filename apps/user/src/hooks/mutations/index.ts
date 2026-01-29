@@ -20,3 +20,6 @@ export * from "./use-create-policy";
 export * from "./use-update-contact-us";
 export * from "./use-create-reply";
 export * from "./use-update-right-to-access-information";
+export * from "./use-create-social-media-link";
+export * from "./use-update-social-media-link";
+export * from "./use-delete-social-media-link";

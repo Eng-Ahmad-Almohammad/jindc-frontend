@@ -11,7 +11,7 @@ export const footerAr = {
   policyDescription: "وصف السياسة",
   emptyPolicies: "لا توجد سياسات بعد. أضف واحدة للبدء.",
   contactUs: "اتصل بنا",
-  contacts: "تواصل معنا",
+  contacts: "مواقع التواصل الاجتماعي",
   disclaimer: "إخلاء المسؤولية",
   rightToAccessInformation: "حق الوصول إلى المعلومات",
   transferToResearcher:
@@ -47,4 +47,13 @@ export const footerAr = {
   facebook: "رابط فيسبوك",
   linkedin: "رابط لينكدان",
   twitter: "رابط تويتر",
+  addSocialMediaLink: "إضافة رابط تواصل اجتماعي",
+  editSocialMediaLink: "تعديل رابط التوصل الاجتماعي",
+  emptySocialMediaLinks: "لا توجد روابط تواصل اجتماعي بعد. أضف واحدًا للبدء.",
+  deleteSocialMediaLink: {
+    title: "حذف رابط التواصل الاجتماعي",
+    description: "هل أنت متأكد أنك تريد حذف رابط التواصل الاجتماعي هذا؟",
+  },
+  socialMediaLinkUrl: "الرابط",
+  socialMediaLinkIcon: "الأيقونة",
 };
