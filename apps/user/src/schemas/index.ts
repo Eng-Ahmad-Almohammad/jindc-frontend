@@ -6,6 +6,7 @@ export * from "./faq-footer-schema";
 export * from "./footer-policies-schema";
 export * from "./footer-contact-us-schema";
 export * from "./footer-contacts-schema";
+export * from "./footer-social-media-link-schema";
 export * from "./footer-instruction-schema";
 export * from "./footer-policy-schema";
 export * from "./gov-indicator-schema";

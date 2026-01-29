@@ -3,6 +3,8 @@ export * from "./footer-tools-page";
 export * from "./footer-policies-page";
 export * from "./footer-contact-us-page";
 export * from "./footer-contacts-page";
+export * from "./footer-social-media-link";
+export * from "./social-media-link-modal";
 export * from "./faq-section";
 export * from "./footer-instruction-form";
 export * from "./policy-modal";

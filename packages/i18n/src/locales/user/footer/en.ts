@@ -11,7 +11,7 @@ export const footerEn = {
   policyDescription: "Policy description",
   emptyPolicies: "No policies yet. Add one to get started.",
   contactUs: "Contact Us",
-  contacts: "Contacts",
+  contacts: "Social Media Contacts",
   disclaimer: "Disclaimer",
   rightToAccessInformation: "Right to Access Information",
   transferToResearcher: "General Instructions for Statistical Data Request",
@@ -45,4 +45,13 @@ export const footerEn = {
   facebook: "Facebook Link",
   linkedin: "Linkedin Link",
   twitter: "X (Twitter) Link",
+  addSocialMediaLink: "Add social media link",
+  editSocialMediaLink: "Edit social media link",
+  emptySocialMediaLinks: "No social media links yet. Add one to get started.",
+  deleteSocialMediaLink: {
+    title: "Delete social media link",
+    description: "Are you sure you want to delete this social media link?",
+  },
+  socialMediaLinkUrl: "URL",
+  socialMediaLinkIcon: "Icon",
 };
