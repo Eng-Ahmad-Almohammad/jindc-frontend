@@ -20,12 +20,10 @@ export function PlatformTable({
   platforms,
   onEdit,
   onDelete,
-  onLinkClick,
 }: {
   platforms: Platform[];
   onEdit: (platform: Platform) => void;
   onDelete: (platform: Platform) => void;
-  onLinkClick: (url: string) => void;
 }) {
   const { locale, lang } = useI18n();
   const { buttons } = locale.common.global;

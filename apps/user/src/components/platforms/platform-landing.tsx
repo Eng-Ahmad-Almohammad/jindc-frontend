@@ -4,13 +4,6 @@ import { useGetPlatforms } from "@/hooks";
 import { useDeletePlatform } from "@/hooks";
 import {
   Button,
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableHeader,
-  TableRow,
-  Tooltip,
 } from "@heroui/react";
 import { addToast } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -18,7 +11,7 @@ import { UserRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Platform } from "@workspace/types";
 import { BreadcrumbsComponent } from "@workspace/ui";
-import { Edit2, ExternalLink, Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
 import React, { useState } from "react";
 
 import { AddModal } from "./add-modal";
@@ -27,7 +20,6 @@ import { PlatformTable } from "./platform-table";
 
 export function PlatformLanding() {
   const { locale } = useI18n();
-  const { buttons } = locale.common.global;
   const queryClient = useQueryClient();
   const { data: platforms } = useGetPlatforms();
   const dummyPlatforms = platforms?.data ?? [];
@@ -36,7 +28,6 @@ export function PlatformLanding() {
   const [editPlatform, setEditPlatform] = useState<Platform | null>(null);
   const { mutateAsync: deletePlatform } = useDeletePlatform();
   const handleEdit = (platform: Platform) => {
-    console.log("Edit platform:", platform);
     setEditPlatform(platform);
     setIsEditOpen(true);
   };
@@ -62,9 +53,7 @@ export function PlatformLanding() {
     }
   };
 
-  const handleLinkClick = (url: string) => {
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
+ 
 
   const handleAdd = () => {
     setIsOpen(true);
@@ -89,7 +78,6 @@ export function PlatformLanding() {
           platforms={dummyPlatforms}
           onEdit={handleEdit}
           onDelete={handleDelete}
-          onLinkClick={handleLinkClick}
         />
         <AddModal isOpen={isOpen} onOpenChange={setIsOpen} />
         <EditModal
