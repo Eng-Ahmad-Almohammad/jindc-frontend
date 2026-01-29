@@ -1,4 +1,5 @@
 "use client";
+import { useUpdatePlatform } from "@/hooks";
 import { PlatformSchema, platformSchema } from "@/schemas";
 import {
   Button,
@@ -8,6 +9,7 @@ import {
   ModalFooter,
   ModalHeader,
 } from "@heroui/react";
+import { addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
 import { Platform } from "@workspace/types";
@@ -26,17 +28,15 @@ export function EditModal({
 }) {
   const { locale } = useI18n();
   const { buttons } = locale.common.global;
+  const { errorMessages } = locale.user.platformManagement;
 
+  const { mutateAsync: updatePlatform } = useUpdatePlatform();
   const { control, handleSubmit, reset } = useForm<PlatformSchema>({
     mode: "all",
-    resolver: zodResolver(platformSchema()),
-    defaultValues: {
-      name_ar: "",
-      name_en: "",
-      url: "",
-    },
+    resolver: zodResolver(platformSchema({ errorMessages })),
   });
-
+  const { editTitle, nameAr, nameEn, url } =
+    locale.user.platformManagement.platformModal;
   useEffect(() => {
     if (platform) {
       reset({
@@ -47,10 +47,24 @@ export function EditModal({
     }
   }, [platform, reset]);
 
-  const onSubmit = (data: PlatformSchema) => {
-    console.log("Platform data:", data);
-    console.log("Platform ID:", platform?.id);
-    // TODO: Add API call to update platform
+  const onSubmit = async (data: PlatformSchema) => {
+    const response = await updatePlatform({
+      id: platform?.id ?? "",
+      data: { name_ar: data.name_ar, name_en: data.name_en, url: data.url },
+    });
+    if (response?.success) {
+      addToast({
+        title: response?.message,
+        color: "success",
+      });
+      onOpenChange(false);
+      reset();
+    } else {
+      addToast({
+        title: response?.message,
+        color: "danger",
+      });
+    }
     onOpenChange(false);
     reset();
   };
@@ -61,48 +75,30 @@ export function EditModal({
   };
 
   return (
-    <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
-      <ModalContent
-        as="form"
-        onSubmit={handleSubmit(onSubmit)}
-        className="px-4 py-2"
-      >
-        <ModalHeader>Edit Platform</ModalHeader>
-        <ModalBody className="flex flex-col gap-4">
-          <CustomInput
-            control={control}
-            name="name_ar"
-            label="الاسم بالعربية"
-            isRequired
-          />
-          <CustomInput
-            control={control}
-            name="name_en"
-            label="Name English"
-            isRequired
-          />
-          <CustomInput
-            control={control}
-            name="url"
-            label="URL"
-            isRequired
-            type="url"
-          />
-        </ModalBody>
-        <ModalFooter>
-          <Button type="submit" size="sm" color="primary">
-            {buttons?.save}
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            color="danger"
-            variant="ghost"
-            onPress={handleCancel}
-          >
-            {buttons?.cancel}
-          </Button>
-        </ModalFooter>
+    <Modal placement="center" isOpen={isOpen} onOpenChange={onOpenChange}>
+      <ModalContent className="px-4 py-2">
+        <form onSubmit={handleSubmit(onSubmit)} className="px-4 py-2">
+          <ModalHeader>{editTitle}</ModalHeader>
+          <ModalBody className="flex flex-col gap-4">
+            <CustomInput control={control} name="name_ar" label={nameAr} />
+            <CustomInput control={control} name="name_en" label={nameEn} />
+            <CustomInput control={control} name="url" label={url} />
+          </ModalBody>
+          <ModalFooter>
+            <Button type="submit" size="sm" color="primary">
+              {buttons?.save}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              color="danger"
+              variant="ghost"
+              onPress={handleCancel}
+            >
+              {buttons?.cancel}
+            </Button>
+          </ModalFooter>
+        </form>
       </ModalContent>
     </Modal>
   );

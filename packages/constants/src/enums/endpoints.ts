@@ -146,4 +146,5 @@ export enum BackendEndpoints {
   GET_PLATFORMS = "/cms/platforms/admin/",
   DELETE_PLATFORM = "/cms/platforms/admin/PLATFORM_ID/",
   CREATE_PLATFORM = "/cms/platforms/admin/",
+  UPDATE_PLATFORM = "/cms/platforms/admin/PLATFORM_ID/",
 }

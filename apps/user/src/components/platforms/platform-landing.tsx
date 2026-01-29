@@ -14,13 +14,16 @@ import {
 } from "@heroui/react";
 import { addToast } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
+import { UserRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Platform } from "@workspace/types";
+import { BreadcrumbsComponent } from "@workspace/ui";
 import { Edit2, ExternalLink, Plus, Trash2 } from "lucide-react";
 import React, { useState } from "react";
 
 import { AddModal } from "./add-modal";
 import { EditModal } from "./edit-modal";
+import { PlatformTable } from "./platform-table";
 
 export function PlatformLanding() {
   const { locale } = useI18n();
@@ -31,16 +34,18 @@ export function PlatformLanding() {
   const [isOpen, setIsOpen] = useState(false);
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [editPlatform, setEditPlatform] = useState<Platform | null>(null);
-  const { mutateAsync: deletePlatform } =
-    useDeletePlatform();
+  const { mutateAsync: deletePlatform } = useDeletePlatform();
   const handleEdit = (platform: Platform) => {
     console.log("Edit platform:", platform);
     setEditPlatform(platform);
     setIsEditOpen(true);
   };
-
+  const { title, addNewPlatform, breadcrumbs } = locale.user.platformManagement;
+  const crumbs = [
+    { route: UserRoutes.HOME_PAGE, title: breadcrumbs.home },
+    { route: UserRoutes.PLATFORMS_PAGE, title: breadcrumbs.platforms },
+  ];
   const handleDelete = async (platform: Platform) => {
-    console.log("Delete platform:", platform);
     const response = await deletePlatform({ platformId: platform.id });
     if (response?.success) {
       addToast({
@@ -66,69 +71,26 @@ export function PlatformLanding() {
   };
 
   return (
-    <>
-      <div className="p-6">
-        <div className="flex justify-end mb-4">
+    <section className="p-4 m-7">
+      <BreadcrumbsComponent crumbs={crumbs} />
+      <div className="p-6 bg-white rounded-lg shadow-md">
+        <div className="flex justify-between mb-4">
+          <h1 className="text-2xl font-bold">{title}</h1>
           <Button
             size="sm"
             startContent={<Plus className="size-4" />}
             color="primary"
             onPress={handleAdd}
           >
-            Add Platform
+            {addNewPlatform}
           </Button>
         </div>
-        <Table aria-label="جدول المنصات">
-          <TableHeader>
-            <TableColumn>الاسم بالعربية</TableColumn>
-            <TableColumn>Name English</TableColumn>
-            <TableColumn>Link</TableColumn>
-            <TableColumn>Action</TableColumn>
-          </TableHeader>
-          <TableBody>
-            {dummyPlatforms.map((platform) => (
-              <TableRow key={platform.id}>
-                <TableCell>{platform.name_ar}</TableCell>
-                <TableCell>{platform.name_en}</TableCell>
-                <TableCell>
-                  <Button
-                    size="sm"
-                    variant="light"
-                    color="primary"
-                    endContent={<ExternalLink className="size-4" />}
-                    onPress={() => handleLinkClick(platform.url)}
-                  >
-                    {platform.url}
-                  </Button>
-                </TableCell>
-                <TableCell>
-                  <div className="flex items-center gap-2">
-                    <Tooltip content={buttons?.edit}>
-                      <Button
-                        isIconOnly
-                        size="sm"
-                        variant="flat"
-                        color="warning"
-                        startContent={<Edit2 className="size-4" />}
-                        onPress={() => handleEdit(platform)}
-                      />
-                    </Tooltip>
-                    <Tooltip content={buttons?.delete}>
-                      <Button
-                        isIconOnly
-                        size="sm"
-                        variant="flat"
-                        color="danger"
-                        startContent={<Trash2 className="size-4" />}
-                        onPress={() => handleDelete(platform)}
-                      />
-                    </Tooltip>
-                  </div>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+        <PlatformTable
+          platforms={dummyPlatforms}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+          onLinkClick={handleLinkClick}
+        />
         <AddModal isOpen={isOpen} onOpenChange={setIsOpen} />
         <EditModal
           isOpen={isEditOpen}
@@ -141,6 +103,6 @@ export function PlatformLanding() {
           platform={editPlatform}
         />
       </div>
-    </>
+    </section>
   );
 }
