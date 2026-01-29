@@ -24,8 +24,6 @@ export function CustomInput<T extends FieldValues>({
   classNames,
   ...props
 }: CustomInputProps<T>) {
-
-
   return (
     <Controller
       control={control}
@@ -40,14 +38,13 @@ export function CustomInput<T extends FieldValues>({
               {...field}
               {...props}
               className={cn(className)}
-              labelPlacement="outside"
+              labelPlacement="outside-top"
               variant="faded"
               radius="sm"
               isInvalid={fieldState.invalid}
               errorMessage={undefined}
               description={undefined}
               classNames={{
-                label: "font-bold",
                 ...classNames,
               }}
               value={

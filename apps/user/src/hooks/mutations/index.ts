@@ -23,3 +23,6 @@ export * from "./use-update-right-to-access-information";
 export * from "./use-create-social-media-link";
 export * from "./use-update-social-media-link";
 export * from "./use-delete-social-media-link";
+export * from "./use-delete-platform";
+export * from "./use-create-platform";
+export * from "./use-update-platform";

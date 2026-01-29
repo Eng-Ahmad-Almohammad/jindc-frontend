@@ -10,3 +10,4 @@ export * from "./kingdom";
 export * from "./auth";
 export * from "./notes";
 export * from "./population-clock";
+export * from "./platforms";
