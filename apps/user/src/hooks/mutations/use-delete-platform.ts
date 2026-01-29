@@ -7,10 +7,10 @@ import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Platform } from "@workspace/types";
 
-    export function useDeletePlatform() {
+export function useDeletePlatform() {
   const { lang } = useI18n();
 
-  return useMutation({  
+  return useMutation({
     mutationFn: async ({ platformId }: { platformId: string }) => {
       const response = await apiDelete<CustomResponse<Platform>>({
         baseUrl: BASE_BACKEND_API,

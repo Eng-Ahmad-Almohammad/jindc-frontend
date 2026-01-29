@@ -28,13 +28,18 @@ export function PlatformTable({
   const { locale, lang } = useI18n();
   const { buttons } = locale.common.global;
   const { platformTable } = locale.user.platformManagement;
+  const header = [
+    { label: platformTable.nameAr, key: "name_ar" },
+    { label: platformTable.nameEn, key: "name_en" },
+    { label: platformTable.url, key: "url" },
+    { label: platformTable.action, key: "action" },
+  ];
   return (
     <Table aria-label="جدول المنصات">
       <TableHeader>
-        <TableColumn>{platformTable.nameAr}</TableColumn>
-        <TableColumn>{platformTable.nameEn}</TableColumn>
-        <TableColumn>{platformTable.url}</TableColumn>
-        <TableColumn>{platformTable.action}</TableColumn>
+        {header.map((item) => (
+          <TableColumn key={item.key}>{item.label}</TableColumn>
+        ))}
       </TableHeader>
       <TableBody>
         {platforms.map((platform) => (
