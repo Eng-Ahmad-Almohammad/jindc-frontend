@@ -17,8 +17,6 @@ export const sendNotesAr = {
     minCharacters: "الحد الأدنى 2 أحرف",
     maxCharacters: "الموضوع  يجب أن يكون الحد الاقصى 200 حرف",
     maxNoteText: "نص الملاحظة يجب أن يكون الحد الاقصى 500 حرف",
-    maxCharacters: "الحد الأقصى 200 حرف",
-    maxNoteText: "نص الملاحظة يجب أن يكون على الأقل 500 حرف",
   },
   subjectsTypesItems: {
     suggestion: "اقتراح",
