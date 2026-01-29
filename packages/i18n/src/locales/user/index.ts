@@ -1,9 +1,5 @@
 "use client";
 import { authAr, authEn } from "./auth";
-import {
-  calendarManagementAr,
-  calendarManagementEn,
-} from "./calendar-management";
 import { clockManagementAr, clockManagementEn } from "./clock-management";
 import { dashboardsAr, dashboardsEn } from "./dashboards";
 import { datasetsAr, datasetsEn } from "./datasets";
@@ -34,7 +30,6 @@ export const userAr = {
   noteManagement: noteManagementAr,
   clockManagement: clockManagementAr,
   platformManagement: platformManagementAr,
-  calendarManagement: calendarManagementAr,
 };
 
 export const userEn = {
@@ -51,5 +46,4 @@ export const userEn = {
   noteManagement: noteManagementEn,
   clockManagement: clockManagementEn,
   platformManagement: platformManagementEn,
-  calendarManagement: calendarManagementEn,
 };
