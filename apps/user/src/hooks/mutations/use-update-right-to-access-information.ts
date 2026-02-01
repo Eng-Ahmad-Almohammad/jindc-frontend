@@ -8,7 +8,7 @@ import { useI18n } from "@workspace/i18n";
 import { RightToAccessInformation } from "@workspace/types";
 
 type UpdateRightToAccessInformationPayload = {
-  id: string;
+  id?: string;
   url: string;
 };
 

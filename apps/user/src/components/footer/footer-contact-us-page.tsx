@@ -39,13 +39,22 @@ export function FooterContactUsPage() {
   const { mutateAsync: updateContactUs, isPending: isUpdating } =
     useUpdateContactUs();
 
-  const { control, handleSubmit, reset } = useForm({
+  const { control, handleSubmit, reset, watch, trigger } = useForm({
     resolver: zodResolver(footerContactUsSchema({ locale })),
     defaultValues: {
       dayFrom: Object.keys(locale.common.global.days)[0],
       dayTo: Object.keys(locale.common.global.days)[4],
     },
   });
+
+  const timeFromValue = watch("timeFrom");
+  const timeToValue = watch("timeTo");
+
+  useEffect(() => {
+    if (timeFromValue != null && timeToValue != null) {
+      void trigger("timeTo");
+    }
+  }, [timeFromValue, timeToValue, trigger]);
 
   useEffect(() => {
     const contactUsInfo = contactUsResponse?.data?.[0];

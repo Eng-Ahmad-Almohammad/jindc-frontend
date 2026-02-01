@@ -7,19 +7,22 @@ import { localize, useI18n } from "@workspace/i18n";
 import { Policy } from "@workspace/types";
 import { ConfirmationModal, cn } from "@workspace/ui";
 import { Edit2, Trash2 } from "lucide-react";
-import React from "react";
-
-import { PolicyModal } from "./policy-modal";
+import React, { Dispatch, SetStateAction } from "react";
 
 type FooterPolicyProps = {
   policy: Policy;
+  onEditOpen: () => void;
+  setCurrentPolicy: Dispatch<SetStateAction<Policy | null>>;
 };
 
-export function FooterPolicy({ policy }: FooterPolicyProps) {
+export function FooterPolicy({
+  policy,
+  onEditOpen,
+  setCurrentPolicy,
+}: FooterPolicyProps) {
   const { locale, lang } = useI18n();
   const queryClient = useQueryClient();
   const deleteDisclosure = useDisclosure();
-  const editDisclosure = useDisclosure();
 
   const { mutateAsync: deletePolicy, isPending: isDeleting } =
     useDeletePolicy();
@@ -68,7 +71,10 @@ export function FooterPolicy({ policy }: FooterPolicyProps) {
           size="sm"
           color="primary"
           variant="flat"
-          onPress={editDisclosure.onOpen}
+          onPress={() => {
+            setCurrentPolicy(policy);
+            onEditOpen();
+          }}
           endContent={<Edit2 className="size-4" />}
         >
           {buttons?.edit}
@@ -86,14 +92,6 @@ export function FooterPolicy({ policy }: FooterPolicyProps) {
           {buttons?.delete}
         </Button>
       </section>
-
-      <PolicyModal
-        isOpen={editDisclosure.isOpen}
-        onOpenChange={editDisclosure.onOpenChange}
-        onClose={editDisclosure.onClose}
-        action="update"
-        policy={policy}
-      />
 
       <ConfirmationModal
         title={deletePolicyLabel?.title}

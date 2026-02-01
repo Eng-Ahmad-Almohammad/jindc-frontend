@@ -3,7 +3,7 @@
 import { BASE_BACKEND_API } from "@/constants";
 import { FooterHelpCenterSchema } from "@/schemas";
 import { useMutation } from "@tanstack/react-query";
-import { apiPatch } from "@workspace/api";
+import { apiPut } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { HelpCenterCard } from "@workspace/types";
@@ -27,7 +27,7 @@ export function useUpdateHelpCenter() {
         formData.append(key, value);
       });
 
-      const response = await apiPatch<HelpCenterCard, FormData>({
+      const response = await apiPut<HelpCenterCard, FormData>({
         baseUrl: BASE_BACKEND_API,
         endpoint: BackendEndpoints.UPDATE_HELP_CENTER,
         lang,

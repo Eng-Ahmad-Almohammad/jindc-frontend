@@ -6,14 +6,16 @@ import { Button, Spinner } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
+import { Policy } from "@workspace/types";
 import { PaginationComponent } from "@workspace/ui";
 import { Plus } from "lucide-react";
 import React, { useState } from "react";
 
 export function FooterPoliciesPage() {
   const { locale } = useI18n();
-  const addModalDisclosure = useDisclosure();
+  const modalDisclosure = useDisclosure();
   const [page, setPage] = useState(1);
+  const [currentPolicy, setCurrentPolicy] = useState<Policy | null>(null);
 
   const { data: policies, isPending } = useGetPolicies({
     page,
@@ -27,6 +29,8 @@ export function FooterPoliciesPage() {
   if (isPending)
     return <Spinner color="primary" size="lg" className="mx-auto my-20" />;
 
+  console.log(policies?.data);
+
   return (
     <section className="flex flex-col gap-7 px-5">
       <Button
@@ -34,7 +38,10 @@ export function FooterPoliciesPage() {
         color="primary"
         className="ms-auto"
         startContent={<Plus className="size-4" />}
-        onPress={addModalDisclosure.onOpen}
+        onPress={() => {
+          setCurrentPolicy(null);
+          modalDisclosure.onOpen();
+        }}
       >
         {addPolicy}
       </Button>
@@ -45,7 +52,12 @@ export function FooterPoliciesPage() {
 
       {!isEmpty &&
         policies?.data?.map((policy) => (
-          <FooterPolicy key={policy.id} policy={policy} />
+          <FooterPolicy
+            key={policy.id}
+            policy={policy}
+            setCurrentPolicy={setCurrentPolicy}
+            onEditOpen={modalDisclosure.onOpen}
+          />
         ))}
 
       <PaginationComponent
@@ -57,10 +69,11 @@ export function FooterPoliciesPage() {
       />
 
       <PolicyModal
-        isOpen={addModalDisclosure.isOpen}
-        onOpenChange={addModalDisclosure.onOpenChange}
-        onClose={addModalDisclosure.onClose}
-        action="create"
+        isOpen={modalDisclosure.isOpen}
+        onOpenChange={modalDisclosure.onOpenChange}
+        onClose={modalDisclosure.onClose}
+        currentPolicy={currentPolicy}
+        setCurrentPolicy={setCurrentPolicy}
       />
     </section>
   );

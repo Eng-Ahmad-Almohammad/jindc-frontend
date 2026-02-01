@@ -131,5 +131,6 @@ export const globalEn = {
     requiredField: "This field is required",
     minLength: "The field must be longer than NUMBER characters",
     maxLength: "The field must be shorter than NUMBER characters",
+    invalidPositiveInteger: "The input must be a positive integer number",
   },
 };

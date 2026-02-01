@@ -5,20 +5,20 @@ import { FooterInstructionSchema, footerInstructionSchema } from "@/schemas";
 import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { localize, useI18n } from "@workspace/i18n";
+import { useI18n } from "@workspace/i18n";
 import { Instruction } from "@workspace/types";
 import { MultilingualInput } from "@workspace/ui";
 import React from "react";
 import { useForm } from "react-hook-form";
 
 type FooterInstructionFormProps = {
-  instruction: Instruction;
+  instruction?: Instruction | null;
 };
 
 export function FooterInstructionForm({
   instruction,
 }: FooterInstructionFormProps) {
-  const { locale, lang } = useI18n();
+  const { locale } = useI18n();
   const queryClient = useQueryClient();
 
   const { mutateAsync: updateInstruction, isPending: isUpdating } =
@@ -26,14 +26,14 @@ export function FooterInstructionForm({
 
   const { control, handleSubmit } = useForm<FooterInstructionSchema>({
     resolver: zodResolver(footerInstructionSchema({ locale })),
-    defaultValues: instruction,
+    defaultValues: instruction || undefined,
   });
 
   const { buttons } = locale.common.global;
 
   const onSubmit = async (data: FooterInstructionSchema) => {
     const response = await updateInstruction({
-      id: instruction?.id,
+      id: instruction?.id || "",
       data,
     });
 
@@ -56,11 +56,12 @@ export function FooterInstructionForm({
         nameAr="text_ar"
         nameEn="text_en"
         label={
-          localize({
-            object: instruction,
-            key: "text",
-            lang,
-          }) || ""
+          instruction?.service
+            ? {
+                transfer_to_researcher: locale.web.footer.transToSearch,
+                statistical_data_request: locale.web.footer.serviceDataRequest,
+              }[instruction?.service]
+            : ""
         }
         variant="bordered"
         inputType="textarea"

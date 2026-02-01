@@ -1,5 +1,6 @@
 "use client";
 
+import { EMPTY_POLICY_FORM } from "@/constants";
 import { useCreatePolicy, useUpdatePolicy } from "@/hooks";
 import { FooterPolicySchema, footerPolicySchema } from "@/schemas";
 import {
@@ -16,23 +17,23 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { Policy } from "@workspace/types";
 import { MultilingualInput } from "@workspace/ui";
-import React from "react";
+import React, { Dispatch, SetStateAction, useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 type PolicyModalProps = {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   onClose: () => void;
-  policy?: Policy;
-  action: "create" | "update";
+  currentPolicy: Policy | null;
+  setCurrentPolicy: Dispatch<SetStateAction<Policy | null>>;
 };
 
 export function PolicyModal({
   isOpen,
   onOpenChange,
   onClose,
-  policy,
-  action,
+  currentPolicy,
+  setCurrentPolicy,
 }: PolicyModalProps) {
   const { locale } = useI18n();
   const queryClient = useQueryClient();
@@ -44,12 +45,29 @@ export function PolicyModal({
 
   const { control, handleSubmit, reset } = useForm<FooterPolicySchema>({
     resolver: zodResolver(footerPolicySchema({ locale })),
-    defaultValues: policy,
+    defaultValues: EMPTY_POLICY_FORM,
   });
+
+  useEffect(() => {
+    if (isOpen) {
+      reset(
+        currentPolicy
+          ? {
+              title_ar: currentPolicy.title_ar ?? "",
+              title_en: currentPolicy.title_en ?? "",
+              description_ar: currentPolicy.description_ar ?? "",
+              description_en: currentPolicy.description_en ?? "",
+            }
+          : EMPTY_POLICY_FORM,
+      );
+    }
+  }, [isOpen, currentPolicy, reset]);
 
   const { buttons } = locale.common.global;
   const { addPolicy, editPolicy, policyTitle, policyDescription } =
     locale.user.footer;
+
+  const action = currentPolicy ? "update" : "create";
 
   const onCreate = async (data: FooterPolicySchema) => {
     const response = await createPolicy({ data });
@@ -60,7 +78,8 @@ export function PolicyModal({
     });
 
     if (response?.success) {
-      reset();
+      setCurrentPolicy(null);
+      reset(EMPTY_POLICY_FORM);
       onClose();
 
       setTimeout(() => {
@@ -73,7 +92,7 @@ export function PolicyModal({
 
   const onUpdate = async (data: FooterPolicySchema) => {
     const response = await updatePolicy({
-      id: policy?.id || "",
+      id: currentPolicy?.id || "",
       data,
     });
 
@@ -122,6 +141,7 @@ export function PolicyModal({
             inputType="input"
             isRequiredAr
             isRequiredEn
+            withCounter
             isDisabled={action === "create" ? isCreating : isUpdating}
             defaultExpandedKeys={["lang"]}
           />
@@ -135,6 +155,7 @@ export function PolicyModal({
             inputType="textarea"
             isRequiredAr
             isRequiredEn
+            withCounter
             defaultExpandedKeys={["lang"]}
             textareaProps={{
               minRows: 10,

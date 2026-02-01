@@ -6,8 +6,11 @@ export const decimalNumberRegex = (value: string) =>
 
 export const integerNumberRegex = (value: string) => /^-?\d+$/.test(value);
 
+export const positiveIntegerNumberRegex = (value: string) =>
+  /^\d+$/.test(value);
+
 export const percentageRegex = (value: string) =>
-  /^(0(\.\d+)?|1(\.0+)?)$/.test(value);
+  /^-?(0(\.\d+)?|1(\.0+)?)$/.test(value);
 
 export const numberSchema = ({
   type,
@@ -16,7 +19,7 @@ export const numberSchema = ({
   min,
 }: {
   locale: Locale;
-  type: "integer" | "decimal" | "percentage";
+  type: "integer" | "decimal" | "percentage" | "positiveInteger";
   isOptional?: boolean;
   min?: number;
 }) =>
@@ -41,6 +44,11 @@ export const numberSchema = ({
       if (type === "percentage") return percentageRegex(value);
       return true;
     }, locale.common.global.validation.invalidPercentage)
+    .refine((value) => {
+      if (!value && isOptional) return true;
+      if (type === "positiveInteger") return positiveIntegerNumberRegex(value);
+      return true;
+    }, locale.common.global.validation.invalidPositiveInteger)
     .transform((value) => Number(value));
 
 export const timeSchema = z.object({
@@ -48,12 +56,20 @@ export const timeSchema = z.object({
   minute: z.number(),
 });
 
-export const compareTime = (
-  from: { hour: number; minute: number },
-  to: { hour: number; minute: number },
-) => {
-  if (to.hour > from.hour) return true;
-  if (to.hour === from.hour && to.minute > from.minute) return true;
+export const compareTime = ({
+  from,
+  to,
+}: {
+  from: { hour: number; minute: number };
+  to: { hour: number; minute: number };
+}) => {
+  const isHoursValid = to.hour > from.hour;
+  const isHoursEqual = to.hour === from.hour;
+  const isMinutesValid = to.minute > from.minute;
+
+  if (isHoursValid) return true;
+  if (isHoursEqual && isMinutesValid) return true;
+
   return false;
 };
 export const textFieldSchema = ({
@@ -69,6 +85,7 @@ export const textFieldSchema = ({
     .string({
       message: locale.common.global.validation.required,
     })
+    .trim()
     .min(minLength, {
       message: locale.common.global.validation.minLength?.replace(
         "NUMBER",
@@ -87,6 +104,6 @@ export const phoneNumberSchema = ({ locale }: { locale: Locale }) =>
     .string({
       message: locale.common.global.validation.required,
     })
-    .refine((value) => /^(00|\+)962(77|78|79|2|3|5|6)\d{7}$/.test(value), {
+    .refine((value) => /^(00962|\+962|0)(77|78|79|2|3|5|6)\d{7}$/.test(value), {
       message: locale.common.global.validation.phone,
     });
