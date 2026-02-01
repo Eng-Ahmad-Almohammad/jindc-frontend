@@ -17,6 +17,7 @@ export * from "./feedback-response";
 export * from "./notes";
 export * from "./instructions";
 export * from "./policy";
+export * from "./help-center-card";
 export * from "./right-to-access-information";
 export * from "./faq";
 export * from "./social-media-link";

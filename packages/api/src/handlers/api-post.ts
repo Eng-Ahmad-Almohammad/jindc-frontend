@@ -19,12 +19,17 @@ export async function apiPost<ResType, ReqType>({
       cacheProps: { cache, next },
     } = await refineRequest(props);
 
+    const refinedBody = await refineBody<ReqType>({
+      body,
+      isFormData: props.isFormData,
+    });
+
     const response = await fetch(refinedUrl, {
       method: "POST",
       headers: refinedHeaders,
       cache,
       ...next,
-      body: await refineBody<ReqType>({ body }),
+      body: refinedBody,
     });
 
     if (!response?.status || response?.status === 401) {
