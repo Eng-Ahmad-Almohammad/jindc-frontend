@@ -2,11 +2,17 @@ import { ApiClientProps } from "@workspace/api";
 
 export async function refineBody<ReqType>({
   body,
+  isFormData = false,
 }: {
   body: ApiClientProps<ReqType>["body"];
-}): Promise<string | undefined> {
+  isFormData?: boolean;
+}): Promise<string | FormData | undefined> {
   try {
     if (!body) return undefined;
+
+    if (isFormData) {
+      return body as unknown as FormData;
+    }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const refinedBody: Record<string, any> = {};

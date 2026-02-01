@@ -12,6 +12,16 @@ export const footerEn = {
   emptyPolicies: "No policies yet. Add one to get started.",
   contactUs: "Contact Us",
   contacts: "Contacts",
+  assistant: "Assistant",
+  addHelpCenter: "Add assistance card",
+  editHelpCenter: "Edit assistance card",
+  helpCenterName: "Assistance card name",
+  helpCenterDescription: "Assistance card description",
+  emptyHelpCenter: "No assistance cards yet. Add one to get started.",
+  deleteHelpCenter: {
+    title: "Delete assistance card",
+    description: "Are you sure you want to delete this assistance card?",
+  },
   disclaimer: "Disclaimer",
   rightToAccessInformation: "Right to Access Information",
   transferToResearcher: "General Instructions for Statistical Data Request",
@@ -45,4 +55,9 @@ export const footerEn = {
   facebook: "Facebook Link",
   linkedin: "Linkedin Link",
   twitter: "X (Twitter) Link",
+  uploadPdfFile: {
+    title: "Upload PDF file",
+    caption: "Upload PDF only, maximum size 10MB",
+    error: "Please upload a PDF file only, maximum size 10MB",
+  },
 };

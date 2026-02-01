@@ -128,6 +128,10 @@ export enum BackendEndpoints {
   CREATE_POLICY = "/cms/policies/admin/",
   UPDATE_POLICY = "/cms/policies/admin/POLICY_ID/",
   DELETE_POLICY = "/cms/policies/admin/POLICY_ID/",
+  GET_HELP_CENTER = "/cms/help-center/admin/",
+  CREATE_HELP_CENTER = "/cms/help-center/admin/",
+  UPDATE_HELP_CENTER = "/cms/help-center/admin/CARD_ID/",
+  DELETE_HELP_CENTER = "/cms/help-center/admin/CARD_ID/",
   GET_FEEDBACK_ADMIN = "/cms/feedback/admin/",
 
   // right to access information

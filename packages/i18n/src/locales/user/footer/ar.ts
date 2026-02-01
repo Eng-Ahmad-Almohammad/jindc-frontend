@@ -12,12 +12,20 @@ export const footerAr = {
   emptyPolicies: "لا توجد سياسات بعد. أضف واحدة للبدء.",
   contactUs: "اتصل بنا",
   contacts: "تواصل معنا",
+  assistant: "المساعدة",
+  addHelpCenter: "إضافة بطاقة مساعدة",
+  editHelpCenter: "تعديل بطاقة المساعدة",
+  helpCenterName: "اسم بطاقة المساعدة",
+  helpCenterDescription: "وصف بطاقة المساعدة",
+  emptyHelpCenter: "لا توجد بطاقات مساعدة بعد. أضف واحدة للبدء.",
+  deleteHelpCenter: {
+    title: "حذف بطاقة المساعدة",
+    description: "هل أنت متأكد أنك تريد حذف بطاقة المساعدة هذا؟",
+  },
   disclaimer: "إخلاء المسؤولية",
   rightToAccessInformation: "حق الوصول إلى المعلومات",
-  transferToResearcher:
-    "ارشادات عامة لخدمة طلب بيانات احصائية",
-    statisticalDataRequest:
-    "ارشادات عامة لخدمة تحويل إلى باحث",
+  transferToResearcher: "ارشادات عامة لخدمة طلب بيانات احصائية",
+  statisticalDataRequest: "ارشادات عامة لخدمة تحويل إلى باحث",
   assistance: "المساعدة",
   faq: "الاسئلة الشائعة",
   deleteFaq: {
@@ -47,4 +55,9 @@ export const footerAr = {
   facebook: "رابط فيسبوك",
   linkedin: "رابط لينكدان",
   twitter: "رابط تويتر",
+  uploadPdfFile: {
+    title: "رفع ملف PDF",
+    caption: "رفع ملف PDF فقط، الحد الأقصى للحجم 10MB",
+    error: "يرجى رفع ملف PDF فقط، الحد الأقصى للحجم 10MB",
+  },
 };
