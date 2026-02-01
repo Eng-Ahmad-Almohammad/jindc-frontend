@@ -21,6 +21,7 @@ export enum UserRoutes {
   GOVERNORATE_KPIS_PAGE = "/govs/GOV_ID/kpis",
   GOVERNORATE_TREND_CHARTS_PAGE = "/govs/GOV_ID/trends",
   GOVERNORATE_POPULATION_CLOCK_PAGE = "/govs/GOV_ID/clock",
+  PLATFORMS_PAGE = "/platforms",
 
   // dashboards
   DASHBOARDS_UNPUBLISHED_PAGE = "/dashboards",

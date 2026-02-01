@@ -20,3 +20,7 @@ export * from "./policy";
 export * from "./help-center-card";
 export * from "./right-to-access-information";
 export * from "./faq";
+export * from "./social-media-link";
+export * from "./select-option";
+export * from "./notes";
+export * from "./platforms";

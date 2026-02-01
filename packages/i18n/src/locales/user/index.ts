@@ -1,4 +1,6 @@
+"use client";
 import { authAr, authEn } from "./auth";
+import { clockManagementAr, clockManagementEn } from "./clock-management";
 import { dashboardsAr, dashboardsEn } from "./dashboards";
 import { datasetsAr, datasetsEn } from "./datasets";
 import { footerAr, footerEn } from "./footer";
@@ -8,8 +10,11 @@ import { homeAr, homeEn } from "./home";
 import { kingdomAr, kingdomEn } from "./kingdom";
 import { kpisAr, kpisEn } from "./kpis";
 import { noteManagementAr, noteManagementEn } from "./note-management";
+import {
+  platformManagementAr,
+  platformManagementEn,
+} from "./platform-management";
 import { topicsAr, topicsEn } from "./topics";
-import { clockManagementAr, clockManagementEn } from "./clock-management";
 
 export const userAr = {
   auth: authAr,
@@ -24,6 +29,7 @@ export const userAr = {
   footer: footerAr,
   noteManagement: noteManagementAr,
   clockManagement: clockManagementAr,
+  platformManagement: platformManagementAr,
 };
 
 export const userEn = {
@@ -39,4 +45,5 @@ export const userEn = {
   footer: footerEn,
   noteManagement: noteManagementEn,
   clockManagement: clockManagementEn,
+  platformManagement: platformManagementEn,
 };

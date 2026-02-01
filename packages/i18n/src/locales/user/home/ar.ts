@@ -12,5 +12,6 @@ export const homeAr = {
     charts: "الرسوم البيانية",
     clock: "اعدادات الساعة السكانية",
     noteManagement: "إدارة الملاحظات",
+    platformConfig: "إعدادات المنصات",
   },
 };

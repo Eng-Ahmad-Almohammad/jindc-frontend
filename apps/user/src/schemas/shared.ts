@@ -87,6 +87,6 @@ export const phoneNumberSchema = ({ locale }: { locale: Locale }) =>
     .string({
       message: locale.common.global.validation.required,
     })
-    .refine((value) => /^\+962(79|78|77)\d{7}$/.test(value), {
+    .refine((value) => /^(00|\+)962(77|78|79|2|3|5|6)\d{7}$/.test(value), {
       message: locale.common.global.validation.phone,
     });

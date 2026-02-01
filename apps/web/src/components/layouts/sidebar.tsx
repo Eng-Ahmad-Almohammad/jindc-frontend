@@ -29,6 +29,7 @@ export function Sidebar() {
 
   const { mainPage } = locale.web.header.sidebar;
   const { empty } = locale.common.global;
+  const { maps } = locale.web.landingPage;
 
   return (
     <Fragment>
@@ -157,6 +158,18 @@ export function Sidebar() {
               </div>
             </DrawerFooter>
           </>
+          <DrawerFooter className="flex flex-col gap-2">
+            <Divider />
+            <MultilingualLink
+              lang={lang}
+              href="https://dos-yearbook.netlify.app/"
+              isExternal={true}
+              className="font-bold hover:bg-white/80 transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block"
+              onClick={onClose}
+            >
+              {maps.statisticalBook}
+            </MultilingualLink>
+          </DrawerFooter>
         </DrawerContent>
       </Drawer>
     </Fragment>
