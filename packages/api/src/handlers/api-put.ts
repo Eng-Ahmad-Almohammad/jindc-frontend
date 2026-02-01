@@ -22,12 +22,17 @@ export async function apiPut<ResType, ReqType>({
       },
     } = await refineRequest(props);
 
+    const refinedBody = await refineBody<ReqType>({
+      body,
+      isFormData: props.isFormData,
+    });
+
     const response = await fetch(refinedUrl, {
       method: "PUT",
       headers: refinedHeaders,
       cache,
       // next,
-      body: await refineBody<ReqType>({ body }),
+      body: refinedBody,
     });
 
     if (!response?.status || response?.status === 401) {

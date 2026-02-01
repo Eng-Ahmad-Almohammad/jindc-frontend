@@ -61,6 +61,8 @@ export enum UserRoutes {
   FOOTER_POLICIES_PAGE = "/footer/policies",
   FOOTER_CONTACT_US_PAGE = "/footer/contact-us",
   FOOTER_CONTACTS_PAGE = "/footer/contacts",
+  FOOTER_ASSISTANT_PAGE = "/footer/assistant",
+
   // auth
   LOGIN_PAGE = "/auth/login",
   LOCAL_SPLASH_PAGE = "/auth/splash",

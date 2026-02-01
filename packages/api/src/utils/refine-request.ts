@@ -13,11 +13,12 @@ export async function refineRequest({
   params,
   cacheTags,
   cacheTime,
+  isFormData = false,
 }: Omit<ApiClientProps<null>, "body">) {
   const locale = getLocales(lang);
 
   let refinedHeaders: Record<string, string> = {
-    "content-type": "application/json",
+    ...(!isFormData ? { "Content-Type": "application/json" } : {}),
     ...headers,
   };
   let refinedParams: Record<string, string> = {};

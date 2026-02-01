@@ -9,6 +9,7 @@ export * from "./footer-contacts-schema";
 export * from "./footer-social-media-link-schema";
 export * from "./footer-instruction-schema";
 export * from "./footer-policy-schema";
+export * from "./footer-help-center-schema";
 export * from "./gov-indicator-schema";
 export * from "./governorate-clock-schema";
 export * from "./clock-kingdom-schema";

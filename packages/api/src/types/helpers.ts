@@ -17,4 +17,5 @@ export type ApiClientProps<ReqType> = SharedProps & {
   cacheTags?: string[];
   body?: ReqType;
   withToast?: boolean;
+  isFormData?: boolean;
 };

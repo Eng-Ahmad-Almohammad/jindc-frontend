@@ -13,3 +13,6 @@ export * from "./footer-links";
 export * from "./right-to-access-info-form";
 export * from "./faq-modal";
 export * from "./footer-faq";
+export * from "./footer-help-center";
+export * from "./footer-help-center-card";
+export * from "./help-center-modal";
