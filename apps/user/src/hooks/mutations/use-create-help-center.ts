@@ -16,7 +16,7 @@ export function useCreateHelpCenter() {
       data,
     }: {
       data: FooterHelpCenterSchema & {
-        media_file: File;
+        media_file?: File;
       };
     }) => {
       const formData = new FormData();
