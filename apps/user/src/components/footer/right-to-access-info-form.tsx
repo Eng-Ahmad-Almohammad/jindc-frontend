@@ -7,25 +7,25 @@ import {
 } from "@/schemas";
 import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { CustomInput } from "@workspace/ui";
 import React from "react";
 import { useForm } from "react-hook-form";
 
 type RightToAccessInformationFormProps = {
-  id: string;
-  url: string;
+  id?: string;
+  url?: string;
   saveLabel: string;
-  onSuccess: (message: string) => void;
 };
 
 export function RightToAccessInformationForm({
   id,
   url,
   saveLabel,
-  onSuccess,
 }: RightToAccessInformationFormProps) {
   const { locale } = useI18n();
+  const queryClient = useQueryClient();
 
   const { control, handleSubmit } =
     useForm<FooterRightToAccessInformationSchema>({
@@ -51,7 +51,11 @@ export function RightToAccessInformationForm({
     });
 
     if (response?.success) {
-      onSuccess(response.message || "");
+      setTimeout(() => {
+        queryClient.invalidateQueries({
+          queryKey: ["GetRightToAccessInformation"],
+        });
+      }, 500);
     }
   };
 
