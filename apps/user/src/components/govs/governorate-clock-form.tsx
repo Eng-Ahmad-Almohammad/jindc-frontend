@@ -23,15 +23,14 @@ export function GovernorateClockForm({
   const { clock } = locale.user.govs;
   const { buttons } = locale.common.global;
 
-  const { control, handleSubmit, setValue, formState } =
-    useForm<GovernorateClockSchema>({
-      mode: "all",
-      resolver: zodResolver(governorateClockSchema()),
-      defaultValues: {
-        number_of_population_in_end_of_year: undefined,
-        growth_rate_of_population: undefined,
-      },
-    });
+  const { control, handleSubmit, setValue, formState } = useForm({
+    mode: "all",
+    resolver: zodResolver(governorateClockSchema({ locale })),
+    defaultValues: {
+      number_of_population_in_end_of_year: undefined,
+      growth_rate_of_population: undefined,
+    },
+  });
 
   useEffect(() => {
     if (governorate) {

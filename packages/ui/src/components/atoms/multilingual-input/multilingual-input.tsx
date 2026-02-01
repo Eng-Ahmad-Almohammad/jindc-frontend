@@ -4,8 +4,8 @@ import { Input, InputProps, TextAreaProps, Textarea } from "@heroui/react";
 import { Accordion, AccordionItem, cn } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import { MultilingualInputProps } from "@workspace/ui";
-import React from "react";
-import { Controller } from "react-hook-form";
+import React, { useMemo } from "react";
+import { Controller, useFormState } from "react-hook-form";
 
 export function MultilingualInput({
   control,
@@ -32,16 +32,20 @@ export function MultilingualInput({
   ...props
 }: MultilingualInputProps) {
   const { locale } = useI18n();
+  const formState = useFormState({ control });
+  const errorAr = formState.errors[nameAr]?.message as string | undefined;
+  const errorEn = formState.errors[nameEn]?.message as string | undefined;
+  const displayError = errorMessage || errorAr || errorEn || undefined;
 
   const inputSharedProps: InputProps = {
     labelPlacement: "outside",
     variant: "faded",
     radius: "sm",
-    errorMessage,
+    errorMessage: undefined,
+    description: undefined,
     classNames: {
       label: "opacity-60",
       helperWrapper: withCounter ? "!text-end" : "!hidden",
-      errorMessage: "!hidden",
       ...classNames,
     },
     ...inputProps,
@@ -51,11 +55,11 @@ export function MultilingualInput({
     labelPlacement: "outside",
     variant: "faded",
     radius: "sm",
-    errorMessage,
+    errorMessage: undefined,
+    description: undefined,
     classNames: {
       label: "opacity-60",
       helperWrapper: withCounter ? "!text-end" : "!hidden",
-      errorMessage: "!hidden",
       ...classNames,
     },
     ...textareaProps,
@@ -88,13 +92,12 @@ export function MultilingualInput({
   ) => {
     // Block:
     // - English letters (A-Za-z)
-    // - English digits (0-9)
     //
     // Allow:
     // - Arabic letters: \u0600-\u06FF
     // - Arabic digits: \u0660-\u0669
     // - Whitespace and special characters
-    const arabicOnly = value.replace(/[A-Za-z0-9]/g, "");
+    const arabicOnly = value.replace(/[A-Za-z]/g, "");
 
     onChange(arabicOnly);
   };
@@ -125,11 +128,46 @@ export function MultilingualInput({
     return undefined;
   };
 
-  const Title = () => (
-    <div className="flex flex-col gap-2 justify-start">
-      <h3 className={cn("font-bold", titleClassNames)}>{label}</h3>
+  const titleElement = useMemo(
+    () => (
+      <div className="flex flex-col gap-2 justify-start">
+        <h3 className={cn("font-bold", titleClassNames)}>{label}</h3>
+      </div>
+    ),
+    [label, titleClassNames],
+  );
 
-      {description && <p className="text-xs opacity-70">{description}</p>}
+  const errorMessageClassName =
+    classNames && "errorMessage" in classNames
+      ? classNames.errorMessage
+      : undefined;
+
+  const descriptionClassName =
+    classNames && "description" in classNames
+      ? classNames.description
+      : undefined;
+
+  const ErrorAndDescriptionBlock = () => (
+    <div
+      className="flex justify-between w-full items-center text-xs px-2 min-h-5"
+      aria-live="polite"
+    >
+      <div>
+        {displayError && (
+          <span
+            className={cn("text-left text-danger", errorMessageClassName)}
+          >
+            {displayError}
+          </span>
+        )}
+      </div>
+      <div>
+        {description && (
+          <span className={cn("text-right", descriptionClassName)}>
+            {description}
+          </span>
+        )}
+      </div>
     </div>
   );
 
@@ -150,7 +188,7 @@ export function MultilingualInput({
                 handleArabicInputChange(value, fieldOnChange);
                 onChangeAr?.(value);
               }}
-              // description={getCounterDescription(field?.value as string)}
+              description={getCounterDescription(field?.value as string)}
               {...field}
               {...arSharedProps}
             />
@@ -207,6 +245,8 @@ export function MultilingualInput({
         }
       />
 
+      <ErrorAndDescriptionBlock />
+
       {endContent}
     </section>
   );
@@ -214,7 +254,7 @@ export function MultilingualInput({
   if (!withAccordion) {
     return (
       <div className={cn("flex flex-col gap-5", className)}>
-        <Title />
+        {titleElement}
         <Content />
       </div>
     );
@@ -225,7 +265,7 @@ export function MultilingualInput({
       <Accordion {...props}>
         <AccordionItem
           key="lang"
-          title={<Title />}
+          title={titleElement}
           classNames={{
             content: "flex flex-col gap-3",
             trigger: "cursor-pointer",

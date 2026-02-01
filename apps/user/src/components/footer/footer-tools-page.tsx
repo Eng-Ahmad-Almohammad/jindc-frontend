@@ -3,24 +3,33 @@
 import { FaqSection, FooterInstructionForm, FooterLinks } from "@/components";
 import { useGetInstructions } from "@/hooks";
 import { Spinner } from "@heroui/react";
-import React from "react";
+import React, { useMemo } from "react";
 
 export function FooterToolsPage() {
   const { data: instructions, isPending } = useGetInstructions({
     entry: "admin",
   });
 
+  const { transferToResearcherInst, statisticalDataRequestInst } =
+    useMemo(() => {
+      return {
+        transferToResearcherInst: instructions?.data?.find(
+          (instruction) => instruction?.service === "transfer_to_researcher",
+        ),
+        statisticalDataRequestInst: instructions?.data?.find(
+          (instruction) => instruction?.service === "statistical_data_request",
+        ),
+      };
+    }, [instructions?.data]);
+
   if (isPending)
     return <Spinner color="primary" size="lg" className="mx-auto my-20" />;
 
   return (
     <section className="flex flex-col gap-7 px-5">
-      {instructions?.data?.map((instruction) => (
-        <FooterInstructionForm key={instruction.id} instruction={instruction} />
-      ))}
-
+      <FooterInstructionForm instruction={transferToResearcherInst} />
+      <FooterInstructionForm instruction={statisticalDataRequestInst} />
       <FaqSection />
-
       <FooterLinks />
     </section>
   );

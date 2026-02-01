@@ -131,5 +131,6 @@ export const globalAr = {
     requiredField: "هذا الحقل مطلوب",
     minLength: "يجب أن يكون الحقل أطول من NUMBER حرف",
     maxLength: "يجب أن يكون الحقل أقصر من NUMBER حرف",
+    invalidPositiveInteger: "الرقم المدخل يجب أن يكون رقم صحيح موجب",
   },
 };
