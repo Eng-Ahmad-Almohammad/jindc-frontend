@@ -13,5 +13,6 @@ export const homeEn = {
     clock: "Population Clock Settings",
     noteManagement: "Note Management",
     platformConfig: "Platforms",
+    users: "Users Settings",
   },
 };

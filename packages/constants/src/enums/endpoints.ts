@@ -6,6 +6,19 @@ export enum BackendEndpoints {
   REFRESH_TOKEN = "/auth/refresh/",
   GET_USER_INFO = "/auth/profile/",
 
+  // auth user management
+  GET_USERS = "/auth/users/",
+  GET_USER_DETAILS = "/auth/users/USER_ID/",
+  UPDATE_USER_ROLES = "/auth/users/USER_ID/roles/",
+  GET_ROLES = "/auth/roles/",
+  GET_ROLE_DETAILS = "/auth/roles/ROLE_ID/",
+  CREATE_ROLE = "/auth/roles/",
+  UPDATE_ROLE = "/auth/roles/ROLE_ID/",
+  DELETE_ROLE = "/auth/roles/ROLE_ID/",
+  ASSIGN_PERMISSIONS_TO_ROLE = "/auth/roles/ROLE_ID/permissions/",
+  GET_PERMISSIONS_TREE = "/auth/permissions/tree/",
+  ASSIGN_ROLE_TO_USERS = "/auth/roles/ROLE_ID/users/",
+
   // datasets
   GET_DATASETS = "/superset/datasets/",
   GET_AVAILABLE_DATASETS = "/superset/datasets/available/",

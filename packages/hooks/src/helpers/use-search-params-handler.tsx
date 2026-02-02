@@ -10,15 +10,15 @@ export const useSearchParamsHandler = () => {
 
   // Function to create a new query string
   const createQueryString = useCallback(
-    (params: Record<string, string>) => {
+    (params: Record<string, string | boolean | undefined>) => {
       const newParams = new URLSearchParams(searchParams.toString());
 
       // Update or add new parameters
       Object.entries(params).forEach(([name, value]) => {
-        if (value) {
-          newParams.set(name, value);
-        } else {
+        if (value === undefined || value === null) {
           newParams.delete(name);
+        } else {
+          newParams.set(name, String(value));
         }
       });
 
@@ -29,7 +29,7 @@ export const useSearchParamsHandler = () => {
   );
 
   // Function to append a new query string
-  const appendQueryString = (params: Record<string, string>) => {
+  const appendQueryString = (params: Record<string, string | boolean | undefined>) => {
     router.push(pathname + "?" + createQueryString(params));
   };
 

@@ -10,4 +10,6 @@ export const paginationLimit = {
   search: 24,
   notes: 25,
   policies: 24,
+  users: 24,
+  roles: 100,
 };
