@@ -25,4 +25,5 @@ export type MultilingualInputProps = Omit<AccordionProps, "children"> & {
   withCounter?: boolean;
   endContent?: ReactNode;
   withAccordion?: boolean;
+  containerClassName?: string;
 };

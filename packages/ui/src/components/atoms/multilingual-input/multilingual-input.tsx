@@ -29,6 +29,7 @@ export function MultilingualInput({
   onChangeEn,
   endContent,
   withAccordion = true,
+  containerClassName,
   ...props
 }: MultilingualInputProps) {
   const { locale } = useI18n();
