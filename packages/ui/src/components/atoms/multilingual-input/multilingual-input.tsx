@@ -42,7 +42,6 @@ export function MultilingualInput({
     variant: "faded",
     radius: "sm",
     errorMessage: undefined,
-    description: undefined,
     classNames: {
       label: "opacity-60",
       helperWrapper: withCounter ? "!text-end" : "!hidden",
@@ -56,7 +55,6 @@ export function MultilingualInput({
     variant: "faded",
     radius: "sm",
     errorMessage: undefined,
-    description: undefined,
     classNames: {
       label: "opacity-60",
       helperWrapper: withCounter ? "!text-end" : "!hidden",
@@ -121,8 +119,11 @@ export function MultilingualInput({
   };
 
   const getCounterDescription = (value: string) => {
+    const maxLength =
+      inputType === "input" ? inputProps?.maxLength : textareaProps?.maxLength;
+
     if (withCounter) {
-      return `${value?.length || 0} / ${textareaProps?.maxLength || 1000}`;
+      return `${value?.length || 0} / ${maxLength || 1000}`;
     }
 
     return undefined;
@@ -147,31 +148,7 @@ export function MultilingualInput({
       ? classNames.description
       : undefined;
 
-  const ErrorAndDescriptionBlock = () => (
-    <div
-      className="flex justify-between w-full items-center text-xs px-2 min-h-5"
-      aria-live="polite"
-    >
-      <div>
-        {displayError && (
-          <span
-            className={cn("text-left text-danger", errorMessageClassName)}
-          >
-            {displayError}
-          </span>
-        )}
-      </div>
-      <div>
-        {description && (
-          <span className={cn("text-right", descriptionClassName)}>
-            {description}
-          </span>
-        )}
-      </div>
-    </div>
-  );
-
-  const Content = () => (
+  const accordionContent = (
     <section className={cn("flex flex-col gap-5")}>
       <Controller
         control={control}
@@ -245,7 +222,25 @@ export function MultilingualInput({
         }
       />
 
-      <ErrorAndDescriptionBlock />
+      <div
+        className="flex justify-between w-full items-center text-xs px-2 min-h-5"
+        aria-live="polite"
+      >
+        <div>
+          {displayError && (
+            <span className={cn("text-left text-danger", errorMessageClassName)}>
+              {displayError}
+            </span>
+          )}
+        </div>
+        <div>
+          {description && (
+            <span className={cn("text-right", descriptionClassName)}>
+              {description}
+            </span>
+          )}
+        </div>
+      </div>
 
       {endContent}
     </section>
@@ -255,7 +250,7 @@ export function MultilingualInput({
     return (
       <div className={cn("flex flex-col gap-5", className)}>
         {titleElement}
-        <Content />
+        {accordionContent}
       </div>
     );
   }
@@ -271,7 +266,7 @@ export function MultilingualInput({
             trigger: "cursor-pointer",
           }}
         >
-          <Content />
+          {accordionContent}
         </AccordionItem>
       </Accordion>
     </div>

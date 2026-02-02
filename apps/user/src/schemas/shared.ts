@@ -72,6 +72,25 @@ export const compareTime = ({
 
   return false;
 };
+
+export const urlSchema = ({ locale }: { locale: Locale }) =>
+  z
+    .string({
+      message: locale.common.global.validation.required,
+    })
+    .refine((value) => !/\s/.test(value), {
+      message: locale.common.global.validation.invalidUrl,
+    })
+    .refine(
+      (value) =>
+        /^((https|http)?:\/\/)?([\da-z\\.-]+)\.([a-z\\.]{2,6})([\\/\w.-]*)*\/?$/.test(
+          value,
+        ),
+      {
+        message: locale.common.global.validation.invalidUrl,
+      },
+    );
+
 export const textFieldSchema = ({
   locale,
   maxLength = 500,

@@ -141,8 +141,14 @@ export function FaqModal({
             inputType="input"
             isRequiredAr
             isRequiredEn
+            withCounter
+            withAccordion={false}
             isDisabled={isSubmitting}
             defaultExpandedKeys={["lang"]}
+            inputProps={{
+              minLength: 2,
+              maxLength: 500,
+            }}
           />
 
           <MultilingualInput
@@ -151,11 +157,19 @@ export function FaqModal({
             nameEn="answer_en"
             label={answer}
             variant="bordered"
-            inputType="input"
+            inputType="textarea"
             isRequiredAr
             isRequiredEn
+            withCounter
+            withAccordion={false}
             isDisabled={isSubmitting}
             defaultExpandedKeys={["lang"]}
+            textareaProps={{
+              minRows: 10,
+              maxRows: 10,
+              minLength: 2,
+              maxLength: 5000,
+            }}
           />
         </ModalBody>
 
@@ -164,6 +178,7 @@ export function FaqModal({
             type="button"
             variant="ghost"
             color="default"
+            size="sm"
             onPress={handleCancel}
             isDisabled={isSubmitting}
           >
@@ -173,6 +188,7 @@ export function FaqModal({
           <Button
             type="submit"
             color="primary"
+            size="sm"
             isLoading={isSubmitting}
             isDisabled={isSubmitting}
           >

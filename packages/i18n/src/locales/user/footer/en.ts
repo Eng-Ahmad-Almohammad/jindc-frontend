@@ -60,6 +60,7 @@ export const footerEn = {
     caption: "Upload PDF only, maximum size 10MB",
     error: "Please upload a PDF file only, maximum size 10MB",
   },
+  downloadMediaFile: "Download file",
   addSocialMediaLink: "Add social media link",
   editSocialMediaLink: "Edit social media link",
   emptySocialMediaLinks: "No social media links yet. Add one to get started.",

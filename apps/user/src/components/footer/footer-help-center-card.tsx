@@ -1,52 +1,33 @@
 "use client";
 
-import { useDeleteHelpCenter } from "@/hooks";
-import { Button, addToast, useDisclosure } from "@heroui/react";
-import { useQueryClient } from "@tanstack/react-query";
+import { getHelpCenterMediaFileDownloadUrl } from "@/constants";
+import { Button, useDisclosure } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { HelpCenterCard } from "@workspace/types";
-import { ConfirmationModal, cn } from "@workspace/ui";
-import { Edit2, Trash2 } from "lucide-react";
-import React from "react";
+import { cn } from "@workspace/ui";
+import { Download, Edit2, Trash2 } from "lucide-react";
+import React, { Dispatch, SetStateAction } from "react";
 
 import { HelpCenterModal } from "./help-center-modal";
 
 type FooterHelpCenterCardProps = {
   card: HelpCenterCard;
+  setSelectedCard: Dispatch<SetStateAction<HelpCenterCard | null>>;
+  isDeleting: boolean;
+  onOpenDeleteModal: () => void;
 };
 
-export function FooterHelpCenterCard({ card }: FooterHelpCenterCardProps) {
+export function FooterHelpCenterCard({
+  card,
+  setSelectedCard,
+  isDeleting,
+  onOpenDeleteModal,
+}: FooterHelpCenterCardProps) {
   const { locale, lang } = useI18n();
-  const queryClient = useQueryClient();
-  const deleteDisclosure = useDisclosure();
   const editDisclosure = useDisclosure();
 
-  const { mutateAsync: deleteHelpCenter, isPending: isDeleting } =
-    useDeleteHelpCenter();
-
-  const { deleteHelpCenter: deleteHelpCenterLabel } = locale.user.footer;
   const { buttons } = locale.common.global;
-
-  const handleDelete = async () => {
-    const response = await deleteHelpCenter({
-      id: card?.id || "",
-    });
-
-    addToast({
-      title: response?.message,
-      color: response?.success ? "success" : "danger",
-    });
-
-    if (response?.success) {
-      deleteDisclosure.onClose();
-
-      setTimeout(() => {
-        queryClient.invalidateQueries({
-          queryKey: ["GetHelpCenter"],
-        });
-      }, 500);
-    }
-  };
+  const { downloadMediaFile } = locale.user.footer;
 
   return (
     <section
@@ -64,10 +45,24 @@ export function FooterHelpCenterCard({ card }: FooterHelpCenterCardProps) {
       </h2>
 
       <section className="flex gap-2 justify-end">
+        {card?.media_file && (
+          <Button
+            size="sm"
+            variant="ghost"
+            as="a"
+            href={getHelpCenterMediaFileDownloadUrl(card.media_file)}
+            target="_blank"
+            rel="noopener noreferrer"
+            endContent={<Download className="size-4" />}
+          >
+            {downloadMediaFile}
+          </Button>
+        )}
+
         <Button
           size="sm"
           color="primary"
-          variant="flat"
+          variant="ghost"
           onPress={editDisclosure.onOpen}
           endContent={<Edit2 className="size-4" />}
         >
@@ -77,8 +72,11 @@ export function FooterHelpCenterCard({ card }: FooterHelpCenterCardProps) {
         <Button
           size="sm"
           color="danger"
-          variant="flat"
-          onPress={deleteDisclosure.onOpen}
+          variant="ghost"
+          onPress={() => {
+            setSelectedCard(card);
+            onOpenDeleteModal();
+          }}
           isLoading={isDeleting}
           isDisabled={isDeleting}
           endContent={<Trash2 className="size-4" />}
@@ -93,22 +91,6 @@ export function FooterHelpCenterCard({ card }: FooterHelpCenterCardProps) {
         onClose={editDisclosure.onClose}
         action="update"
         card={card}
-      />
-
-      <ConfirmationModal
-        title={deleteHelpCenterLabel?.title}
-        content={card?.description_ar || card?.description_en || ""}
-        isOpen={deleteDisclosure.isOpen}
-        onOpenChange={deleteDisclosure.onOpenChange}
-        confirmBtn={{
-          onPress: handleDelete,
-          isLoading: isDeleting,
-        }}
-        declineBtn={{
-          onPress: deleteDisclosure.onClose,
-          isDisabled: isDeleting,
-          disabled: isDeleting,
-        }}
       />
     </section>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { getHelpCenterMediaFileDownloadUrl } from "@/constants";
 import { useCreateHelpCenter, useUpdateHelpCenter } from "@/hooks";
 import { FooterHelpCenterSchema, footerHelpCenterSchema } from "@/schemas";
 import {
@@ -17,7 +18,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { HelpCenterCard } from "@workspace/types";
 import { MultilingualInput, cn } from "@workspace/ui";
-import { UploadCloudIcon } from "lucide-react";
+import { Download, UploadCloudIcon } from "lucide-react";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
@@ -47,8 +48,8 @@ export function HelpCenterModal({
 
   const uploaderProps = useUploader({
     labelId: "help-center-media-file",
-    fileTypes: ["pdf"],
-    isRequired: true,
+    fileTypes: ["pdf", "doc"],
+    isRequired: false,
     isMulti: false,
     maxCount: 1,
   });
@@ -91,22 +92,14 @@ export function HelpCenterModal({
     helpCenterDescription,
   } = locale.user.footer;
 
-  const { uploadPdfFile } = locale.user.footer;
+  const { uploadPdfFile, downloadMediaFile } = locale.user.footer;
 
   const onCreate = async (data: FooterHelpCenterSchema) => {
     const mediaFile = uploaderProps?.files?.[0]?.file;
 
-    if (!mediaFile) {
-      addToast({
-        title: uploadPdfFile.error,
-        color: "danger",
-      });
-      return;
-    }
-
     const response = await createHelpCenter({
       data: {
-        media_file: mediaFile,
+        ...(mediaFile ? { media_file: mediaFile } : {}),
         ...data,
       },
     });
@@ -129,9 +122,14 @@ export function HelpCenterModal({
   };
 
   const onUpdate = async (data: FooterHelpCenterSchema) => {
+    const mediaFile = uploaderProps?.files?.[0]?.file;
+
     const response = await updateHelpCenter({
       id: card?.id || "",
-      data,
+      data: {
+        ...(mediaFile ? { media_file: mediaFile } : {}),
+        ...data,
+      },
     });
 
     addToast({
@@ -225,6 +223,20 @@ export function HelpCenterModal({
               </div>
             }
           />
+
+          {action === "update" && card?.media_file && (
+            <Button
+              type="button"
+              variant="ghost"
+              as="a"
+              href={getHelpCenterMediaFileDownloadUrl(card.media_file)}
+              target="_blank"
+              rel="noopener noreferrer"
+              startContent={<Download className="size-4" />}
+            >
+              {downloadMediaFile}
+            </Button>
+          )}
         </ModalBody>
 
         <ModalFooter className="w-full flex items-center gap-2">

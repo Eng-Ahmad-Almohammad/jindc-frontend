@@ -60,6 +60,7 @@ export const footerAr = {
     caption: "رفع ملف PDF فقط، الحد الأقصى للحجم 10MB",
     error: "يرجى رفع ملف PDF فقط، الحد الأقصى للحجم 10MB",
   },
+  downloadMediaFile: "تحميل الملف",
   addSocialMediaLink: "إضافة رابط تواصل اجتماعي",
   editSocialMediaLink: "تعديل رابط التوصل الاجتماعي",
   emptySocialMediaLinks: "لا توجد روابط تواصل اجتماعي بعد. أضف واحدًا للبدء.",
