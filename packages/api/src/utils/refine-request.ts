@@ -19,6 +19,7 @@ export async function refineRequest({
 
   let refinedHeaders: Record<string, string> = {
     ...(!isFormData ? { "Content-Type": "application/json" } : {}),
+    "Accept-Language": lang,
     ...headers,
   };
   let refinedParams: Record<string, string> = {};
