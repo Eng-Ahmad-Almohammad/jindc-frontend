@@ -2,6 +2,7 @@ export const footerAr = {
   contactUs: "اتصل بنا",
   sitemap: "خارطة الموقع",
   faq: "الأسئلة الشائعة",
+  policies: "السياسات",
   privacyPolicy: "سياسة الخصوصية",
   termsConditions: "الشروط والأحكام",
   informationBank: "البنك المعلومات",

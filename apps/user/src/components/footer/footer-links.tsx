@@ -1,8 +1,9 @@
 "use client";
 
 import { RightToAccessInformationForm } from "@/components";
-import { useGetRightToAccessInformation } from "@/hooks";
+import { BASE_BACKEND_API } from "@/constants";
 import { Accordion, AccordionItem, Spinner } from "@heroui/react";
+import { useGetRightToAccessInformation } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import React from "react";
 
@@ -12,7 +13,9 @@ export function FooterLinks() {
   const { rightToAccessInformation } = locale.user.footer;
   const { buttons } = locale.common.global;
 
-  const { data, isPending } = useGetRightToAccessInformation();
+  const { data, isPending } = useGetRightToAccessInformation({
+    BASE_BACKEND_API: BASE_BACKEND_API,
+  });
 
   const url = data?.data?.[0]?.url || "";
 
@@ -40,7 +43,6 @@ export function FooterLinks() {
         <RightToAccessInformationForm
           saveLabel={buttons?.save || ""}
           url={url}
-         
         />
       </AccordionItem>
     </Accordion>

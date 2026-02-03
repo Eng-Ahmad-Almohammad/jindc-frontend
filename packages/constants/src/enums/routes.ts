@@ -8,6 +8,11 @@ export enum WebRoutes {
   UNDER_PROCESS_PAGE = "/under-process",
   KPIS_PAGE = "/kpis",
   SEND_NOTES_PAGE = "/send-notes",
+
+  TRANSFER_TO_SEARCH_PAGE = "/transfer-to-search",
+  SERVICE_DATA_REQUEST_PAGE = "/service-data-request",
+  FAQ_PAGE = "/faq",
+  POLICIES_PAGE = "/policies/POLICY_ID",
 }
 
 export enum UserRoutes {

@@ -10,6 +10,7 @@ const nextConfig = {
   assetPrefix: basePath,
   experimental: {
     optimizeCss: true,
+    globalNotFound: true,
   },
   async redirects() {
     return [

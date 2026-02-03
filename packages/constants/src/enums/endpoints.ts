@@ -117,6 +117,7 @@ export enum BackendEndpoints {
 
   // contact us
   GET_CONTACT_US = "/cms/contact-us/",
+  GET_PUBLIC_CONTACT_US = "/cms/contact-us/",
   UPDATE_CONTACT_US = "/cms/contact-us/admin/",
 
   // policies
@@ -130,11 +131,13 @@ export enum BackendEndpoints {
   UPDATE_POLICY = "/cms/policies/admin/POLICY_ID/",
   DELETE_POLICY = "/cms/policies/admin/POLICY_ID/",
 
+  GET_PUBLIC_HELP_CENTER = "/cms/help-center/",
   GET_HELP_CENTER = "/cms/help-center/admin/",
   CREATE_HELP_CENTER = "/cms/help-center/admin/",
   UPDATE_HELP_CENTER = "/cms/help-center/admin/CARD_ID/",
   DELETE_HELP_CENTER = "/cms/help-center/admin/CARD_ID/",
 
+  GET_PUBLIC_SOCIAL_MEDIA_LINKS = "/cms/social-media/",
   GET_SOCIAL_MEDIA_LINKS = "/cms/social-media/admin/",
   CREATE_SOCIAL_MEDIA_LINK = "/cms/social-media/admin/",
   UPDATE_SOCIAL_MEDIA_LINK = "/cms/social-media/admin/LINK_ID/",

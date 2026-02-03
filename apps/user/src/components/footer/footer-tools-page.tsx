@@ -1,13 +1,14 @@
 "use client";
 
 import { FaqSection, FooterInstructionForm, FooterLinks } from "@/components";
-import { useGetInstructions } from "@/hooks";
+import { BASE_BACKEND_API } from "@/constants";
 import { Spinner } from "@heroui/react";
+import { useGetInstructions } from "@workspace/hooks";
 import React, { useMemo } from "react";
 
 export function FooterToolsPage() {
   const { data: instructions, isPending } = useGetInstructions({
-    entry: "admin",
+    BASE_BACKEND_API: BASE_BACKEND_API,
   });
 
   const { transferToResearcherInst, statisticalDataRequestInst } =

@@ -1,8 +1,9 @@
 "use client";
 
 import { FooterSocialMediaLink, SocialMediaLinkModal } from "@/components";
-import { useGetSocialMediaLinks } from "@/hooks";
+import { BASE_BACKEND_API } from "@/constants";
 import { Button, Spinner, useDisclosure } from "@heroui/react";
+import { useGetSocialMediaLinks } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Plus } from "lucide-react";
 import React from "react";
@@ -11,7 +12,9 @@ export function FooterContactsPage() {
   const { locale } = useI18n();
   const addModalDisclosure = useDisclosure();
 
-  const { data: linksResponse, isPending } = useGetSocialMediaLinks();
+  const { data: linksResponse, isPending } = useGetSocialMediaLinks({
+    BASE_BACKEND_API: BASE_BACKEND_API,
+  });
 
   const { addSocialMediaLink, emptySocialMediaLinks } = locale.user.footer;
 
