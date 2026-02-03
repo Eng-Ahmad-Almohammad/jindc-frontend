@@ -104,6 +104,20 @@ export const globalAr = {
     topics: "المواضيع",
     governorates: "المحافظات",
   },
+  notFound: {
+    title: "الصفحة غير موجودة",
+    description:
+      "الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها. دعنا نعيدك إلى المسار الصحيح.",
+    backHome: "العودة للرئيسية",
+  },
+  error: {
+    title: "حدث خطأ ما",
+    description:
+      "حدث خطأ غير متوقع. يمكنك المحاولة مرة أخرى أو العودة إلى الصفحة الرئيسية.",
+    tryAgain: "حاول مرة أخرى",
+    backHome: "العودة للرئيسية",
+    errorMessage: "رسالة الخطأ",
+  },
   underProcess: {
     title: "هذه الصفحة قيد التطوير حاليًا",
     soon: "سيتم إطلاقها قريبًا.",
@@ -124,6 +138,7 @@ export const globalAr = {
     logout: "تسجيل خروج",
   },
   validation: {
+    invalidTime: "يرجى تحديد الوقت",
     timeToAfterTimeFrom: "يجب أن يكون وقت الانتهاء بعد وقت البدء",
     required: "هذا الحقل مطلوب",
     phone: "رقم الهاتف غير صالح",

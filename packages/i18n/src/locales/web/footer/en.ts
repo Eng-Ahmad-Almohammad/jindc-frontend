@@ -2,6 +2,7 @@ export const footerEn = {
   contactUs: "Contact Us",
   sitemap: "Sitemap",
   faq: "FAQ",
+  policies: "Policies",
   privacyPolicy: "Privacy Policy",
   termsConditions: "Terms and Conditions",
   informationBank: "Information Bank",

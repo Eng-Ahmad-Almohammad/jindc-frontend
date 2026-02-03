@@ -51,18 +51,30 @@ export const numberSchema = ({
     }, locale.common.global.validation.invalidPositiveInteger)
     .transform((value) => Number(value));
 
-export const timeSchema = z.object({
+const timeObjectSchema = z.object({
   hour: z.number(),
   minute: z.number(),
 });
 
+/** Schema for time fields; shows localized error when value is null/undefined */
+export const timeSchema = ({ locale }: { locale: Locale }) =>
+  z
+    .union([timeObjectSchema, z.null(), z.undefined()])
+    .refine((val): val is { hour: number; minute: number } => val != null, {
+      message: locale.common.global.validation.invalidTime,
+    });
+
 export const compareTime = ({
   from,
   to,
+  isOptional = false,
 }: {
   from: { hour: number; minute: number };
   to: { hour: number; minute: number };
+  isOptional?: boolean;
 }) => {
+  if ((!from || !to) && !isOptional) return false;
+
   const isHoursValid = to.hour > from.hour;
   const isHoursEqual = to.hour === from.hour;
   const isMinutesValid = to.minute > from.minute;

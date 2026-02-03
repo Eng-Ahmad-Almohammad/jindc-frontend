@@ -1,10 +1,12 @@
 "use client";
 
 import { FooterHelpCenterCard, HelpCenterModal } from "@/components";
-import { useDeleteHelpCenter, useGetHelpCenter } from "@/hooks";
+import { BASE_BACKEND_API } from "@/constants";
+import { useDeleteHelpCenter } from "@/hooks";
 import { Button, Spinner, addToast } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useGetHelpCenter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { HelpCenterCard } from "@workspace/types";
 import { ConfirmationModal } from "@workspace/ui";
@@ -21,7 +23,9 @@ export function FooterHelpCenter() {
   const { mutateAsync: deleteHelpCenter, isPending: isDeleting } =
     useDeleteHelpCenter();
 
-  const { data: helpCenterResponse, isPending } = useGetHelpCenter();
+  const { data: helpCenterResponse, isPending } = useGetHelpCenter({
+    BASE_BACKEND_API: BASE_BACKEND_API,
+  });
 
   const { addHelpCenter, emptyHelpCenter } = locale.user.footer;
   const { deleteHelpCenter: deleteHelpCenterLabel } = locale.user.footer;

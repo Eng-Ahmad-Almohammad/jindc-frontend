@@ -1,10 +1,12 @@
 "use client";
 
-import { useGetContactUs, useUpdateContactUs } from "@/hooks";
+import { BASE_BACKEND_API } from "@/constants";
+import { useUpdateContactUs } from "@/hooks";
 import { FooterContactUsSchema, footerContactUsSchema } from "@/schemas";
 import { Button, Spinner, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
+import { useGetContactUs } from "@workspace/hooks";
 import { ar, en, useI18n } from "@workspace/i18n";
 import {
   CustomInput,
@@ -35,7 +37,9 @@ export function FooterContactUsPage() {
 
   const { buttons } = locale.common.global;
 
-  const { data: contactUsResponse, isPending } = useGetContactUs();
+  const { data: contactUsResponse, isPending } = useGetContactUs({
+    BASE_BACKEND_API: BASE_BACKEND_API,
+  });
   const { mutateAsync: updateContactUs, isPending: isUpdating } =
     useUpdateContactUs();
 

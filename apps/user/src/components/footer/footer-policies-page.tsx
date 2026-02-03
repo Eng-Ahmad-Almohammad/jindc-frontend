@@ -1,10 +1,11 @@
 "use client";
 
 import { FooterPolicy, PolicyModal } from "@/components";
-import { useGetPolicies } from "@/hooks";
+import { BASE_BACKEND_API } from "@/constants";
 import { Button, Spinner } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
+import { useGetPolicies } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Policy } from "@workspace/types";
 import { PaginationComponent } from "@workspace/ui";
@@ -18,6 +19,7 @@ export function FooterPoliciesPage() {
   const [currentPolicy, setCurrentPolicy] = useState<Policy | null>(null);
 
   const { data: policies, isPending } = useGetPolicies({
+    BASE_BACKEND_API: BASE_BACKEND_API,
     page,
     pageSize: paginationLimit?.policies,
   });

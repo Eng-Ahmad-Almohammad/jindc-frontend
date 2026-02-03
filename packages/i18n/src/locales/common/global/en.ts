@@ -104,6 +104,20 @@ export const globalEn = {
     topics: "Topics",
     governorates: "Governorates",
   },
+  notFound: {
+    title: "Page not found",
+    description:
+      "The page you're looking for doesn't exist or may have been moved. Let's get you back on track.",
+    backHome: "Back to home",
+  },
+  error: {
+    title: "Something went wrong",
+    description:
+      "An unexpected error occurred. You can try again or return to the home page.",
+    tryAgain: "Try again",
+    backHome: "Back to home",
+    errorMessage: "Error message",
+  },
   underProcess: {
     title: "This page is under development",
     soon: "It will be launched soon.",
@@ -124,6 +138,7 @@ export const globalEn = {
     logout: "Logout",
   },
   validation: {
+    invalidTime: "Please select a time",
     timeToAfterTimeFrom: "End time must be after start time",
     required: "This field is required",
     phone: "Phone number is invalid",
