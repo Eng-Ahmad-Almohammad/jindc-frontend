@@ -1,3 +1,3 @@
-export type User = {
+export type AuthUser = {
   user_id: string;
 };

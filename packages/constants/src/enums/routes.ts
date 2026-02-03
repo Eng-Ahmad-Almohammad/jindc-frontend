@@ -68,4 +68,10 @@ export enum UserRoutes {
   LOCAL_SPLASH_PAGE = "/auth/splash",
   // note management
   NOTE_MANAGEMENT_PAGE = "/note-management",
+
+  // users settings
+  USERS_SETTINGS_PAGE = "/users",
+  USER_DETAILS_PAGE = "/users/USER_ID",
+  ROLES_SETTINGS_PAGE = "/roles",
+  ROLE_DETAILS_PAGE = "/roles/ROLE_ID",
 }

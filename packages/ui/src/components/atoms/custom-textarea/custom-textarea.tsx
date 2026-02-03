@@ -35,7 +35,6 @@ export function CustomTextarea<T extends FieldValues>({
             errorMessage={undefined}
             description={undefined}
             classNames={{
-              label: "font-bold",
               ...classNames,
             }}
             {...field}

@@ -13,5 +13,6 @@ export const homeAr = {
     clock: "اعدادات الساعة السكانية",
     noteManagement: "إدارة الملاحظات",
     platformConfig: "إعدادات المنصات",
+    users: "إعدادات المستخدمين",
   },
 };

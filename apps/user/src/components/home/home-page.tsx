@@ -16,10 +16,11 @@ import {
   LucideIcon,
   MapPin,
   Table,
+  UserCircle,
 } from "lucide-react";
 import React from "react";
-import { RouterCardItem, RouterCards } from "./router-cards";
 
+import { RouterCardItem, RouterCards } from "./router-cards";
 
 type RouteKey =
   | "footerConfig"
@@ -32,7 +33,8 @@ type RouteKey =
   | "tables"
   | "charts"
   | "clock"
-  | "noteManagement";
+  | "noteManagement"
+  | "users";
 
 interface RouteConfig {
   key: RouteKey;
@@ -95,6 +97,11 @@ const routeConfigs: RouteConfig[] = [
     key: "noteManagement",
     route: UserRoutes.NOTE_MANAGEMENT_PAGE,
     icon: FileText,
+  },
+  {
+    key: "users",
+    route: UserRoutes.USERS_SETTINGS_PAGE,
+    icon: UserCircle,
   },
 ];
 

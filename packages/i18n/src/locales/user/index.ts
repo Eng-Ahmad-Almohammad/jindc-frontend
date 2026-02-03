@@ -15,6 +15,7 @@ import {
   platformManagementEn,
 } from "./platform-management";
 import { topicsAr, topicsEn } from "./topics";
+import { usersSettingsAr, usersSettingsEn } from "./users-settings";
 
 export const userAr = {
   auth: authAr,
@@ -30,6 +31,7 @@ export const userAr = {
   noteManagement: noteManagementAr,
   clockManagement: clockManagementAr,
   platformManagement: platformManagementAr,
+  usersSettings: usersSettingsAr,
 };
 
 export const userEn = {
@@ -46,4 +48,5 @@ export const userEn = {
   noteManagement: noteManagementEn,
   clockManagement: clockManagementEn,
   platformManagement: platformManagementEn,
+  usersSettings: usersSettingsEn,
 };

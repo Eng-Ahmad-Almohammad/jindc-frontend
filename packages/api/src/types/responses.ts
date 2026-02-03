@@ -18,6 +18,9 @@ export type CustomPaginatedResponse<T> = CustomResponse<T[]> & {
   next: number | null;
   pagesCount: number | null;
   previous: number | null;
+  data?: {
+    results?: T[];
+  };
 };
 
 export type CustomPaginatedSupersetResponse<T> = CustomResponse<T[]> & {

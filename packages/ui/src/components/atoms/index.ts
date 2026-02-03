@@ -15,3 +15,4 @@ export * from "./custom-textarea";
 export * from "./custom-time-input";
 export * from "./custom-dropdown";
 export * from "./pagination-component";
+export * from "./custom-checkbox";
