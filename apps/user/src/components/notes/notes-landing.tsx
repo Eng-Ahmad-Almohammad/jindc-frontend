@@ -14,6 +14,7 @@ export function NotesLanding() {
   const [page, setPage] = useState(1);
   const { locale } = useI18n();
   const { breadcrumbs } = locale.user.noteManagement;
+
   const crumbs = [
     {
       title: breadcrumbs.home,
@@ -24,6 +25,7 @@ export function NotesLanding() {
       route: UserRoutes.NOTE_MANAGEMENT_PAGE,
     },
   ];
+
   const [activeSearchFilters, setActiveSearchFilters] = useState<SearchItems>({
     textSearch: "",
     typeSearch: "",
@@ -31,6 +33,7 @@ export function NotesLanding() {
     fromDate: null,
     toDate: null,
   });
+
   const { data: feedback } = useGetFeedback({
     page,
     textSearch: activeSearchFilters.textSearch || undefined,
@@ -50,7 +53,7 @@ export function NotesLanding() {
         day: number;
       } | null,
       true,
-    ), // Add one day for toDate
+    ),
     category: activeSearchFilters.typeSearch || undefined,
   });
 
@@ -58,15 +61,17 @@ export function NotesLanding() {
   const count = feedback?.data?.count ?? 0;
 
   const handleSearch = (items: SearchItems) => {
-    setActiveSearchFilters(items); // Update active filters to trigger API call
-    setPage(1); // Reset to first page when searching
+    setActiveSearchFilters(items);
+    setPage(1);
   };
 
   return (
     <section className="   p-4 m-7">
       <BreadcrumbsComponent crumbs={crumbs} className="my-6" />
+
       <div className="items-center space-y-4  rounded-2xl  shadow-md bg-white">
         <SearchBanner onSearch={handleSearch} />
+
         <NotesTable
           notes={notes}
           count={count}

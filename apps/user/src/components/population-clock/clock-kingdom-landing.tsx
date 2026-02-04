@@ -5,16 +5,17 @@ import { ClockKingdomSchema, clockKingdomSchema } from "@/schemas";
 import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
-
 import { CustomInput } from "@workspace/ui";
 import React, { useEffect } from "react";
 import { Path, SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
-// Use input type (strings) since the schema transforms strings to numbers
+
 type ClockKingdomFormData = z.input<ReturnType<typeof clockKingdomSchema>>;
+
 export function ClockLanding() {
   const { locale } = useI18n();
   const { mutateAsync: createKingdomClock } = useCreateKingdomClock();
+
   const {
     title,
     malePercentage,
@@ -24,9 +25,12 @@ export function ClockLanding() {
     jordanianGrowthRate,
     nonJordanianGrowthRate,
   } = locale.user.clockManagement.kingdom;
+
   const { save } = locale.common.global.buttons;
   const { data: clockKingdom } = useGetClockKingdom();
+
   const clockKingdomData = clockKingdom?.data?.[0];
+
   const { control, handleSubmit, reset, watch, setValue } =
     useForm<ClockKingdomFormData>({
       mode: "all",
@@ -42,16 +46,17 @@ export function ClockLanding() {
       },
     });
 
-  // Watch male percentage and auto-update female percentage
   const malePercentageValue = watch("malePercentage");
   const femalePercentageValue = watch("femalePercentage");
-  const fixed = (num: number, decimals = 2) => Number(num.toFixed(decimals));
+
+  const fixed = (num: number, decimals = 3) => Number(num.toFixed(decimals));
+
   useEffect(() => {
     if (malePercentageValue !== undefined && malePercentageValue !== "") {
       const maleNum = Number(malePercentageValue);
 
       if (!isNaN(maleNum) && maleNum >= 0 && maleNum <= 1) {
-        const femaleValue = fixed(1 - maleNum, 2).toString();
+        const femaleValue = fixed(1 - maleNum, 3).toString();
         setValue("femalePercentage", femaleValue, { shouldValidate: true });
       }
     }
@@ -62,12 +67,12 @@ export function ClockLanding() {
       const femaleNum = Number(femalePercentageValue);
 
       if (!isNaN(femaleNum) && femaleNum >= 0 && femaleNum <= 1) {
-        const maleValue = fixed(1 - femaleNum, 2).toString();
+        const maleValue = fixed(1 - femaleNum, 3).toString();
         setValue("malePercentage", maleValue, { shouldValidate: true });
       }
     }
   }, [femalePercentageValue, setValue]);
-  // Populate form when data is loaded
+
   useEffect(() => {
     if (clockKingdomData) {
       reset({
@@ -89,24 +94,6 @@ export function ClockLanding() {
         nonJordanianGrowthRate:
           clockKingdomData.growth_rate_of_non_jordanian_population?.toString() ||
           "",
-      });
-    }
-  }, [clockKingdomData, reset]);
-
-  // Watch male percentage and auto-update female percentage
- 
-  // Populate form when data is loaded
-  useEffect(() => {
-    if (clockKingdomData) {
-      reset({
-        malePercentage: clockKingdomData.male_population_percentage?.toString() || "",
-        femalePercentage: clockKingdomData.male_population_percentage !== undefined 
-          ? (1 - clockKingdomData.male_population_percentage).toString() 
-          : "",
-        jordanianNumber: clockKingdomData.number_of_jordanian_population_in_end_of_year?.toString() || "",
-        nonJordanianNumber: clockKingdomData.number_of_non_jordanian_population_in_end_of_year?.toString() || "",
-        jordanianGrowthRate: clockKingdomData.growth_rate_of_jordanian_population?.toString() || "",
-        nonJordanianGrowthRate: clockKingdomData.growth_rate_of_non_jordanian_population?.toString() || "",
       });
     }
   }, [clockKingdomData, reset]);
@@ -147,6 +134,7 @@ export function ClockLanding() {
       placeholder: femalePercentage,
     },
   ];
+
   const onSubmit: SubmitHandler<ClockKingdomFormData> = async (data) => {
     // Transform form data to match API structure
     const apiData = {
@@ -180,6 +168,7 @@ export function ClockLanding() {
       <h1 className="text-2xl font-bold text-black-1 dark:text-gray-6 h-20">
         {title}
       </h1>
+
       <section>
         <form
           onSubmit={handleSubmit(onSubmit)}
@@ -195,6 +184,7 @@ export function ClockLanding() {
               isRequired
             />
           ))}
+
           <div className="col-span-full flex justify-end">
             <Button className="my-5" type="submit" color="primary">
               {save}

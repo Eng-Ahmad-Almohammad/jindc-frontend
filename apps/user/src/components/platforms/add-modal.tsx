@@ -1,8 +1,10 @@
 "use client";
+
 import { useCreatePlatform } from "@/hooks";
 import { PlatformSchema, platformSchema } from "@/schemas";
 import {
   Button,
+  Divider,
   Modal,
   ModalBody,
   ModalContent,
@@ -24,12 +26,15 @@ export function AddModal({
   onOpenChange: (open: boolean) => void;
 }) {
   const { locale } = useI18n();
-  const { platformModal, errorMessages } = locale.user.platformManagement;
+  const { platformModal } = locale.user.platformManagement;
+
   const { control, handleSubmit, reset } = useForm({
     mode: "all",
-    resolver: zodResolver(platformSchema({ errorMessages })),
+    resolver: zodResolver(platformSchema({ locale })),
   });
+
   const { mutateAsync: createPlatform } = useCreatePlatform();
+
   const onSubmit = (data: PlatformSchema) => {
     createPlatform({ data }).then((response) => {
       if (response?.success) {
@@ -67,51 +72,62 @@ export function AddModal({
       placement="center"
       onOpenChange={handleOpenChange}
     >
-      <ModalContent>
-        <form
-          noValidate
-          onSubmit={handleSubmit(onSubmit)}
-          className="px-4 py-2"
-        >
-          <ModalHeader>{platformModal.addTitle}</ModalHeader>
-          <ModalBody className="flex flex-col gap-4">
-            <MultilingualInput
-              withAccordion={false}
-              control={control}
-              nameAr="name_ar"
-              nameEn="name_en"
-              label={platformModal.nameAr}
-              isRequiredAr
-              isRequiredEn
-              inputType="input"
-              classNames={{
-                label: "opacity-none",
-              }}
-            />
-           
-            <CustomInput
-              control={control}
-              name="url"
-              label={platformModal.url}
-              isRequired
-              placeholder="https://www.example.com"
-            />
-          </ModalBody>
-          <ModalFooter>
-            <Button type="submit" size="sm" color="primary">
-              {platformModal.save}
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              color="danger"
-              variant="ghost"
-              onPress={handleCancel}
-            >
-              {platformModal.cancel}
-            </Button>
-          </ModalFooter>
-        </form>
+      <ModalContent
+        className="px-0 py-2"
+        as="form"
+        onSubmit={handleSubmit(onSubmit)}
+      >
+        <ModalHeader className="text-xl font-bold">
+          {platformModal.addTitle}
+        </ModalHeader>
+
+        <Divider />
+
+        <ModalBody className="flex flex-col gap-4">
+          <MultilingualInput
+            withAccordion={false}
+            control={control}
+            nameAr="name_ar"
+            nameEn="name_en"
+            label={platformModal.name}
+            isRequiredAr
+            isRequiredEn
+            inputType="input"
+            inputProps={{
+              maxLength: 500,
+            }}
+            withCounter
+          />
+
+          <Divider />
+
+          <CustomInput
+            control={control}
+            name="url"
+            label={platformModal.url}
+            isRequired
+            placeholder="https://www.example.com"
+            dir="ltr"
+          />
+        </ModalBody>
+
+        <Divider />
+
+        <ModalFooter>
+          <Button type="submit" size="sm" color="primary">
+            {platformModal.save}
+          </Button>
+
+          <Button
+            type="button"
+            size="sm"
+            color="danger"
+            variant="ghost"
+            onPress={handleCancel}
+          >
+            {platformModal.cancel}
+          </Button>
+        </ModalFooter>
       </ModalContent>
     </Modal>
   );

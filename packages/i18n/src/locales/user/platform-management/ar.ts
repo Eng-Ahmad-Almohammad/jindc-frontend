@@ -8,6 +8,8 @@ export const platformManagementAr = {
     nameEn: "الاسم بالانجليزية",
     url: "الرابط",
     action: "الاجراء",
+    deleteTitle: "حذف المنصة",
+    deleteContent: "هل أنت متأكد من حذف هذه المنصة؟",
   },
   breadcrumbs: {
     home: "الصفحة الرئيسية",
@@ -18,6 +20,7 @@ export const platformManagementAr = {
     addTitle: "إضافة منصة جديدة",
     nameAr: "الاسم بالعربية",
     nameEn: "الاسم بالانجليزية",
+    name: "الاسم",
     url: "الرابط",
     save: "حفظ",
     cancel: "إلغاء",

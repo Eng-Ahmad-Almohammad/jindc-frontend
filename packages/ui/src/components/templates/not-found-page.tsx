@@ -1,12 +1,16 @@
 "use client";
 
-import { useI18n } from "@workspace/i18n";
+import { Lang, getLocales } from "@workspace/i18n";
 import { Home, SearchX } from "lucide-react";
-import { useCallback } from "react";
+import { usePathname } from "next/navigation";
+import { useCallback, useMemo } from "react";
 import React from "react";
 
 export function NotFoundPage() {
-  const { locale, dir, lang } = useI18n();
+  const pathname = usePathname();
+  const lang = useMemo(() => pathname.split("/")[1] as Lang, [pathname]);
+  const locale = useMemo(() => getLocales(lang), [lang]);
+
   const { title, description, backHome } = locale.common.global.notFound;
 
   const handleBackToHome = useCallback(() => {
@@ -18,7 +22,7 @@ export function NotFoundPage() {
       <body className="flex flex-col items-center justify-center w-screen h-screen">
         <main
           className="flex h-fit my-auto flex-col items-center justify-center px-6 py-16"
-          dir={dir}
+          dir={lang === "ar" ? "rtl" : "ltr"}
         >
           <div className="flex max-w-md flex-col items-center gap-8 text-center">
             <div className="relative">

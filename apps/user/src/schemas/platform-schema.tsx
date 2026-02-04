@@ -1,14 +1,21 @@
+import { Locale } from "@workspace/i18n";
 import * as z from "zod";
 
-export const platformSchema = ({
-  errorMessages,
-}: {
-  errorMessages: Record<string, string>;
-}) =>
+import { textFieldSchema } from "./shared";
+
+export const platformSchema = ({ locale }: { locale: Locale }) =>
   z.object({
-    name_ar: z.string(errorMessages.required).min(1),
-    name_en: z.string(errorMessages.required).min(1),
-    url: z.string(errorMessages.required).url(errorMessages.invalidUrl),
+    name_ar: textFieldSchema({
+      locale,
+      maxLength: 500,
+      minLength: 2,
+    }),
+    name_en: textFieldSchema({
+      locale,
+      maxLength: 500,
+      minLength: 2,
+    }),
+    url: z.url(locale.common.forms.shared.invalidUrl),
   });
 
 export type PlatformSchema = z.infer<ReturnType<typeof platformSchema>>;

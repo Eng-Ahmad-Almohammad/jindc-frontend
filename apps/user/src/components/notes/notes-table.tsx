@@ -39,7 +39,7 @@ export function NotesTable({
     const totalPages = Math.ceil(count / recordsPerPage);
     return { recordsPerPage, totalPages };
   }, [count]);
-  const { mutateAsync: createReply } = useReplyFeedback();
+  const { mutateAsync: createReply, isPending } = useReplyFeedback();
   const queryClient = useQueryClient();
 
   const { id, category, sender, note, date, status, email } =
@@ -61,9 +61,7 @@ export function NotesTable({
         title: replySuccess,
         color: "success",
       });
-      // Refresh the table data
       queryClient.invalidateQueries({ queryKey: ["GetFeedback"] });
-      // Close the expanded row
       toggleExpand(id);
     } else {
       addToast({
@@ -74,7 +72,7 @@ export function NotesTable({
   };
 
   return (
-    <>
+    <Fragment>
       <Table
         aria-label="جدول الملاحظات"
         classNames={{
@@ -109,7 +107,11 @@ export function NotesTable({
                 </TableCell>
 
                 <TableCell>
-                  <Chip size="sm">
+                  <Chip
+                    size="sm"
+                    variant="flat"
+                    color={note.status === "open" ? "success" : "danger"}
+                  >
                     {
                       locale.user.noteManagement.status[
                         note.status as keyof typeof locale.user.noteManagement.status
@@ -126,6 +128,7 @@ export function NotesTable({
                       note={note}
                       replies={note.reply}
                       handleSubmitReply={handleSubmitReply}
+                      isLoading={isPending}
                     />
                   </TableCell>
                 </TableRow>
@@ -134,6 +137,7 @@ export function NotesTable({
           ))}
         </TableBody>
       </Table>
+
       <PaginationComponent
         totalRecords={count}
         pageSize={recordsPerPage}
@@ -141,6 +145,6 @@ export function NotesTable({
         setPage={onPageChange}
         page={page}
       />
-    </>
+    </Fragment>
   );
 }

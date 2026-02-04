@@ -12,7 +12,7 @@ export const governorateClockSchema = ({ locale }: { locale: Locale }) =>
     }).transform((value) => value?.toString()),
     growth_rate_of_population: numberSchema({
       locale,
-      type: "percentage",
+      type: "decimal",
       isOptional: false,
     }).transform((value) => value?.toString()),
   });

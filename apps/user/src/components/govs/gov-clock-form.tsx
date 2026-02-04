@@ -10,7 +10,7 @@ import { CustomInput } from "@workspace/ui";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
-export function GovernorateClockForm({
+export function GovClockForm({
   govId,
   governorate,
 }: {

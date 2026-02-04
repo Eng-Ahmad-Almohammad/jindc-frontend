@@ -1,8 +1,7 @@
 "use client";
 
 import { getHelpCenterMediaFileDownloadUrl } from "@/constants";
-import { useCreateHelpCenter, useUpdateHelpCenter } from "@/hooks";
-import { FooterHelpCenterSchema, footerHelpCenterSchema } from "@/schemas";
+import { useHelpCenterHelper } from "@/hooks";
 import {
   Button,
   Modal,
@@ -10,17 +9,13 @@ import {
   ModalContent,
   ModalFooter,
   ModalHeader,
-  addToast,
 } from "@heroui/react";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Uploader, useUploader } from "@js-empire/emperor-ui";
-import { useQueryClient } from "@tanstack/react-query";
+import { Uploader } from "@js-empire/emperor-ui";
 import { useI18n } from "@workspace/i18n";
 import { HelpCenterCard } from "@workspace/types";
 import { MultilingualInput, cn } from "@workspace/ui";
 import { Download, UploadCloudIcon } from "lucide-react";
-import React, { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import React from "react";
 
 type HelpCenterModalProps = {
   isOpen: boolean;
@@ -38,50 +33,23 @@ export function HelpCenterModal({
   action,
 }: HelpCenterModalProps) {
   const { locale } = useI18n();
-  const queryClient = useQueryClient();
 
-  const { mutateAsync: createHelpCenter, isPending: isCreating } =
-    useCreateHelpCenter();
-
-  const { mutateAsync: updateHelpCenter, isPending: isUpdating } =
-    useUpdateHelpCenter();
-
-  const uploaderProps = useUploader({
-    labelId: "help-center-media-file",
-    fileTypes: ["pdf", "doc"],
-    isRequired: false,
-    isMulti: false,
-    maxCount: 1,
+  const {
+    handleCancel,
+    handleSubmit,
+    control,
+    onCreate,
+    onUpdate,
+    handleDeleteMediaFile,
+    uploaderProps,
+    isCreating,
+    isUpdating,
+  } = useHelpCenterHelper({
+    isOpen,
+    action,
+    card,
+    onClose,
   });
-
-  const { control, handleSubmit, reset } = useForm<FooterHelpCenterSchema>({
-    resolver: zodResolver(footerHelpCenterSchema({ locale })),
-    defaultValues: {
-      name_ar: "",
-      name_en: "",
-      description_ar: "",
-      description_en: "",
-    },
-  });
-
-  useEffect(() => {
-    if (isOpen && action === "update" && card) {
-      reset({
-        name_ar: card.name_ar ?? "",
-        name_en: card.name_en ?? "",
-        description_ar: card.description_ar ?? "",
-        description_en: card.description_en ?? "",
-      });
-    }
-    if (isOpen && action === "create") {
-      reset({
-        name_ar: "",
-        name_en: "",
-        description_ar: "",
-        description_en: "",
-      });
-    }
-  }, [isOpen, action, card, reset]);
 
   const { buttons } = locale.common.global;
 
@@ -92,66 +60,8 @@ export function HelpCenterModal({
     helpCenterDescription,
   } = locale.user.footer;
 
-  const { uploadPdfFile, downloadMediaFile } = locale.user.footer;
-
-  const onCreate = async (data: FooterHelpCenterSchema) => {
-    const mediaFile = uploaderProps?.files?.[0]?.file;
-
-    const response = await createHelpCenter({
-      data: {
-        ...(mediaFile ? { media_file: mediaFile } : {}),
-        ...data,
-      },
-    });
-
-    addToast({
-      title: response?.message,
-      color: response?.success ? "success" : "danger",
-    });
-
-    if (response?.success) {
-      reset();
-      onClose();
-
-      setTimeout(() => {
-        queryClient.invalidateQueries({
-          queryKey: ["GetHelpCenter"],
-        });
-      }, 500);
-    }
-  };
-
-  const onUpdate = async (data: FooterHelpCenterSchema) => {
-    const mediaFile = uploaderProps?.files?.[0]?.file;
-
-    const response = await updateHelpCenter({
-      id: card?.id || "",
-      data: {
-        ...(mediaFile ? { media_file: mediaFile } : {}),
-        ...data,
-      },
-    });
-
-    addToast({
-      title: response?.message,
-      color: response?.success ? "success" : "danger",
-    });
-
-    if (response?.success) {
-      onClose();
-
-      setTimeout(() => {
-        queryClient.invalidateQueries({
-          queryKey: ["GetHelpCenter"],
-        });
-      }, 500);
-    }
-  };
-
-  const handleCancel = () => {
-    reset();
-    onClose();
-  };
+  const { uploadPdfFile, downloadMediaFile, deleteMediaFile } =
+    locale.user.footer;
 
   return (
     <Modal
@@ -225,17 +135,28 @@ export function HelpCenterModal({
           />
 
           {action === "update" && card?.media_file && (
-            <Button
-              type="button"
-              variant="ghost"
-              as="a"
-              href={getHelpCenterMediaFileDownloadUrl(card.media_file)}
-              target="_blank"
-              rel="noopener noreferrer"
-              startContent={<Download className="size-4" />}
-            >
-              {downloadMediaFile}
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="ghost"
+                as="a"
+                href={getHelpCenterMediaFileDownloadUrl(card.media_file)}
+                target="_blank"
+                rel="noopener noreferrer"
+                startContent={<Download className="size-4" />}
+              >
+                {downloadMediaFile}
+              </Button>
+
+              <Button
+                type="button"
+                variant="ghost"
+                color="danger"
+                onPress={handleDeleteMediaFile}
+              >
+                {deleteMediaFile}
+              </Button>
+            </div>
           )}
         </ModalBody>
 

@@ -1,4 +1,4 @@
-import { GovernorateClockForm } from "@/components/govs";
+import { GovClockForm } from "@/components/govs";
 import { BASE_BACKEND_API } from "@/constants";
 import { apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
@@ -19,5 +19,5 @@ export default async function Page({
     },
   });
 
-  return <GovernorateClockForm govId={govId} governorate={governorate?.data} />;
+  return <GovClockForm govId={govId} governorate={governorate?.data} />;
 }

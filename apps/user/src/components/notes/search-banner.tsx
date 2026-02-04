@@ -5,14 +5,14 @@ import { Button, DatePicker, Input, Select, SelectItem } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { Category } from "@workspace/types";
 import { RotateCcw, Search } from "lucide-react";
-import React, { useState } from "react";
+import React, { ComponentProps, useState } from "react";
 
 export type SearchItems = {
   textSearch: string;
   typeSearch: string;
   statusSearch: string;
-  fromDate: React.ComponentProps<typeof DatePicker>["value"];
-  toDate: React.ComponentProps<typeof DatePicker>["value"];
+  fromDate: ComponentProps<typeof DatePicker>["value"];
+  toDate: ComponentProps<typeof DatePicker>["value"];
 };
 
 export function SearchBanner({
@@ -41,6 +41,7 @@ export function SearchBanner({
   const handleSearch = () => {
     onSearch(searchItems);
   };
+
   const handleReset = () => {
     const resetItems: SearchItems = {
       textSearch: "",
@@ -50,8 +51,9 @@ export function SearchBanner({
       toDate: null,
     };
     setSearchItems(resetItems);
-    onSearch(resetItems); // Call API with reset values
+    onSearch(resetItems);
   };
+
   return (
     <div className=" p-4 flex items-end gap-4">
       <Input
@@ -66,6 +68,7 @@ export function SearchBanner({
           setSearchItems((prev) => ({ ...prev, textSearch: value }))
         }
       />
+
       <Select
         labelPlacement="outside-top"
         variant="bordered"
@@ -93,6 +96,7 @@ export function SearchBanner({
           )) || []}
         </>
       </Select>
+
       <Select
         labelPlacement="outside-top"
         variant="bordered"
@@ -118,28 +122,31 @@ export function SearchBanner({
           ))}
         </>
       </Select>
+
       <DatePicker
         labelPlacement="outside-top"
         variant="bordered"
         label={search.fromDateSearch}
         className="w-full"
         value={searchItems.fromDate}
-        maxValue={searchItems.toDate} // هنا نمنع اختيار تاريخ قبل toDate
+        maxValue={searchItems.toDate}
         onChange={(date) => {
           setSearchItems((prev) => ({ ...prev, fromDate: date }));
         }}
       />
+
       <DatePicker
         labelPlacement="outside-top"
         variant="bordered"
         label={search.toDateSearch}
         className="w-full"
         value={searchItems.toDate}
-        minValue={searchItems.fromDate} // هنا نمنع اختيار تاريخ قبل fromDate
+        minValue={searchItems.fromDate}
         onChange={(date) => {
           setSearchItems((prev) => ({ ...prev, toDate: date }));
         }}
       />
+
       <div className="flex items-center gap-2">
         <Button
           color="primary"
@@ -147,14 +154,15 @@ export function SearchBanner({
           onPress={handleSearch}
           startContent={<Search className="size-5" />}
           isIconOnly
-        ></Button>
+        />
+
         <Button
           color="danger"
           size="md"
           onPress={handleReset}
           startContent={<RotateCcw className="size-5" />}
           isIconOnly
-        ></Button>
+        />
       </div>
     </div>
   );

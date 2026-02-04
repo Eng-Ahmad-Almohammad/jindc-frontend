@@ -25,7 +25,7 @@ export const govsAr = {
   clock: {
     form: {
       numberOfPopulation: "عدد السكان في نهاية السنة",
-      growthRate: "معدل نمو السكان",
+      growthRate: "معدل نمو السكان (%)",
       save: "حفظ",
     },
   },

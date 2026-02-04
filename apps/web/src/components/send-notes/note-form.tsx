@@ -15,47 +15,43 @@ import { useForm } from "react-hook-form";
 export function NoteForm() {
   const { locale, lang } = useI18n();
   const { push } = useCustomRouter();
-  const { name, email, subject, noteText, send, cancel, subjectType } =
-    locale.web.sendNotes;
+
   const { errorMessages, toastMessages } = locale.web.sendNotes;
+
   const { control, handleSubmit, watch } = useForm<NotesSchema>({
     mode: "all",
     resolver: zodResolver(notesSchema({ errorMessages })),
   });
-  const feedbackValue = watch("feedback") || "";
-  const { data: categoriesData } = useGetCategories();
-  const categories = categoriesData?.data || [];
-  const { mutateAsync: createFeedback } = useCreateFeedback();
+  const { data: categories } = useGetCategories();
 
-  const requiredLabel = (text: string) => (
-    <span className="inline-flex items-center gap-1">
-      <span>{text}</span>
-      <span className="text-danger">*</span>
-    </span>
-  );
+  const { name, email, subject, noteText, send, cancel, subjectType } =
+    locale.web.sendNotes;
 
-  const onSubmit = (data: NotesSchema) => {
-    createFeedback({ data }).then((response) => {
-      if (response.success) {
-        const referenceNumber = (response.data as { reference_number?: string })
-          ?.reference_number;
-        const toastMessage = referenceNumber
-          ? `${toastMessages.success} ${referenceNumber}`
-          : toastMessages.error;
+  const { mutateAsync: createFeedback, isPending } = useCreateFeedback();
 
-        addToast({
-          title: toastMessage,
-          color: "success",
-        });
-        push({ href: WebRoutes.HOME_PAGE });
-      } else {
-        addToast({
-          title: response.message || toastMessages.error,
-          color: "danger",
-        });
-      }
-    });
+  const onSubmit = async (data: NotesSchema) => {
+    const response = await createFeedback({ data });
+
+    if (response?.success) {
+      const referenceNumber = (response?.data as { reference_number?: string })
+        ?.reference_number;
+      const toastMessage = referenceNumber
+        ? `${toastMessages.success} ${referenceNumber}`
+        : toastMessages.error;
+
+      addToast({
+        title: toastMessage,
+        color: "success",
+      });
+      push({ href: WebRoutes.HOME_PAGE });
+    } else {
+      addToast({
+        title: response?.message || toastMessages.error,
+        color: "danger",
+      });
+    }
   };
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -64,60 +60,72 @@ export function NoteForm() {
       <CustomInput
         control={control}
         name="name"
-        label={requiredLabel(name)}
+        label={name}
         placeholder={name}
+        isRequired
       />
+
       <CustomInput
         control={control}
         name="email"
-        label={requiredLabel(email)}
+        label={email}
         placeholder={email}
+        isRequired
       />
+
       <CustomInput
         control={control}
         name="subject"
-        label={requiredLabel(subject)}
+        label={subject}
         placeholder={subject}
         maxLength={200}
         description={`${(watch("subject") || "").length}/200`}
+        isRequired
       />
 
       <CustomDropdown
-        label={requiredLabel(subjectType)}
+        label={subjectType}
         control={control}
         name="category"
+        isRequired
         options={
-          categories?.map((category) => ({
+          categories?.data?.map((category) => ({
             id: category.id,
             label:
               localize({ lang: lang, key: "name", object: category }) || "",
           })) as SelectOption[]
         }
       />
-      <div className="col-span-2">
-        <CustomTextarea
-          control={control}
-          name="feedback"
-          label={requiredLabel(noteText)}
-          minRows={10}
-          placeholder={noteText}
-          maxLength={500}
-          description={`${feedbackValue.length}/500`}
-          classNames={{
-            description: "text-xs text-left",
-            errorMessage: "text-xs text-right",
-            helperWrapper: "flex justify-between items-center",
-          }}
-        />
-      </div>
-      <div className="flex gap-2">
-        <Button variant="solid" color="primary" type="submit">
+
+      <CustomTextarea
+        control={control}
+        name="feedback"
+        label={noteText}
+        isRequired
+        placeholder={noteText}
+        className="col-span-full"
+        withCounter
+        minRows={10}
+        maxLength={5000}
+      />
+
+      <div className="flex gap-2 col-span-full justify-end">
+        <Button
+          variant="solid"
+          color="primary"
+          type="submit"
+          isLoading={isPending}
+          isDisabled={isPending}
+        >
           {send}
         </Button>
+
         <Button
           variant="solid"
           type="button"
           onPress={() => push({ href: WebRoutes.HOME_PAGE })}
+          isLoading={isPending}
+          isDisabled={isPending}
         >
           {cancel}
         </Button>
