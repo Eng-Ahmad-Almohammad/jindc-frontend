@@ -10,31 +10,34 @@ export function ExpendCell({
   note,
   replies,
   handleSubmitReply,
+  isLoading,
 }: {
   note: Note;
   replies: string;
   handleSubmitReply: (id: string, replyValue: string) => void;
+  isLoading: boolean;
 }) {
   const { locale } = useI18n();
+
   const { control, watch } = useForm<{ reply: string }>({
     defaultValues: {
       reply: replies || "",
     },
   });
+
   const replyValue = watch("reply");
   const { sendNote } = locale.user.noteManagement;
+
   return (
     <div
       className="bg-default-100 rounded-lg p-4 space-y-5"
       onClick={(e) => e.stopPropagation()}
     >
-      {/* Note Content */}
       <div>
         <p className="text-sm font-semibold mb-1">{sendNote.noteText}</p>
         <p className="text-sm leading-relaxed">{note.feedback}</p>
       </div>
 
-      {/* Reply Section */}
       <div className="space-y-2 flex flex-col items-end">
         <CustomTextarea
           control={control}
@@ -49,11 +52,13 @@ export function ExpendCell({
           maxLength={5000}
           description={`${replyValue?.length}/5000`}
         />
+
         {note.status === "open" && (
           <Button
             color="primary"
             size="sm"
-            isDisabled={!replyValue?.trim()}
+            isDisabled={!replyValue?.trim() || isLoading}
+            isLoading={isLoading}
             onPress={() => {
               handleSubmitReply(String(note.id), replyValue || "");
             }}

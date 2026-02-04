@@ -35,32 +35,32 @@ export function CustomDropdown<T extends FieldValues = FieldValues>({
         field: { onChange, value, ...field },
         fieldState: { invalid, error },
       }) => (
-          <Select
-            className={cn(className)}
-            variant="faded"
-            classNames={{ label: "font-bold text-sm pb-[8px]", ...classNames }}
-            labelPlacement="outside-top"
-            label={label}
-            selectedKeys={value ? [value] : []}
-            isInvalid={invalid}
-            errorMessage={error?.message}
-            onSelectionChange={(keys: SharedSelection) => {
-              const selectedValue = [...keys][0];
-              if (selectedValue) {
-                const valueString = String(selectedValue);
-                onChange(valueString);
-                onValueChange?.(valueString);
-              } else {
-                onChange("");
-              }
-            }}
-            {...field}
-            {...props}
-          >
-            {options?.map((option) => (
-              <SelectItem key={option?.id}>{option?.label}</SelectItem>
-            ))}
-          </Select>
+        <Select
+          className={cn(className)}
+          variant="faded"
+          classNames={{ label: "text-sm pb-[8px]", ...classNames }}
+          labelPlacement="outside-top"
+          label={label}
+          selectedKeys={value ? [value] : []}
+          isInvalid={invalid}
+          errorMessage={error?.message}
+          onSelectionChange={(keys: SharedSelection) => {
+            const selectedValue = [...keys][0];
+            if (selectedValue) {
+              const valueString = String(selectedValue);
+              onChange(valueString);
+              onValueChange?.(valueString);
+            } else {
+              onChange("");
+            }
+          }}
+          {...field}
+          {...props}
+        >
+          {options?.map((option) => (
+            <SelectItem key={option?.id}>{option?.label}</SelectItem>
+          ))}
+        </Select>
       )}
     />
   );

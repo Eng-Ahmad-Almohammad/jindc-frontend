@@ -12,7 +12,15 @@ type CustomInputProps<T extends FieldValues> = Omit<
   control: Control<T>;
   name: Path<T>;
   onChange?: (value: string) => void;
+  isRequired?: boolean;
 };
+
+const RequiredLabel = ({ label }: { label: string }) => (
+  <span className="inline-flex items-center gap-1">
+    <span>{label}</span>
+    <span className="text-danger">*</span>
+  </span>
+);
 
 export function CustomInput<T extends FieldValues>({
   control,
@@ -22,6 +30,8 @@ export function CustomInput<T extends FieldValues>({
   description,
   className,
   classNames,
+  label,
+  isRequired = true,
   ...props
 }: CustomInputProps<T>) {
   return (
@@ -44,6 +54,11 @@ export function CustomInput<T extends FieldValues>({
               isInvalid={fieldState.invalid}
               errorMessage={undefined}
               description={undefined}
+              label={
+                isRequired && typeof label === "string"
+                  ? RequiredLabel({ label })
+                  : label
+              }
               classNames={{
                 ...classNames,
               }}

@@ -25,7 +25,7 @@ export const govsEn = {
   clock: {
     form: {
       numberOfPopulation: "Number of Population at End of Year",
-      growthRate: "Growth Rate of Population",
+      growthRate: "Growth Rate of Population (%)",
       save: "Save",
     },
   },

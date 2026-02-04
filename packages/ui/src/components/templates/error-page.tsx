@@ -1,8 +1,9 @@
 "use client";
 
-import { useI18n } from "@workspace/i18n";
+import { Lang, getLocales } from "@workspace/i18n";
 import { AlertCircle, Home, RotateCcw } from "lucide-react";
-import { useCallback, useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useMemo } from "react";
 import React from "react";
 
 export function ErrorPage({
@@ -12,7 +13,10 @@ export function ErrorPage({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const { locale, dir, lang } = useI18n();
+  const pathname = usePathname();
+  const lang = useMemo(() => pathname.split("/")[1] as Lang, [pathname]);
+  const locale = useMemo(() => getLocales(lang), [lang]);
+
   const { title, description, tryAgain, backHome } = locale.common.global.error;
 
   useEffect(() => {
@@ -28,7 +32,7 @@ export function ErrorPage({
   return (
     <main
       className="flex min-h-[70vh] flex-col items-center justify-center px-6 py-16 w-full max-w-4xl mx-auto"
-      dir={dir}
+      dir={lang === "ar" ? "rtl" : "ltr"}
     >
       <div className="flex flex-col items-center gap-8 text-center">
         <div className="relative">

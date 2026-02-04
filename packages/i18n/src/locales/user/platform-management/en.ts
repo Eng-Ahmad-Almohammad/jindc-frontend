@@ -8,6 +8,8 @@ export const platformManagementEn = {
     nameEn: "Name English",
     url: "URL",
     action: "Action",
+    deleteTitle: "Delete Platform",
+    deleteContent: "Are you sure you want to delete this platform?",
   },
   breadcrumbs: {
     home: "Home Page",
@@ -18,6 +20,7 @@ export const platformManagementEn = {
     addTitle: "Add New Platform",
     nameAr: "Name Arabic",
     nameEn: "Name English",
+    name: "Name",
     url: "URL",
     save: "Save",
     cancel: "Cancel",

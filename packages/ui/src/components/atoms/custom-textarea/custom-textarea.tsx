@@ -8,6 +8,7 @@ import { Control, Controller, FieldValues, Path } from "react-hook-form";
 type CustomTextareaProps<T extends FieldValues> = TextAreaProps & {
   control: Control<T>;
   name: Path<T>;
+  withCounter?: boolean;
 };
 
 export function CustomTextarea<T extends FieldValues>({
@@ -16,30 +17,40 @@ export function CustomTextarea<T extends FieldValues>({
   className,
   classNames,
   description,
+  withCounter = false,
   ...props
 }: CustomTextareaProps<T>) {
+  const getCounterDescription = (value: string) => {
+    const maxLength = props?.maxLength;
 
+    if (withCounter) {
+      return `${value?.length || 0} / ${maxLength || 1000}`;
+    }
+
+    return undefined;
+  };
 
   return (
     <Controller
       control={control}
       name={name}
       render={({ field, fieldState: { invalid, error } }) => (
-        <>
+        <section className={cn("w-full flex flex-col gap-2", className)}>
           <Textarea
             labelPlacement="outside-top"
             isClearable={false}
             variant="faded"
-            className={cn(className)}
             isInvalid={invalid}
             errorMessage={undefined}
-            description={undefined}
+            description={getCounterDescription(field?.value as string)}
             classNames={{
+              helperWrapper: withCounter && "!text-end",
               ...classNames,
             }}
             {...field}
             {...props}
           />
+
           {(description || error?.message) && (
             <div className="flex justify-between w-full items-center text-xs px-2">
               <div>
@@ -63,7 +74,7 @@ export function CustomTextarea<T extends FieldValues>({
               </div>
             </div>
           )}
-        </>
+        </section>
       )}
     />
   );

@@ -18,7 +18,14 @@ export async function refineBody<ReqType>({
     const refinedBody: Record<string, any> = {};
 
     Object.entries(body)?.forEach(([key, value]) => {
-      if (key && (value || value === "" || value === false || value === 0))
+      if (
+        key &&
+        (value ||
+          value === "" ||
+          value === false ||
+          value === 0 ||
+          value === null)
+      )
         refinedBody[key] = value;
     });
 
