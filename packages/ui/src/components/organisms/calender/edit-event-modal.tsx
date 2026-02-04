@@ -4,7 +4,6 @@ import {
   Modal,
   ModalBody,
   ModalContent,
-  ModalFooter,
   ModalHeader,
   ModalProps,
   addToast,
@@ -14,7 +13,12 @@ import { useUploader } from "@js-empire/emperor-ui";
 import { useGetTopics } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { EventSchema, eventSchema } from "@workspace/schemas";
-import { CreateEventPayload, Event, RecurrenceValue } from "@workspace/types";
+import {
+  CreateEventPayload,
+  Event,
+  QueryClient,
+  RecurrenceValue,
+} from "@workspace/types";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
@@ -31,7 +35,7 @@ interface EditEventModalProps extends Omit<ModalProps, "children"> {
     message?: string;
   }>;
   event: Event | null;
-  queryClient?: any;
+  queryClient?: QueryClient;
 }
 
 export function EditEventModal({

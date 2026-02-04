@@ -2,7 +2,6 @@
 import { Uploader, useUploader } from "@js-empire/emperor-ui";
 import { localize, useI18n } from "@workspace/i18n";
 import { EventSchema } from "@workspace/schemas";
-import { RecurrenceValue } from "@workspace/types";
 import { Section, Topic } from "@workspace/types";
 import {
   ColorPicker,
@@ -10,9 +9,9 @@ import {
   MultilingualInput,
   RecurrenceCard,
 } from "@workspace/ui";
-import { Calendar, CalendarRange, RefreshCw, X } from "lucide-react";
+import { CalendarRange, RefreshCw } from "lucide-react";
 import React from "react";
-import { Control } from "react-hook-form";
+import { Control, UseFormSetValue, UseFormWatch } from "react-hook-form";
 
 const DROPDOWN_LABEL_MAX_LENGTH = 25;
 function truncateLabel(
@@ -25,8 +24,8 @@ function truncateLabel(
 interface ModalComponentProps {
   selectedDate: string;
   control: Control<EventSchema>;
-  setValue: (name: string, value: any) => void;
-  watch: (name: string) => any;
+  setValue: UseFormSetValue<EventSchema>;
+  watch: UseFormWatch<EventSchema>;
   topicOptions: Topic[];
   sectionOptions: Section[];
 }
@@ -148,7 +147,6 @@ export function ModalComponent({
         <RefreshCw className="size-5 text-primary" aria-hidden />
       </h3>
       <RecurrenceCard
-        recurrence={watch("recurrence")}
         setValue={setValue}
         watch={watch}
       />

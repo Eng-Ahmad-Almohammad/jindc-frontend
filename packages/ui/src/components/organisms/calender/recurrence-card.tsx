@@ -37,17 +37,11 @@ const RECURRENCE_OPTIONS: Array<{
   },
 ];
 interface RecurrenceCardProps {
-  recurrence: RecurrenceValue;
   setValue: (name: "recurrence", value: RecurrenceValue) => void;
-
   watch: (name: "recurrence") => RecurrenceValue;
 }
 
-export function RecurrenceCard({
-  recurrence,
-  setValue,
-  watch,
-}: RecurrenceCardProps) {
+export function RecurrenceCard({ setValue, watch }: RecurrenceCardProps) {
   return (
     <div className="grid grid-cols-2 gap-3 py-2">
       {RECURRENCE_OPTIONS.map((option) => {

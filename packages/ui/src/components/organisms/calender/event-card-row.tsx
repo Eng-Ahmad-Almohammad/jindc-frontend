@@ -4,7 +4,7 @@ import { Button } from "@heroui/react";
 import { Event } from "@workspace/types";
 import { Clock, MapPin, Pencil, Trash2 } from "lucide-react";
 import React from "react";
-
+import { addToast } from "@heroui/react";
 export function EventCardRow({
   event,
   onSelect,
@@ -14,11 +14,13 @@ export function EventCardRow({
 }: {
   event: Event;
   onSelect: () => void;
-  onDelete?: (id: string) => Promise<void>;
+  onDelete?: (id: string) => Promise<{
+    success: boolean;
+    message?: string;
+  }>;
   formatDateTime: (e: Event) => string;
   lang: "ar" | "en";
 }) {
-  const [isDeleting, setIsDeleting] = React.useState(false);
 
   const handleDelete = async () => {
     if (!onDelete) return;
@@ -31,13 +33,16 @@ export function EventCardRow({
 
     if (!confirmed) return;
 
-    setIsDeleting(true);
     try {
-      await onDelete(event.id);
+      const response = await onDelete(event.id);
+      if (response?.success) {
+        addToast({
+          title: response?.message ?? "تم الحذف بنجاح",
+          color: "success",
+        });
+      }
     } catch (error) {
       console.error("Error deleting event:", error);
-    } finally {
-      setIsDeleting(false);
     }
   };
   const title = lang === "ar" ? event.name_ar : event.name_en;

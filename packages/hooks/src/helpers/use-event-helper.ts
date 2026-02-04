@@ -177,6 +177,7 @@ export function useEventHelper({
             `${e.id}|${e.name_ar}|${e.name_en}|${e.event_date}|${e.event_color}|${String(e.updated_at)}|${String(e.occurrence_date)}`,
         )
         .join(";;"),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- updatedAts needed to detect in-place edits when initialEvents reference is unchanged (React Query structural sharing)
     [initialEvents, updatedAts],
   );
 

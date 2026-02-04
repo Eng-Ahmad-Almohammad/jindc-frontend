@@ -52,10 +52,8 @@ export function EventFormContent({
   control,
   setValue,
   watch,
-  handleSubmit,
   topicOptions,
   uploaderProps,
-  onSubmit,
   onCancel,
   submitLabel,
   cancelLabel,
@@ -199,7 +197,6 @@ export function EventFormContent({
           <RefreshCw className="size-5 text-primary" aria-hidden />
         </h3>
         <RecurrenceCard
-          recurrence={watch("recurrence")}
           setValue={setValue}
           watch={watch}
         />

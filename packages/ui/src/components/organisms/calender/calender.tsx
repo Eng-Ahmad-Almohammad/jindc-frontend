@@ -130,7 +130,10 @@ export function CalendarComponent({
           <EventCardRow
             event={props.event}
             onSelect={props.onSelect}
-            onDelete={deleteEventMutation ? handleDeleteEvent : undefined}
+            onDelete={
+              deleteEventMutation ??
+              (async () => ({ success: true, message: "تم الحذف بنجاح" }))
+            }
             formatDateTime={props.formatDateTime}
             lang={lang}
           />
@@ -156,6 +159,7 @@ export function CalendarComponent({
     selectedDate,
     eventsList,
     lang,
+    deleteEventMutation,
     handleDeleteEvent,
     formatEventDateTime,
     setSelectedEvent,
@@ -180,12 +184,12 @@ export function CalendarComponent({
       {/* Filter Input */}
 
       <section className="w-full h-full p-5 rounded-xl bg-white">
-      <SearchEvent
-        events={allEvents}
-        lang={lang}
-        normalizeDate={normalizeDate}
-        onFilteredEventsChange={handleFilteredEventsChange}
-      />
+        <SearchEvent
+          events={allEvents}
+          lang={lang}
+          normalizeDate={normalizeDate}
+          onFilteredEventsChange={handleFilteredEventsChange}
+        />
         <FullCalendar
           ref={calendarRef}
           plugins={[

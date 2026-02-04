@@ -20,7 +20,9 @@
     "next.config.js",
     ".next/types/**/*.ts",
     "../../packages/hooks/src/data/use-get-topics.ts",
-    "../../packages/schemas/src/index.ts"
+    "../../packages/schemas/src/index.ts",
+    "../../packages/schemas/src/event-schema.ts",
+    "../../packages/schemas/src/shared.ts"
   ],
   "exclude": ["node_modules"],
   "references": [
