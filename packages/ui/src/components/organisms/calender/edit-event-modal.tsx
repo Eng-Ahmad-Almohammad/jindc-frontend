@@ -1,73 +1,168 @@
 "use client";
 
 import {
-  Button,
-  Divider,
   Modal,
   ModalBody,
   ModalContent,
   ModalFooter,
   ModalHeader,
   ModalProps,
+  addToast,
 } from "@heroui/react";
-import { Event } from "@workspace/types";
-import { CustomDropdown, MultilingualInput } from "@workspace/ui";
-import { CalendarRange } from "lucide-react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useUploader } from "@js-empire/emperor-ui";
+import { useGetTopics } from "@workspace/hooks";
+import { useI18n } from "@workspace/i18n";
+import { EventSchema, eventSchema } from "@workspace/schemas";
+import { CreateEventPayload, Event, RecurrenceValue } from "@workspace/types";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
+import { EventFormContent } from "./event-form-content";
+
 interface EditEventModalProps extends Omit<ModalProps, "children"> {
+  baseBackendApi: string;
   onOpenChange: (open: boolean) => void;
+  onUpdateEvent?: (
+    id: string,
+    payload: Partial<CreateEventPayload>,
+  ) => Promise<{
+    success: boolean;
+    message?: string;
+  }>;
   event: Event | null;
+  queryClient?: any;
 }
 
 export function EditEventModal({
+  baseBackendApi,
   isOpen,
   onOpenChange,
+  onUpdateEvent,
   event,
+  queryClient,
 }: EditEventModalProps) {
-  const { control, handleSubmit, reset } = useForm({
-    defaultValues: {
-      title_ar: "",
-      title_en: "",
-      description_ar: "",
-      description_en: "",
-      place_ar: "",
-      place_en: "",
-      category: "",
-    },
+  const { locale } = useI18n();
+
+  const { control, handleSubmit, setValue, watch, reset } =
+    useForm<EventSchema>({
+      mode: "all",
+      resolver: zodResolver(eventSchema({ locale })),
+      defaultValues: {
+        recurrence: "no_repeat",
+      },
+    });
+
+  const { data: topics } = useGetTopics({
+    BASE_BACKEND_API: baseBackendApi,
+    withTree: true,
+  });
+  const topicOptions = topics?.data ?? [];
+
+  const uploaderProps = useUploader({
+    labelId: "event-media-file-edit",
+    fileTypes: ["image"],
+    isRequired: false,
+    isMulti: false,
+    maxCount: 1,
   });
 
+  // Populate form when event changes
   useEffect(() => {
     if (event && isOpen) {
+      const topicId =
+        typeof event.topic === "object" && event.topic !== null
+          ? event.topic.id
+          : typeof event.topic === "string"
+            ? event.topic
+            : "";
+
+      const sectionId =
+        event.section && typeof event.section === "object"
+          ? event.section.id
+          : event.section && typeof event.section === "string"
+            ? event.section
+            : null;
+
       reset({
-        title_ar: event.name_ar ?? "",
-        title_en: event.name_en ?? "",
+        name_ar: event.name_ar ?? "",
+        name_en: event.name_en ?? "",
         description_ar: event.description_ar ?? "",
         description_en: event.description_en ?? "",
         place_ar: event.place_ar ?? "",
         place_en: event.place_en ?? "",
-        category:
-          typeof event.topic === "object" && event.topic !== null
-            ? ((event.topic as { id?: string }).id ?? "")
-            : "",
+        topic: topicId,
+        section: sectionId ?? null,
+        recurrence: (event.recurrence as RecurrenceValue) ?? "no_repeat",
+        event_color: event.event_color,
       });
     }
   }, [event, isOpen, reset]);
 
-  const rawDate = event?.occurrence_date ?? event?.event_date;
-  const eventDate = rawDate
-    ? new Date(rawDate as string | number | Date).toLocaleDateString("en-US", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : "";
+  const onSubmit = async (data: EventSchema) => {
+    if (!event?.id) {
+      addToast({
+        title: locale.common.global.validation.requiredField,
+        color: "danger",
+      });
+      return;
+    }
 
-  const onSubmit = (data: Record<string, unknown>) => {
-    console.log("Edit event", data);
-    onOpenChange(false);
+    const imageFile = uploaderProps?.files?.[0]?.file;
+    const eventDate = event.occurrence_date
+      ? new Date(event.occurrence_date)
+      : new Date(event.event_date);
+    const event_date = eventDate.toISOString();
+
+    const payload: Partial<CreateEventPayload> = {
+      event_date,
+      name_ar: data.name_ar,
+      name_en: data.name_en,
+      topic: data.topic,
+      section: data.section ?? null,
+      description_ar: data.description_ar,
+      description_en: data.description_en,
+      place_ar: data.place_ar,
+      place_en: data.place_en,
+      recurrence: data.recurrence as RecurrenceValue,
+      event_color: data.event_color,
+    };
+
+    // Only include image if a new one was uploaded
+    if (imageFile) {
+      payload.image = imageFile;
+    }
+
+    if (onUpdateEvent) {
+      try {
+        const response = await onUpdateEvent(event.id, payload);
+        if (response?.success) {
+          addToast({
+            title: response?.message ?? "تم التحديث بنجاح",
+            color: "success",
+          });
+          if (queryClient) {
+            queryClient.invalidateQueries({ queryKey: ["GetEventsAdmin"] });
+            if (queryClient.refetchQueries) {
+              queryClient.refetchQueries({ queryKey: ["GetEventsAdmin"] });
+            }
+          }
+          reset();
+          onOpenChange(false);
+        } else {
+          addToast({
+            title: response?.message ?? "حدث خطأ أثناء التحديث",
+            color: "danger",
+          });
+        }
+      } catch (error) {
+        console.error("Error updating event:", error);
+        addToast({
+          title: "حدث خطأ أثناء التحديث",
+          color: "danger",
+        });
+      }
+    }
   };
 
   if (!event) return null;
@@ -82,90 +177,25 @@ export function EditEventModal({
       <ModalContent>
         <form onSubmit={handleSubmit(onSubmit)}>
           <ModalHeader>تعديل حدث</ModalHeader>
-          <ModalBody className="max-h-[80vh] overflow-y-scroll">
-            <div className="flex flex-col ">
-              <h3 className=" my-2 flex items-center gap-2">
-                <CalendarRange className="size-6 text-primary" /> تاريخ الحدث
-              </h3>
-              <Divider />
-              {eventDate && (
-                <p className="text-sm text-gray-600 my-4 flex flex-col bg-gray-4 rounded-xl p-5 justify-center items-center gap-2">
-                  <span className="font-semibold text-primary">
-                    {eventDate}
-                  </span>
-                </p>
-              )}
-            </div>
-            <div className="flex flex-col border-b border-gray-5 pb-2 gap-2 justify-start">
-              <h3 className="font-bold">اسم الحدث</h3>
-            </div>
-            <MultilingualInput
+          <ModalBody className="max-h-[75vh] overflow-y-scroll">
+            <EventFormContent
+              event={event}
               control={control}
-              nameAr="title_ar"
-              nameEn="title_en"
-              label="Title"
-              inputType="input"
-              isRequiredAr
-              isRequiredEn
-              withAccordion={false}
-              containerClassName="flex-row"
-            />
-            <div className="flex flex-col border-b border-gray-5 pb-2 gap-2 justify-start">
-              <h3 className="font-bold">تصنيف الحدث</h3>
-            </div>
-            <div className="flex gap-2 justify-start">
-              <CustomDropdown
-                control={control}
-                name="category"
-                label="الموضوع الرئيسي"
-                options={[]}
-              />
-              <CustomDropdown
-                control={control}
-                name="category"
-                label="الموضوع الفرعي"
-                options={[]}
-              />
-            </div>
-            <div className="flex flex-col border-b border-gray-5 pb-2 gap-2 justify-start">
-              <h3 className="font-bold">موقع الحدث</h3>
-            </div>
-            <MultilingualInput
-              control={control}
-              nameAr="place_ar"
-              nameEn="place_en"
-              label="موقع الحدث"
-              inputType="input"
-              withAccordion={false}
-              containerClassName="flex-row"
-            />
-            <div className="flex flex-col border-b border-gray-5 pb-2 gap-2 justify-start">
-              <h3 className="font-bold">وصف الحدث</h3>
-            </div>
-            <MultilingualInput
-              control={control}
-              nameAr="description_ar"
-              nameEn="description_en"
-              label="وصف الحدث"
-              inputType="textarea"
-              isRequiredAr
-              isRequiredEn
-              withAccordion={false}
+              setValue={setValue}
+              watch={watch}
+              handleSubmit={handleSubmit}
+              topicOptions={topicOptions}
+              uploaderProps={uploaderProps}
+              onSubmit={onSubmit}
+              onCancel={() => {
+                reset();
+                onOpenChange(false);
+              }}
+              isEditMode={true}
+              submitLabel="تعديل"
+              cancelLabel="الغاء"
             />
           </ModalBody>
-          <ModalFooter>
-            <Button color="primary" type="submit">
-              تعديل
-            </Button>
-            <Button
-              color="danger"
-              type="button"
-              variant="ghost"
-              onPress={() => onOpenChange(false)}
-            >
-              الغاء
-            </Button>
-          </ModalFooter>
         </form>
       </ModalContent>
     </Modal>

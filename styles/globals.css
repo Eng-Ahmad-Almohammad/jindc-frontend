@@ -8,6 +8,7 @@
   --color-green-1: #236962;
   --color-green-2: #3aafa4;
   --color-green-3: #7ecbc4;
+  --color-green-1-50: #236962a0;
 
   --color-blue-1: #1f2a37;
 
@@ -39,7 +40,7 @@
   --color-green-1: var(--color-green-1);
   --color-green-2: var(--color-green-2);
   --color-green-3: var(--color-green-3);
-
+  --color-green-1-50: var(--color-green-1-50);
   --color-blue-1: var(--color-blue-1);
 
   --color-orange-1: var(--color-orange-1);

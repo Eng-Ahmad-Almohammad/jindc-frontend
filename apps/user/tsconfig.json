@@ -19,7 +19,8 @@
     "next-env.d.ts",
     "next.config.js",
     ".next/types/**/*.ts",
-    "../../packages/hooks/src/data/use-get-topics.ts"
+    "../../packages/hooks/src/data/use-get-topics.ts",
+    "../../packages/schemas/src/index.ts"
   ],
   "exclude": ["node_modules"],
   "references": [

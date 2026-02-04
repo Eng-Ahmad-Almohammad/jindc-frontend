@@ -14,7 +14,6 @@ export * from "./gov-indicator-schema";
 export * from "./governorate-clock-schema";
 export * from "./clock-kingdom-schema";
 export * from "./platform-schema";
-export * from "./shared";
 export * from "./create-reply-schema";
 export * from "./footer-right-to-access-information-schema";
 export * from "./role-form-schema";

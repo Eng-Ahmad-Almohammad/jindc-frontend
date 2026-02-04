@@ -1,0 +1,116 @@
+"use client";
+
+import { Button } from "@heroui/react";
+import { Event } from "@workspace/types";
+import { Clock, MapPin, Pencil, Trash2 } from "lucide-react";
+import React from "react";
+
+export function EventCardRow({
+  event,
+  onSelect,
+  onDelete,
+  formatDateTime,
+  lang,
+}: {
+  event: Event;
+  onSelect: () => void;
+  onDelete?: (id: string) => Promise<void>;
+  formatDateTime: (e: Event) => string;
+  lang: "ar" | "en";
+}) {
+  const [isDeleting, setIsDeleting] = React.useState(false);
+
+  const handleDelete = async () => {
+    if (!onDelete) return;
+
+    const confirmed = window.confirm(
+      lang === "ar"
+        ? "هل أنت متأكد من حذف هذا الحدث؟"
+        : "Are you sure you want to delete this event?",
+    );
+
+    if (!confirmed) return;
+
+    setIsDeleting(true);
+    try {
+      await onDelete(event.id);
+    } catch (error) {
+      console.error("Error deleting event:", error);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+  const title = lang === "ar" ? event.name_ar : event.name_en;
+  const place = lang === "ar" ? event.place_ar : event.place_en;
+  const iconBg = event.event_color || "#6b7280";
+  const eventDate = event.occurrence_date
+    ? new Date(event.occurrence_date)
+    : new Date(event.event_date);
+  const dayNum = eventDate.getDate();
+  const monthName = eventDate.toLocaleDateString(
+    lang === "ar" ? "ar" : "en-US",
+    { month: "long" },
+  );
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      onKeyDown={(k) => k.key === "Enter" && onSelect()}
+      className="flex items-center justify-between gap-4 w-full p-4  bg-white transition-colors cursor-pointer text-left"
+    >
+      <div className="flex items-start gap-4">
+        <div
+          className="flex shrink-0 w-16 h-16 rounded-lg flex flex-col items-center justify-center gap-0 overflow-hidden"
+          style={{ backgroundColor: iconBg }}
+        >
+          <span className="text-medium font-bold leading-tight text-white">
+            {dayNum}
+          </span>
+          <span className="text-small font-bold leading-tight text-white">
+            {monthName}
+          </span>
+        </div>
+        <div className="flex-1 min-w-0">
+          {event.topic && (
+            <span className="inline-block px-2.5 py-0.5 rounded text-xs font-semibold text-white bg-[#c56a5a50] mb-1">
+              {lang === "ar" ? event.topic.name_ar : event.topic.name_en}
+            </span>
+          )}
+          <h3 className="font-bold text-gray-800 text-base mt-1">{title}</h3>
+          <div className="flex items-center gap-2 text-sm text-gray-600 mt-1">
+            <Clock className="size-4 shrink-0" />
+            <span>{formatDateTime(event)}</span>
+          </div>
+          {place && (
+            <div className="flex items-center gap-2 text-sm text-gray-600 mt-0.5">
+              <MapPin className="size-4 shrink-0" />
+              <span>{place}</span>
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="flex items-center gap-2">
+        <Button
+          isIconOnly
+          size="sm"
+          variant="solid"
+          color="warning"
+          aria-label="Edit"
+          onPress={onSelect}
+        >
+          <Pencil className="size-5 text-white" />
+        </Button>
+        <Button
+          isIconOnly
+          size="sm"
+          variant="solid"
+          color="danger"
+          aria-label="Delete"
+          onPress={handleDelete}
+        >
+          <Trash2 className="size-5 text-white" />
+        </Button>
+      </div>
+    </div>
+  );
+}
