@@ -86,7 +86,6 @@ export function CalendarComponent({
     setSelectedEvent,
     eventsList,
     selectedDate,
-    allEvents,
     displayEvents,
     isAddEventModalOpen,
     setIsAddEventModalOpen,
@@ -97,7 +96,6 @@ export function CalendarComponent({
     handleDeleteEvent,
     handleDateClick,
     handleFiltersChange,
-    normalizeDate,
     formatEventDateTime,
   } = useEventHelper({
     initialEvents: events,
@@ -188,6 +186,7 @@ export function CalendarComponent({
     selectedDate,
     eventsList,
     lang,
+    locale,
     deleteEventMutation,
     handleDeleteEvent,
     formatEventDateTime,

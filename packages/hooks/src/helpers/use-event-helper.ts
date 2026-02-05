@@ -197,7 +197,7 @@ export function useEventHelper({
 
   // Memoize the callback to prevent unnecessary re-renders
   const handleFilteredEventsChange = useCallback(
-    (filteredEvents: Event[], _displayEvts?: DisplayEvent[]) => {
+    (filteredEvents: Event[]) => {
       setAllEvents(filteredEvents);
     },
     [],

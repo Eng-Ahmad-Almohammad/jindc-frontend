@@ -1,6 +1,6 @@
 "use client";
 import { Accordion, AccordionItem } from "@heroui/react";
-import { Locale, useI18n } from "@workspace/i18n";
+import { Locale } from "@workspace/i18n";
 import { Event } from "@workspace/types";
 import React from "react";
 
