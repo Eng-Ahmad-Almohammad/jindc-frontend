@@ -32,6 +32,7 @@ export function CalendarComponent({
   queryClient,
   onDatesSet,
   onFiltersChange,
+  readOnly = false,
 }: {
   events: Event[];
   baseBackendApi: string;
@@ -65,6 +66,7 @@ export function CalendarComponent({
     endStr: string;
   }) => void;
   onFiltersChange?: (filters: EventFilters) => void;
+  readOnly?: boolean;
 }) {
   const { lang, locale } = useI18n();
   const calendarRef = useRef<FullCalendar>(null);
@@ -157,11 +159,14 @@ export function CalendarComponent({
             event={props.event}
             onSelect={props.onSelect}
             onDelete={
-              deleteEventMutation ??
-              (async () => ({ success: true, message: "تم الحذف بنجاح" }))
+              readOnly
+                ? undefined
+                : (deleteEventMutation ??
+                  (async () => ({ success: true, message: "تم الحذف بنجاح" })))
             }
             formatDateTime={props.formatDateTime}
             lang={lang}
+            readOnly={readOnly}
           />
         )}
         setSelectedEvent={setSelectedEvent}
@@ -187,6 +192,7 @@ export function CalendarComponent({
     eventsList,
     lang,
     locale,
+    readOnly,
     deleteEventMutation,
     handleDeleteEvent,
     formatEventDateTime,
@@ -200,11 +206,13 @@ export function CalendarComponent({
   // Add plus button to day cells (shown on hover) - all days get the button and are selectable
   // Add plus button to day cells (shown on hover) - all days get the button and are selectable
   const dayCellDidMount = (arg: { date: Date; el: HTMLElement }) => {
-    PlusButtonEvent({
-      date: arg.date,
-      el: arg.el,
-      openModalRef: openModalRef.current,
-    });
+    if (!readOnly) {
+      PlusButtonEvent({
+        date: arg.date,
+        el: arg.el,
+        openModalRef: openModalRef.current,
+      });
+    }
   };
 
   return (
@@ -273,31 +281,35 @@ export function CalendarComponent({
         </div>
       </section>
 
-      <EditEventModal
-        isOpen={!!selectedEvent}
-        baseBackendApi={baseBackendApi}
-        onOpenChange={(open) => {
-          if (!open) {
-            setSelectedEvent(null);
-          }
-        }}
-        onUpdateEvent={updateEventMutation}
-        event={selectedEvent}
-        queryClient={queryClient}
-      />
+      {!readOnly && (
+        <>
+          <EditEventModal
+            isOpen={!!selectedEvent}
+            baseBackendApi={baseBackendApi}
+            onOpenChange={(open) => {
+              if (!open) {
+                setSelectedEvent(null);
+              }
+            }}
+            onUpdateEvent={updateEventMutation}
+            event={selectedEvent}
+            queryClient={queryClient}
+          />
 
-      <AddEventModal
-        isOpen={isAddEventModalOpen}
-        baseBackendApi={baseBackendApi}
-        onCreateEvent={handleCreateEvent}
-        onOpenChange={(open) => {
-          setIsAddEventModalOpen(open);
-          if (!open) {
-            setSelectedDateForAdd("");
-          }
-        }}
-        selectedDate={selectedDateForAdd}
-      />
+          <AddEventModal
+            isOpen={isAddEventModalOpen}
+            baseBackendApi={baseBackendApi}
+            onCreateEvent={handleCreateEvent}
+            onOpenChange={(open) => {
+              setIsAddEventModalOpen(open);
+              if (!open) {
+                setSelectedDateForAdd("");
+              }
+            }}
+            selectedDate={selectedDateForAdd}
+          />
+        </>
+      )}
     </div>
   );
 }

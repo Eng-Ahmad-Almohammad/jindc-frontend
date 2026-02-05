@@ -12,6 +12,7 @@ export function EventCardRow({
   onDelete,
   formatDateTime,
   lang,
+  readOnly = false,
 }: {
   event: Event;
   onSelect: () => void;
@@ -21,6 +22,7 @@ export function EventCardRow({
   }>;
   formatDateTime: (e: Event) => string;
   lang: "ar" | "en";
+  readOnly?: boolean;
 }) {
   const handleDelete = async () => {
     if (!onDelete) return;
@@ -101,28 +103,30 @@ export function EventCardRow({
           )}
         </div>
       </div>
-      <div className="flex items-center gap-2">
-        <Button
-          isIconOnly
-          size="sm"
-          variant="solid"
-          color="warning"
-          aria-label="Edit"
-          onPress={onSelect}
-        >
-          <Pencil className="size-5 text-white" />
-        </Button>
-        <Button
-          isIconOnly
-          size="sm"
-          variant="solid"
-          color="danger"
-          aria-label="Delete"
-          onPress={handleDelete}
-        >
-          <Trash2 className="size-5 text-white" />
-        </Button>
-      </div>
+      {!readOnly && (
+        <div className="flex items-center gap-2">
+          <Button
+            isIconOnly
+            size="sm"
+            variant="solid"
+            color="warning"
+            aria-label="Edit"
+            onPress={onSelect}
+          >
+            <Pencil className="size-5 text-white" />
+          </Button>
+          <Button
+            isIconOnly
+            size="sm"
+            variant="solid"
+            color="danger"
+            aria-label="Delete"
+            onPress={handleDelete}
+          >
+            <Trash2 className="size-5 text-white" />
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

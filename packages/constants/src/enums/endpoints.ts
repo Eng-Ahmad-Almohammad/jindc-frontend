@@ -177,6 +177,7 @@ export enum BackendEndpoints {
   CREATE_PLATFORM = "/cms/platforms/admin/",
   UPDATE_PLATFORM = "/cms/platforms/admin/PLATFORM_ID/",
   // events
+  GET_EVENTS = "/calendar/events/",
   GET_EVENTS_ADMIN = "/calendar/events/admin/",
   CREATE_EVENT = "/calendar/events/admin/",
   UPDATE_EVENT = "/calendar/events/admin/EVENT_ID/",
