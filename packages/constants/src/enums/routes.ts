@@ -14,6 +14,7 @@ export enum WebRoutes {
   SERVICE_DATA_REQUEST_PAGE = "/service-data-request",
   FAQ_PAGE = "/faq",
   POLICIES_PAGE = "/policies/POLICY_SLUG",
+  STATISTICAL_CALENDAR_PAGE = "/calendar",
 }
 
 export enum UserRoutes {
