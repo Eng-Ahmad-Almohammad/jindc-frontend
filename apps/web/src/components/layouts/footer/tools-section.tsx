@@ -3,7 +3,7 @@
 import { BASE_BACKEND_API } from "@/constants";
 import { Skeleton } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
-import { useGetHelpCenter, useGetInstructions } from "@workspace/hooks";
+import { useGetInstructions } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { MultilingualLink } from "@workspace/ui";
 import React, { useMemo } from "react";
@@ -17,19 +17,14 @@ type Tool = {
 export function ToolsSection() {
   const { locale, lang } = useI18n();
 
-  const { toolsAndServices, faq } = locale.web.footer;
+  const { toolsAndServices, faq, assistance, statisticalCalendar } =
+    locale.web.footer;
 
   const { data: instructions, isPending: isInstructionsPending } =
     useGetInstructions({
       BASE_BACKEND_API: BASE_BACKEND_API,
       isPublic: true,
     });
-  const { data: helpCenter, isPending: isHelpCenterPending } = useGetHelpCenter(
-    {
-      BASE_BACKEND_API: BASE_BACKEND_API,
-      isPublic: true,
-    },
-  );
 
   const tools = useMemo(() => {
     const array: Tool[] = [];
@@ -39,18 +34,15 @@ export function ToolsSection() {
         ({
           key: id,
           value: localize({ key: "text", lang, object: rest }),
-          href: null,
+          href: WebRoutes.UNDER_PROCESS_PAGE,
         }) as Tool,
     );
 
-    const helpCenterItems = (helpCenter?.data || []).map(
-      ({ id, ...rest }) =>
-        ({
-          key: id,
-          value: localize({ key: "name", lang, object: rest }),
-          href: null,
-        }) as Tool,
-    );
+    const helpCenterItem = {
+      key: "helpCenter",
+      value: assistance,
+      href: WebRoutes.ASSISTANCE_PAGE,
+    };
 
     const faqItem = {
       key: "faq",
@@ -58,10 +50,16 @@ export function ToolsSection() {
       href: WebRoutes.FAQ_PAGE,
     } as Tool;
 
-    array.push(...instructionsItems, ...helpCenterItems, faqItem);
+    const calendarItem = {
+      key: "calendar",
+      value: statisticalCalendar,
+      href: WebRoutes.STATISTICAL_CALENDAR_PAGE,
+    } as Tool;
+
+    array.push(...instructionsItems, helpCenterItem, faqItem, calendarItem);
 
     return array;
-  }, [instructions, helpCenter, faq, lang]);
+  }, [instructions, assistance, faq, statisticalCalendar, lang]);
 
   return (
     <div className="flex flex-col gap-2">
@@ -70,27 +68,30 @@ export function ToolsSection() {
       </h4>
 
       <ul className="flex flex-col gap-2">
-        {isInstructionsPending ||
-          (isHelpCenterPending && (
-            <>
-              {Array.from({ length: 4 }).map((_, index) => (
-                <Skeleton
-                  key={index}
-                  className="h-4 w-full bg-white/20 opacity-50 rounded-md"
-                />
-              ))}
-            </>
-          ))}
+        {isInstructionsPending && (
+          <>
+            {Array.from({ length: 4 }).map((_, index) => (
+              <Skeleton
+                key={index}
+                className="h-4 w-full bg-white/20 opacity-50 rounded-md"
+              />
+            ))}
+          </>
+        )}
 
         {tools.map(({ key, value, href }) => (
           <li key={key}>
-            <MultilingualLink
-              lang={lang}
-              href={href || WebRoutes.HOME_PAGE}
-              className="text-white font-light text-md hover:text-gray-300 transition-colors"
-            >
-              {value}
-            </MultilingualLink>
+            {href ? (
+              <MultilingualLink
+                lang={lang}
+                href={href || WebRoutes.HOME_PAGE}
+                className="text-white font-light text-md hover:text-gray-300 transition-colors"
+              >
+                {value}
+              </MultilingualLink>
+            ) : (
+              value
+            )}
           </li>
         ))}
       </ul>

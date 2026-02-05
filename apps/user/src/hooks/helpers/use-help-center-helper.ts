@@ -69,6 +69,12 @@ export function useHelpCenterHelper({
     }
   }, [isOpen, action, card, reset]);
 
+  useEffect(() => {
+    if (!isOpen) {
+      uploaderProps.setFiles([]);
+    }
+  }, [isOpen, uploaderProps]);
+
   const onCreate = async (data: FooterHelpCenterSchema) => {
     const mediaFile = uploaderProps?.files?.[0]?.file;
 
@@ -87,6 +93,7 @@ export function useHelpCenterHelper({
     if (response?.success) {
       reset();
       onClose();
+      uploaderProps.setFiles([]);
 
       setTimeout(() => {
         queryClient.invalidateQueries({
@@ -107,13 +114,10 @@ export function useHelpCenterHelper({
       },
     });
 
-    addToast({
-      title: response?.message,
-      color: response?.success ? "success" : "danger",
-    });
-
     if (response?.success) {
       onClose();
+
+      uploaderProps.setFiles([]);
 
       setTimeout(() => {
         queryClient.invalidateQueries({
@@ -121,6 +125,11 @@ export function useHelpCenterHelper({
         });
       }, 500);
     }
+
+    addToast({
+      title: response?.message,
+      color: response?.success ? "success" : "danger",
+    });
   };
 
   const handleDeleteMediaFile = async () => {
@@ -137,6 +146,8 @@ export function useHelpCenterHelper({
 
     if (response?.success) {
       onClose();
+
+      uploaderProps?.handleClearFile();
 
       setTimeout(() => {
         queryClient.invalidateQueries({

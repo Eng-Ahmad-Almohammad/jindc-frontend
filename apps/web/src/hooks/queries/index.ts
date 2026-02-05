@@ -15,3 +15,4 @@ export * from "./use-get-section-dashboards";
 export * from "./use-generate-superset-embed-token";
 export * from "./use-get-search-suggestions";
 export * from "./use-get-category";
+export * from "./use-get-governorate";

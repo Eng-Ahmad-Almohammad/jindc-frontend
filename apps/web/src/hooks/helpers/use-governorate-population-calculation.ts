@@ -1,26 +1,20 @@
+import { Governorate } from "@workspace/types";
 import Decimal from "decimal.js";
 import { useMemo } from "react";
-
-type GovernorateData = {
-  growthRate?: number;
-  populationEndOf2024?: number;
-  area?: number;
-  population?: number;
-  density?: number;
-  unemploymentRate?: number;
-  water?: number;
-};
 
 /**
  * Hook to calculate governorate population based on exponential growth formula
  * Uses the same Excel-like formula as global population but with governorate-specific data
  */
 export function useGovernoratePopulationCalculation(
-  governorateData?: GovernorateData | null,
+  governorateData?: Governorate | null,
 ) {
   const governoratePopulation = useMemo(() => {
     // If no governorate population data, return 0
-    if (!governorateData || governorateData.populationEndOf2024 === 0) {
+    if (
+      !governorateData ||
+      governorateData.number_of_population_in_end_of_year === 0
+    ) {
       return 0;
     }
 
@@ -55,10 +49,12 @@ export function useGovernoratePopulationCalculation(
     const fractionOfYear = hoursElapsedDecimal.div(totalHoursInYearDecimal);
 
     // D6: growth rate (per governorate)
-    const growthRate = new Decimal(governorateData?.growthRate || 0);
+    const growthRate = new Decimal(
+      governorateData?.growth_rate_of_population || 0,
+    );
     // D7: population at end of 2024 (per governorate)
     const basePopulation = new Decimal(
-      governorateData?.populationEndOf2024 || 0,
+      governorateData?.number_of_population_in_end_of_year || 0,
     );
 
     // Calculate: EXP(fractionOfYear * growthRate) * basePopulation

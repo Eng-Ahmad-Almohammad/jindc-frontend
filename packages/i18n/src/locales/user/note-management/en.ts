@@ -33,5 +33,6 @@ export const noteManagementEn = {
     fromDateSearch: "Search from  Date",
     toDateSearch: "Search to  Date",
     statusSearch: "Search by Feedback Status",
+    toDateSearchError: "The end date must be greater than the start date",
   },
 };

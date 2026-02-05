@@ -8,8 +8,10 @@ import { RightToAccessInformation } from "@workspace/types";
 
 export function useGetRightToAccessInformation({
   BASE_BACKEND_API,
+  isPublic = false,
 }: {
   BASE_BACKEND_API: string;
+  isPublic?: boolean;
 }) {
   const { lang } = useI18n();
 
@@ -18,7 +20,9 @@ export function useGetRightToAccessInformation({
     queryFn: async () => {
       const response = await apiGet<RightToAccessInformation[]>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.GET_RIGHT_TO_ACCESS_INFORMATION,
+        endpoint: isPublic
+          ? BackendEndpoints.GET_PUBLIC_RIGHT_TO_ACCESS_INFORMATION
+          : BackendEndpoints.GET_RIGHT_TO_ACCESS_INFORMATION,
         lang,
       });
 
