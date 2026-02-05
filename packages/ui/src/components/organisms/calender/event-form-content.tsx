@@ -81,7 +81,7 @@ export function EventFormContent({
       };
     });
   }, [topicOptions, selectedTopicId, lang]);
-
+  console.log(sectionOptions);
   // Determine the date to display
   const displayDate =
     isEditMode && event
@@ -196,10 +196,7 @@ export function EventFormContent({
           {modal.recurrence.title}
           <RefreshCw className="size-5 text-primary" aria-hidden />
         </h3>
-        <RecurrenceCard
-          setValue={setValue}
-          watch={watch}
-        />
+        <RecurrenceCard setValue={setValue} watch={watch} />
         <h3 className="font-bold border-b border-gray-5 pb-2">{modal.image}</h3>
         <Uploader
           {...uploaderProps}

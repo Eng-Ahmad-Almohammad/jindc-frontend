@@ -1,7 +1,10 @@
 "use client";
 import { Accordion, AccordionItem } from "@heroui/react";
+import { Locale, useI18n } from "@workspace/i18n";
 import { Event } from "@workspace/types";
 import React from "react";
+
+import { EventDetails } from "./event-details";
 
 export function DayEventsPanel({
   eventsList,
@@ -9,6 +12,7 @@ export function DayEventsPanel({
   setSelectedEvent,
   formatEventDateTime,
   lang,
+  locale,
 }: {
   eventsList: Event[];
   EventCardRow: (props: {
@@ -21,6 +25,7 @@ export function DayEventsPanel({
   setSelectedEvent: (event: Event) => void;
   formatEventDateTime: (event: Event) => string;
   lang: "ar" | "en";
+  locale: Locale;
 }) {
   return (
     <div>
@@ -29,7 +34,7 @@ export function DayEventsPanel({
           No events. Use the + button to add one.
         </p>
       ) : (
-        <div className="  overflow-hidden bg-white">
+        <div className="overflow-hidden bg-white">
           <Accordion variant="bordered">
             {eventsList.map((event) => (
               <AccordionItem
@@ -44,7 +49,11 @@ export function DayEventsPanel({
                   />
                 }
                 textValue={event.name_ar}
-              ></AccordionItem>
+              >
+                <div className="p-4 ">
+                  <EventDetails event={event} locale={locale} lang={lang} />
+                </div>
+              </AccordionItem>
             ))}
           </Accordion>
         </div>

@@ -11,16 +11,17 @@ import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import { useEventHelper } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { CreateEventPayload, Event } from "@workspace/types";
+import type { CreateEventPayload, Event } from "@workspace/types";
 import { AddEventModal, EditEventModal, RenderEvent } from "@workspace/ui";
 import React from "react";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Root, createRoot } from "react-dom/client";
 
+import { CalendarToolbar } from "./calendar-toolbar";
 import { DayEventsPanel } from "./day-events-panel";
 import { EventCardRow } from "./event-card-row";
 import { PlusButtonEvent } from "./plus-button-event";
-import { SearchEvent } from "./search-event";
+import { EventFilters } from "./search-event";
 
 export function CalendarComponent({
   events,
@@ -29,6 +30,8 @@ export function CalendarComponent({
   updateEventMutation,
   deleteEventMutation,
   queryClient,
+  onDatesSet,
+  onFiltersChange,
 }: {
   events: Event[];
   baseBackendApi: string;
@@ -55,11 +58,28 @@ export function CalendarComponent({
       queryKey: string[];
     }) => void | Promise<unknown>;
   };
+  onDatesSet?: (arg: {
+    start: Date;
+    end: Date;
+    startStr: string;
+    endStr: string;
+  }) => void;
+  onFiltersChange?: (filters: EventFilters) => void;
 }) {
   const { lang, locale } = useI18n();
   const calendarRef = useRef<FullCalendar>(null);
   const dayEventsRootRef = useRef<Root | null>(null);
   const { calender } = locale.common;
+
+  const [currentDate, setCurrentDate] = useState<Date>(new Date());
+  const [currentView, setCurrentView] = useState<
+    "dayGridMonth" | "timeGridWeek"
+  >("dayGridMonth");
+
+  const calendarApi = useCallback(
+    () => calendarRef.current?.getApi() ?? null,
+    [],
+  );
 
   const {
     selectedEvent,
@@ -76,7 +96,7 @@ export function CalendarComponent({
     handleCreateEvent,
     handleDeleteEvent,
     handleDateClick,
-    handleFilteredEventsChange,
+    handleFiltersChange,
     normalizeDate,
     formatEventDateTime,
   } = useEventHelper({
@@ -85,6 +105,14 @@ export function CalendarComponent({
     deleteEventMutation,
     queryClient,
   });
+
+  const handleToolbarFiltersChange = useCallback(
+    (filters: EventFilters) => {
+      handleFiltersChange(filters);
+      onFiltersChange?.(filters);
+    },
+    [handleFiltersChange, onFiltersChange],
+  );
 
   // Expand events under the clicked day row (inject row + render React panel)
   useEffect(() => {
@@ -141,6 +169,7 @@ export function CalendarComponent({
         setSelectedEvent={setSelectedEvent}
         formatEventDateTime={formatEventDateTime}
         lang={lang}
+        locale={locale}
       />,
     );
 
@@ -181,49 +210,68 @@ export function CalendarComponent({
 
   return (
     <div className="p-4">
-      {/* Filter Input */}
-
       <section className="w-full h-full p-5 rounded-xl bg-white">
-        <SearchEvent
-          events={allEvents}
-          lang={lang}
-          normalizeDate={normalizeDate}
-          onFilteredEventsChange={handleFilteredEventsChange}
-        />
-        <FullCalendar
-          ref={calendarRef}
-          plugins={[
-            dayGridPlugin,
-            timeGridPlugin,
-            listPlugin,
-            interactionPlugin,
-          ]}
-          initialView="dayGridMonth"
-          locale={lang === "ar" ? arLocale : enLocale}
-          headerToolbar={{
-            left: `prev,next today`,
-            center: "title",
-            right: "dayGridMonth,timeGridWeek",
-          }}
-          buttonText={{
-            today: calender.actions.today,
-          }}
-          views={{
-            dayGridMonth: {
-              buttonText: calender.views.month,
-            },
-            timeGridWeek: {
-              buttonText: calender.views.week,
-            },
-          }}
-          events={displayEvents}
-          dateClick={handleDateClick}
-          eventContent={renderEventContent}
-          dayCellDidMount={dayCellDidMount}
-          height="auto"
-          editable={false}
-          selectable={false}
-        />
+        <div className="flex flex-col gap-4">
+          <CalendarToolbar
+            calendarApi={calendarApi}
+            currentDate={currentDate}
+            currentView={currentView}
+            lang={lang}
+            todayLabel={calender.actions.today}
+            weekLabel={calender.views.week}
+            monthLabel={calender.views.month}
+            onDateChange={setCurrentDate}
+            onViewChange={setCurrentView}
+            baseBackendApi={baseBackendApi}
+            onFiltersChange={handleToolbarFiltersChange}
+          />
+
+          <div className="rounded-xl overflow-hidden border border-gray-200">
+            <FullCalendar
+              ref={calendarRef}
+              plugins={[
+                dayGridPlugin,
+                timeGridPlugin,
+                listPlugin,
+                interactionPlugin,
+              ]}
+              initialView="dayGridMonth"
+              locale={lang === "ar" ? arLocale : enLocale}
+              headerToolbar={false}
+              buttonText={{
+                today: calender.actions.today,
+              }}
+              views={{
+                dayGridMonth: {
+                  buttonText: calender.views.month,
+                  dayMaxEvents: 3,
+                },
+                timeGridWeek: {
+                  buttonText: calender.views.week,
+                },
+              }}
+              events={displayEvents}
+              dateClick={handleDateClick}
+              eventContent={renderEventContent}
+              dayCellDidMount={dayCellDidMount}
+              datesSet={(arg) => {
+                setCurrentDate(arg.start);
+                if (
+                  arg.view.type === "dayGridMonth" ||
+                  arg.view.type === "timeGridWeek"
+                ) {
+                  setCurrentView(arg.view.type);
+                }
+                if (onDatesSet) {
+                  onDatesSet(arg);
+                }
+              }}
+              height="auto"
+              editable={false}
+              selectable={false}
+            />
+          </div>
+        </div>
       </section>
 
       <EditEventModal

@@ -1,4 +1,5 @@
 export * from "./calender";
+export * from "./calendar-toolbar";
 export * from "./edit-event-modal";
 export * from "./add-event-modal";
 export * from "./event-form-content";
@@ -7,6 +8,6 @@ export * from "./day-events-panel";
 export * from "./event-card-row";
 export * from "./plus-button-event";
 export * from "./recurrence-card";
-export * from "./modal-component";
 export * from "./search-event";
-export * from "./render-event"
+export * from "./render-event";
+export * from "./event-details";

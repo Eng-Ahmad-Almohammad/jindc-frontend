@@ -48,9 +48,9 @@ export function AddEventModal({
   const { modal } = locale.common.calender;
   const { data: topics } = useGetTopics({
     BASE_BACKEND_API: baseBackendApi,
-    withTree: true,
   });
   const topicOptions = topics?.data ?? [];
+  console.log(topicOptions);
   const uploaderProps = useUploader({
     labelId: "event-media-file",
     fileTypes: ["image"],

@@ -4,3 +4,4 @@ export * from "./use-search-params-handler";
 export * from "./use-steps-helper";
 export * from "./use-run-once";
 export * from "./use-event-helper";
+export * from "./use-day-events-panel";

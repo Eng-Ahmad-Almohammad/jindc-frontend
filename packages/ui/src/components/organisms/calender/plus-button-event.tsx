@@ -7,10 +7,15 @@ export function PlusButtonEvent({
   el: HTMLElement;
   openModalRef: { open: (date: string) => void };
 }) {
-  const dateStr = date.toISOString().split("T")[0];
+  // Use local date parts to avoid timezone shifting the day.
+  const yyyy = String(date.getFullYear());
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  const dd = String(date.getDate()).padStart(2, "0");
+  const dateStr = `${yyyy}-${mm}-${dd}`;
   if (!dateStr) return;
 
   // Ensure cell is position relative so the absolute button is positioned correctly
+
   el.style.position = "relative";
 
   const plusButton = document.createElement("button");

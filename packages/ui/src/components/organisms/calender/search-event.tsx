@@ -1,116 +1,120 @@
 "use client";
-import { Input } from "@heroui/react";
-import { Event } from "@workspace/types";
-import { Search } from "lucide-react";
-import React from "react";
+import { Button, Input, Select, SelectItem } from "@heroui/react";
+import { useGetTopics } from "@workspace/hooks";
+import { useI18n } from "@workspace/i18n";
+import { Search, X } from "lucide-react";
+import React, { useEffect, useRef } from "react";
 
-type DisplayEvent = {
-  id: string;
-  title: string;
-  start: string;
-  backgroundColor: string;
-  borderColor: string;
-  extendedProps: Event & {
-    description: string;
-  };
+export type EventFilters = {
+  search?: string;
+  topic?: string;
+  section?: string;
+  recurrence?: string;
 };
 
 export function SearchEvent({
-  events,
   lang,
-  normalizeDate,
-  onFilteredEventsChange,
-  placeholder = "Filter events by name...",
+  onFiltersChange,
+  baseBackendApi,
 }: {
-  events: Event[];
   lang: "ar" | "en";
-  normalizeDate: (date: string | Date) => string;
-  onFilteredEventsChange: (
-    allEvents: Event[],
-    displayEvents: DisplayEvent[],
-  ) => void;
-  placeholder?: string;
+  onFiltersChange: (filters: EventFilters) => void;
+  baseBackendApi: string;
 }) {
   const [filterText, setFilterText] = React.useState<string>("");
+  const [selectedTopicId, setSelectedTopicId] = React.useState<string>("");
+  const { locale } = useI18n();
+  const { placeholder } = locale.common.global.search;
+  // Fetch topics for the filter dropdown
+  const { data: topicsResponse } = useGetTopics({
+    BASE_BACKEND_API: baseBackendApi,
+  });
+  const topics = topicsResponse?.data ?? [];
 
-  // Filter events based on search text (keeps past and future events that match)
-  const allEvents = React.useMemo(
-    () =>
-      events.filter(
-        (event) =>
-          event.name_ar.toLowerCase().includes(filterText.toLowerCase()) ||
-          event.name_en.toLowerCase().includes(filterText.toLowerCase()),
-      ),
-    [events, filterText],
-  );
+  // Debounce search text to avoid too many API calls
+  const searchTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Calendar display events: filtered by search, transformed for FullCalendar
-  const displayEvents = React.useMemo(
-    () =>
-      allEvents.map((e) => {
-        const startDate =
-          e.occurrence_date != null
-            ? normalizeDate(e.occurrence_date)
-            : normalizeDate(e.event_date);
-        return {
-          id: e.id,
-          title: lang === "ar" ? e.name_ar : e.name_en,
-          start: startDate,
-          backgroundColor: e.event_color || "#3b82f6",
-          borderColor: e.event_color || "#2563eb",
-          extendedProps: {
-            ...e,
-            description: lang === "ar" ? e.description_ar : e.description_en,
-          },
-        };
-      }),
-    [allEvents, lang, normalizeDate],
-  );
-
-  // Track previous values to avoid unnecessary updates
-  const prevAllEventsRef = React.useRef<Event[] | null>(null);
-  const prevDisplayEventsRef = React.useRef<DisplayEvent[] | null>(null);
-  const isFirstRender = React.useRef(true);
-
-  // Notify parent when filtered events change (only when values actually change)
-  React.useEffect(() => {
-    // Always update on first render
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      prevAllEventsRef.current = allEvents;
-      prevDisplayEventsRef.current = displayEvents;
-      onFilteredEventsChange(allEvents, displayEvents);
-      return;
+  // Notify parent when filters change - debounce search text
+  useEffect(() => {
+    // Clear previous timeout
+    if (searchTimeoutRef.current) {
+      clearTimeout(searchTimeoutRef.current);
     }
 
-    // Compare by IDs and length to detect actual changes
-    const prevAllEvents = prevAllEventsRef.current ?? [];
-    const prevDisplayEvents = prevDisplayEventsRef.current ?? [];
+    // Debounce search text changes
+    searchTimeoutRef.current = setTimeout(
+      () => {
+        onFiltersChange({
+          search: filterText || undefined,
+          topic: selectedTopicId || undefined,
+        });
+      },
+      filterText ? 500 : 0,
+    ); // 500ms debounce for text, immediate for clearing
 
-    const allEventsIds = allEvents.map((e) => e.id).join(",");
-    const prevAllEventsIds = prevAllEvents.map((e) => e.id).join(",");
-    const allEventsChanged = allEventsIds !== prevAllEventsIds;
+    return () => {
+      if (searchTimeoutRef.current) {
+        clearTimeout(searchTimeoutRef.current);
+      }
+    };
+  }, [filterText, selectedTopicId, onFiltersChange]);
 
-    const displayEventsIds = displayEvents.map((e) => e.id).join(",");
-    const prevDisplayEventsIds = prevDisplayEvents.map((e) => e.id).join(",");
-    const displayEventsChanged = displayEventsIds !== prevDisplayEventsIds;
-
-    if (allEventsChanged || displayEventsChanged) {
-      prevAllEventsRef.current = allEvents;
-      prevDisplayEventsRef.current = displayEvents;
-      onFilteredEventsChange(allEvents, displayEvents);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- onFilteredEventsChange is stable
-  }, [allEvents, displayEvents]);
+  // Handle topic change - update state and trigger filter change
+  const handleTopicChange = (topicId: string) => {
+    setSelectedTopicId(topicId);
+    // The useEffect will handle the filter change
+  };
 
   return (
-    <Input
-      type="text"
-      placeholder={placeholder}
-      value={filterText}
-      startContent={<Search className="text-gray-400 h-4 w-4" />}
-      onChange={(e) => setFilterText(e.target.value)}
-      className="pl-10 pr-10 mb-4 max-w-md"
-    />
+    <div className="flex flex-wrap items-center gap-2">
+      <Input
+        type="text"
+        placeholder={placeholder}
+        variant="bordered"
+        value={filterText}
+        startContent={<Search className="text-gray-400 h-4 w-4" />}
+        onChange={(e) => setFilterText(e.target.value)}
+        size="sm"
+        className="w-[240px] max-w-full"
+        classNames={{
+          inputWrapper: "h-9 min-h-9",
+        }}
+      />
+      <div className="flex items-center gap-1">
+        <Select
+          variant="bordered"
+          placeholder={lang === "ar" ? "جميع المواضيع" : "All Topics"}
+          selectedKeys={selectedTopicId ? [selectedTopicId] : []}
+          onSelectionChange={(keys) => {
+            const selected = Array.from(keys)[0] as string;
+            handleTopicChange(selected || "");
+          }}
+          className="min-w-[180px] max-w-[260px]"
+          size="sm"
+          selectionMode="single"
+          classNames={{
+            trigger: "h-9 min-h-9",
+          }}
+        >
+          {topics.map((topic) => (
+            <SelectItem key={topic.id || ""}>
+              {lang === "ar" ? topic.name_ar : topic.name_en}
+            </SelectItem>
+          ))}
+        </Select>
+        {selectedTopicId && (
+          <Button
+            isIconOnly
+            size="sm"
+            variant="light"
+            onPress={() => handleTopicChange("")}
+            className="min-w-9 h-9"
+            aria-label={lang === "ar" ? "إزالة التصفية" : "Clear filter"}
+          >
+            <X className="h-4 w-4" />
+          </Button>
+        )}
+      </div>
+    </div>
   );
 }

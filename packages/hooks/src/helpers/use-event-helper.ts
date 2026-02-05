@@ -4,6 +4,13 @@ import { CreateEventPayload, Event } from "@workspace/types";
 import { DisplayEvent, QueryClient } from "@workspace/types";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+type EventFilters = {
+  search?: string;
+  topic?: string;
+  section?: string;
+  recurrence?: string;
+};
+
 type UseEventHelperParams = {
   initialEvents: Event[];
   createEventMutation?: (payload: CreateEventPayload) => Promise<{
@@ -29,6 +36,7 @@ export function useEventHelper({
   const [selectedDate, setSelectedDate] = useState<string>("");
   const [allEvents, setAllEvents] = useState<Event[]>(initialEvents);
   const [displayEvents, setDisplayEvents] = useState<DisplayEvent[]>([]);
+  const [filters, setFilters] = useState<EventFilters>({});
   const [isAddEventModalOpen, setIsAddEventModalOpen] = useState(false);
   const [selectedDateForAdd, setSelectedDateForAdd] = useState<string>("");
   const openModalRef = useRef<{ open: (date: string) => void }>({
@@ -41,7 +49,11 @@ export function useEventHelper({
       return date.slice(0, 10);
     }
     const d = new Date(date);
-    return d.toISOString().slice(0, 10);
+    // Use local date parts to avoid timezone shifting the day.
+    const yyyy = String(d.getFullYear());
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
   }, []);
 
   // Format date for display: "2025, تشرين الثاني 12" (Arabic) or "2025, November 12" (English)
@@ -58,6 +70,75 @@ export function useEventHelper({
       });
     },
     [lang],
+  );
+
+  const matchesSearch = useCallback(
+    (event: Event, search: string) => {
+      const s = search.trim().toLowerCase();
+      if (!s) return true;
+      const haystack = [
+        event.name_ar,
+        event.name_en,
+        event.description_ar,
+        event.description_en,
+        event.place_ar,
+        event.place_en,
+        event.topic?.name_ar,
+        event.topic?.name_en,
+        event.section?.name_ar,
+        event.section?.name_en,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(s);
+    },
+    [],
+  );
+
+  const visibleEvents = useMemo(() => {
+    let evts = allEvents;
+
+    if (filters.search) {
+      evts = evts.filter((e) => matchesSearch(e, filters.search!));
+    }
+    if (filters.topic) {
+      evts = evts.filter((e) => String(e.topic?.id) === String(filters.topic));
+    }
+    if (filters.section) {
+      evts = evts.filter(
+        (e) => String(e.section?.id) === String(filters.section),
+      );
+    }
+    if (filters.recurrence) {
+      evts = evts.filter(
+        (e) => String(e.recurrence) === String(filters.recurrence),
+      );
+    }
+
+    return evts;
+  }, [allEvents, filters, matchesSearch]);
+
+  const toDisplayEvents = useCallback(
+    (evts: Event[]): DisplayEvent[] =>
+      evts.map((e) => {
+        const title = lang === "ar" ? e.name_ar : e.name_en;
+        const start = normalizeDate(
+          // `occurrence_date` comes from backend; treat as string|Date defensively
+          (e as unknown as { occurrence_date?: string | Date }).occurrence_date ??
+            e.event_date,
+        );
+        const color = e.event_color || "#3b82f6";
+        return {
+          id: e.id,
+          title,
+          start,
+          backgroundColor: color,
+          borderColor: color,
+          extendedProps: e as Event & { description: string },
+        };
+      }),
+    [lang, normalizeDate],
   );
 
   const handleCreateEvent = useCallback(
@@ -116,17 +197,20 @@ export function useEventHelper({
 
   // Memoize the callback to prevent unnecessary re-renders
   const handleFilteredEventsChange = useCallback(
-    (filteredEvents: Event[], displayEvts: DisplayEvent[]) => {
+    (filteredEvents: Event[], _displayEvts?: DisplayEvent[]) => {
       setAllEvents(filteredEvents);
-      setDisplayEvents(displayEvts);
     },
     [],
   );
 
+  const handleFiltersChange = useCallback((next: EventFilters) => {
+    setFilters(next);
+  }, []);
+
   const handleDateClick = useCallback(
     (arg: { dateStr: string }) => {
       const clickDate = arg.dateStr.slice(0, 10);
-      const dayEvents = allEvents.filter((e) => {
+      const dayEvents = visibleEvents.filter((e) => {
         const eventDay = normalizeDate(e.event_date);
         const occurrenceDay = e.occurrence_date
           ? normalizeDate(e.occurrence_date)
@@ -145,12 +229,12 @@ export function useEventHelper({
       setEventsList(dayEvents);
       setSelectedDate(clickDate);
     },
-    [allEvents, normalizeDate, selectedDate],
+    [visibleEvents, normalizeDate, selectedDate],
   );
 
   useEffect(() => {
     if (selectedDate) {
-      const dayEvents = allEvents.filter((e) => {
+      const dayEvents = visibleEvents.filter((e) => {
         const eventDay = normalizeDate(e.event_date);
         const occurrenceDay = e.occurrence_date
           ? normalizeDate(e.occurrence_date)
@@ -159,7 +243,7 @@ export function useEventHelper({
       });
       setEventsList(dayEvents);
     }
-  }, [allEvents, selectedDate, normalizeDate]);
+  }, [visibleEvents, selectedDate, normalizeDate]);
 
   useEffect(() => {
     openModalRef.current.open = (date: string) => {
@@ -167,6 +251,10 @@ export function useEventHelper({
       setIsAddEventModalOpen(true);
     };
   }, []);
+
+  useEffect(() => {
+    setDisplayEvents(toDisplayEvents(visibleEvents));
+  }, [toDisplayEvents, visibleEvents]);
 
   const updatedAts = initialEvents.map((e) => String(e.updated_at)).join("|");
   const initialEventsSignature = useMemo(
@@ -193,6 +281,7 @@ export function useEventHelper({
     selectedDate,
     allEvents,
     displayEvents,
+    filters,
     isAddEventModalOpen,
     setIsAddEventModalOpen,
     selectedDateForAdd,
@@ -202,6 +291,7 @@ export function useEventHelper({
     handleDeleteEvent,
     handleDateClick,
     handleFilteredEventsChange,
+    handleFiltersChange,
     normalizeDate,
     formatEventDateTime,
   };

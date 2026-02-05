@@ -10,10 +10,20 @@
 .fc-day {
   position: relative !important;
 }
+.fc-col-header {
+  background-color: transparent !important;
+  color: var(--color-green-1) !important;
+  height: 5vh !important;
+}
+th {
+  vertical-align: middle !important;
+}
+/* Button positioned on the right by default (for RTL/Arabic) */
 .fc-day-plus-button {
   position: absolute !important;
   top: 4px !important;
-  left: 4px !important;
+  right: 4px !important;
+  left: auto !important;
   width: 28px !important;
   height: 28px !important;
   min-width: 28px !important;
@@ -34,6 +44,11 @@
     transform 0.2s ease !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
 }
+/* For English (LTR), position button on the left */
+.fc-direction-ltr .fc-day-plus-button {
+  left: 4px !important;
+  right: auto !important;
+}
 .fc-day-plus-button:hover {
   background-color: #16a34a !important;
   transform: scale(1.05) !important;
@@ -45,4 +60,50 @@ td[data-date]:hover .fc-day-plus-button {
 }
 .fc-day-no-events .fc-day-plus-button {
   display: none !important;
+}
+/* Override FullCalendar's default yellow today background with project color */
+.fc-day-today {
+  background-color: transparent !important;
+}
+/* Style today's day number */
+.fc-day-today .fc-daygrid-day-number {
+  background-color: var(--color-green-1) !important;
+  color: white !important;
+  border-radius: 50% !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: bold !important;
+  margin: 4px !important;
+}
+/* Ensure Select component text truncates with ellipsis */
+[data-slot="value"] {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  max-width: 150px !important;
+}
+/* Make FullCalendar rounded */
+.fc {
+  border-radius: 0.75rem !important;
+  overflow: hidden !important;
+}
+.fc-scrollgrid {
+  border-radius: 0.75rem !important;
+  overflow: hidden !important;
+}
+.fc-scrollgrid-section {
+  border-radius: 0 !important;
+}
+/* Round the top corners of the calendar header */
+.fc-scrollgrid-section-header {
+  border-top-left-radius: 0.75rem !important;
+  border-top-right-radius: 0.75rem !important;
+}
+/* Round the bottom corners of the calendar footer */
+.fc-scrollgrid-section-footer {
+  border-bottom-left-radius: 0.75rem !important;
+  border-bottom-right-radius: 0.75rem !important;
 }

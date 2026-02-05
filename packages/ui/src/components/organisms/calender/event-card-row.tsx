@@ -1,10 +1,11 @@
 "use client";
 
 import { Button } from "@heroui/react";
+import { addToast } from "@heroui/react";
 import { Event } from "@workspace/types";
 import { Clock, MapPin, Pencil, Trash2 } from "lucide-react";
 import React from "react";
-import { addToast } from "@heroui/react";
+
 export function EventCardRow({
   event,
   onSelect,
@@ -21,7 +22,6 @@ export function EventCardRow({
   formatDateTime: (e: Event) => string;
   lang: "ar" | "en";
 }) {
-
   const handleDelete = async () => {
     if (!onDelete) return;
 
@@ -61,7 +61,7 @@ export function EventCardRow({
       role="button"
       tabIndex={0}
       onKeyDown={(k) => k.key === "Enter" && onSelect()}
-      className="flex items-center justify-between gap-4 w-full p-4  bg-white transition-colors cursor-pointer text-left"
+      className={`flex items-center justify-between gap-4 w-full p-4  bg-white transition-colors cursor-pointer ${lang === "ar" ? "text-right" : "text-left"}`}
     >
       <div className="flex items-start gap-4">
         <div
@@ -76,11 +76,18 @@ export function EventCardRow({
           </span>
         </div>
         <div className="flex-1 min-w-0">
-          {event.topic && (
-            <span className="inline-block px-2.5 py-0.5 rounded text-xs font-semibold text-white bg-[#c56a5a50] mb-1">
-              {lang === "ar" ? event.topic.name_ar : event.topic.name_en}
-            </span>
-          )}
+          <div className="flex flex-wrap gap-2 mb-1">
+            {event.topic && (
+              <span className="inline-block px-2.5 py-0.5 rounded text-xs font-semibold text-white bg-[#c56a5a50]">
+                {lang === "ar" ? event.topic.name_ar : event.topic.name_en}
+              </span>
+            )}
+            {event.section && (
+              <span className="inline-block px-2.5 py-0.5 rounded text-xs font-semibold text-white bg-[#84cc1650]">
+                {lang === "ar" ? event.section.name_ar : event.section.name_en}
+              </span>
+            )}
+          </div>
           <h3 className="font-bold text-gray-800 text-base mt-1">{title}</h3>
           <div className="flex items-center gap-2 text-sm text-gray-600 mt-1">
             <Clock className="size-4 shrink-0" />

@@ -150,7 +150,7 @@ export function MultilingualInput({
       : undefined;
 
   const accordionContent = (
-    <section className={cn("flex flex-col gap-5")}>
+    <section className={cn("flex flex-col gap-5", containerClassName)}>
       <Controller
         control={control}
         name={nameAr}
