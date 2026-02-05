@@ -1,5 +1,10 @@
-import { PreservedKeys } from "@workspace/constants";
+import { BASE_BACKEND_API } from "@/constants";
+import { apiGet } from "@workspace/api";
+import { BackendEndpoints, PreservedKeys } from "@workspace/constants";
+import { LangKey } from "@workspace/i18n";
+import { AuthUser } from "@workspace/types";
 import { setCookieAction } from "@workspace/utils";
+import { jwtDecode } from "jwt-decode";
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 
@@ -22,18 +27,60 @@ export const { handlers, signOut, auth } = NextAuth({
           await setCookieAction(PreservedKeys.ACCESS_TOKEN, accessToken);
           await setCookieAction(PreservedKeys.REFRESH_TOKEN, refreshToken);
 
+          const decodedToken = jwtDecode(accessToken);
+
           return {
             accessToken,
             refreshToken,
+            ...decodedToken,
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
           } as any;
         } catch (error) {
           // Only catch unexpected errors and log them
           console.error("Unexpected error in authorize:", error);
-
           return null;
         }
       },
     }),
   ],
+  callbacks: {
+    // called after the authorize function is finished
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    jwt: async ({ token, user }: { token: any; user: any }) => {
+      if (user?.user_id) {
+        // check if the user exist
+        const userResponse = await apiGet<AuthUser>({
+          baseUrl: BASE_BACKEND_API,
+          endpoint: BackendEndpoints.GET_USER_DETAILS?.replace(
+            "USER_ID",
+            user?.user_id,
+          ),
+          lang: LangKey.ARABIC,
+        });
+
+        // if the user exists, continue to sign-in
+        if (userResponse?.data) {
+          return {
+            ...token,
+            ...user,
+            ...userResponse?.data,
+          };
+        }
+      }
+
+      return { ...token, ...user };
+    },
+    // called after the jwt function is finished
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    session: ({ session, token }: { session: any; token: any }) => {
+      return {
+        ...session,
+        user: {
+          ...session.user,
+          ...token,
+        },
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      } as any;
+    },
+  },
 });
