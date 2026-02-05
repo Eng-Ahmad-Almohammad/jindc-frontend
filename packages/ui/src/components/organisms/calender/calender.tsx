@@ -9,6 +9,7 @@ import interactionPlugin from "@fullcalendar/interaction";
 import listPlugin from "@fullcalendar/list";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
+import { Spinner } from "@heroui/react";
 import { useEventHelper } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import type { CreateEventPayload, Event } from "@workspace/types";
@@ -24,6 +25,7 @@ import { PlusButtonEvent } from "./plus-button-event";
 import { EventFilters } from "./search-event";
 
 export function CalendarComponent({
+  isPending,
   events,
   baseBackendApi,
   createEventMutation,
@@ -34,6 +36,7 @@ export function CalendarComponent({
   onFiltersChange,
   readOnly = false,
 }: {
+  isPending: boolean;
   events: Event[];
   baseBackendApi: string;
   createEventMutation?: (payload: CreateEventPayload) => Promise<{
@@ -217,7 +220,7 @@ export function CalendarComponent({
 
   return (
     <div className="p-4">
-      <section className="w-full h-full p-5 rounded-xl bg-white">
+      <section className="w-full h-full min-h-[60vh] p-5 rounded-xl bg-white flex flex-col gap-4">
         <div className="flex flex-col gap-4">
           <CalendarToolbar
             calendarApi={calendarApi}
@@ -233,51 +236,57 @@ export function CalendarComponent({
             onFiltersChange={handleToolbarFiltersChange}
           />
 
-          <div className="rounded-xl overflow-hidden border border-gray-200">
-            <FullCalendar
-              ref={calendarRef}
-              plugins={[
-                dayGridPlugin,
-                timeGridPlugin,
-                listPlugin,
-                interactionPlugin,
-              ]}
-              initialView="dayGridMonth"
-              locale={lang === "ar" ? arLocale : enLocale}
-              headerToolbar={false}
-              buttonText={{
-                today: calender.actions.today,
-              }}
-              views={{
-                dayGridMonth: {
-                  buttonText: calender.views.month,
-                  dayMaxEvents: 3,
-                },
-                timeGridWeek: {
-                  buttonText: calender.views.week,
-                },
-              }}
-              events={displayEvents}
-              dateClick={handleDateClick}
-              eventContent={renderEventContent}
-              dayCellDidMount={dayCellDidMount}
-              datesSet={(arg) => {
-                setCurrentDate(arg.start);
-                if (
-                  arg.view.type === "dayGridMonth" ||
-                  arg.view.type === "timeGridWeek"
-                ) {
-                  setCurrentView(arg.view.type);
-                }
-                if (onDatesSet) {
-                  onDatesSet(arg);
-                }
-              }}
-              height="auto"
-              editable={false}
-              selectable={false}
-            />
-          </div>
+          {isPending && (
+            <Spinner color="primary" size="lg" className="mx-auto my-20" />
+          )}
+
+          {!isPending && (
+            <div className="rounded-xl overflow-hidden border border-gray-200">
+              <FullCalendar
+                ref={calendarRef}
+                plugins={[
+                  dayGridPlugin,
+                  timeGridPlugin,
+                  listPlugin,
+                  interactionPlugin,
+                ]}
+                initialView="dayGridMonth"
+                locale={lang === "ar" ? arLocale : enLocale}
+                headerToolbar={false}
+                buttonText={{
+                  today: calender.actions.today,
+                }}
+                views={{
+                  dayGridMonth: {
+                    buttonText: calender.views.month,
+                    dayMaxEvents: 3,
+                  },
+                  timeGridWeek: {
+                    buttonText: calender.views.week,
+                  },
+                }}
+                events={displayEvents}
+                dateClick={handleDateClick}
+                eventContent={renderEventContent}
+                dayCellDidMount={dayCellDidMount}
+                datesSet={(arg) => {
+                  setCurrentDate(arg.start);
+                  if (
+                    arg.view.type === "dayGridMonth" ||
+                    arg.view.type === "timeGridWeek"
+                  ) {
+                    setCurrentView(arg.view.type);
+                  }
+                  if (onDatesSet) {
+                    onDatesSet(arg);
+                  }
+                }}
+                height="auto"
+                editable={false}
+                selectable={false}
+              />
+            </div>
+          )}
         </div>
       </section>
 

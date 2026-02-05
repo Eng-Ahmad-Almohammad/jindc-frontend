@@ -659,9 +659,15 @@ importers:
       '@tailwindcss/postcss':
         specifier: ^4.1.18
         version: 4.1.18
+      '@workspace/api':
+        specifier: workspace:*
+        version: link:../api
       '@workspace/assets':
         specifier: workspace:*
         version: link:../assets
+      '@workspace/constants':
+        specifier: workspace:*
+        version: link:../constants
       '@workspace/hooks':
         specifier: workspace:*
         version: link:../hooks

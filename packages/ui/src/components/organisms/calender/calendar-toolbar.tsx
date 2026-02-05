@@ -1,26 +1,12 @@
 "use client";
 
 import type { CalendarApi } from "@fullcalendar/core";
-import { Button } from "@heroui/react";
+import { Button, Select, SelectItem } from "@heroui/react";
 import { Lang } from "@workspace/i18n";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import React, { useMemo } from "react";
 
-
-
 import { EventFilters, SearchEvent } from "./search-event";
-
-
-
-
-
-
-
-
-
-
-
-
 
 type CalendarToolbarProps = {
   calendarApi: () => CalendarApi | null;
@@ -117,16 +103,15 @@ export function CalendarToolbar({
     onDateChange?.(newDate);
   };
 
-  const handleYearChange: React.ChangeEventHandler<HTMLSelectElement> = (
-    event,
-  ) => {
+  const handleYearChange = (year: string) => {
     const api = calendarApi?.();
     if (!api) return;
-    const newYear = Number(event.target.value);
+    const newYear = Number(year);
     const newDate = new Date(newYear, currentDate.getMonth(), 1);
     api.gotoDate(newDate);
     onDateChange?.(newDate);
   };
+
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
       {/* Left: navigation */}
@@ -141,14 +126,16 @@ export function CalendarToolbar({
                 className={`${lang === "en" ? "rotate-180" : ""} size-4`}
               />
             }
-          />{" "}
+          />
+
           <Button
             type="button"
             onPress={handleToday}
-            className="px-3 py-2 rounded-none border-x-1 border-gray-300 bg-primary text-white text-sm"
+            className="px-3 py-2 rounded-none border-x border-gray-300 bg-primary text-white text-sm"
           >
             {todayLabel}
           </Button>
+
           <Button
             onPress={handleNext}
             className="px-2 py-2 rounded-none bg-primary text-white hover:bg-slate-800"
@@ -164,25 +151,22 @@ export function CalendarToolbar({
 
       {/* Right: view switch */}
       <div className="flex items-center gap-2">
+        <Select
+          radius="sm"
+          selectedKeys={[currentDate.getFullYear().toString()]}
+          onSelectionChange={(keys) => handleYearChange(keys?.anchorKey ?? "")}
+          classNames={{
+            trigger: "w-20 bg-primary !text-white",
+            base: "w-fit",
+            listbox: "w-fit",
+          }}
+        >
+          {yearOptions?.map((year) => (
+            <SelectItem key={year.value}>{year.label}</SelectItem>
+          ))}
+        </Select>
+
         <div className="flex items-center rounded-lg overflow-hidden border ">
-          <Button
-            className={`group rounded-none bg-primary group-hover:bg-slate-200 ${lang === "ar" ? "border-l-1 border-gray-300" : "border-r-1 border-gray-300"}  `}
-          >
-            <select
-              value={currentDate.getFullYear()}
-              onChange={handleYearChange}
-              className="w-full text-center bg-primary h-full text-sm text-white focus:outline-none appearance-none cursor-pointer"
-              style={{
-                backgroundImage: "none",
-              }}
-            >
-              {yearOptions.map((year) => (
-                <option key={year.value} value={year.value}>
-                  {year.label}
-                </option>
-              ))}
-            </select>
-          </Button>
           <Button className="group rounded-none  bg-primary  group-hover:bg-slate-200">
             <select
               value={currentDate.getMonth()}
@@ -204,7 +188,7 @@ export function CalendarToolbar({
           lang={lang}
           baseBackendApi={baseBackendApi}
           onFiltersChange={onFiltersChange}
-        />{" "}
+        />
         <div className="flex items-center rounded-lg overflow-hidden border border-primary/20">
           <Button
             onPress={() => handleChangeView("timeGridWeek")}

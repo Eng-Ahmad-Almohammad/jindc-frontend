@@ -99,6 +99,7 @@ export const globalAr = {
     governorates: "المحافظات",
     governorate: "محافظة",
     flexmonster: "لوحة البيانات",
+    calendar: "الرزنامة الإحصائية",
   },
   content: {
     topics: "المواضيع",

@@ -12,4 +12,3 @@ export * from "./use-get-user-details";
 export * from "./use-get-roles";
 export * from "./use-get-permissions-tree";
 export * from "./use-get-role-details";
-export * from "./use-get-events";

@@ -6,13 +6,23 @@ import {
   useDeleteEvent,
   useUpdateEvent,
 } from "@/hooks/mutations";
-import { useGetEventsAdmin } from "@/hooks/queries";
 import { useQueryClient } from "@tanstack/react-query";
+import { UserRoutes } from "@workspace/constants";
+import { useGetEvents } from "@workspace/hooks";
+import { useI18n } from "@workspace/i18n";
 import { CreateEventPayload, Event } from "@workspace/types";
-import { CalendarComponent, EventFilters } from "@workspace/ui";
+import {
+  Breadcrumb,
+  BreadcrumbsComponent,
+  CalendarComponent,
+  EventFilters,
+} from "@workspace/ui";
 import React, { useCallback, useState } from "react";
 
 export function CalendarLanding() {
+  const { locale } = useI18n();
+  const { breadcrumbs } = locale.common.global;
+
   const [dateRange, setDateRange] = useState<{
     start: Date;
     end: Date;
@@ -29,18 +39,22 @@ export function CalendarLanding() {
   const fromDate = dateRange.start.toISOString();
   const toDate = dateRange.end.toISOString();
 
-  const { data: eventsResponse } = useGetEventsAdmin({
-    from_date: fromDate,
-    to_date: toDate,
-    topic: filters.topic,
-    // NOTE: backend param name assumed "search"
-    search: filters.search,
+  const { data: eventsResponse, isPending } = useGetEvents({
+    params: {
+      from_date: fromDate,
+      to_date: toDate,
+      topic: filters.topic,
+      search: filters.search,
+    },
+    BASE_BACKEND_API,
+    isPublic: false,
   });
-  console.log(eventsResponse);
+
   const { mutateAsync: createEvent } = useCreateEvent();
   const { mutateAsync: updateEventMutation } = useUpdateEvent();
   const { mutateAsync: deleteEventMutation } = useDeleteEvent();
   const queryClient = useQueryClient();
+
   const allEvents: Event[] = eventsResponse?.data ?? [];
 
   // Handle date range changes from calendar navigation
@@ -67,6 +81,7 @@ export function CalendarLanding() {
     },
     [],
   );
+
   const handleFiltersChange = useCallback((nextFilters: EventFilters) => {
     setFilters(nextFilters);
   }, []);
@@ -100,16 +115,32 @@ export function CalendarLanding() {
     [queryClient],
   );
 
+  const crumbs: Breadcrumb[] = [
+    {
+      title: breadcrumbs?.home,
+      route: UserRoutes.HOME_PAGE,
+    },
+    {
+      title: breadcrumbs?.calendar,
+      route: UserRoutes.CALENDAR_CONFIG_PAGE,
+    },
+  ];
+
   return (
-    <CalendarComponent
-      baseBackendApi={BASE_BACKEND_API}
-      events={allEvents}
-      createEventMutation={createEvent}
-      updateEventMutation={handleUpdateEvent}
-      deleteEventMutation={handleDeleteEvent}
-      queryClient={queryClientAdapter}
-      onDatesSet={handleDatesSet}
-      onFiltersChange={handleFiltersChange}
-    />
+    <section className="w-full flex flex-col gap-4 p-4 container mx-auto">
+      <BreadcrumbsComponent crumbs={crumbs} />
+
+      <CalendarComponent
+        baseBackendApi={BASE_BACKEND_API}
+        events={allEvents}
+        createEventMutation={createEvent}
+        updateEventMutation={handleUpdateEvent}
+        deleteEventMutation={handleDeleteEvent}
+        queryClient={queryClientAdapter}
+        onDatesSet={handleDatesSet}
+        onFiltersChange={handleFiltersChange}
+        isPending={isPending}
+      />
+    </section>
   );
 }

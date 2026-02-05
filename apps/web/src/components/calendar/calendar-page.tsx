@@ -1,11 +1,23 @@
 "use client";
 
 import { BASE_BACKEND_API } from "@/constants/urls";
-import { useGetEvents } from "@/hooks/queries";
-import { CalendarComponent } from "@workspace/ui";
+import { WebRoutes } from "@workspace/constants";
+import { useGetEvents } from "@workspace/hooks";
+import { useI18n } from "@workspace/i18n";
+import {
+  Breadcrumb,
+  BreadcrumbsComponent,
+  CalendarComponent,
+  EventFilters,
+} from "@workspace/ui";
 import React, { useCallback, useState } from "react";
 
 export function CalendarPage() {
+  const { locale } = useI18n();
+  const [filters, setFilters] = useState<EventFilters>({});
+
+  const { breadcrumbs } = locale.common.global;
+
   const [dateRange, setDateRange] = useState<{
     start: Date;
     end: Date;
@@ -21,9 +33,14 @@ export function CalendarPage() {
   const fromDate = dateRange.start.toISOString();
   const toDate = dateRange.end.toISOString();
 
-  const { data: eventsResponse } = useGetEvents({
-    from_date: fromDate,
-    to_date: toDate,
+  const { data: eventsResponse, isPending } = useGetEvents({
+    params: {
+      from_date: fromDate,
+      to_date: toDate,
+      topic: filters.topic,
+      search: filters.search,
+    },
+    BASE_BACKEND_API,
   });
 
   const allEvents = eventsResponse?.data ?? [];
@@ -51,12 +68,33 @@ export function CalendarPage() {
     [],
   );
 
+  const handleFiltersChange = useCallback((nextFilters: EventFilters) => {
+    setFilters(nextFilters);
+  }, []);
+
+  const crumbs: Breadcrumb[] = [
+    {
+      title: breadcrumbs?.home,
+      route: WebRoutes.HOME_PAGE,
+    },
+    {
+      title: breadcrumbs?.calendar,
+      route: WebRoutes.STATISTICAL_CALENDAR_PAGE,
+    },
+  ];
+
   return (
-    <CalendarComponent
-      baseBackendApi={BASE_BACKEND_API}
-      events={allEvents}
-      onDatesSet={handleDatesSet}
-      readOnly={true}
-    />
+    <section className="w-full flex flex-col gap-4 p-4 container mx-auto">
+      <BreadcrumbsComponent crumbs={crumbs} />
+
+      <CalendarComponent
+        baseBackendApi={BASE_BACKEND_API}
+        events={allEvents}
+        onDatesSet={handleDatesSet}
+        readOnly={true}
+        isPending={isPending}
+        onFiltersChange={handleFiltersChange}
+      />
+    </section>
   );
 }

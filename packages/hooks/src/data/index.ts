@@ -10,3 +10,4 @@ export * from "./use-get-available-sections";
 export * from "./use-get-flexmonster-dataset";
 export * from "./use-get-dataset";
 export * from "./footer";
+export * from "./use-get-events";
