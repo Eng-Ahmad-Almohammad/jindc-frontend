@@ -55,7 +55,7 @@ export function SearchBanner({
   };
 
   return (
-    <div className=" p-4 flex items-end gap-4">
+    <div className=" p-4 flex items-start gap-4">
       <Input
         type="text"
         variant="bordered"
@@ -130,6 +130,7 @@ export function SearchBanner({
         className="w-full"
         value={searchItems.fromDate}
         maxValue={searchItems.toDate}
+        errorMessage={search.toDateSearchError}
         onChange={(date) => {
           setSearchItems((prev) => ({ ...prev, fromDate: date }));
         }}
@@ -142,12 +143,13 @@ export function SearchBanner({
         className="w-full"
         value={searchItems.toDate}
         minValue={searchItems.fromDate}
+        errorMessage={search.toDateSearchError}
         onChange={(date) => {
           setSearchItems((prev) => ({ ...prev, toDate: date }));
         }}
       />
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 my-auto">
         <Button
           color="primary"
           size="md"

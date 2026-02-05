@@ -33,5 +33,6 @@ export const noteManagementAr = {
     fromDateSearch: "بحث من تاريخ ",
     toDateSearch: "بحث إلى تاريخ ",
     statusSearch: "بحث بحالة الملاحظة",
+    toDateSearchError: "يجب أن يكون تاريخ الإنتهاء أكبر من تاريخ البدء",
   },
 };

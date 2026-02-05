@@ -1,45 +1,59 @@
 "use client";
 
+import { BASE_BACKEND_API } from "@/constants";
 import {
+  useGetGovernorate,
   useGovernoratePopulationCalculation,
-  usePopulationCalculation,
 } from "@/hooks";
 import { useMapStore } from "@/stores";
-import { Button, Card } from "@heroui/react";
-import { GOVERNORATE } from "@workspace/constants";
+import { Button, Card, Spinner } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
-import { useCustomRouter } from "@workspace/hooks";
-import { useI18n } from "@workspace/i18n";
-import { CityCode } from "@workspace/types";
+import { useCustomRouter, useGetGovernorates } from "@workspace/hooks";
+import { localize, useI18n } from "@workspace/i18n";
 import { NumericClock, cn } from "@workspace/ui";
 import { ArrowRightIcon, XIcon } from "lucide-react";
-import React, { useState } from "react";
+import React, { useMemo } from "react";
 
 export function GovPopulationClock() {
   const { locale, lang, isRtl } = useI18n();
+
   const {
     selectedGovernorateId,
     setSelectedGovernorateId,
     toggleClearSelectedGovernorateTrigger,
   } = useMapStore();
-  const [selectedDate] = useState(new Date());
-  const { totalPopulation } = usePopulationCalculation(selectedDate);
+
   const { push } = useCustomRouter();
+
+  const { data: governoratesData, isPending: isGovernoratesPending } =
+    useGetGovernorates({
+      BASE_BACKEND_API,
+    });
+
+  const govId = useMemo(() => {
+    if (!governoratesData?.data || governoratesData?.data?.length === 0) {
+      return "";
+    }
+
+    return (
+      governoratesData?.data?.find(
+        (governorate) => governorate.code === selectedGovernorateId,
+      )?.id ?? ""
+    );
+  }, [governoratesData, selectedGovernorateId]);
+
+  const { data: governorateDetails, isPending: isGovernoratePending } =
+    useGetGovernorate({
+      govId: govId,
+      enabled: governoratesData?.data && governoratesData?.data?.length > 0,
+    });
+
   const { populationClock } = locale.web.landingPage;
 
-  // Get governorate data if cityId is provided
-  const governorateData = selectedGovernorateId
-    ? (GOVERNORATE[selectedGovernorateId as CityCode] ?? null)
-    : null;
   // Calculate governorate population using exponential growth formula
   const governoratePopulation = useGovernoratePopulationCalculation(
-    governorateData ?? null,
+    governorateDetails?.data ?? null,
   );
-
-  // Use governorate population if cityId is provided, otherwise use global totalPopulation
-  const displayPopulation = selectedGovernorateId
-    ? governoratePopulation
-    : totalPopulation;
 
   const populationData: {
     label: string;
@@ -48,26 +62,26 @@ export function GovPopulationClock() {
   }[] = [
     {
       label: populationClock?.populationData?.space,
-      value: governorateData?.area || 0,
+      value: governorateDetails?.data?.area || 0,
       unit: populationClock?.populationData?.units?.km2,
     },
     {
       label: populationClock?.populationData?.actualPopulation,
-      value: governorateData?.population || 0,
+      value: 0,
     },
     {
       label: populationClock?.populationData?.populationDensity,
-      value: governorateData?.density || 0,
+      value: 0,
       unit: populationClock?.populationData?.units?.peoplePerKm2,
     },
     {
       label: populationClock?.populationData?.unemploymentRate,
-      value: governorateData?.unemploymentRate || 0,
+      value: 0,
       unit: populationClock?.populationData?.units?.percent,
     },
     {
       label: populationClock?.populationData?.waterSupplyShare,
-      value: governorateData?.water || 0,
+      value: 0,
       unit: populationClock?.populationData?.units?.literPerDay,
     },
   ];
@@ -79,6 +93,17 @@ export function GovPopulationClock() {
   )
     return null;
 
+  if (isGovernoratesPending || isGovernoratePending) {
+    return (
+      <Card
+        shadow="lg"
+        className="w-full flex flex-col gap-5 bg-white px-4 py-7 dark:bg-gray-8"
+      >
+        <Spinner size="lg" color="primary" className="m-auto" />
+      </Card>
+    );
+  }
+
   return (
     <Card
       shadow="lg"
@@ -86,7 +111,11 @@ export function GovPopulationClock() {
     >
       <div className="w-full flex items-center justify-between">
         <h2 className="text-2xl font-bold text-black-1 dark:text-gray-6">
-          {GOVERNORATE[selectedGovernorateId as CityCode][lang]}
+          {localize({
+            lang,
+            object: governorateDetails?.data,
+            key: "name",
+          })}
         </h2>
 
         <Button
@@ -107,7 +136,7 @@ export function GovPopulationClock() {
       </h2>
 
       <NumericClock
-        total={displayPopulation}
+        total={governoratePopulation}
         className="w-full mx-auto md:w-2/3"
       />
 

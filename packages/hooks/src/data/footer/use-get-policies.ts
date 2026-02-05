@@ -6,10 +6,12 @@ import { Policy } from "@workspace/types";
 
 export function useGetPolicies({
   BASE_BACKEND_API,
+  isPublic = false,
   page,
   pageSize = paginationLimit?.policies,
 }: {
   BASE_BACKEND_API: string;
+  isPublic?: boolean;
   page: number;
   pageSize?: number;
 }) {
@@ -20,7 +22,9 @@ export function useGetPolicies({
     queryFn: async () => {
       const response = await apiGetPaginated<Policy>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.GET_POLICIES,
+        endpoint: isPublic
+          ? BackendEndpoints.GET_PUBLIC_POLICIES
+          : BackendEndpoints.GET_ADMIN_POLICIES,
         lang,
         params: {
           limit: pageSize,

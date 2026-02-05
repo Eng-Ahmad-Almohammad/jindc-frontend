@@ -14,7 +14,7 @@ export function useGetHelpCenter({
   const { lang } = useI18n();
 
   return useQuery<CustomResponse<HelpCenterCard[]>>({
-    queryKey: ["GetHelpCenter"],
+    queryKey: ["GetHelpCenter", isPublic],
     queryFn: async () => {
       const response = await apiGet<HelpCenterCard[]>({
         baseUrl: BASE_BACKEND_API,

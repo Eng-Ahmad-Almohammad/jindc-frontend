@@ -10,3 +10,6 @@ export * from "./charts";
 export * from "./tabs";
 export * from "./kpis";
 export * from "./send-notes";
+export * from "./help-center";
+export * from "./faq";
+export * from "./policies";

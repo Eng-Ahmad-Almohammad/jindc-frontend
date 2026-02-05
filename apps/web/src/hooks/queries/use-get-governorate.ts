@@ -7,7 +7,13 @@ import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Governorate } from "@workspace/types";
 
-export function useGetGovernorate({ govId }: { govId: string }) {
+export function useGetGovernorate({
+  govId,
+  enabled = true,
+}: {
+  govId: string;
+  enabled?: boolean;
+}) {
   const { lang } = useI18n();
 
   return useQuery<CustomResponse<Governorate>>({
@@ -24,6 +30,6 @@ export function useGetGovernorate({ govId }: { govId: string }) {
 
       return response;
     },
-    enabled: !!govId,
+    enabled: enabled && !!govId && govId !== "",
   });
 }
