@@ -10,11 +10,19 @@ import listPlugin from "@fullcalendar/list";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import { Spinner } from "@heroui/react";
-import { useEventHelper } from "@workspace/hooks";
+import { useQueryClient } from "@tanstack/react-query";
+import { useEventHelper, useGetEvents } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import type { CreateEventPayload, Event } from "@workspace/types";
-import { AddEventModal, EditEventModal, RenderEvent } from "@workspace/ui";
-import React from "react";
+import type { CreateEventPayload } from "@workspace/types";
+import {
+  AddEventModal,
+  EditEventModal,
+  RenderEvent,
+  useCreateEvent,
+  useDeleteEvent,
+  useUpdateEvent,
+} from "@workspace/ui";
+import React, { useMemo } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Root, createRoot } from "react-dom/client";
 
@@ -25,61 +33,93 @@ import { PlusButtonEvent } from "./plus-button-event";
 import { EventFilters } from "./search-event";
 
 export function CalendarComponent({
-  isPending,
-  events,
   baseBackendApi,
-  createEventMutation,
-  updateEventMutation,
-  deleteEventMutation,
-  queryClient,
-  onDatesSet,
-  onFiltersChange,
   readOnly = false,
 }: {
-  isPending: boolean;
-  events: Event[];
   baseBackendApi: string;
-  createEventMutation?: (payload: CreateEventPayload) => Promise<{
-    success: boolean;
-    message?: string;
-  }>;
-  updateEventMutation?: (
-    id: string,
-    payload: Partial<CreateEventPayload>,
-  ) => Promise<{
-    success: boolean;
-    message?: string;
-  }>;
-  deleteEventMutation?: (id: string) => Promise<{
-    success: boolean;
-    message?: string;
-  }>;
-  queryClient?: {
-    invalidateQueries: (options: {
-      queryKey: string[];
-    }) => void | Promise<unknown>;
-    refetchQueries?: (options: {
-      queryKey: string[];
-    }) => void | Promise<unknown>;
-  };
-  onDatesSet?: (arg: {
-    start: Date;
-    end: Date;
-    startStr: string;
-    endStr: string;
-  }) => void;
-  onFiltersChange?: (filters: EventFilters) => void;
   readOnly?: boolean;
 }) {
   const { lang, locale } = useI18n();
+  const [filters, setFilters] = useState<EventFilters>({});
   const calendarRef = useRef<FullCalendar>(null);
   const dayEventsRootRef = useRef<Root | null>(null);
+  const queryClientInstance = useQueryClient();
+
+  const queryClient = useMemo(
+    () => ({
+      invalidateQueries: (options: { queryKey: string[] }) =>
+        queryClientInstance.invalidateQueries({ queryKey: options.queryKey }),
+      refetchQueries: (options: { queryKey: string[] }) =>
+        queryClientInstance.refetchQueries({ queryKey: options.queryKey }),
+    }),
+    [queryClientInstance],
+  );
+
+  const { mutateAsync: createEventMutation } = useCreateEvent({
+    BASE_BACKEND_API: baseBackendApi,
+  });
+  const { mutateAsync: updateEventMutation } = useUpdateEvent({
+    BASE_BACKEND_API: baseBackendApi,
+  });
+  const { mutateAsync: deleteEventAction } = useDeleteEvent({
+    BASE_BACKEND_API: baseBackendApi,
+  });
+
   const { calender } = locale.common;
 
   const [currentDate, setCurrentDate] = useState<Date>(new Date());
   const [currentView, setCurrentView] = useState<
     "dayGridMonth" | "timeGridWeek"
   >("dayGridMonth");
+
+  const [dateRange, setDateRange] = useState<{
+    start: Date;
+    end: Date;
+  }>(() => {
+    // Initialize with current month
+    const now = new Date();
+    const start = new Date(now.getFullYear(), now.getMonth(), 1);
+    const end = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+    return { start, end };
+  });
+
+  // Format dates as ISO strings for the API
+  const fromDate = dateRange.start.toISOString();
+  const toDate = dateRange.end.toISOString();
+
+  const { data: eventsResponse, isPending } = useGetEvents({
+    params: {
+      from_date: fromDate,
+      to_date: toDate,
+      topic: filters.topic,
+      search: filters.search,
+    },
+    BASE_BACKEND_API: baseBackendApi,
+  });
+
+  const events = eventsResponse?.data ?? [];
+
+  const handleUpdateEvent = async (
+    id: string,
+    payload: Partial<CreateEventPayload>,
+  ) => {
+    const response = await updateEventMutation({ id, data: payload });
+    return {
+      success: response?.success ?? false,
+      message: response?.message,
+    };
+  };
+
+  const deleteEventMutation = useCallback(
+    async (id: string) => {
+      const response = await deleteEventAction({ id });
+      return {
+        success: response?.success ?? false,
+        message: response?.message,
+      };
+    },
+    [deleteEventAction],
+  );
 
   const calendarApi = useCallback(
     () => calendarRef.current?.getApi() ?? null,
@@ -108,6 +148,33 @@ export function CalendarComponent({
     deleteEventMutation,
     queryClient,
   });
+
+  const onFiltersChange = useCallback((nextFilters: EventFilters) => {
+    setFilters(nextFilters);
+  }, []);
+
+  // Handle date range changes from calendar navigation
+  const onDatesSet = useCallback(
+    (arg: { start: Date; end: Date; startStr: string; endStr: string }) => {
+      // For month view, fetch the entire month (not just visible days)
+      const start = new Date(arg.start.getFullYear(), arg.start.getMonth(), 1);
+      const end = new Date(
+        arg.end.getFullYear(),
+        arg.end.getMonth() + 1,
+        0,
+        23,
+        59,
+        59,
+        999,
+      );
+
+      setDateRange({
+        start,
+        end,
+      });
+    },
+    [],
+  );
 
   const handleToolbarFiltersChange = useCallback(
     (filters: EventFilters) => {
@@ -300,7 +367,7 @@ export function CalendarComponent({
                 setSelectedEvent(null);
               }
             }}
-            onUpdateEvent={updateEventMutation}
+            onUpdateEvent={handleUpdateEvent}
             event={selectedEvent}
             queryClient={queryClient}
           />
