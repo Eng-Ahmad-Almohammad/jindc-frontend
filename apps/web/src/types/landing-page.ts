@@ -3,4 +3,4 @@ export type TabKey =
   | "modeling"
   | "platforms"
   | "selectiveIndicators"
-  | "statisticalServices";
+  // | "statisticalServices";
