@@ -1,7 +1,6 @@
 import { Locale } from "@workspace/i18n";
+import { textFieldSchema } from "@workspace/schemas";
 import * as z from "zod";
-
-import { textFieldSchema } from "./shared";
 
 export const faqFooterSchema = ({ locale }: { locale: Locale }) =>
   z.object({

@@ -1,19 +1,26 @@
-import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
 import { CustomResponse, apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Faq } from "@workspace/types";
 
-export function useGetFaqs() {
+export function useGetFaqs({
+  BASE_BACKEND_API,
+  isPublic = false,
+}: {
+  BASE_BACKEND_API: string;
+  isPublic?: boolean;
+}) {
   const { lang } = useI18n();
 
   return useQuery<CustomResponse<Faq[]>>({
-    queryKey: ["GetFaqs"],
+    queryKey: ["GetFaqs", isPublic],
     queryFn: async () => {
       const response = await apiGet<Faq[]>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.GET_FAQS,
+        endpoint: isPublic
+          ? BackendEndpoints.GET_PUBLIC_FAQS
+          : BackendEndpoints.GET_ADMIN_FAQS,
         lang,
       });
 
@@ -21,4 +28,3 @@ export function useGetFaqs() {
     },
   });
 }
-

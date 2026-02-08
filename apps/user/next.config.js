@@ -8,6 +8,16 @@ const nextConfig = {
   output: "standalone",
   basePath: basePath,
   assetPrefix: basePath,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "http",
+        hostname: "172.16.2.42",
+        port: "8000",
+        pathname: "/media/**",
+      },
+    ],
+  },
   experimental: {
     optimizeCss: true,
     globalNotFound: true,

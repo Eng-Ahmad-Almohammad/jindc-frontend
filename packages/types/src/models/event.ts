@@ -1,0 +1,73 @@
+import { Section } from "./sections";
+import { Topic } from "./topics";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+export type Event = {
+  id: string;
+  event_date: string;
+  name_ar: string;
+  name_en: string;
+  topic: Topic;
+  section: Section | null;
+  description_ar: string;
+  description_en: string;
+  place_ar: string;
+  place_en: string;
+  recurrence: string;
+  event_color: string;
+  image: string;
+  created_at: Date;
+  updated_at: Date;
+  occurrence_date: Date;
+};
+
+export type RecurrenceValue = "no_repeat" | "yearly" | "monthly" | "quarterly";
+
+export type CreateEventPayload = {
+  event_date: string;
+  name_ar: string;
+  name_en: string;
+  topic: string;
+  section: string | null;
+  description_ar: string;
+  description_en: string;
+  place_ar: string;
+  place_en: string;
+  recurrence: RecurrenceValue;
+  event_color: string;
+  image: File;
+};
+export type EventStatus = "startsIn" | "inProgress" | "expired";
+export type CountdownTime = {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+};
+export type DisplayEvent = {
+  id: string;
+  title: string;
+  start: string;
+  backgroundColor: string;
+  borderColor: string;
+  extendedProps: Event & { description: string };
+};
+export type QueryClient = {
+  invalidateQueries: (options: {
+    queryKey: string[];
+  }) => void | Promise<unknown>;
+  refetchQueries?: (options: { queryKey: string[] }) => void | Promise<unknown>;
+};

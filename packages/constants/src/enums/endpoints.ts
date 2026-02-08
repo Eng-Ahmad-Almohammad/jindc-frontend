@@ -134,12 +134,16 @@ export enum BackendEndpoints {
   UPDATE_CONTACT_US = "/cms/contact-us/admin/",
 
   // policies
-  GET_FAQS = "/cms/faq/admin/",
+  GET_PUBLIC_FAQS = "/cms/faq/",
+  GET_ADMIN_FAQS = "/cms/faq/admin/",
   CREATE_FAQ = "/cms/faq/admin/",
   UPDATE_FAQ = "/cms/faq/admin/FAQ_ID/",
   DELETE_FAQ = "/cms/faq/admin/FAQ_ID/",
 
-  GET_POLICIES = "/cms/policies/",
+  GET_PUBLIC_POLICIES = "/cms/policies/",
+  GET_ADMIN_POLICIES = "/cms/policies/admin/",
+  GET_PUBLIC_POLICY = "/cms/policies/POLICY_SLUG/",
+  GET_ADMIN_POLICY = "/cms/policies/admin/POLICY_ID/",
   CREATE_POLICY = "/cms/policies/admin/",
   UPDATE_POLICY = "/cms/policies/admin/POLICY_ID/",
   DELETE_POLICY = "/cms/policies/admin/POLICY_ID/",
@@ -159,6 +163,7 @@ export enum BackendEndpoints {
   GET_FEEDBACK_ADMIN = "/cms/feedback/admin/",
 
   // right to access information
+  GET_PUBLIC_RIGHT_TO_ACCESS_INFORMATION = "/cms/right-to-access-information/",
   GET_RIGHT_TO_ACCESS_INFORMATION = "/cms/right-to-access-information/",
   UPDATE_RIGHT_TO_ACCESS_INFORMATION = "/cms/right-to-access-information/admin/",
 
@@ -171,4 +176,10 @@ export enum BackendEndpoints {
   DELETE_PLATFORM = "/cms/platforms/admin/PLATFORM_ID/",
   CREATE_PLATFORM = "/cms/platforms/admin/",
   UPDATE_PLATFORM = "/cms/platforms/admin/PLATFORM_ID/",
+  // events
+  GET_EVENTS = "/calendar/events/",
+  GET_EVENTS_ADMIN = "/calendar/events/admin/",
+  CREATE_EVENT = "/calendar/events/admin/",
+  UPDATE_EVENT = "/calendar/events/admin/EVENT_ID/",
+  DELETE_EVENT = "/calendar/events/admin/EVENT_ID/",
 }

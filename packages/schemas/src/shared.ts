@@ -94,13 +94,17 @@ export const urlSchema = ({ locale }: { locale: Locale }) =>
       message: locale.common.global.validation.invalidUrl,
     })
     .refine(
-      (value) =>
-        /^((https|http)?:\/\/)?([\da-z\\.-]+)\.([a-z\\.]{2,6})([\\/\w.-]*)*\/?$/.test(
-          value,
-        ),
-      {
-        message: locale.common.global.validation.invalidUrl,
+      (value) => {
+        const trimmed = value.trim();
+        if (!/^https?:\/\//i.test(trimmed)) return false;
+        try {
+          new URL(trimmed);
+          return true;
+        } catch {
+          return false;
+        }
       },
+      { message: locale.common.global.validation.invalidUrl },
     );
 
 export const textFieldSchema = ({

@@ -7,7 +7,8 @@ import { useParams, usePathname, useRouter } from "next/navigation";
 import { useMemo } from "react";
 
 export function useI18n() {
-  const { lang } = useParams();
+  const params = useParams();
+  const lang = (params?.lang as Lang | undefined) ?? "ar";
   const pathName = usePathname();
   const router = useRouter();
 
@@ -43,7 +44,7 @@ export function useI18n() {
   };
 
   return {
-    lang: ((lang as Lang) || "ar") as Lang,
+    lang: lang as Lang,
     locale: (locale || ar) as Locale,
     isRtl,
     dir,

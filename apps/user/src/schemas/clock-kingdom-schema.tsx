@@ -1,4 +1,4 @@
-import { numberSchema } from "@/schemas";
+import { numberSchema } from "@workspace/schemas";
 import { Locale } from "@workspace/i18n";
 import * as z from "zod";
 

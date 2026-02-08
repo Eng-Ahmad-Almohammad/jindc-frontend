@@ -31,8 +31,6 @@ export function FooterPoliciesPage() {
   if (isPending)
     return <Spinner color="primary" size="lg" className="mx-auto my-20" />;
 
-  console.log(policies?.data);
-
   return (
     <section className="flex flex-col gap-7 px-5">
       <Button

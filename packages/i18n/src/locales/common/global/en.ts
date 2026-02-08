@@ -100,6 +100,7 @@ export const globalEn = {
     governorate: "Governorate",
     flexmonster: "Dashboard",
     userDetails: "User details",
+    calendar: "Statistical calendar",
   },
   content: {
     topics: "Topics",

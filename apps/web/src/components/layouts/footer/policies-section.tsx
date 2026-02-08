@@ -27,6 +27,7 @@ export function PoliciesSection() {
     BASE_BACKEND_API: BASE_BACKEND_API,
     page: 1,
     pageSize: paginationLimit?.policies,
+    isPublic: true,
   });
 
   const {
@@ -34,17 +35,18 @@ export function PoliciesSection() {
     isPending: isRightToAccessInformationPending,
   } = useGetRightToAccessInformation({
     BASE_BACKEND_API: BASE_BACKEND_API,
+    isPublic: true,
   });
 
   const policiesItems = useMemo(() => {
     const array: Tool[] = [];
 
     const policiesItems = (policiesData?.data || []).map(
-      ({ id, ...rest }) =>
+      ({ slug, ...rest }) =>
         ({
-          key: id,
+          key: slug,
           value: localize({ key: "title", lang, object: rest }),
-          href: WebRoutes.POLICIES_PAGE.replace("POLICY_ID", id || ""),
+          href: WebRoutes.POLICIES_PAGE.replace("POLICY_SLUG", slug || ""),
         }) as Tool,
     );
 
@@ -90,6 +92,7 @@ export function PoliciesSection() {
             <MultilingualLink
               lang={lang}
               href={href || WebRoutes.HOME_PAGE}
+              isExternal={href?.startsWith("http")}
               className="text-white font-light text-md hover:text-gray-300 transition-colors"
             >
               {value}

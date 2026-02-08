@@ -1,7 +1,7 @@
 import { Locale } from "@workspace/i18n";
 import * as z from "zod";
 
-import { numberSchema } from "./shared";
+import { numberSchema } from "@workspace/schemas";
 
 export const governorateClockSchema = ({ locale }: { locale: Locale }) =>
   z.object({

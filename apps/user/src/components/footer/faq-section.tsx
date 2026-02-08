@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetFaqs } from "@/hooks";
+import { BASE_BACKEND_API } from "@/constants";
 import {
   Accordion,
   AccordionItem,
@@ -8,6 +8,7 @@ import {
   Spinner,
   useDisclosure,
 } from "@heroui/react";
+import { useGetFaqs } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Plus } from "lucide-react";
 import React from "react";
@@ -19,7 +20,9 @@ export function FaqSection() {
   const { locale } = useI18n();
   const addModalDisclosure = useDisclosure();
 
-  const { data: faqsResponse, isPending } = useGetFaqs();
+  const { data: faqsResponse, isPending } = useGetFaqs({
+    BASE_BACKEND_API: BASE_BACKEND_API,
+  });
 
   const { faq, addFaq, emptyFaqs } = locale.user.footer;
 

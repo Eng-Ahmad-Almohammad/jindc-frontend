@@ -100,6 +100,7 @@ export const globalAr = {
     governorate: "محافظة",
     flexmonster: "لوحة البيانات",
     userDetails: "تفاصيل المستخدم",
+    calendar: "الرزنامة الإحصائية",
   },
   content: {
     topics: "المواضيع",

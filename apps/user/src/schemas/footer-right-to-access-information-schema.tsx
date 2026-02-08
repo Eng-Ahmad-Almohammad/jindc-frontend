@@ -1,5 +1,5 @@
-import { urlSchema } from "@/schemas";
 import { Locale } from "@workspace/i18n";
+import { urlSchema } from "@workspace/schemas";
 import * as z from "zod";
 
 export const footerRightToAccessInformationSchema = ({
