@@ -68,7 +68,7 @@ export function AddModal({
   return (
     <Modal
       isOpen={isOpen}
-      size="lg"
+      size="3xl"
       placement="center"
       onOpenChange={handleOpenChange}
     >
@@ -83,8 +83,9 @@ export function AddModal({
 
         <Divider />
 
-        <ModalBody className="flex flex-col gap-4">
+        <ModalBody className="flex flex-col">
           <MultilingualInput
+            containerClassNames="grid grid-cols-2  gap-y-0 "
             withAccordion={false}
             control={control}
             nameAr="name_ar"
@@ -98,13 +99,13 @@ export function AddModal({
             }}
             withCounter
           />
-
-          <Divider />
-
           <CustomInput
             control={control}
             name="url"
             label={platformModal.url}
+            classNames={{
+              label: "font-bold",
+            }}
             isRequired
             placeholder="https://www.example.com"
             dir="ltr"
