@@ -3,6 +3,9 @@ export const footerAr = {
   sitemap: "خارطة الموقع",
   faq: "الأسئلة الشائعة",
   policies: "السياسات",
+  platforms: "المنصات",
+  emptyPlatforms: "لا توجد منصات متاحة.",
+  visitPlatform: "زيارة المنصة",
   privacyPolicy: "سياسة الخصوصية",
   termsConditions: "الشروط والأحكام",
   informationBank: "البنك المعلومات",
@@ -21,7 +24,7 @@ export const footerAr = {
   address: "العنوان:",
   phone: "الهاتف:",
   email: "البريد الإلكتروني:",
-  workingDays: "ساعات العمل :",
+  workingDays: "أيام العمل :",
   workingHours: "ساعات العمل :",
   copyright:
     "جميع الحقوق محفوظة © 2025  دائرة الإحصاءات العامة و تطوير قسم النشر الإلكتروني",

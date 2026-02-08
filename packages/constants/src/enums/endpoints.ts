@@ -172,7 +172,10 @@ export enum BackendEndpoints {
   CREATE_POPULATION_CLOCK_KINGDOM = "/config/population-global-variables/admin/",
 
   // platforms
+  GET_PUBLIC_PLATFORMS = "/cms/platforms/",
   GET_PLATFORMS = "/cms/platforms/admin/",
+  GET_PUBLIC_PLATFORM = "/cms/platforms/PLATFORM_ID/",
+  GET_PLATFORM = "/cms/platforms/admin/PLATFORM_ID/",
   DELETE_PLATFORM = "/cms/platforms/admin/PLATFORM_ID/",
   CREATE_PLATFORM = "/cms/platforms/admin/",
   UPDATE_PLATFORM = "/cms/platforms/admin/PLATFORM_ID/",

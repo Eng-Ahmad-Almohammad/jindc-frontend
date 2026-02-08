@@ -6,7 +6,6 @@ export * from "./use-get-dashboards";
 export * from "./use-get-clock-kingdom";
 export * from "./use-get-feedback";
 export * from "./use-get-categories";
-export * from "./use-get-platforms";
 export * from "./use-get-users";
 export * from "./use-get-user-details";
 export * from "./use-get-roles";
