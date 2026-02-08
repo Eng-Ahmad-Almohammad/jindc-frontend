@@ -1,7 +1,6 @@
 "use client";
 import {
   ContactUsSection,
-  PlatformsSection,
   PoliciesSection,
   SocialMediaList,
   ToolsSection,
@@ -20,7 +19,6 @@ export function Footer() {
       <div className="w-[90%] mx-auto px-5 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <ToolsSection />
         <PoliciesSection />
-        <PlatformsSection />
         <ContactUsSection />
         <SocialMediaList />
       </div>

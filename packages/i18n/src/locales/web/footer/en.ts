@@ -10,6 +10,7 @@ export const footerEn = {
   termsConditions: "Terms and Conditions",
   informationBank: "Information Bank",
   statisticalCalendar: "Statistical Calendar",
+  sendNotes: "Send Notes",
   economicSocialIndicators: "Economic and Social Indicators",
   mdgIndicators: "MDG Indicators",
   rightToInformation: "Right to Information",

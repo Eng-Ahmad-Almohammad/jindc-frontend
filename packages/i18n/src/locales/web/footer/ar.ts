@@ -10,6 +10,7 @@ export const footerAr = {
   termsConditions: "الشروط والأحكام",
   informationBank: "البنك المعلومات",
   statisticalCalendar: "الرزنامة الإحصائية",
+  sendNotes: "إرسال الملاحظات",
   economicSocialIndicators: "المؤشرات الاقتصادية و الإجتماعية",
   mdgIndicators: "المؤشرات المدنية الإنمائية",
   rightToInformation: "حق الحصول على المعلومات",

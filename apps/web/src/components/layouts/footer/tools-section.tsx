@@ -17,7 +17,7 @@ type Tool = {
 export function ToolsSection() {
   const { locale, lang } = useI18n();
 
-  const { toolsAndServices, faq, assistance, statisticalCalendar } =
+  const { toolsAndServices, faq, assistance, statisticalCalendar, sendNotes } =
     locale.web.footer;
 
   const { data: instructions, isPending: isInstructionsPending } =
@@ -50,16 +50,28 @@ export function ToolsSection() {
       href: WebRoutes.FAQ_PAGE,
     } as Tool;
 
+    const sendNotesItem = {
+      key: "sendNotes",
+      value: sendNotes,
+      href: WebRoutes.SEND_NOTES_PAGE,
+    } as Tool;
+
     const calendarItem = {
       key: "calendar",
       value: statisticalCalendar,
       href: WebRoutes.STATISTICAL_CALENDAR_PAGE,
     } as Tool;
 
-    array.push(...instructionsItems, helpCenterItem, faqItem, calendarItem);
+    array.push(
+      ...instructionsItems,
+      helpCenterItem,
+      faqItem,
+      calendarItem,
+      sendNotesItem,
+    );
 
     return array;
-  }, [instructions, assistance, faq, statisticalCalendar, lang]);
+  }, [instructions, assistance, faq, statisticalCalendar, sendNotes, lang]);
 
   return (
     <div className="flex flex-col gap-2">
