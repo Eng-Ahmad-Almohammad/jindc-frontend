@@ -1,3 +1,5 @@
+"use client";
+
 import { useQuery } from "@tanstack/react-query";
 import { CustomResponse, apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
@@ -16,7 +18,7 @@ export function useGetEvents({
   const { lang } = useI18n();
 
   return useQuery<CustomResponse<Event[]>>({
-    queryKey: ["GetEvents", params],
+    queryKey: ["GetEvents", ...Object.values(params)],
     queryFn: async () => {
       const response = await apiGet<Event[]>({
         baseUrl: BASE_BACKEND_API,
@@ -33,6 +35,7 @@ export function useGetEvents({
           ...(params?.recurrence ? { recurrence: params.recurrence } : {}),
         },
       });
+
       return response;
     },
   });

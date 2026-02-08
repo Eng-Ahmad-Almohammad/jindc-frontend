@@ -45,6 +45,12 @@ export const calenderAr = {
         monthly: "شهري",
         quarterly: "ربع سنة",
       },
+      subtitles: {
+        no_repeat: "حدث لمرة واحدة",
+        yearly: "يتكرر كل سنة",
+        monthly: "يتكرر كل شهر",
+        quarterly: "يتكرر كل 3 أشهر",
+      },
     },
     image: "صورة الحدث",
     currentImage: "الصورة الحالية",
@@ -76,4 +82,27 @@ export const calenderAr = {
       seconds: "ثواني",
     },
   },
+  filters: {
+    allTopics: "جميع المواضيع",
+    clearFilter: "إزالة التصفية",
+  },
+  dayPanel: {
+    noEventsHint: "لا توجد أحداث. استخدم زر + لإضافة حدث.",
+  },
+  deleteConfirm: "هل أنت متأكد من حذف هذا الحدث؟",
+  toasts: {
+    deleteSuccess: "تم الحذف بنجاح",
+    updateSuccess: "تم التحديث بنجاح",
+    updateError: "حدث خطأ أثناء التحديث",
+    success: "تمت العملية بنجاح",
+    error: "حدث خطأ",
+  },
+  aria: {
+    addEvent: "إضافة حدث",
+    edit: "تعديل",
+    delete: "حذف",
+    year: "السنة",
+    month: "الشهر",
+  },
+  eventFallbackLabel: "حدث",
 };

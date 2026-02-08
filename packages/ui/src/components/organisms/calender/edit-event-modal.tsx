@@ -47,6 +47,7 @@ export function EditEventModal({
   queryClient,
 }: EditEventModalProps) {
   const { locale } = useI18n();
+  const { modal, toasts } = locale.common.calender;
 
   const { control, handleSubmit, setValue, watch, reset } =
     useForm<EventSchema>({
@@ -142,27 +143,27 @@ export function EditEventModal({
         const response = await onUpdateEvent(event.id, payload);
         if (response?.success) {
           addToast({
-            title: response?.message ?? "تم التحديث بنجاح",
+            title: response?.message ?? toasts.updateSuccess,
             color: "success",
           });
           if (queryClient) {
-            queryClient.invalidateQueries({ queryKey: ["GetEventsAdmin"] });
+            queryClient.invalidateQueries({ queryKey: ["GetEvents"] });
             if (queryClient.refetchQueries) {
-              queryClient.refetchQueries({ queryKey: ["GetEventsAdmin"] });
+              queryClient.refetchQueries({ queryKey: ["GetEvents"] });
             }
           }
           reset();
           onOpenChange(false);
         } else {
           addToast({
-            title: response?.message ?? "حدث خطأ أثناء التحديث",
+            title: response?.message ?? toasts.updateError,
             color: "danger",
           });
         }
       } catch (error) {
         console.error("Error updating event:", error);
         addToast({
-          title: "حدث خطأ أثناء التحديث",
+          title: toasts.updateError,
           color: "danger",
         });
       }
@@ -180,7 +181,7 @@ export function EditEventModal({
     >
       <ModalContent>
         <form onSubmit={handleSubmit(onSubmit)}>
-          <ModalHeader>تعديل حدث</ModalHeader>
+          <ModalHeader>{modal.title.editEvent}</ModalHeader>
           <ModalBody className="max-h-[75vh] overflow-y-scroll">
             <EventFormContent
               event={event}
@@ -196,8 +197,8 @@ export function EditEventModal({
                 onOpenChange(false);
               }}
               isEditMode={true}
-              submitLabel="تعديل"
-              cancelLabel="الغاء"
+              submitLabel={modal.buttons.edit}
+              cancelLabel={modal.buttons.cancel}
             />
           </ModalBody>
         </form>

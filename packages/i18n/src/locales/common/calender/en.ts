@@ -46,6 +46,12 @@ export const calenderEn = {
         monthly: "Monthly",
         quarterly: "Quarterly",
       },
+      subtitles: {
+        no_repeat: "One-time event",
+        yearly: "Repeats every year",
+        monthly: "Repeats every month",
+        quarterly: "Repeats every 3 months",
+      },
     },
     image: "Image",
     currentImage: "Current Image",
@@ -80,4 +86,27 @@ export const calenderEn = {
       seconds: "Seconds",
     },
   },
+  filters: {
+    allTopics: "All Topics",
+    clearFilter: "Clear filter",
+  },
+  dayPanel: {
+    noEventsHint: "No events. Use the + button to add one.",
+  },
+  deleteConfirm: "Are you sure you want to delete this event?",
+  toasts: {
+    deleteSuccess: "Deleted successfully",
+    updateSuccess: "Updated successfully",
+    updateError: "An error occurred while updating",
+    success: "Success",
+    error: "Error",
+  },
+  aria: {
+    addEvent: "Add event",
+    edit: "Edit",
+    delete: "Delete",
+    year: "Year",
+    month: "Month",
+  },
+  eventFallbackLabel: "Event",
 };

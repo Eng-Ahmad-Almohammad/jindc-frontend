@@ -50,7 +50,7 @@ export function AddEventModal({
     BASE_BACKEND_API: baseBackendApi,
   });
   const topicOptions = topics?.data ?? [];
-  console.log(topicOptions);
+
   const uploaderProps = useUploader({
     labelId: "event-media-file",
     fileTypes: ["image"],

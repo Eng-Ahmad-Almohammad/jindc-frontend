@@ -81,7 +81,7 @@ export function EventFormContent({
       };
     });
   }, [topicOptions, selectedTopicId, lang]);
-  console.log(sectionOptions);
+
   // Determine the date to display
   const displayDate =
     isEditMode && event
@@ -112,7 +112,7 @@ export function EventFormContent({
       <div className="flex flex-col gap-4">
         <div className="flex flex-col">
           <h3 className=" my-2 flex items-center gap-2 border-b border-gray-5 pb-2">
-            <CalendarRange className="size-6 text-primary" /> تاريخ الحدث
+            <CalendarRange className="size-6 text-primary" /> {modal.eventDate}
           </h3>
           {formattedDate && (
             <p className="text-sm text-gray-600 my-4 flex flex-col bg-gray-4 rounded-xl p-5 justify-center items-center gap-2">
@@ -122,12 +122,14 @@ export function EventFormContent({
             </p>
           )}
         </div>
-        <h3 className="font-bold border-b border-gray-5 pb-2">اسم الحدث</h3>
+        <h3 className="font-bold border-b border-gray-5 pb-2">
+          {modal.eventTitle}
+        </h3>
         <MultilingualInput
           control={control}
           nameAr="name_ar"
           nameEn="name_en"
-          label="Title"
+          label={modal.eventTitle}
           inputType="input"
           isRequiredAr
           isRequiredEn
@@ -181,12 +183,14 @@ export function EventFormContent({
           withAccordion={false}
           containerClassName="grid grid-cols-2 gap-3  "
         />
-        <h3 className="font-bold border-b border-gray-5 pb-2">وصف الحدث</h3>
+        <h3 className="font-bold border-b border-gray-5 pb-2">
+          {modal.eventDescription}
+        </h3>
         <MultilingualInput
           control={control}
           nameAr="description_ar"
           nameEn="description_en"
-          label="وصف الحدث"
+          label={modal.eventDescription}
           inputType="textarea"
           isRequiredAr
           isRequiredEn

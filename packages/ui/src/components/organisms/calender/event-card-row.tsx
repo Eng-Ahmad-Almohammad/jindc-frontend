@@ -2,6 +2,7 @@
 
 import { Button } from "@heroui/react";
 import { addToast } from "@heroui/react";
+import { LangKey, type Locale, localize } from "@workspace/i18n";
 import { Event } from "@workspace/types";
 import { Clock, MapPin, Pencil, Trash2 } from "lucide-react";
 import React from "react";
@@ -12,6 +13,7 @@ export function EventCardRow({
   onDelete,
   formatDateTime,
   lang,
+  locale,
   readOnly = false,
 }: {
   event: Event;
@@ -21,17 +23,16 @@ export function EventCardRow({
     message?: string;
   }>;
   formatDateTime: (e: Event) => string;
-  lang: "ar" | "en";
+  lang: LangKey;
+  locale: Locale;
   readOnly?: boolean;
 }) {
+  const { deleteConfirm, toasts, aria } = locale.common.calender;
+
   const handleDelete = async () => {
     if (!onDelete) return;
 
-    const confirmed = window.confirm(
-      lang === "ar"
-        ? "هل أنت متأكد من حذف هذا الحدث؟"
-        : "Are you sure you want to delete this event?",
-    );
+    const confirmed = window.confirm(deleteConfirm);
 
     if (!confirmed) return;
 
@@ -39,7 +40,7 @@ export function EventCardRow({
       const response = await onDelete(event.id);
       if (response?.success) {
         addToast({
-          title: response?.message ?? "تم الحذف بنجاح",
+          title: response?.message ?? toasts.deleteSuccess,
           color: "success",
         });
       }
@@ -47,8 +48,8 @@ export function EventCardRow({
       console.error("Error deleting event:", error);
     }
   };
-  const title = lang === "ar" ? event.name_ar : event.name_en;
-  const place = lang === "ar" ? event.place_ar : event.place_en;
+  const title = localize({ lang, key: "name", object: event });
+  const place = localize({ lang, key: "place", object: event });
   const iconBg = event.event_color || "#6b7280";
   const eventDate = event.occurrence_date
     ? new Date(event.occurrence_date)
@@ -67,7 +68,7 @@ export function EventCardRow({
     >
       <div className="flex items-start gap-4">
         <div
-          className="flex shrink-0 w-16 h-16 rounded-lg flex flex-col items-center justify-center gap-0 overflow-hidden"
+          className="flex shrink-0 w-16 h-16 rounded-lg flex-col items-center justify-center gap-0 overflow-hidden"
           style={{ backgroundColor: iconBg }}
         >
           <span className="text-medium font-bold leading-tight text-white">
@@ -81,12 +82,12 @@ export function EventCardRow({
           <div className="flex flex-wrap gap-2 mb-1">
             {event.topic && (
               <span className="inline-block px-2.5 py-0.5 rounded text-xs font-semibold text-white bg-[#c56a5a50]">
-                {lang === "ar" ? event.topic.name_ar : event.topic.name_en}
+                {localize({ lang, key: "name", object: event.topic })}
               </span>
             )}
             {event.section && (
               <span className="inline-block px-2.5 py-0.5 rounded text-xs font-semibold text-white bg-[#84cc1650]">
-                {lang === "ar" ? event.section.name_ar : event.section.name_en}
+                {localize({ lang, key: "name", object: event.section })}
               </span>
             )}
           </div>
@@ -110,7 +111,7 @@ export function EventCardRow({
             size="sm"
             variant="solid"
             color="warning"
-            aria-label="Edit"
+            aria-label={aria.edit}
             onPress={onSelect}
           >
             <Pencil className="size-5 text-white" />
@@ -120,7 +121,7 @@ export function EventCardRow({
             size="sm"
             variant="solid"
             color="danger"
-            aria-label="Delete"
+            aria-label={aria.delete}
             onPress={handleDelete}
           >
             <Trash2 className="size-5 text-white" />

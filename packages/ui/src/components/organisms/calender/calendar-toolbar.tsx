@@ -1,12 +1,13 @@
 "use client";
 
 import type { CalendarApi } from "@fullcalendar/core";
-import { Button, Select, SelectItem } from "@heroui/react";
+import { Button, ButtonGroup, Select, SelectItem } from "@heroui/react";
 import { Lang } from "@workspace/i18n";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import React, { useMemo } from "react";
+import React, { useCallback, useMemo } from "react";
 
-import { EventFilters, SearchEvent } from "./search-event";
+import type { EventFilters } from "./calendar-types";
+import { SearchEvent } from "./search-event";
 
 type CalendarToolbarProps = {
   calendarApi: () => CalendarApi | null;
@@ -18,9 +19,13 @@ type CalendarToolbarProps = {
   monthLabel: string;
   onDateChange?: (date: Date) => void;
   onViewChange?: (view: "dayGridMonth" | "timeGridWeek") => void;
-  // Search props
+  /** Call before changing view so parent can ignore stale datesSet (e.g. January) until we get the correct range. */
+  onBeforeViewChange?: (date: Date) => void;
   baseBackendApi: string;
+  filters: EventFilters;
   onFiltersChange: (filters: EventFilters) => void;
+  ariaYearLabel: string;
+  ariaMonthLabel: string;
 };
 
 export function CalendarToolbar({
@@ -33,8 +38,12 @@ export function CalendarToolbar({
   monthLabel,
   onDateChange,
   onViewChange,
+  onBeforeViewChange,
   baseBackendApi,
+  filters,
   onFiltersChange,
+  ariaYearLabel,
+  ariaMonthLabel,
 }: CalendarToolbarProps) {
   const localeCode = lang === "ar" ? "ar-EG" : "en-GB";
 
@@ -61,157 +70,164 @@ export function CalendarToolbar({
     });
   }, [currentDate]);
 
-  const handleToday = () => {
+  const handleToday = useCallback(() => {
     const api = calendarApi?.();
     if (!api) return;
     api.today();
-    const newDate = api.getDate();
-    onDateChange?.(newDate);
-  };
+    onDateChange?.(api.getDate());
+  }, [calendarApi, onDateChange]);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     const api = calendarApi?.();
     if (!api) return;
     api.prev();
-    const newDate = api.getDate();
-    onDateChange?.(newDate);
-  };
+    onDateChange?.(api.getDate());
+  }, [calendarApi, onDateChange]);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     const api = calendarApi?.();
     if (!api) return;
     api.next();
-    const newDate = api.getDate();
-    onDateChange?.(newDate);
-  };
+    onDateChange?.(api.getDate());
+  }, [calendarApi, onDateChange]);
 
-  const handleChangeView = (view: "dayGridMonth" | "timeGridWeek") => {
-    const api = calendarApi?.();
-    if (!api) return;
-    api.changeView(view);
-    onViewChange?.(view);
-  };
+  const handleChangeView = useCallback(
+    (view: "dayGridMonth" | "timeGridWeek") => {
+      const api = calendarApi?.();
+      if (!api) return;
+      onBeforeViewChange?.(currentDate);
+      onDateChange?.(currentDate);
+      api.changeView(view);
+      api.gotoDate(currentDate);
+      onViewChange?.(view);
+    },
+    [calendarApi, currentDate, onBeforeViewChange, onDateChange, onViewChange],
+  );
 
-  const handleMonthChange: React.ChangeEventHandler<HTMLSelectElement> = (
-    event,
-  ) => {
-    const api = calendarApi?.();
-    if (!api) return;
-    const newMonth = Number(event.target.value);
-    const newDate = new Date(currentDate.getFullYear(), newMonth, 1);
-    api.gotoDate(newDate);
-    onDateChange?.(newDate);
-  };
+  const handleMonthChange = useCallback(
+    (keys: "all" | Set<React.Key> | undefined) => {
+      const api = calendarApi?.();
+      if (!api) return;
+      const key = keys instanceof Set ? Array.from(keys)[0] : keys;
+      const newMonth =
+        key !== undefined ? Number(key) : api.getDate().getMonth();
+      const calDate = api.getDate();
+      const newDate = new Date(calDate.getFullYear(), newMonth, 1);
+      api.gotoDate(newDate);
+      onDateChange?.(newDate);
+    },
+    [calendarApi, onDateChange],
+  );
 
-  const handleYearChange = (year: string) => {
-    const api = calendarApi?.();
-    if (!api) return;
-    const newYear = Number(year);
-    const newDate = new Date(newYear, currentDate.getMonth(), 1);
-    api.gotoDate(newDate);
-    onDateChange?.(newDate);
-  };
+  const handleYearChange = useCallback(
+    (keys: "all" | Set<React.Key> | undefined) => {
+      const api = calendarApi?.();
+      if (!api) return;
+      const key = keys instanceof Set ? Array.from(keys)[0] : keys;
+      const yearStr = key !== undefined ? String(key) : "";
+      if (!yearStr) return;
+      const newYear = Number(yearStr);
+      const calDate = api.getDate();
+      const newDate = new Date(newYear, calDate.getMonth(), 1);
+      api.gotoDate(newDate);
+      onDateChange?.(newDate);
+    },
+    [calendarApi, onDateChange],
+  );
+
+  const monthSelectKey = currentDate.getMonth().toString();
+  const yearSelectKey = currentDate.getFullYear().toString();
 
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      {/* Left: navigation */}
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="flex items-center rounded-lg overflow-hidden border border-primary/20">
-          <Button
-            onPress={handlePrev}
-            className="px-2 py-2 rounded-none bg-primary text-white hover:bg-slate-800"
-            isIconOnly
-            startContent={
-              <ChevronRight
-                className={`${lang === "en" ? "rotate-180" : ""} size-4`}
-              />
-            }
-          />
-
-          <Button
-            type="button"
-            onPress={handleToday}
-            className="px-3 py-2 rounded-none border-x border-gray-300 bg-primary text-white text-sm"
-          >
-            {todayLabel}
-          </Button>
-
-          <Button
-            onPress={handleNext}
-            className="px-2 py-2 rounded-none bg-primary text-white hover:bg-slate-800"
-            isIconOnly
-            startContent={
-              <ChevronLeft
-                className={`${lang === "en" ? "rotate-180" : ""} size-4`}
-              />
-            }
-          />
-        </div>
-      </div>
-
-      {/* Right: view switch */}
-      <div className="flex items-center gap-2">
-        <Select
-          radius="sm"
-          selectedKeys={[currentDate.getFullYear().toString()]}
-          onSelectionChange={(keys) => handleYearChange(keys?.anchorKey ?? "")}
-          classNames={{
-            trigger: "w-20 bg-primary !text-white",
-            base: "w-fit",
-            listbox: "w-fit",
-          }}
-        >
-          {yearOptions?.map((year) => (
-            <SelectItem key={year.value}>{year.label}</SelectItem>
-          ))}
-        </Select>
-
-        <div className="flex items-center rounded-lg overflow-hidden border ">
-          <Button className="group rounded-none  bg-primary  group-hover:bg-slate-200">
-            <select
-              value={currentDate.getMonth()}
-              onChange={handleMonthChange}
-              className="w-full text-center  h-full text-sm bg-primary text-white focus:outline-none appearance-none cursor-pointer"
-              style={{
-                backgroundImage: "none",
-              }}
-            >
-              {monthOptions.map((month) => (
-                <option key={month.value} value={month.value}>
-                  {month.label}
-                </option>
-              ))}
-            </select>
-          </Button>
-        </div>
-        <SearchEvent
-          lang={lang}
-          baseBackendApi={baseBackendApi}
-          onFiltersChange={onFiltersChange}
+      <ButtonGroup className="me-auto">
+        <Button
+          onPress={handlePrev}
+          color="primary"
+          isIconOnly
+          startContent={
+            <ChevronRight
+              className={`${lang === "en" ? "rotate-180" : ""} size-4`}
+            />
+          }
         />
-        <div className="flex items-center rounded-lg overflow-hidden border border-primary/20">
-          <Button
-            onPress={() => handleChangeView("timeGridWeek")}
-            className={`px-3 py-2 rounded-none text-sm ${
-              currentView === "timeGridWeek"
-                ? "bg-primary text-white"
-                : "bg-slate-100 text-primary hover:bg-slate-200"
-            }`}
-          >
-            {weekLabel}
-          </Button>
-          <Button
-            onPress={() => handleChangeView("dayGridMonth")}
-            className={`px-3 py-2 rounded-none text-sm ${
-              currentView === "dayGridMonth"
-                ? "bg-primary text-white"
-                : "bg-slate-100 text-primary hover:bg-slate-200"
-            }`}
-          >
-            {monthLabel}
-          </Button>
-        </div>
-      </div>
+
+        <Button type="button" onPress={handleToday} color="primary">
+          {todayLabel}
+        </Button>
+
+        <Button
+          onPress={handleNext}
+          isIconOnly
+          color="primary"
+          startContent={
+            <ChevronLeft
+              className={`${lang === "en" ? "rotate-180" : ""} size-4`}
+            />
+          }
+        />
+      </ButtonGroup>
+
+      <Select
+        radius="sm"
+        variant="bordered"
+        className="max-w-[120px]"
+        color="primary"
+        selectedKeys={[yearSelectKey]}
+        onSelectionChange={handleYearChange}
+        aria-label={ariaYearLabel}
+      >
+        {yearOptions.map((year) => (
+          <SelectItem key={String(year.value)}>{year.label}</SelectItem>
+        ))}
+      </Select>
+
+      <Select
+        radius="sm"
+        variant="bordered"
+        color="primary"
+        className="max-w-[120px] me-auto"
+        selectedKeys={[monthSelectKey]}
+        onSelectionChange={handleMonthChange}
+        aria-label={ariaMonthLabel}
+      >
+        {monthOptions.map((month) => (
+          <SelectItem key={String(month.value)}>{month.label}</SelectItem>
+        ))}
+      </Select>
+
+      <SearchEvent
+        lang={lang}
+        filters={filters}
+        onFiltersChange={onFiltersChange}
+        baseBackendApi={baseBackendApi}
+      />
+
+      <ButtonGroup>
+        <Button
+          radius="sm"
+          onPress={() => handleChangeView("timeGridWeek")}
+          className={`px-3 py-2 rounded-none text-sm ${
+            currentView === "timeGridWeek"
+              ? "bg-primary text-white"
+              : "bg-slate-100 text-primary hover:bg-slate-200"
+          }`}
+        >
+          {weekLabel}
+        </Button>
+
+        <Button
+          radius="sm"
+          onPress={() => handleChangeView("dayGridMonth")}
+          className={`px-3 py-2 rounded-none text-sm ${
+            currentView === "dayGridMonth"
+              ? "bg-primary text-white"
+              : "bg-slate-100 text-primary hover:bg-slate-200"
+          }`}
+        >
+          {monthLabel}
+        </Button>
+      </ButtonGroup>
     </div>
   );
 }

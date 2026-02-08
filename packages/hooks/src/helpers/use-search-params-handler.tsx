@@ -28,31 +28,49 @@ export const useSearchParamsHandler = () => {
     [searchParams],
   );
 
-  // Function to append a new query string
-  const appendQueryString = (params: Record<string, string | boolean | undefined>) => {
-    router.push(pathname + "?" + createQueryString(params));
-  };
+  // Function to append/update query string (adds a new history entry).
+  const appendQueryString = useCallback(
+    (params: Record<string, string | boolean | undefined>) => {
+      router.push(pathname + "?" + createQueryString(params));
+    },
+    [pathname, router, createQueryString],
+  );
 
-  // Function to remove a searchParam
-  const removeSearchParam = (key: string) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete(key);
+  // Function to replace current URL with updated query string (no new history entry).
+  const replaceQueryString = useCallback(
+    (params: Record<string, string | boolean | undefined>) => {
+      const query = createQueryString(params);
+      router.replace(query ? `${pathname}?${query}` : pathname, {
+        scroll: false,
+      });
+    },
+    [pathname, router, createQueryString],
+  );
 
-    // Replace + with %20 for proper URL encoding of spaces
-    router.replace(`?${params.toString().replace(/\+/g, "%20")}`, {
-      scroll: false,
-    });
-  };
+  // Function to remove a search param while preserving pathname.
+  const removeSearchParam = useCallback(
+    (key: string) => {
+      const params = new URLSearchParams(searchParams.toString());
+      params.delete(key);
+      const query = params.toString().replace(/\+/g, "%20");
+      router.replace(query ? `${pathname}?${query}` : pathname, {
+        scroll: false,
+      });
+    },
+    [pathname, router, searchParams],
+  );
 
-  // Function to remove a searchParam
-  const clearSearchParams = () => {
-    router.replace("?", { scroll: false });
-  };
+  // Function to clear all search params while preserving pathname.
+  const clearSearchParams = useCallback(() => {
+    router.replace(pathname, { scroll: false });
+  }, [pathname, router]);
 
   return {
     appendQueryString,
+    replaceQueryString,
     removeSearchParam,
     clearSearchParams,
     createQueryString,
+    searchParams,
   };
 };

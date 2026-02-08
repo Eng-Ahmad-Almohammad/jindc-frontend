@@ -1,6 +1,6 @@
 "use client";
 
-import { localize, useI18n } from "@workspace/i18n";
+import { LangKey, localize, useI18n } from "@workspace/i18n";
 import { Event } from "@workspace/types";
 import { CountdownTime, EventStatus } from "@workspace/types";
 import { format } from "date-fns";
@@ -8,7 +8,7 @@ import { Clock } from "lucide-react";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
-function useCountdown(targetDate: Date): CountdownTime {
+function useCountdown(targetTimestamp: number): CountdownTime {
   const [timeLeft, setTimeLeft] = useState<CountdownTime>({
     days: 0,
     hours: 0,
@@ -18,9 +18,8 @@ function useCountdown(targetDate: Date): CountdownTime {
 
   useEffect(() => {
     const calculateTimeLeft = () => {
-      const now = new Date().getTime();
-      const target = targetDate.getTime();
-      const difference = target - now;
+      const now = Date.now();
+      const difference = targetTimestamp - now;
 
       if (difference <= 0) {
         return { days: 0, hours: 0, minutes: 0, seconds: 0 };
@@ -43,7 +42,7 @@ function useCountdown(targetDate: Date): CountdownTime {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [targetDate]);
+  }, [targetTimestamp]);
 
   return timeLeft;
 }
@@ -72,7 +71,7 @@ export function TooltipContent({ event }: { event: Event }) {
     : new Date(event.event_date);
 
   const status = getEventStatus(eventDate);
-  const countdown = useCountdown(eventDate);
+  const countdown = useCountdown(eventDate.getTime());
 
   const title = localize({ lang, key: "name", object: event });
   const description = localize({ lang, key: "description", object: event });
@@ -87,12 +86,12 @@ export function TooltipContent({ event }: { event: Event }) {
 
   // Get month abbreviation based on language
   const monthAbbr =
-    lang === "ar"
+    lang === LangKey.ARABIC
       ? eventDate.toLocaleDateString("ar", { month: "short" }).toUpperCase()
       : format(eventDate, "MMM").toUpperCase();
 
   // Format date based on language
-  const dateLocale = lang === "ar" ? "ar-EG" : "en-US";
+  const dateLocale = lang === LangKey.ARABIC ? "ar-EG" : "en-US";
   const formattedDate = eventDate.toLocaleDateString(dateLocale, {
     year: "numeric",
     month: "long",
@@ -101,31 +100,8 @@ export function TooltipContent({ event }: { event: Event }) {
 
   const formattedDateTime = formattedDate;
 
-  const tooltip = (
-    locale.common.calender as typeof locale.common.calender & {
-      tooltip?: {
-        status: { startsIn: string; inProgress: string; expired: string };
-        countdown: {
-          days: string;
-          hours: string;
-          minutes: string;
-          seconds: string;
-        };
-      };
-    }
-  ).tooltip ?? {
-    status: {
-      startsIn: lang === "ar" ? "يبدأ في" : "Starts in",
-      inProgress: lang === "ar" ? "قيد التنفيذ" : "In progress",
-      expired: lang === "ar" ? "منتهي" : "Expired",
-    },
-    countdown: {
-      days: lang === "ar" ? "أيام" : "Days",
-      hours: lang === "ar" ? "ساعات" : "Hours",
-      minutes: lang === "ar" ? "دقائق" : "Minutes",
-      seconds: lang === "ar" ? "ثواني" : "Seconds",
-    },
-  };
+  const tooltip = locale.common.calender.tooltip;
+  const eventFallbackLabel = locale.common.calender.eventFallbackLabel;
 
   return (
     <div className="w-[400px] bg-white rounded-lg overflow-hidden shadow-lg">
@@ -136,7 +112,7 @@ export function TooltipContent({ event }: { event: Event }) {
             src={
               event.image.startsWith("http") ? event.image : `/${event.image}`
             }
-            alt={title ?? event.name_en ?? event.name_ar ?? "Event"}
+            alt={title ?? event.name_en ?? event.name_ar ?? eventFallbackLabel}
             fill
             className="object-cover"
             unoptimized

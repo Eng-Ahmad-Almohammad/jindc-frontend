@@ -55,6 +55,7 @@ export function EventDetails({
   lang: "ar" | "en";
 }) {
   const { eventDescription } = locale.common.calender.modal;
+  const eventFallbackLabel = locale.common.calender.eventFallbackLabel;
   const eventDate = event.occurrence_date
     ? new Date(event.occurrence_date)
     : new Date(event.event_date);
@@ -87,7 +88,7 @@ export function EventDetails({
       <div className="relative h-[60vh] w-full overflow-hidden rounded-xl">
         <Image
           src={event.image.startsWith("http") ? event.image : `/${event.image}`}
-          alt={event.name_ar ?? event.name_en ?? "Event"}
+          alt={event.name_ar ?? event.name_en ?? eventFallbackLabel}
           fill
           className="object-cover"
           unoptimized

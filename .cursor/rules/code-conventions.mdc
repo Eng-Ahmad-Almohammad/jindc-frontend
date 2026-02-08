@@ -1,6 +1,7 @@
 ---
 name: code-conventions
 description: This rule is for Cursor to follow code conventions we have.
+always: true
 ---
 
 # Overview

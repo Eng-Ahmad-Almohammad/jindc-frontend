@@ -21,6 +21,7 @@ export function DayEventsPanel({
     onDelete?: (id: string) => Promise<void>;
     formatDateTime: (event: Event) => string;
     lang: "ar" | "en";
+    locale: Locale;
   }) => React.ReactNode;
   setSelectedEvent: (event: Event) => void;
   formatEventDateTime: (event: Event) => string;
@@ -31,7 +32,7 @@ export function DayEventsPanel({
     <div>
       {eventsList.length === 0 ? (
         <p className="text-sm text-gray-500">
-          No events. Use the + button to add one.
+          {locale.common.calender.dayPanel.noEventsHint}
         </p>
       ) : (
         <div className="overflow-hidden bg-white">
@@ -46,6 +47,7 @@ export function DayEventsPanel({
                     onSelect={() => setSelectedEvent(event)}
                     formatDateTime={formatEventDateTime}
                     lang={lang}
+                    locale={locale}
                   />
                 }
                 textValue={event.name_ar}
