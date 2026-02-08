@@ -1,11 +1,8 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
+import { getUserPermissionsAction } from "@/actions";
 import { useAuthStore } from "@/stores";
-import { apiGet } from "@workspace/api";
-import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { AuthUser, PermissionsMatrix } from "@workspace/types";
 import { useSession } from "next-auth/react";
 import { ReactNode, useEffect } from "react";
 
@@ -25,27 +22,14 @@ export function UserProvider({ children }: UserProviderProps) {
 
       if (!userId) return;
 
-      const user = await apiGet<AuthUser>({
-        baseUrl: BASE_BACKEND_API,
+      const { user, permissionsMatrix } = await getUserPermissionsAction({
+        userId,
         lang,
-        endpoint: BackendEndpoints.GET_USER_DETAILS,
-        endpointReplacements: {
-          USER_ID: userId,
-        },
       });
 
-      if (!user?.data?.id) return;
+      if (!user?.id || !permissionsMatrix) return;
 
-      setUser(user?.data);
-
-      const permissionsMatrix: Partial<PermissionsMatrix> = {};
-
-      user?.data?.effective_permissions?.forEach(({ code }) => {
-        if (code) {
-          permissionsMatrix[code] = true;
-        }
-      });
-
+      setUser(user);
       setPermissionsMatrix(permissionsMatrix);
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps

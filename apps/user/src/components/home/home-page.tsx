@@ -13,7 +13,6 @@ import {
   Crown,
   ExternalLink,
   FileText,
-  Hash,
   LayoutDashboard,
   LayoutTemplate,
   LucideIcon,
@@ -35,7 +34,6 @@ type RouteKey =
   | "dashboards"
   | "tables"
   | "charts"
-  | "clock"
   | "noteManagement"
   | "users"
   | "platforms";
@@ -99,11 +97,6 @@ export function HomePage() {
         icon: ChartNoAxesCombined,
       },
       {
-        key: "clock",
-        route: UserRoutes.CLOCK_PAGE,
-        icon: Hash,
-      },
-      {
         key: "noteManagement",
         route: UserRoutes.NOTE_MANAGEMENT_PAGE,
         icon: FileText,
@@ -115,16 +108,24 @@ export function HomePage() {
       },
     ];
 
-    if (
-      isAuthorized({
-        permissions: ["identity.user.read_user", "identity.role.read_role"],
-        permissionsMatrix,
-        operation: "or",
-      })
-    ) {
+    const canViewUsers = isAuthorized({
+      permissions: ["identity.user.read_user"],
+      permissionsMatrix,
+      operation: "or",
+    });
+
+    const canViewRoles = isAuthorized({
+      permissions: ["identity.role.read_role"],
+      permissionsMatrix,
+      operation: "or",
+    });
+
+    if (canViewUsers || canViewRoles) {
       routes.push({
         key: "users",
-        route: UserRoutes.USERS_SETTINGS_PAGE,
+        route: canViewUsers
+          ? UserRoutes.USERS_SETTINGS_PAGE
+          : UserRoutes.ROLES_SETTINGS_PAGE,
         icon: UserCircle,
       });
     }

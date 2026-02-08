@@ -1,18 +1,24 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { RoleCard, RoleFormModal } from "@/components";
 import { useGetRoles } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import { Button } from "@heroui/react";
 import { Skeleton } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
+import { UserRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Role } from "@workspace/types";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 
-export function RolesListings() {
+export function RolesListings({ canReadRoles }: { canReadRoles: boolean }) {
   const { locale } = useI18n();
   const { data: roles, isPending, isRefetching } = useGetRoles();
+  const { permissionsMatrix } = useAuthStore();
   const [editingRole, setEditingRole] = useState<Role | null>(null);
+  const { push } = useCustomRouter();
 
   const createDisclosure = useDisclosure();
   const editDisclosure = useDisclosure();
@@ -20,6 +26,16 @@ export function RolesListings() {
   const { rolesSettings } = locale.user.usersSettings;
   const empty = rolesSettings.empty;
   const createRoleLabel = rolesSettings.createRole;
+
+  const canWriteRoles = useMemo(
+    () =>
+      isAuthorized({
+        permissions: ["identity.role.write_role"],
+        permissionsMatrix,
+        operation: "or",
+      }),
+    [permissionsMatrix],
+  );
 
   const handleEdit = (role: Role) => {
     setEditingRole(role);
@@ -31,13 +47,23 @@ export function RolesListings() {
     editDisclosure.onClose();
   };
 
+  if (!canReadRoles) {
+    push({
+      href: UserRoutes.HOME_PAGE,
+    });
+
+    return null;
+  }
+
   return (
     <div className="flex flex-col gap-4 relative">
-      <div className="flex justify-end">
-        <Button color="primary" size="sm" onPress={createDisclosure.onOpen}>
-          {createRoleLabel}
-        </Button>
-      </div>
+      {canWriteRoles && (
+        <div className="flex justify-end">
+          <Button color="primary" size="sm" onPress={createDisclosure.onOpen}>
+            {createRoleLabel}
+          </Button>
+        </div>
+      )}
 
       <menu className="flex flex-col gap-3">
         {(isPending || isRefetching) && (

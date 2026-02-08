@@ -120,6 +120,12 @@ export const globalAr = {
     backHome: "العودة للرئيسية",
     errorMessage: "رسالة الخطأ",
   },
+  unauthorized: {
+    title: "الوصول مقيد",
+    description:
+      "ليس لديك صلاحية لعرض هذه الصفحة. إذا كنت تعتقد أن هذا خطأ، يرجى التواصل مع المسؤول.",
+    backHome: "العودة للرئيسية",
+  },
   underProcess: {
     title: "هذه الصفحة قيد التطوير حاليًا",
     soon: "سيتم إطلاقها قريبًا.",

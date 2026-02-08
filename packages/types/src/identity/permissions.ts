@@ -70,20 +70,20 @@ export type PermissionActionModel =
 export type PermissionCode =
   | "superset_integration.chart.list_superset_charts"
   | "content.governorate.update_governorate"
-  | "calendar_events.calendarevent.write_calendarevent"
-  | "config.populationglobalvariables.update_populationglobalvariables"
-  | "config.populationglobalvariables.create_populationglobalvariables"
-  | "cms.contactus.write_contactus"
-  | "cms.serviceinstruction.write_serviceinstruction"
-  | "cms.socialmedia.write_socialmedia"
-  | "cms.righttoaccessinformation.write_righttoaccessinformation"
-  | "cms.faq.write_faq"
-  | "identity.user.read_user"
-  | "identity.user_role.write_user_role"
-  | "identity.permission.read_permission"
-  | "identity.role.read_role"
-  | "identity.role.write_role"
-  | "identity.role_permission.write_role_permission"
+  | "calendar_events.calendarevent.write_calendarevent" // !done
+  | "config.populationglobalvariables.update_populationglobalvariables" // !done
+  | "config.populationglobalvariables.create_populationglobalvariables" // !done
+  | "cms.contactus.write_contactus" // !done
+  | "cms.serviceinstruction.write_serviceinstruction" // !done
+  | "cms.socialmedia.write_socialmedia" // !done
+  | "cms.righttoaccessinformation.write_righttoaccessinformation" // !done
+  | "cms.faq.write_faq" // !done
+  | "identity.user.read_user" // !done
+  | "identity.user_role.write_user_role" // !done
+  | "identity.permission.read_permission" // !done
+  | "identity.role.read_role" // !done
+  | "identity.role.write_role" // !done
+  | "identity.role_permission.write_role_permission" // !done
   | "kpi.kpi.delete_kpi"
   | "kpi.kpi.update_kpi"
   | "kpi.kpi.create_kpi"

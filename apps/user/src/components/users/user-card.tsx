@@ -6,7 +6,6 @@ import {
   CardBody,
   CardFooter,
   CardHeader,
-  Checkbox,
   Chip,
 } from "@heroui/react";
 import { CardProps } from "@heroui/react";
@@ -18,35 +17,49 @@ import { cn } from "@workspace/ui";
 import { Eye } from "lucide-react";
 import React from "react";
 
+export interface UserCardProps extends CardProps {
+  user: User;
+  isSelectionMode?: boolean;
+  isSelected?: boolean;
+  onSelectionChange?: (selected: boolean) => void;
+  className?: string;
+}
+
 export function UserCard({
   user,
+  isSelectionMode = false,
   isSelected,
   onSelectionChange,
   className,
   ...props
-}: {
-  user: User;
-  isSelected?: boolean;
-  onSelectionChange?: (selected: boolean) => void;
-  className?: string;
-} & CardProps) {
+}: UserCardProps) {
   const { locale } = useI18n();
   const { push } = useCustomRouter();
   const { userCard } = locale.user.usersSettings;
 
-  const handlePress = () => {
+  const handleNavigate = () => {
     push({
       href: UserRoutes.USER_DETAILS_PAGE.replace("USER_ID", user.id ?? ""),
     });
   };
 
+  const handleCardPress = () => {
+    if (isSelectionMode && onSelectionChange) {
+      onSelectionChange(!isSelected);
+    }
+  };
+
   return (
     <Card
       className={cn(
-        "transition-all duration-300 ease-out",
-        isSelected && "bg-primary-50 dark:bg-primary-900/20",
+        "transition-all duration-300 ease-out border border-transparent",
+        isSelectionMode && "cursor-pointer",
+        isSelected &&
+          "bg-primary/20 dark:bg-primary-900/20 border border-primary",
         className,
       )}
+      isPressable={isSelectionMode}
+      onPress={handleCardPress}
       {...props}
     >
       <CardHeader className="flex flex-row justify-between items-center gap-2 w-full">
@@ -55,42 +68,36 @@ export function UserCard({
 
           <p className="text-sm text-gray-400">{user.email}</p>
         </div>
-
-        <Checkbox
-          size="lg"
-          isSelected={isSelected}
-          onValueChange={onSelectionChange}
-        />
       </CardHeader>
 
       <CardBody className="flex flex-col gap-2">
-        <Chip
-          color={user.is_active ? "success" : "default"}
-          variant="flat"
-          size="sm"
-        >
-          {user.is_active ? userCard.active : userCard.inactive}
-        </Chip>
         <div className="flex gap-2 flex-wrap">
-          <Chip color="primary" variant="bordered" size="sm">
+          <Chip color="primary" size="sm">
             {userCard.rolesCount}: {user.role_count}
           </Chip>
-          <Chip color="secondary" variant="bordered" size="sm">
+          <Chip color="secondary" size="sm">
             {userCard.permissionsCount}: {user.effective_permission_count}
           </Chip>
         </div>
       </CardBody>
 
-      <CardFooter className="flex items-center justify-end gap-2">
-        <Button
-          size="sm"
-          variant="ghost"
-          color="primary"
-          isIconOnly
-          startContent={<Eye className="size-4" />}
-          onPress={handlePress}
-        />
-      </CardFooter>
+      {!isSelectionMode && (
+        <CardFooter className="flex items-center justify-end gap-2">
+          <div
+            role="presentation"
+            onClick={(e) => e.stopPropagation()}
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            <Button
+              size="sm"
+              color="primary"
+              isIconOnly
+              startContent={<Eye className="size-4" />}
+              onPress={handleNavigate}
+            />
+          </div>
+        </CardFooter>
+      )}
     </Card>
   );
 }

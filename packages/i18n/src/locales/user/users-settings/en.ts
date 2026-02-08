@@ -40,6 +40,9 @@ export const usersSettingsEn = {
     selectRole: "Select role",
     assign: "Assign",
     selectUsers: "Select at least one user",
+    enterSelectionMode: "Select users",
+    exitSelectionMode: "Cancel selection",
+    selectRoleModalTitle: "Choose a role to assign",
   },
   empty: "No users available",
   rolesSettings: {

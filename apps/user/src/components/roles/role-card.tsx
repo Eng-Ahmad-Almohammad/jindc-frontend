@@ -1,6 +1,8 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { useDeleteRole } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import {
   Button,
   ButtonProps,
@@ -21,7 +23,7 @@ import { useI18n } from "@workspace/i18n";
 import { Role } from "@workspace/types";
 import { ConfirmationModal, cn } from "@workspace/ui";
 import { Eye, Pencil, Trash2 } from "lucide-react";
-import React from "react";
+import React, { useMemo } from "react";
 
 export function RoleCard({
   role,
@@ -38,6 +40,7 @@ export function RoleCard({
   const deleteDisclosure = useDisclosure();
   const { mutateAsync: deleteRole, isPending: isDeleting } = useDeleteRole();
   const queryClient = useQueryClient();
+  const { permissionsMatrix } = useAuthStore();
 
   const { roleCard } = locale.user.usersSettings.rolesSettings;
   const { deleteRole: deleteRoleLocale } =
@@ -45,6 +48,20 @@ export function RoleCard({
   const { buttons } = locale.common.global;
 
   const viewLabel = buttons?.view ?? "View";
+
+  const { canWriteRoles, canViewRoles } = useMemo(
+    () => ({
+      canWriteRoles: isAuthorized({
+        permissions: ["identity.role.write_role"],
+        permissionsMatrix,
+      }),
+      canViewRoles: isAuthorized({
+        permissions: ["identity.role.read_role"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
 
   const handlePress = () => {
     push({
@@ -58,18 +75,21 @@ export function RoleCard({
       color: "primary",
       icon: <Eye className="size-4" />,
       onPress: handlePress,
+      isVisible: canViewRoles,
     },
     {
       label: buttons?.edit,
       color: "warning",
       icon: <Pencil className="size-4" />,
       onPress: () => onEdit(role),
+      isVisible: canWriteRoles,
     },
     {
       label: buttons?.delete,
       color: "danger",
       icon: <Trash2 className="size-4" />,
       onPress: deleteDisclosure.onOpen,
+      isVisible: canWriteRoles,
     },
   ];
 
@@ -132,18 +152,21 @@ export function RoleCard({
         </CardBody>
 
         <CardFooter className="flex items-center justify-end gap-2">
-          {footerButtons.map((item) => (
-            <Tooltip content={item.label} key={item.label}>
-              <Button
-                size="sm"
-                variant="ghost"
-                color={item.color as ButtonProps["color"]}
-                isIconOnly
-                startContent={item.icon}
-                onPress={item.onPress}
-              />
-            </Tooltip>
-          ))}
+          {footerButtons.map(
+            (item) =>
+              item.isVisible && (
+                <Tooltip content={item.label} key={item.label}>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    color={item.color as ButtonProps["color"]}
+                    isIconOnly
+                    startContent={item.icon}
+                    onPress={item.onPress}
+                  />
+                </Tooltip>
+              ),
+          )}
         </CardFooter>
       </Card>
 

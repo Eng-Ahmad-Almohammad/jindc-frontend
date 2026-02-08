@@ -120,6 +120,12 @@ export const globalEn = {
     backHome: "Back to home",
     errorMessage: "Error message",
   },
+  unauthorized: {
+    title: "Access restricted",
+    description:
+      "You don't have permission to view this page. If you believe this is an error, please contact your administrator.",
+    backHome: "Back to home",
+  },
   underProcess: {
     title: "This page is under development",
     soon: "It will be launched soon.",

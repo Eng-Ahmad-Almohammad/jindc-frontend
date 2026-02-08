@@ -12,8 +12,8 @@ import React, { useMemo } from "react";
 export function IdentityTabsNavigator() {
   const { locale } = useI18n();
   const { push } = useCustomRouter();
-  const pathname = usePathname();
   const { permissionsMatrix } = useAuthStore();
+  const pathname = usePathname();
 
   const { filters } = locale.user.usersSettings;
 
@@ -22,43 +22,38 @@ export function IdentityTabsNavigator() {
       isUsersAuthorized: isAuthorized({
         permissions: ["identity.user.read_user"],
         permissionsMatrix,
-        operation: "or",
       }),
       isRolesAuthorized: isAuthorized({
         permissions: ["identity.role.read_role"],
         permissionsMatrix,
-        operation: "or",
       }),
     }),
     [permissionsMatrix],
   );
 
   const selectedKey = useMemo(() => {
-    if (pathname?.includes("users") && isUsersAuthorized) {
+    if (pathname?.includes("users")) {
       return UserRoutes.USERS_SETTINGS_PAGE;
     }
-    if (pathname?.includes("roles") && isRolesAuthorized) {
+    if (pathname?.includes("roles")) {
       return UserRoutes.ROLES_SETTINGS_PAGE;
     }
     return null;
-  }, [pathname, isUsersAuthorized, isRolesAuthorized]);
+  }, [pathname]);
 
   const tabs = useMemo(() => {
-    const result: { key: string; title: string }[] = [];
-
-    if (isUsersAuthorized) {
-      result.push({
+    const result: { key: string; title: string; isdisabled: boolean }[] = [
+      {
         key: UserRoutes.USERS_SETTINGS_PAGE,
         title: filters?.users,
-      });
-    }
-
-    if (isRolesAuthorized) {
-      result.push({
+        isdisabled: !isUsersAuthorized,
+      },
+      {
         key: UserRoutes.ROLES_SETTINGS_PAGE,
         title: filters?.roles,
-      });
-    }
+        isdisabled: !isRolesAuthorized,
+      },
+    ];
 
     return result;
   }, [filters, isUsersAuthorized, isRolesAuthorized]);
@@ -76,7 +71,12 @@ export function IdentityTabsNavigator() {
       }}
     >
       {tabs?.map((item) => (
-        <Tab key={item?.key} title={item?.title} className="font-bold" />
+        <Tab
+          key={item?.key}
+          title={item?.title}
+          isDisabled={item?.isdisabled}
+          className="font-bold"
+        />
       ))}
     </Tabs>
   );

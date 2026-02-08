@@ -1,14 +1,16 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { useDeleteSocialMediaLink } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import { Button, addToast, useDisclosure } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { SocialMediaLink } from "@workspace/types";
-import { ConfirmationModal, cn } from "@workspace/ui";
+import { ConfirmationModal, UnauthorizedAlert, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { Edit2, Trash2 } from "lucide-react";
-import React from "react";
+import React, { useMemo } from "react";
 
 import { SocialMediaLinkModal } from "./social-media-link-modal";
 
@@ -21,6 +23,7 @@ export function FooterSocialMediaLink({ link }: FooterSocialMediaLinkProps) {
   const queryClient = useQueryClient();
   const deleteDisclosure = useDisclosure();
   const editDisclosure = useDisclosure();
+  const { permissionsMatrix } = useAuthStore();
 
   const { mutateAsync: deleteLink, isPending: isDeleting } =
     useDeleteSocialMediaLink();
@@ -29,6 +32,16 @@ export function FooterSocialMediaLink({ link }: FooterSocialMediaLinkProps) {
   const { buttons } = locale.common.global;
 
   const LucideIcon = link?.icon ? getLucideIconComponent(link.icon) : null;
+
+  const { canEditSocialMedia } = useMemo(
+    () => ({
+      canEditSocialMedia: isAuthorized({
+        permissions: ["cms.socialmedia.write_socialmedia"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
 
   const handleDelete = async () => {
     const response = await deleteLink({
@@ -50,6 +63,10 @@ export function FooterSocialMediaLink({ link }: FooterSocialMediaLinkProps) {
       }, 500);
     }
   };
+
+  if (!canEditSocialMedia) {
+    return <UnauthorizedAlert />;
+  }
 
   return (
     <section
