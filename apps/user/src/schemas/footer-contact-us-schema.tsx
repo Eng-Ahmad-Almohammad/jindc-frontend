@@ -1,8 +1,8 @@
-import { compareTime, timeSchema } from "@/schemas";
+import { compareTime, timeSchema } from "@workspace/schemas";
 import { Locale } from "@workspace/i18n";
 import * as z from "zod";
 
-import { phoneNumberSchema, textFieldSchema } from "./shared";
+import { phoneNumberSchema, textFieldSchema } from "@workspace/schemas";
 
 export const footerContactUsSchema = ({ locale }: { locale: Locale }) =>
   z

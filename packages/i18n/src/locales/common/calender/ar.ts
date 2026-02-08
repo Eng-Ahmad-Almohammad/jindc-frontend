@@ -1,0 +1,108 @@
+export const calenderAr = {
+  title: "التقويم",
+  addEvent: "اضافة حدث",
+
+  actions: {
+    today: "اليوم",
+    search: "بحث",
+    filter: "تصفية",
+    print: "طباعة",
+  },
+  views: {
+    month: "شهر",
+    week: "أسبوع",
+    day: "اليوم",
+  },
+  months: {
+    january: "كانون ثاني",
+    february: "شباط",
+    march: "آذار",
+    april: "نيسان",
+    may: "أيار",
+    june: "حزيران",
+    july: "تموز",
+    august: "آب",
+    september: "أيلول",
+    october: "تشرين أول",
+    november: "تشرين ثاني",
+    december: "كانون أول",
+  },
+  errors: {
+    noEvents: "لا يوجد حدث",
+    requiredField: "هذا الحقل مطلوب",
+    minmimumLength: "يجب أن يكون الحقل أطول من 2 حرف",
+  },
+  modal: {
+    title: {
+      addEvent: "اضافة حدث",
+      editEvent: "تعديل حدث",
+    },
+    recurrence: {
+      title: "تكرار الحدث",
+      options: {
+        no_repeat: "لا يوجد تكرار",
+        yearly: "سنوي",
+        monthly: "شهري",
+        quarterly: "ربع سنة",
+      },
+      subtitles: {
+        no_repeat: "حدث لمرة واحدة",
+        yearly: "يتكرر كل سنة",
+        monthly: "يتكرر كل شهر",
+        quarterly: "يتكرر كل 3 أشهر",
+      },
+    },
+    image: "صورة الحدث",
+    currentImage: "الصورة الحالية",
+    buttons: {
+      add: "اضافة",
+      edit: "تعديل",
+      cancel: "إلغاء",
+    },
+    eventDate: "تاريخ الحدث",
+    eventTitle: "اسم الحدث",
+    eventDescription: "وصف الحدث",
+    eventLocation: "موقع الحدث",
+    eventType: "نوع الحدث",
+    eventCategory: "تصنيف الحدث",
+    eventColor: "اللون الحدث",
+    mainTopic: "الموضوع الرئيسي",
+    subTopic: "الموضوع الفرعي",
+  },
+  tooltip: {
+    status: {
+      startsIn: "يبدأ في",
+      inProgress: "قيد التنفيذ",
+      expired: "منتهي",
+    },
+    countdown: {
+      days: "أيام",
+      hours: "ساعات",
+      minutes: "دقائق",
+      seconds: "ثواني",
+    },
+  },
+  filters: {
+    allTopics: "جميع المواضيع",
+    clearFilter: "إزالة التصفية",
+  },
+  dayPanel: {
+    noEventsHint: "لا توجد أحداث. استخدم زر + لإضافة حدث.",
+  },
+  deleteConfirm: "هل أنت متأكد من حذف هذا الحدث؟",
+  toasts: {
+    deleteSuccess: "تم الحذف بنجاح",
+    updateSuccess: "تم التحديث بنجاح",
+    updateError: "حدث خطأ أثناء التحديث",
+    success: "تمت العملية بنجاح",
+    error: "حدث خطأ",
+  },
+  aria: {
+    addEvent: "إضافة حدث",
+    edit: "تعديل",
+    delete: "حذف",
+    year: "السنة",
+    month: "الشهر",
+  },
+  eventFallbackLabel: "حدث",
+};

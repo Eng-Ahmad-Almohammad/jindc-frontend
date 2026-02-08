@@ -29,6 +29,7 @@ export function MultilingualInput({
   onChangeEn,
   endContent,
   withAccordion = true,
+  containerClassName,
   ...props
 }: MultilingualInputProps) {
   const { locale } = useI18n();
@@ -149,7 +150,7 @@ export function MultilingualInput({
       : undefined;
 
   const accordionContent = (
-    <section className={cn("flex flex-col gap-5")}>
+    <section className={cn("flex flex-col gap-5", containerClassName)}>
       <Controller
         control={control}
         name={nameAr}

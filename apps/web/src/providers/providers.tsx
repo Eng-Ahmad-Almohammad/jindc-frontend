@@ -1,7 +1,10 @@
 "use client";
 
+import { getEmperorUIConfig } from "@/configs";
 import { HeroUIProvider, ToastProvider } from "@heroui/react";
+import { EmperorUIProvider } from "@js-empire/emperor-ui";
 import { TanStackProvider } from "@workspace/api";
+import { useI18n } from "@workspace/i18n";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import React, { Fragment } from "react";
 
@@ -10,25 +13,29 @@ type ProvidersProps = {
 };
 
 export function Providers({ children }: ProvidersProps) {
+  const { lang } = useI18n();
+
   return (
     <Fragment>
       <HeroUIProvider>
         <NextThemesProvider attribute="class" defaultTheme="light">
           <TanStackProvider>
-            {children}
-            <ToastProvider
-              placement="top-right"
-              toastProps={{
-                radius: "lg",
-                size: "lg",
-                color: "primary",
-                variant: "flat",
-                timeout: 4000,
-                classNames: {
-                  content: "whitespace-normal overflow-visible text-ellipsis",
-                },
-              }}
-            />
+            <EmperorUIProvider config={getEmperorUIConfig({ lang })}>
+              {children}
+              <ToastProvider
+                placement="top-right"
+                toastProps={{
+                  radius: "lg",
+                  size: "lg",
+                  color: "primary",
+                  variant: "flat",
+                  timeout: 4000,
+                  classNames: {
+                    content: "whitespace-normal overflow-visible text-ellipsis",
+                  },
+                }}
+              />
+            </EmperorUIProvider>
           </TanStackProvider>
         </NextThemesProvider>
       </HeroUIProvider>

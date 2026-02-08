@@ -1,0 +1,246 @@
+"use client";
+
+import type { EventContentArg } from "@fullcalendar/core";
+import FullCalendar from "@fullcalendar/react";
+import { useGetEvents } from "@workspace/hooks";
+import { useI18n } from "@workspace/i18n";
+import type { RecurrenceValue } from "@workspace/types";
+import {
+  AddEventModal,
+  EditEventModal,
+  RenderEvent,
+  useCalendarFiltersFromUrl,
+  useEventHelper,
+} from "@workspace/ui";
+import React, { useCallback, useEffect, useRef } from "react";
+
+import { useCalendarDateRange } from "../../../hooks/helpers/calendar/use-calendar-date-range";
+import { useCalendarMutations } from "../../../hooks/helpers/calendar/use-calendar-mutations";
+import { useDayEventsPanelEffect } from "../../../hooks/helpers/calendar/use-day-events-panel-effect";
+import { CalendarGrid } from "./calendar-grid";
+import { CalendarToolbar } from "./calendar-toolbar";
+import { PlusButtonEvent } from "./plus-button-event";
+
+export function CalendarComponent({
+  baseBackendApi,
+  readOnly = false,
+}: {
+  baseBackendApi: string;
+  readOnly?: boolean;
+}) {
+  const { lang, locale } = useI18n();
+  const { filters, setFilters } = useCalendarFiltersFromUrl();
+  const calendarRef = useRef<FullCalendar>(null);
+  const hasInitialGoto = useRef(false);
+  /** After initial gotoDate, only accept datesSet that matches this month/year so we ignore stale January. */
+  const expectedInitialRef = useRef<{ month: number; year: number } | null>(
+    null,
+  );
+
+  const {
+    currentDate,
+    setCurrentDate,
+    currentView,
+    setCurrentView,
+    dateRange,
+    onDatesSet,
+  } = useCalendarDateRange();
+
+  const {
+    queryClient,
+    createEventMutation,
+    deleteEventMutation,
+    handleUpdateEvent,
+  } = useCalendarMutations({ baseBackendApi });
+
+  const fromDate = dateRange.start.toISOString();
+  const toDate = dateRange.end.toISOString();
+
+  const { data: eventsResponse, isPending } = useGetEvents({
+    params: {
+      from_date: fromDate,
+      to_date: toDate,
+      topic: filters.topic,
+      search: filters.search,
+      section: filters.section,
+      recurrence: filters.recurrence as RecurrenceValue | undefined,
+    },
+    BASE_BACKEND_API: baseBackendApi,
+    isPublic: false,
+  });
+
+  const events = eventsResponse?.data ?? [];
+
+  const {
+    selectedEvent,
+    setSelectedEvent,
+    eventsList,
+    selectedDate,
+    displayEvents,
+    isAddEventModalOpen,
+    setIsAddEventModalOpen,
+    selectedDateForAdd,
+    setSelectedDateForAdd,
+    openModalRef,
+    handleCreateEvent,
+    handleDateClick,
+    formatEventDateTime,
+  } = useEventHelper({
+    initialEvents: events,
+    createEventMutation,
+    deleteEventMutation,
+    queryClient,
+  });
+
+  useDayEventsPanelEffect({
+    selectedDate,
+    eventsList,
+    lang,
+    locale,
+    readOnly,
+    deleteEventMutation,
+    formatEventDateTime,
+    setSelectedEvent,
+  });
+
+  const calendarApi = useCallback(
+    () => calendarRef.current?.getApi() ?? null,
+    [],
+  );
+
+  useEffect(() => {
+    if (hasInitialGoto.current) return undefined;
+    const api = calendarRef.current?.getApi();
+    if (!api) return undefined;
+    hasInitialGoto.current = true;
+    expectedInitialRef.current = {
+      month: currentDate.getMonth(),
+      year: currentDate.getFullYear(),
+    };
+    api.gotoDate(currentDate);
+    return undefined;
+  }, [currentDate]);
+
+  const renderEventContent = useCallback(
+    (eventInfo: EventContentArg) => (
+      <RenderEvent eventInfo={eventInfo} onSelect={setSelectedEvent} />
+    ),
+    [setSelectedEvent],
+  );
+
+  const { calender } = locale.common;
+  const dayCellDidMount = useCallback(
+    (arg: { date: Date; el: HTMLElement }) => {
+      if (!readOnly) {
+        PlusButtonEvent({
+          date: arg.date,
+          el: arg.el,
+          openModalRef: openModalRef.current,
+          ariaLabel: calender.aria.addEvent,
+        });
+      }
+    },
+    [readOnly, openModalRef, calender.aria.addEvent],
+  );
+
+  const onBeforeViewChange = useCallback((date: Date) => {
+    expectedInitialRef.current = {
+      month: date.getMonth(),
+      year: date.getFullYear(),
+    };
+  }, []);
+
+  const handleDatesSet = useCallback(
+    (arg: { start: Date; end: Date; view: { type: string } }) => {
+      if (!hasInitialGoto.current) {
+        if (
+          arg.view.type === "dayGridMonth" ||
+          arg.view.type === "timeGridWeek"
+        ) {
+          setCurrentView(arg.view.type);
+        }
+        return;
+      }
+      const expected = expectedInitialRef.current;
+      if (expected) {
+        const sameMonth =
+          arg.start.getMonth() === expected.month &&
+          arg.start.getFullYear() === expected.year;
+        if (!sameMonth) return;
+        expectedInitialRef.current = null;
+      }
+      setCurrentDate(arg.start);
+      if (
+        arg.view.type === "dayGridMonth" ||
+        arg.view.type === "timeGridWeek"
+      ) {
+        setCurrentView(arg.view.type);
+      }
+      onDatesSet(arg);
+    },
+    [onDatesSet, setCurrentDate, setCurrentView],
+  );
+
+  return (
+    <div className="p-4">
+      <section className="w-full h-full min-h-[60vh] p-5 rounded-xl bg-white flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
+          <CalendarToolbar
+            calendarApi={calendarApi}
+            currentDate={currentDate}
+            currentView={currentView}
+            lang={lang}
+            todayLabel={calender.actions.today}
+            weekLabel={calender.views.week}
+            monthLabel={calender.views.month}
+            onDateChange={setCurrentDate}
+            onViewChange={setCurrentView}
+            onBeforeViewChange={onBeforeViewChange}
+            baseBackendApi={baseBackendApi}
+            filters={filters}
+            onFiltersChange={setFilters}
+            ariaYearLabel={calender.aria.year}
+            ariaMonthLabel={calender.aria.month}
+          />
+
+          <CalendarGrid
+            calendarRef={calendarRef}
+            initialDate={currentDate}
+            isPending={isPending}
+            displayEvents={displayEvents}
+            handleDateClick={handleDateClick}
+            renderEventContent={renderEventContent}
+            dayCellDidMount={dayCellDidMount}
+            onDatesSet={handleDatesSet}
+            todayLabel={calender.actions.today}
+            monthLabel={calender.views.month}
+            weekLabel={calender.views.week}
+            lang={lang}
+          />
+        </div>
+      </section>
+
+      <EditEventModal
+        isOpen={!!selectedEvent}
+        baseBackendApi={baseBackendApi}
+        onOpenChange={(open) => {
+          if (!open) setSelectedEvent(null);
+        }}
+        onUpdateEvent={handleUpdateEvent}
+        event={selectedEvent}
+        queryClient={queryClient}
+      />
+
+      <AddEventModal
+        isOpen={isAddEventModalOpen}
+        baseBackendApi={baseBackendApi}
+        onCreateEvent={handleCreateEvent}
+        onOpenChange={(open) => {
+          setIsAddEventModalOpen(open);
+          if (!open) setSelectedDateForAdd("");
+        }}
+        selectedDate={selectedDateForAdd}
+      />
+    </div>
+  );
+}
