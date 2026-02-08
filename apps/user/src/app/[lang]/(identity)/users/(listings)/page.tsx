@@ -1,11 +1,6 @@
-import { UsersHero, UsersListings } from "@/components";
-import React, { Fragment } from "react";
+import { UsersListings } from "@/components";
+import React from "react";
 
 export default function Page() {
-  return (
-    <Fragment>
-      <UsersHero />
-      <UsersListings />
-    </Fragment>
-  );
+  return <UsersListings />;
 }

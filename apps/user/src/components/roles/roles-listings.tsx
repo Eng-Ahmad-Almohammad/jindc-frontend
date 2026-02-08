@@ -1,14 +1,12 @@
 "use client";
 
-import { RoleCard, RoleFormModal, UsersTabsNavigator } from "@/components";
+import { RoleCard, RoleFormModal } from "@/components";
 import { useGetRoles } from "@/hooks";
-import { Button, Divider } from "@heroui/react";
+import { Button } from "@heroui/react";
 import { Skeleton } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
-import { UserRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Role } from "@workspace/types";
-import { BreadcrumbsComponent } from "@workspace/ui";
 import React, { useState } from "react";
 
 export function RolesListings() {
@@ -20,18 +18,8 @@ export function RolesListings() {
   const editDisclosure = useDisclosure();
 
   const { rolesSettings } = locale.user.usersSettings;
-  const { home } = locale.common.global.breadcrumbs;
-  const { filters } = locale.user.usersSettings;
   const empty = rolesSettings.empty;
   const createRoleLabel = rolesSettings.createRole;
-
-  const crumbs = [
-    { route: UserRoutes.HOME_PAGE, title: home },
-    {
-      route: UserRoutes.ROLES_SETTINGS_PAGE,
-      title: filters?.roles,
-    },
-  ];
 
   const handleEdit = (role: Role) => {
     setEditingRole(role);
@@ -45,10 +33,6 @@ export function RolesListings() {
 
   return (
     <div className="flex flex-col gap-4 relative">
-      <BreadcrumbsComponent crumbs={crumbs} />
-      <Divider />
-      <UsersTabsNavigator />
-
       <div className="flex justify-end">
         <Button color="primary" size="sm" onPress={createDisclosure.onOpen}>
           {createRoleLabel}

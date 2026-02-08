@@ -1,18 +1,12 @@
 "use client";
 
-import {
-  AssignPermissionsModal,
-  RoleFormModal,
-  RolesHero,
-  UsersTabsNavigator,
-} from "@/components";
+import { AssignPermissionsModal, RoleFormModal, RolesHero } from "@/components";
 import { useGetRoleDetails } from "@/hooks";
-import { Button, Divider, Skeleton } from "@heroui/react";
+import { Button, Skeleton } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
-import { BreadcrumbsComponent } from "@workspace/ui";
 import { useParams } from "next/navigation";
 import React, { useState } from "react";
 
@@ -28,26 +22,12 @@ export function RoleDetailsPage() {
   const [editingRole, setEditingRole] = useState(role?.data ?? null);
 
   const { roleDetails } = locale.user.usersSettings;
-  const { home } = locale.common.global.breadcrumbs;
-  const { filters } = locale.user.usersSettings;
 
   const permissionIds =
     role?.data?.permissions?.map((p) => p?.id).filter(Boolean) ?? [];
 
   const hasPermissions = role?.data?.permissions?.length ?? 0 > 0;
   const hasUsers = !!role?.data?.users && role?.data?.users?.length > 0;
-
-  const crumbs = [
-    { route: UserRoutes.HOME_PAGE, title: home },
-    {
-      route: UserRoutes.ROLES_SETTINGS_PAGE,
-      title: filters?.roles,
-    },
-    {
-      route: UserRoutes.ROLE_DETAILS_PAGE,
-      title: roleDetails?.title,
-    },
-  ];
 
   if (isPending) {
     return (
@@ -69,10 +49,6 @@ export function RoleDetailsPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <BreadcrumbsComponent crumbs={crumbs} />
-      <Divider />
-      <UsersTabsNavigator />
-
       <RolesHero
         role={role?.data ?? null}
         editRoleOnOpen={() => editRoleDisclosure.onOpen()}
