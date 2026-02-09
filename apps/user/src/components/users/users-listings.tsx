@@ -1,16 +1,21 @@
 "use client";
 
+import { isAuthorized } from "@/auth/is-authorized";
 import { BulkAssignRoleSection, UsersSearchCard } from "@/components";
 import { UserCard } from "@/components/users/user-card";
 import { useGetUsers } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import { Skeleton } from "@heroui/react";
-import { paginationLimit } from "@workspace/constants";
+import { UserRoutes, paginationLimit } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { useSearchParams } from "next/navigation";
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
-export function UsersListings() {
+export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
   const { locale } = useI18n();
+  const { push } = useCustomRouter();
+  const { permissionsMatrix } = useAuthStore();
   const searchParams = useSearchParams();
 
   const search = searchParams.get("search") ?? undefined;
@@ -25,6 +30,23 @@ export function UsersListings() {
   const [selectedUserIds, setSelectedUserIds] = useState<Set<string>>(
     new Set(),
   );
+  const [isSelectionMode, setIsSelectionMode] = useState(false);
+
+  const { canAssignRoles } = useMemo(
+    () => ({
+      canAssignRoles: isAuthorized({
+        permissions: ["identity.user_role.write_user_role"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
+  useEffect(() => {
+    if (selectedUserIds.size === 0) {
+      setIsSelectionMode(false);
+    }
+  }, [selectedUserIds.size]);
 
   const {
     isPending,
@@ -37,6 +59,14 @@ export function UsersListings() {
     ordering: ordering || undefined,
     isActive,
   });
+
+  if (!canReadUsers) {
+    push({
+      href: UserRoutes.HOME_PAGE,
+    });
+
+    return null;
+  }
 
   const { empty } = locale.common.global;
 
@@ -67,20 +97,28 @@ export function UsersListings() {
     setSelectedUserIds(new Set());
   };
 
+  const exitSelectionMode = () => {
+    setIsSelectionMode(false);
+    setSelectedUserIds(new Set());
+  };
+
   return (
     <div className="flex flex-col gap-4 relative">
       <UsersSearchCard />
 
-      {selectedUserIds.size > 0 && (
+      {canAssignRoles && (
         <BulkAssignRoleSection
           selectedUserIds={Array.from(selectedUserIds)}
           onSuccess={clearSelection}
           handleSelectAll={handleSelectAll}
           usersCount={users?.data?.results?.length || 0}
+          isSelectionMode={isSelectionMode}
+          onEnterSelectionMode={() => setIsSelectionMode(true)}
+          onExitSelectionMode={exitSelectionMode}
         />
       )}
 
-      <menu className="flex flex-col gap-3">
+      <menu className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {(isPending || isRefetching) && (
           <>
             {Array.from({ length: paginationLimit.users }).map((_, index) => (
@@ -99,6 +137,7 @@ export function UsersListings() {
             <UserCard
               key={user.id}
               user={user}
+              isSelectionMode={isSelectionMode}
               isSelected={selectedUserIds.has(user.id ?? "")}
               onSelectionChange={(selected) =>
                 handleSelectionChange(user.id ?? "", selected)

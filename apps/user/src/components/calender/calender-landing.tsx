@@ -1,18 +1,22 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { BASE_BACKEND_API } from "@/constants";
+import { useAuthStore } from "@/stores";
 import { UserRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import {
   Breadcrumb,
   BreadcrumbsComponent,
   CalendarComponent,
+  UnauthorizedAlert,
 } from "@workspace/ui";
-import React from "react";
+import React, { useMemo } from "react";
 
 export function CalendarLanding() {
   const { locale } = useI18n();
   const { breadcrumbs } = locale.common.global;
+  const { permissionsMatrix } = useAuthStore();
 
   const crumbs: Breadcrumb[] = [
     {
@@ -25,11 +29,25 @@ export function CalendarLanding() {
     },
   ];
 
+  const { canEditCalendar } = useMemo(
+    () => ({
+      canEditCalendar: isAuthorized({
+        permissions: ["calendar_events.calendarevent.write_calendarevent"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
   return (
     <section className="w-full flex flex-col gap-4 p-4 container mx-auto">
       <BreadcrumbsComponent crumbs={crumbs} />
 
-      <CalendarComponent baseBackendApi={BASE_BACKEND_API} />
+      {canEditCalendar ? (
+        <CalendarComponent baseBackendApi={BASE_BACKEND_API} />
+      ) : (
+        <UnauthorizedAlert />
+      )}
     </section>
   );
 }

@@ -16,6 +16,7 @@ export const landingPageAr = {
     platforms: "المنصات",
     selectiveIndicators: "راصد",
     statisticalServices: "الخدمات الإحصائية",
+    inistryPlanningIndicators: "البوصلة الإقتصادية",
   },
   banner: {
     title: "مركز البيانات الوطني",
@@ -74,8 +75,9 @@ export const landingPageAr = {
   },
   maps: {
     racingIndicators: "المؤشرات السباقية",
-    inistryPlanningIndicators: "بوصلة الإقتصاد ",
+    inistryPlanningIndicators: "البوصلة الإقتصادية",
     statisticalBook: "الكتاب الإحصائي",
+    calendar: "الرزنامة الإحصائية",
   },
   statisticalServices: {
     AccountChangeService: "خدمة تحويل نوع الحساب",

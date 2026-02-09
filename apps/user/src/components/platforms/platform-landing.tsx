@@ -1,8 +1,9 @@
 "use client";
 
-import { useGetPlatforms } from "@/hooks";
+import { BASE_BACKEND_API } from "@/constants";
 import { Button, useDisclosure } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
+import { useGetPlatforms } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Platform } from "@workspace/types";
 import { BreadcrumbsComponent } from "@workspace/ui";
@@ -15,7 +16,10 @@ import { PlatformTable } from "./platform-table";
 
 export function PlatformLanding() {
   const { locale } = useI18n();
-  const { data: platforms } = useGetPlatforms();
+  const { data: platforms } = useGetPlatforms({
+    BASE_BACKEND_API,
+    isPublic: false,
+  });
   const dummyPlatforms = platforms?.data ?? [];
   const [editPlatform, setEditPlatform] = useState<Platform | null>(null);
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
@@ -41,7 +45,7 @@ export function PlatformLanding() {
     <section className="flex flex-col gap-4 p-10">
       <BreadcrumbsComponent crumbs={crumbs} />
 
-      <div className="p-6 bg-white rounded-lg shadow-md">
+      <div className="p-6 bg-white dark:bg-[#18181b] rounded-lg shadow-md">
         <div className="flex justify-between mb-4">
           <h1 className="text-2xl font-bold">{title}</h1>
 

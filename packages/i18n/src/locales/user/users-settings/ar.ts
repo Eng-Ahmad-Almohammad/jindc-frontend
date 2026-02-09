@@ -40,6 +40,9 @@ export const usersSettingsAr = {
     selectRole: "اختر الدور",
     assign: "تعيين",
     selectUsers: "حدد مستخدمًا واحدًا على الأقل",
+    enterSelectionMode: "تحديد المستخدمين",
+    exitSelectionMode: "إلغاء التحديد",
+    selectRoleModalTitle: "اختر دورًا لتعيينه",
   },
   empty: "لا يوجد مستخدمون",
   rolesSettings: {

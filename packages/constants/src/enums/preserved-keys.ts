@@ -11,4 +11,5 @@ export enum PreservedKeys {
   REFRESH_TOKEN = "refresh-token",
   ERROR_MESSAGE = "error-message",
   LANG = "lang",
+  AUTH_STORAGE_KEY = "auth-storage-key",
 }

@@ -5,10 +5,10 @@ import { Spinner } from "@heroui/react";
 import { PreservedKeys } from "@workspace/constants";
 import { getCookieAction } from "@workspace/utils";
 import { useSession } from "next-auth/react";
-import { usePathname } from "next/navigation";
-import React, { Fragment, useEffect } from "react";
+import { redirect, usePathname } from "next/navigation";
+import React, { Fragment, ReactNode, useEffect } from "react";
 
-export function AuthGuard({ children }: { children: React.ReactNode }) {
+export function AuthGuard({ children }: { children: ReactNode }) {
   const { status } = useSession();
   const { mutateAsync: logout } = useLogout();
   const pathname = usePathname();
@@ -35,6 +35,10 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
         <Spinner size="lg" color="primary" className="m-auto" />
       </div>
     );
+  }
+
+  if (status === "unauthenticated" && !pathname?.includes("auth")) {
+    return redirect("/auth/login");
   }
 
   return <Fragment>{children}</Fragment>;

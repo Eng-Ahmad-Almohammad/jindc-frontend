@@ -1,6 +1,7 @@
 "use client";
 
 import { ContentModal } from "@/components";
+import { SectionDetailsTabsNavigator } from "@/components";
 import { Button, useDisclosure } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { Section } from "@workspace/types";
@@ -9,8 +10,6 @@ import { getLucideIconComponent } from "@workspace/utils";
 import { Plus } from "lucide-react";
 import { useParams } from "next/navigation";
 import React, { useMemo } from "react";
-
-import { SectionDetailsTabsNavigator } from "./section-details-tabs-navigator";
 
 export function SectionDetailsLayout({
   section,

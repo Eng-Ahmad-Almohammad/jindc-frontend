@@ -1,5 +1,7 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
+import { useAuthStore } from "@/stores";
 import { Divider, Tab, Tabs } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter, useWindowSize } from "@workspace/hooks";
@@ -13,34 +15,89 @@ export function FooterHero() {
   const { push } = useCustomRouter();
   const { isSmallDevice } = useWindowSize();
   const pathname = usePathname();
+  const { permissionsMatrix } = useAuthStore();
 
   const { tools, policies, contactUs, contacts, assistant } =
     locale.user.footer;
   const { home } = locale.common.global.breadcrumbs;
   const { routes } = locale.user.home;
 
-  const tabs = [
-    {
-      key: UserRoutes.FOOTER_TOOLS_PAGE,
-      title: tools,
-    },
-    {
-      key: UserRoutes.FOOTER_POLICIES_PAGE,
-      title: policies,
-    },
-    {
-      key: UserRoutes.FOOTER_CONTACT_US_PAGE,
-      title: contactUs,
-    },
-    {
-      key: UserRoutes.FOOTER_CONTACTS_PAGE,
-      title: contacts,
-    },
-    {
-      key: UserRoutes.FOOTER_ASSISTANT_PAGE,
-      title: assistant,
-    },
-  ];
+  const {
+    canEditContactUs,
+    canEditServiceInstructions,
+    canEditSocialMedia,
+    canEditRightToInformation,
+    canEditFaq,
+  } = useMemo(
+    () => ({
+      canEditContactUs: isAuthorized({
+        permissions: ["cms.contactus.write_contactus"],
+        permissionsMatrix,
+      }),
+      canEditServiceInstructions: isAuthorized({
+        permissions: ["cms.serviceinstruction.write_serviceinstruction"],
+        permissionsMatrix,
+      }),
+      canEditSocialMedia: isAuthorized({
+        permissions: ["cms.socialmedia.write_socialmedia"],
+        permissionsMatrix,
+      }),
+      canEditRightToInformation: isAuthorized({
+        permissions: [
+          "cms.righttoaccessinformation.write_righttoaccessinformation",
+        ],
+        permissionsMatrix,
+      }),
+      canEditFaq: isAuthorized({
+        permissions: ["cms.faq.write_faq"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
+  const tabs = useMemo(
+    () => [
+      {
+        key: UserRoutes.FOOTER_TOOLS_PAGE,
+        title: tools,
+        isVisible:
+          canEditServiceInstructions || canEditRightToInformation || canEditFaq,
+      },
+      {
+        key: UserRoutes.FOOTER_POLICIES_PAGE,
+        title: policies,
+        isVisible: true,
+      },
+      {
+        key: UserRoutes.FOOTER_CONTACT_US_PAGE,
+        title: contactUs,
+        isVisible: canEditContactUs,
+      },
+      {
+        key: UserRoutes.FOOTER_CONTACTS_PAGE,
+        title: contacts,
+        isVisible: canEditSocialMedia,
+      },
+      {
+        key: UserRoutes.FOOTER_ASSISTANT_PAGE,
+        title: assistant,
+        isVisible: true,
+      },
+    ],
+    [
+      tools,
+      canEditServiceInstructions,
+      canEditRightToInformation,
+      canEditFaq,
+      policies,
+      contactUs,
+      canEditContactUs,
+      contacts,
+      canEditSocialMedia,
+      assistant,
+    ],
+  );
 
   const crumbs = [
     {
@@ -89,7 +146,12 @@ export function FooterHero() {
         }}
       >
         {tabs?.map((item) => (
-          <Tab key={item?.key} title={item?.title} className="font-bold" />
+          <Tab
+            key={item?.key}
+            title={item?.title}
+            className="font-bold"
+            isDisabled={!item?.isVisible}
+          />
         ))}
       </Tabs>
     </section>

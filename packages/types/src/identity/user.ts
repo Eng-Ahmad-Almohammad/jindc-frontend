@@ -1,16 +1,4 @@
-export interface Permission {
-  id?: string;
-  code?: string;
-  description_en?: string;
-  description_ar?: string;
-  app?: string;
-  model?: string;
-  action?: string;
-  role_count?: number;
-  implies_permission_code?: string | null;
-  created_at?: string;
-  source?: string[];
-}
+import { Permission } from "@workspace/types";
 
 export interface User {
   id?: string;

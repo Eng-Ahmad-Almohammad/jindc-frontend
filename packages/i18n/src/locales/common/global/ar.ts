@@ -100,6 +100,7 @@ export const globalAr = {
     governorates: "المحافظات",
     governorate: "محافظة",
     flexmonster: "لوحة البيانات",
+    userDetails: "تفاصيل المستخدم",
     calendar: "الرزنامة الإحصائية",
   },
   content: {
@@ -119,6 +120,12 @@ export const globalAr = {
     tryAgain: "حاول مرة أخرى",
     backHome: "العودة للرئيسية",
     errorMessage: "رسالة الخطأ",
+  },
+  unauthorized: {
+    title: "الوصول مقيد",
+    description:
+      "ليس لديك صلاحية لعرض هذه الصفحة. إذا كنت تعتقد أن هذا خطأ، يرجى التواصل مع المسؤول.",
+    backHome: "العودة للرئيسية",
   },
   underProcess: {
     title: "هذه الصفحة قيد التطوير حاليًا",

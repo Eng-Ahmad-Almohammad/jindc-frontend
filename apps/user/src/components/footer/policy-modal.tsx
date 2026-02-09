@@ -101,11 +101,17 @@ export function PolicyModal({
       color: response?.success ? "success" : "danger",
     });
 
-    setTimeout(() => {
-      queryClient.invalidateQueries({
-        queryKey: ["GetInstructions"],
-      });
-    }, 1000);
+    if (response?.success) {
+      setCurrentPolicy(null);
+      reset(EMPTY_POLICY_FORM);
+      onClose();
+
+      setTimeout(() => {
+        queryClient.invalidateQueries({
+          queryKey: ["GetPolicies"],
+        });
+      }, 500);
+    }
   };
 
   const handleCancel = () => {

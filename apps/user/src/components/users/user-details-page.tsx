@@ -1,42 +1,28 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
+import { AssignRolesModal } from "@/components";
 import { useGetUserDetails } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import { Button, Skeleton } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
-import { BreadcrumbsComponent, HeroCard } from "@workspace/ui";
+import { HeroCard } from "@workspace/ui";
 import { useParams } from "next/navigation";
-import React from "react";
+import React, { useMemo } from "react";
 
-import { AssignRolesModal } from "../roles/assign-roles-modal";
-
-export function UserDetailsPage() {
+export function UserDetailsPage({ canReadUsers }: { canReadUsers: boolean }) {
   const params = useParams();
+  const { push } = useCustomRouter();
+  const { permissionsMatrix } = useAuthStore();
   const userId = params.userId as string;
 
   const { data: user, isPending } = useGetUserDetails({ userId });
   const { locale, lang } = useI18n();
   const assignRolesDisclosure = useDisclosure();
-
   const { userDetails } = locale.user.usersSettings;
-  const { home } = locale.common.global.breadcrumbs;
-  const { filters } = locale.user.usersSettings;
-
-  const crumbs = [
-    { route: UserRoutes.HOME_PAGE, title: home },
-    {
-      route: UserRoutes.USERS_SETTINGS_PAGE,
-      title: filters?.users,
-    },
-    {
-      route: UserRoutes.USER_DETAILS_PAGE.replace(
-        "USER_ID",
-        user?.data?.id ?? "",
-      ),
-      title: user?.data?.full_name ?? "",
-    },
-  ];
 
   const permissionsByRole =
     user?.data?.effective_permissions?.reduce<
@@ -57,7 +43,26 @@ export function UserDetailsPage() {
 
   const hasPermissions = Object.keys(permissionsByRole).length > 0;
 
-  if (isPending) {
+  const { canAssignRoles, canReadPermissions } = useMemo(
+    () => ({
+      canAssignRoles: isAuthorized({
+        permissions: ["identity.user_role.write_user_role"],
+        permissionsMatrix,
+      }),
+      canReadPermissions: isAuthorized({
+        permissions: ["identity.permission.read_permission"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
+  if (!canReadUsers || isPending) {
+    if (!canReadUsers)
+      push({
+        href: UserRoutes.HOME_PAGE,
+      });
+
     return (
       <div className="flex flex-col gap-4 p-5">
         <Skeleton className="h-8 w-64 rounded" />
@@ -77,17 +82,17 @@ export function UserDetailsPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <BreadcrumbsComponent crumbs={crumbs} />
-
       <HeroCard
         endContent={
-          <Button
-            size="sm"
-            color="primary"
-            onPress={assignRolesDisclosure.onOpen}
-          >
-            {userDetails.assignRoles}
-          </Button>
+          canAssignRoles && (
+            <Button
+              size="sm"
+              color="primary"
+              onPress={assignRolesDisclosure.onOpen}
+            >
+              {userDetails.assignRoles}
+            </Button>
+          )
         }
       >
         <h1 className="text-xl font-bold text-brand-steel">
@@ -111,28 +116,34 @@ export function UserDetailsPage() {
         </div>
       </HeroCard>
 
-      <h2 className="text-lg font-bold">{userDetails.permissionsByRole}</h2>
+      {canReadPermissions && (
+        <>
+          <h2 className="text-lg font-bold">{userDetails.permissionsByRole}</h2>
 
-      {!hasPermissions && (
-        <p className="text-default-500">{userDetails.noPermissions}</p>
-      )}
+          {!hasPermissions && (
+            <p className="text-default-500">{userDetails.noPermissions}</p>
+          )}
 
-      {hasPermissions && (
-        <div className="flex flex-col gap-4">
-          {Object.entries(permissionsByRole).map(([roleName, permissions]) => (
-            <div key={roleName} className="p-4">
-              <h3 className="mb-2 font-semibold">{roleName}</h3>
+          {hasPermissions && (
+            <div className="flex flex-col gap-4">
+              {Object.entries(permissionsByRole).map(
+                ([roleName, permissions]) => (
+                  <div key={roleName} className="p-4">
+                    <h3 className="mb-2 font-semibold">{roleName}</h3>
 
-              <ul className="flex flex-col gap-1 list-disc list-inside">
-                {permissions.map((p) => (
-                  <li key={p?.code} className="text-sm">
-                    {p?.description || p?.code}
-                  </li>
-                ))}
-              </ul>
+                    <ul className="flex flex-col gap-1 list-disc list-inside">
+                      {permissions.map((p) => (
+                        <li key={p?.code} className="text-sm">
+                          {p?.description || p?.code}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ),
+              )}
             </div>
-          ))}
-        </div>
+          )}
+        </>
       )}
 
       <AssignRolesModal

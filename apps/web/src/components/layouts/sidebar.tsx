@@ -29,7 +29,18 @@ export function Sidebar() {
 
   const { mainPage } = locale.web.header.sidebar;
   const { empty } = locale.common.global;
-  const { maps } = locale.web.landingPage;
+  const { statisticalServices, tabs } = locale.web.landingPage;
+
+  const statisticalDataContent = [
+    {
+      name: statisticalServices.AccountChangeService,
+      link: WebRoutes.UNDER_PROCESS_PAGE,
+    },
+    {
+      name: statisticalServices.StatisticalDataRequestServices,
+      link: WebRoutes.UNDER_PROCESS_PAGE,
+    },
+  ];
 
   return (
     <Fragment>
@@ -127,11 +138,38 @@ export function Sidebar() {
             <DrawerFooter>
               <div className="flex flex-col gap-2 w-full">
                 <Divider />
+                <Accordion
+                  itemClasses={{
+                    trigger: "py-1",
+                  }}
+                >
+                  <AccordionItem
+                    title={
+                      <span className="font-bold  inline-block cursor-pointer">
+                        {tabs.statisticalServices}
+                      </span>
+                    }
+                  >
+                    {statisticalDataContent?.map(({ name, link }) => (
+                      <MultilingualLink
+                        key={name}
+                        lang={lang}
+                        href={link}
+                        className="font-bold hover:bg-white/80 transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block"
+                      >
+                        <span className="text-sm text-gray-500 py-2">
+                          {name}
+                        </span>
+                      </MultilingualLink>
+                    ))}
+                  </AccordionItem>
+                </Accordion>
+                <Divider />
                 <MultilingualLink
                   lang={lang}
                   href="https://dos-yearbook.netlify.app/"
                   isExternal={true}
-                  className="font-bold  inline-block cursor-pointer"
+                  className="font-bold px-2  inline-block cursor-pointer"
                   onClick={onClose}
                 >
                   {locale.web.landingPage.maps.statisticalBook}
@@ -140,7 +178,7 @@ export function Sidebar() {
                 <MultilingualLink
                   lang={lang}
                   href={WebRoutes.SEND_NOTES_PAGE}
-                  className="font-bold  inline-block cursor-pointer"
+                  className="font-bold px-2  inline-block cursor-pointer"
                   onClick={onClose}
                 >
                   {locale.common.global.sidebar.sendNote}
@@ -150,7 +188,7 @@ export function Sidebar() {
                 <MultilingualLink
                   lang={lang}
                   href="/"
-                  className="font-bold  inline-block cursor-pointer"
+                  className="font-bold px-2  inline-block cursor-pointer"
                   onClick={onClose}
                 >
                   {locale.common.global.sidebar.login}
@@ -158,18 +196,6 @@ export function Sidebar() {
               </div>
             </DrawerFooter>
           </>
-          <DrawerFooter className="flex flex-col gap-2">
-            <Divider />
-            <MultilingualLink
-              lang={lang}
-              href="https://dos-yearbook.netlify.app/"
-              isExternal={true}
-              className="font-bold hover:bg-white/80 transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block"
-              onClick={onClose}
-            >
-              {maps.statisticalBook}
-            </MultilingualLink>
-          </DrawerFooter>
         </DrawerContent>
       </Drawer>
     </Fragment>
