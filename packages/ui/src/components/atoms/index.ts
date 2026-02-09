@@ -16,3 +16,5 @@ export * from "./custom-time-input";
 export * from "./custom-dropdown";
 export * from "./pagination-component";
 export * from "./custom-checkbox";
+export * from "./unauthorized-alert";
+export * from "./unauthorized-alert";

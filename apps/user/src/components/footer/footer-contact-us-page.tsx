@@ -1,8 +1,10 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { BASE_BACKEND_API } from "@/constants";
 import { useUpdateContactUs } from "@/hooks";
 import { FooterContactUsSchema, footerContactUsSchema } from "@/schemas";
+import { useAuthStore } from "@/stores";
 import { Button, Spinner, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
@@ -13,8 +15,9 @@ import {
   CustomSelect,
   CustomTimeInput,
   MultilingualInput,
+  UnauthorizedAlert,
 } from "@workspace/ui";
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
 type DayKey = keyof typeof en.common.global.days;
@@ -22,6 +25,7 @@ type DayKey = keyof typeof en.common.global.days;
 export function FooterContactUsPage() {
   const { locale, lang } = useI18n();
   const queryClient = useQueryClient();
+  const { permissionsMatrix } = useAuthStore();
 
   const {
     address,
@@ -106,6 +110,16 @@ export function FooterContactUsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [contactUsResponse]);
 
+  const { canEditContactUs } = useMemo(
+    () => ({
+      canEditContactUs: isAuthorized({
+        permissions: ["cms.contactus.write_contactus"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
   const onSubmit = async (data: FooterContactUsSchema) => {
     const formatTime = (time: { hour: number; minute: number }) =>
       `${time.hour.toString().padStart(2, "0")}:${time.minute
@@ -148,6 +162,10 @@ export function FooterContactUsPage() {
 
   if (isPending) {
     return <Spinner color="primary" size="lg" className="mx-auto my-20" />;
+  }
+
+  if (!canEditContactUs) {
+    return <UnauthorizedAlert />;
   }
 
   return (

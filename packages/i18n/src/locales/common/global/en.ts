@@ -99,6 +99,7 @@ export const globalEn = {
     governorates: "Governorates",
     governorate: "Governorate",
     flexmonster: "Dashboard",
+    userDetails: "User details",
     calendar: "Statistical calendar",
   },
   content: {
@@ -118,6 +119,12 @@ export const globalEn = {
     tryAgain: "Try again",
     backHome: "Back to home",
     errorMessage: "Error message",
+  },
+  unauthorized: {
+    title: "Access restricted",
+    description:
+      "You don't have permission to view this page. If you believe this is an error, please contact your administrator.",
+    backHome: "Back to home",
   },
   underProcess: {
     title: "This page is under development",

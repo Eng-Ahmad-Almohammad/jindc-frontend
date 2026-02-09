@@ -1,23 +1,20 @@
 "use client";
 
-import {
-  AssignPermissionsModal,
-  RoleFormModal,
-  RolesHero,
-  UsersTabsNavigator,
-} from "@/components";
+import { isAuthorized } from "@/auth";
+import { AssignPermissionsModal, RoleFormModal, RolesHero } from "@/components";
 import { useGetRoleDetails } from "@/hooks";
-import { Button, Divider, Skeleton } from "@heroui/react";
+import { useAuthStore } from "@/stores";
+import { Button, Skeleton } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
-import { BreadcrumbsComponent } from "@workspace/ui";
 import { useParams } from "next/navigation";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 
-export function RoleDetailsPage() {
+export function RoleDetailsPage({ canReadRoles }: { canReadRoles: boolean }) {
   const params = useParams();
+  const { permissionsMatrix } = useAuthStore();
   const roleId = params.roleId as string;
 
   const { data: role, isPending } = useGetRoleDetails({ roleId });
@@ -28,8 +25,6 @@ export function RoleDetailsPage() {
   const [editingRole, setEditingRole] = useState(role?.data ?? null);
 
   const { roleDetails } = locale.user.usersSettings;
-  const { home } = locale.common.global.breadcrumbs;
-  const { filters } = locale.user.usersSettings;
 
   const permissionIds =
     role?.data?.permissions?.map((p) => p?.id).filter(Boolean) ?? [];
@@ -37,17 +32,29 @@ export function RoleDetailsPage() {
   const hasPermissions = role?.data?.permissions?.length ?? 0 > 0;
   const hasUsers = !!role?.data?.users && role?.data?.users?.length > 0;
 
-  const crumbs = [
-    { route: UserRoutes.HOME_PAGE, title: home },
-    {
-      route: UserRoutes.ROLES_SETTINGS_PAGE,
-      title: filters?.roles,
-    },
-    {
-      route: UserRoutes.ROLE_DETAILS_PAGE,
-      title: roleDetails?.title,
-    },
-  ];
+  const { canViewUsers } = useMemo(
+    () => ({
+      canViewUsers: isAuthorized({
+        permissions: ["identity.user.read_user"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
+  if (!canReadRoles) {
+    push({
+      href: UserRoutes.HOME_PAGE,
+    });
+
+    return (
+      <div className="flex flex-col gap-4 p-5">
+        <Skeleton className="h-8 w-64 rounded" />
+        <Skeleton className="h-40 rounded-lg" />
+        <Skeleton className="h-32 rounded-lg" />
+      </div>
+    );
+  }
 
   if (isPending) {
     return (
@@ -69,10 +76,6 @@ export function RoleDetailsPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <BreadcrumbsComponent crumbs={crumbs} />
-      <Divider />
-      <UsersTabsNavigator />
-
       <RolesHero
         role={role?.data ?? null}
         editRoleOnOpen={() => editRoleDisclosure.onOpen()}
@@ -97,29 +100,35 @@ export function RoleDetailsPage() {
         </ul>
       )}
 
-      <h2 className="text-lg font-bold">{roleDetails.users}</h2>
-      {!hasUsers && <p className="text-default-500">{roleDetails.noUsers}</p>}
+      {canViewUsers && (
+        <>
+          <h2 className="text-lg font-bold">{roleDetails.users}</h2>
+          {!hasUsers && (
+            <p className="text-default-500">{roleDetails.noUsers}</p>
+          )}
 
-      {hasUsers && (
-        <div className="flex flex-col gap-2">
-          {role.data.users?.map((user) => (
-            <Button
-              key={user?.id}
-              variant="flat"
-              className="justify-start"
-              onPress={() =>
-                push({
-                  href: UserRoutes.USER_DETAILS_PAGE.replace(
-                    "USER_ID",
-                    user?.id ?? "",
-                  ),
-                })
-              }
-            >
-              {user?.full_name ?? user?.email ?? user?.id}
-            </Button>
-          ))}
-        </div>
+          {hasUsers && (
+            <div className="flex flex-col gap-2">
+              {role.data.users?.map((user) => (
+                <Button
+                  key={user?.id}
+                  variant="flat"
+                  className="justify-start"
+                  onPress={() =>
+                    push({
+                      href: UserRoutes.USER_DETAILS_PAGE.replace(
+                        "USER_ID",
+                        user?.id ?? "",
+                      ),
+                    })
+                  }
+                >
+                  {user?.full_name ?? user?.email ?? user?.id}
+                </Button>
+              ))}
+            </div>
+          )}
+        </>
       )}
 
       <AssignPermissionsModal

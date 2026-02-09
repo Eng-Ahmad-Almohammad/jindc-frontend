@@ -1,12 +1,14 @@
 "use client";
+import { isAuthorized } from "@/auth";
 import { useCreateKingdomClock } from "@/hooks/mutations";
 import { useGetClockKingdom } from "@/hooks/queries";
 import { ClockKingdomSchema, clockKingdomSchema } from "@/schemas";
+import { useAuthStore } from "@/stores";
 import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
-import { CustomInput } from "@workspace/ui";
-import React, { useEffect } from "react";
+import { CustomInput, UnauthorizedAlert } from "@workspace/ui";
+import React, { useEffect, useMemo } from "react";
 import { Path, SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -15,6 +17,7 @@ type ClockKingdomFormData = z.input<ReturnType<typeof clockKingdomSchema>>;
 export function ClockLanding() {
   const { locale } = useI18n();
   const { mutateAsync: createKingdomClock } = useCreateKingdomClock();
+  const { permissionsMatrix } = useAuthStore();
 
   const {
     title,
@@ -98,6 +101,20 @@ export function ClockLanding() {
     }
   }, [clockKingdomData, reset]);
 
+  const { canEditGlobalClock } = useMemo(
+    () => ({
+      canEditGlobalClock: isAuthorized({
+        permissions: [
+          "config.populationglobalvariables.update_populationglobalvariables",
+          "config.populationglobalvariables.create_populationglobalvariables",
+        ],
+        permissionsMatrix,
+        operation: "or",
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
   const inputsData: {
     label: string;
     name: keyof ClockKingdomFormData;
@@ -162,6 +179,10 @@ export function ClockLanding() {
       });
     }
   };
+
+  if (!canEditGlobalClock) {
+    return <UnauthorizedAlert />;
+  }
 
   return (
     <div className="p-5 m-5 gap-4 bg-white dark:bg-gray-8 rounded-lg">
