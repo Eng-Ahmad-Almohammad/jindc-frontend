@@ -15,6 +15,7 @@ export const landingPageEn = {
     platforms: "Platforms",
     selectiveIndicators: "Observer",
     statisticalServices: "Statistical Services",
+    inistryPlanningIndicators: "Economic Compass",
   },
   banner: {
     title: "National Data Center",
@@ -75,6 +76,7 @@ export const landingPageEn = {
     racingIndicators: "Racing Indicators",
     inistryPlanningIndicators: "Economic Compass",
     statisticalBook: "Statistical Book",
+    calendar: "Statistical Calendar",
   },
   statisticalServices: {
     AccountChangeService: "Account Change Transfer Service",
