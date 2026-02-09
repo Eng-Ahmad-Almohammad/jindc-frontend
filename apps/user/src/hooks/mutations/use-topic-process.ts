@@ -1,7 +1,7 @@
 "use client";
 
 import { BASE_BACKEND_API } from "@/constants";
-import { TopicSchema } from "@/schemas";
+import { ContentSchema } from "@/schemas";
 import { useMutation } from "@tanstack/react-query";
 import { apiDelete, apiPatch, apiPost } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
@@ -21,7 +21,7 @@ export function useTopicProcess() {
       resourceType,
       processType,
     }: {
-      data: Partial<TopicSchema>;
+      data: Partial<ContentSchema>;
       resourceId?: string;
       resourceMetadataId?: string;
       resourceType: "topic" | "section" | "folder";
@@ -84,7 +84,7 @@ export function useTopicProcess() {
       } else {
         const response = await (processType === "update" ? apiPatch : apiPost)<
           Topic,
-          Partial<TopicSchema>
+          Partial<ContentSchema>
         >({
           baseUrl: BASE_BACKEND_API,
           endpoint,

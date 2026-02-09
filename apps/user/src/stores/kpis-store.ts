@@ -8,11 +8,14 @@ export interface KPIsStoreState {
   appendToKpiDraft: (data: Partial<CreateKPISchema>) => void;
   removeFromKpiDraft: (id: string) => void;
   clearKpiDraft: () => void;
+  abortKpiCreation: () => void;
   setKpiDraft: (data: Partial<CreateKPISchema>) => void;
   isSafeToNavigate: boolean;
   setIsSafeToNavigate: (value: boolean) => void;
   isPlacementsLocked: boolean;
   setIsPlacementsLocked: (value: boolean) => void;
+  href?: string;
+  setHref: (href?: string) => void;
   isHydrated: boolean;
   setIsHydrated: (value: boolean) => void;
 }
@@ -45,6 +48,15 @@ const getInitialState = (set: {
       kpiDraft,
     }));
   },
+  abortKpiCreation: () => {
+    set((state) => ({
+      ...state,
+      kpiDraft: {},
+      isPlacementsLocked: false,
+      href: undefined,
+      isSafeToNavigate: false,
+    }));
+  },
   isSafeToNavigate: false,
   setIsSafeToNavigate: (isSafeToNavigate) => {
     set((state) => ({ ...state, isSafeToNavigate }));
@@ -56,6 +68,10 @@ const getInitialState = (set: {
   isPlacementsLocked: false,
   setIsPlacementsLocked: (isPlacementsLocked) => {
     set((state) => ({ ...state, isPlacementsLocked }));
+  },
+  href: undefined,
+  setHref: (href) => {
+    set((state) => ({ ...state, href }));
   },
 });
 

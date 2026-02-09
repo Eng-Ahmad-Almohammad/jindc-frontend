@@ -34,7 +34,7 @@ export function ContentCard({
 
         <h3
           className={cn(
-            "text-start text-lg font-semibold",
+            "text-start text-lg font-semibold line-clamp-1",
             !LucideIcon && "col-span-2",
           )}
         >

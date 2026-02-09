@@ -2,7 +2,9 @@ export const topicsEn = {
   mainTopics: "Main Topics",
   mainTopic: "Main Topic",
   section: "Section",
+  folder: "Folder",
   subTopics: "Sub Topics",
+  subTopic: "Sub Topic",
   folders: "Folders",
   addNewTopic: "Add New Topic",
   addNewSubTopic: "Add New Sub Topic",
@@ -30,5 +32,17 @@ export const topicsEn = {
     mainTopic: "Main Topic",
     subTopic: "Sub Topic",
     folder: "Folder",
+  },
+  tabs: {
+    kpis: "KPIs",
+    trendingKpis: "Trending KPIs",
+    sections: "Sections",
+  },
+  trendingKpisEmpty: "Trending KPIs will be available here soon.",
+  publishStatusFilter: {
+    label: "Publish status",
+    all: "All",
+    published: "Published",
+    unpublished: "Unpublished",
   },
 };

@@ -11,7 +11,7 @@ import { Dataset } from "@workspace/types";
 export function useGetDatasets({
   type,
 }: {
-  type: "published" | "unpublished";
+  type: "published" | "unpublished" | "all";
 }) {
   const { lang } = useI18n();
 
@@ -25,7 +25,7 @@ export function useGetDatasets({
         params: {
           limit: paginationLimit?.datasets,
           offset: 0,
-          is_published: type === "published",
+          ...(type !== "all" && { is_published: type === "published" }),
         },
       });
 

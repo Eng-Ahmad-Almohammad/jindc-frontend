@@ -10,13 +10,15 @@ import { Dashboard } from "@workspace/types";
 
 export function useGetDashboards({
   type,
+  entityId,
 }: {
-  type: "published" | "unpublished";
+  type: "published" | "unpublished" | "all";
+  entityId?: string;
 }) {
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedSupersetResponse<Dashboard>>({
-    queryKey: ["GetDashboards", type],
+    queryKey: ["GetDashboards", type, entityId],
     queryFn: async () => {
       const dashboards = await apiGetPaginated<Dashboard>({
         baseUrl: BASE_BACKEND_API,
@@ -26,6 +28,7 @@ export function useGetDashboards({
           limit: paginationLimit?.dashboards,
           offset: 0,
           is_published: type === "published",
+          entity_id: entityId,
         },
       });
 

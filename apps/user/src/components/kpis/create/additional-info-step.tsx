@@ -10,7 +10,7 @@ import {
   IconPicker,
   MultilingualInput,
 } from "@workspace/ui";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDebounce } from "use-debounce";
 
@@ -21,12 +21,15 @@ export function AdditionalInfoStep() {
     appendToKpiDraft,
     setIsSafeToNavigate,
     removeFromKpiDraft,
+    isHydrated,
   } = useKPIsStore();
 
-  const { control } = useForm<CreateKPISchema>({
+  const { control, reset } = useForm<CreateKPISchema>({
     mode: "all",
-    resolver: zodResolver(createKPISchema()),
+    resolver: zodResolver(createKPISchema({ locale })),
   });
+
+  const isInitializedFromDraftRef = useRef(false);
 
   const [debouncedChangeArgs, setDebouncedChangeArgs] = useState<{
     name: string;
@@ -37,6 +40,22 @@ export function AdditionalInfoStep() {
 
   const { addNewKPI } = locale.user.kpis;
   const { refreshPeriod } = locale.common.forms.select;
+
+  useEffect(() => {
+    if (!isHydrated || isInitializedFromDraftRef.current) return;
+
+    const hasDraftValues =
+      kpiDraft &&
+      Object.values(kpiDraft).some(
+        (value) => value !== undefined && value !== null && value !== "",
+      );
+
+    if (!hasDraftValues) return;
+
+    reset(kpiDraft as Partial<CreateKPISchema> as CreateKPISchema);
+    isInitializedFromDraftRef.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isHydrated, kpiDraft]);
 
   useEffect(() => {
     if (

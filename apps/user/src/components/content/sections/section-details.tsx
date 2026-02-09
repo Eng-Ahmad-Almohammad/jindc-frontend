@@ -1,23 +1,16 @@
 "use client";
 
+import { ContentModal, TopicCardActions } from "@/components";
 import { useGetSectionFolders } from "@/hooks";
 import { Button, Skeleton, useDisclosure } from "@heroui/react";
-import { UserRoutes, paginationLimit } from "@workspace/constants";
+import { paginationLimit } from "@workspace/constants";
 import { localize, useI18n } from "@workspace/i18n";
 import { Section } from "@workspace/types";
-import {
-  BreadcrumbsComponent,
-  ContentCard,
-  HeroCard,
-  TopicChip,
-} from "@workspace/ui";
+import { ContentCard, HeroCard, TopicChip } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { Plus } from "lucide-react";
 import { useParams } from "next/navigation";
 import React, { useMemo } from "react";
-
-import { TopicCardActions } from "./topic-card-actions";
-import { TopicModal } from "./topic-modal";
 
 export function SectionDetails({ section }: { section?: Section | null }) {
   const { locale, lang } = useI18n();
@@ -28,8 +21,7 @@ export function SectionDetails({ section }: { section?: Section | null }) {
     sectionId: sectionId as string,
   });
 
-  const { mainTopics, mainTopic, folders, addNewFolder, noFolders } =
-    locale.user.topics;
+  const { folders, addNewFolder, noFolders } = locale.user.topics;
 
   const { sectionName, sectionDescription, LucideIcon } = useMemo(() => {
     return {
@@ -41,25 +33,8 @@ export function SectionDetails({ section }: { section?: Section | null }) {
     };
   }, [section, lang]);
 
-  const crumbs = [
-    { route: UserRoutes.TOPICS_PAGE, title: mainTopics },
-    {
-      route: UserRoutes.TOPIC_DETAILS_PAGE?.replace(
-        "TOPIC_ID",
-        topicId as string,
-      ),
-      title: mainTopic,
-    },
-    {
-      route: UserRoutes.SECTION_DETAILS_PAGE,
-      title: sectionName,
-    },
-  ];
-
   return (
     <div className="flex flex-col gap-4 p-5">
-      <BreadcrumbsComponent crumbs={crumbs} />
-
       <HeroCard
         endContent={
           <Button
@@ -112,7 +87,7 @@ export function SectionDetails({ section }: { section?: Section | null }) {
         ))}
       </menu>
 
-      <TopicModal
+      <ContentModal
         isOpen={createFolderDisclosure?.isOpen}
         onOpenChange={createFolderDisclosure?.onOpenChange}
         onClose={createFolderDisclosure?.onClose}

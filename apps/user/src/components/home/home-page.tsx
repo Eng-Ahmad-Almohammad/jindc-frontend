@@ -7,16 +7,13 @@ import {
   BookOpen,
   Calendar,
   ChartNoAxesCombined,
-  ChartPie,
   Crown,
   ExternalLink,
   FileText,
   Hash,
-  LayoutDashboard,
   LayoutTemplate,
   LucideIcon,
   MapPin,
-  Table,
   UserCircle,
 } from "lucide-react";
 import React from "react";
@@ -31,7 +28,7 @@ type RouteKey =
   | "topics"
   | "kpis"
   | "dashboards"
-  | "tables"
+  | "datasets"
   | "charts"
   | "clock"
   | "noteManagement"
@@ -69,21 +66,6 @@ const routeConfigs: RouteConfig[] = [
     key: "topics",
     route: UserRoutes.TOPICS_PAGE,
     icon: BookOpen,
-  },
-  {
-    key: "kpis",
-    route: UserRoutes.KPIS_PAGE,
-    icon: ChartPie,
-  },
-  {
-    key: "dashboards",
-    route: UserRoutes.DASHBOARDS_UNPUBLISHED_PAGE,
-    icon: LayoutDashboard,
-  },
-  {
-    key: "tables",
-    route: UserRoutes.DATASETS_UNPUBLISHED_PAGE,
-    icon: Table,
   },
   {
     key: "charts",

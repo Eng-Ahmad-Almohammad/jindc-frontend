@@ -31,6 +31,8 @@ export function KPIsListings({
 
   const { empty } = locale.common.global;
 
+  const isEmpty = data?.data?.results?.length === 0;
+
   return (
     <menu className="grid gap-4 p-5 md:grid-cols-3 lg:grid-cols-4">
       {(isPending || isRefetching) && (
@@ -41,13 +43,13 @@ export function KPIsListings({
         </>
       )}
 
-      {data?.data?.results?.length === 0 && (
+      {!isPending && isEmpty && (
         <p className="col-span-full mx-auto my-10">{empty?.kpis}</p>
       )}
 
-      {data?.data?.results?.map((kpi) => (
-        <KPICard key={kpi?.id} kpi={kpi} />
-      ))}
+      {!isPending &&
+        !isEmpty &&
+        data?.data?.results?.map((kpi) => <KPICard key={kpi?.id} kpi={kpi} />)}
 
       <PaginationComponent
         totalRecords={data?.data?.count || 0}

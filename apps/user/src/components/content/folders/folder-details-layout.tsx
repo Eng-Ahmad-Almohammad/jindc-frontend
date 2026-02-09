@@ -1,0 +1,76 @@
+"use client";
+
+import { useDatasetStore } from "@/stores";
+import { Button } from "@heroui/react";
+import { UserRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
+import { localize, useI18n } from "@workspace/i18n";
+import { Folder } from "@workspace/types";
+import { HeroCard, TopicChip } from "@workspace/ui";
+import { getLucideIconComponent } from "@workspace/utils";
+import { Plus } from "lucide-react";
+import { useParams, usePathname } from "next/navigation";
+import React, { useMemo } from "react";
+
+export function FolderDetailsLayout({
+  folder,
+  children,
+}: {
+  folder?: Folder | null;
+  children: React.ReactNode;
+}) {
+  const { lang, locale } = useI18n();
+  const { folderId } = useParams();
+  const { push } = useCustomRouter();
+  const { addNewDataset } = locale.user.datasets;
+  const pathname = usePathname();
+  const { setHref, setIsNodeLocked, appendToDatasetDraft } = useDatasetStore();
+
+  const handleAddNewDataset = () => {
+    const hrefToNavigate = pathname?.slice(3);
+
+    appendToDatasetDraft({
+      node: folderId as string,
+    });
+    setIsNodeLocked(true);
+    setHref(hrefToNavigate);
+
+    push({ href: UserRoutes.DATASETS_CREATE_PAGE_STEP_1 });
+  };
+
+  const { folderName, folderDescription, LucideIcon } = useMemo(() => {
+    return {
+      folderName: localize({ key: "name", lang, object: folder }) || "",
+      folderDescription:
+        localize({ key: "description", lang, object: folder }) || "",
+      LucideIcon:
+        getLucideIconComponent(folder?.topic_metadata?.icon || "") || null,
+    };
+  }, [folder, lang]);
+
+  return (
+    <div className="flex flex-col gap-4 p-5">
+      <HeroCard>
+        <div className="flex items-center gap-2">
+          {LucideIcon && <LucideIcon className="size-5" />}
+          <h1 className="text-start text-lg font-bold">{folderName}</h1>
+          <TopicChip type="folder" />
+        </div>
+
+        <p className="text-start opacity-60">{folderDescription}</p>
+      </HeroCard>
+
+      <Button
+        size="sm"
+        color="primary"
+        startContent={<Plus />}
+        className="ms-auto"
+        onPress={handleAddNewDataset}
+      >
+        {addNewDataset.addNewDataset}
+      </Button>
+
+      {children}
+    </div>
+  );
+}

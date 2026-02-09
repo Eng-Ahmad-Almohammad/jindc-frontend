@@ -8,7 +8,7 @@ export const homeEn = {
     dashboards: "Dashboards",
     kpis: "KPIs",
     topics: "Topics",
-    tables: "Tables",
+    datasets: "Datasets",
     charts: "Charts",
     clock: "Population Clock Settings",
     noteManagement: "Note Management",

@@ -20,7 +20,7 @@ export function SelectPlaceStep() {
 
   const { control } = useForm<CreateKPISchema>({
     mode: "all",
-    resolver: zodResolver(createKPISchema()),
+    resolver: zodResolver(createKPISchema({ locale })),
     defaultValues: {
       placements: [],
     },

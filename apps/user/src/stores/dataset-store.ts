@@ -8,7 +8,12 @@ export interface DatasetStoreState {
   appendToDatasetDraft: (data: Partial<CreateDatasetSchema>) => void;
   removeFromDatasetDraft: (id: string) => void;
   clearDatasetDraft: () => void;
+  abortDatasetCreation: () => void;
   setDatasetDraft: (data: Partial<CreateDatasetSchema>) => void;
+  href?: string;
+  setHref: (href?: string) => void;
+  isNodeLocked: boolean;
+  setIsNodeLocked: (value: boolean) => void;
   isSafeToNavigate: boolean;
   setIsSafeToNavigate: (value: boolean) => void;
   isHydrated: boolean;
@@ -22,7 +27,21 @@ const getInitialState = (set: {
       | ((state: DatasetStoreState) => DatasetStoreState),
   ): void;
 }): DatasetStoreState => ({
+  href: undefined,
   datasetDraft: {},
+  isNodeLocked: false,
+  setIsNodeLocked: (isNodeLocked) => {
+    set((state) => ({
+      ...state,
+      isNodeLocked,
+    }));
+  },
+  setHref: (href) => {
+    set((state) => ({
+      ...state,
+      href,
+    }));
+  },
   appendToDatasetDraft: (datasetDraft) => {
     set((state) => ({
       ...state,
@@ -45,6 +64,15 @@ const getInitialState = (set: {
     set((state) => ({
       ...state,
       datasetDraft,
+    }));
+  },
+  abortDatasetCreation: () => {
+    set((state) => ({
+      ...state,
+      datasetDraft: {},
+      isNodeLocked: false,
+      href: undefined,
+      isSafeToNavigate: false,
     }));
   },
   isSafeToNavigate: false,
