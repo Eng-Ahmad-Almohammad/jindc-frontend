@@ -40,7 +40,7 @@ export function ContactUsSection() {
       },
       {
         key: "working_days",
-        value: `${workingDays}: ${localize({ key: "working_days", lang, object: item }) || "--"}`,
+        value: `${workingDays} ${localize({ key: "working_days", lang, object: item }) || "--"}`,
       },
     ];
   }, [contactUsData, address, phone, email, workingHours, workingDays, lang]);
