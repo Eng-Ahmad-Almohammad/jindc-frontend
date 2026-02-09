@@ -92,7 +92,7 @@ export function EditModal({
 
         <ModalBody className="flex flex-col">
           <MultilingualInput
-            containerClassNames="grid grid-cols-2  gap-y-0"
+            containerClassName="grid grid-cols-2  gap-y-0"
             withAccordion={false}
             control={control}
             nameAr="name_ar"
