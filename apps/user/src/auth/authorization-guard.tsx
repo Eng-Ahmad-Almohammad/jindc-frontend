@@ -16,8 +16,6 @@ export function AuthorizationGuard({
 }) {
   const { permissionsMatrix } = useAuthStore();
 
-  console.log(permissionsMatrix);
-
   const isAuthorizedResult = useMemo(
     () => isAuthorized({ permissions, permissionsMatrix, operation }),
     [permissions, permissionsMatrix, operation],

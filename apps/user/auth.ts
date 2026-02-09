@@ -79,8 +79,7 @@ export const { handlers, signOut, auth } = NextAuth({
           ...session.user,
           ...token,
         },
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      } as any;
+      };
     },
   },
 });
