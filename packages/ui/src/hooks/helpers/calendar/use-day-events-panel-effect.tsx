@@ -70,12 +70,39 @@ export function useDayEventsPanelEffect({
     let cancelled = false;
     const inject = () => {
       if (cancelled) return;
+      
+      // Try to find day cell in both month view and week view
       const dayCell =
         document.querySelector(`[data-date="${selectedDate}"]`) ??
-        document.querySelector(`.fc-daygrid-day[data-date="${selectedDate}"]`);
+        document.querySelector(`.fc-daygrid-day[data-date="${selectedDate}"]`) ??
+        document.querySelector(`.fc-timegrid-day[data-date="${selectedDate}"]`);
+      
       if (!dayCell) return;
-      const row = dayCell.closest("tr");
-      if (!row) return;
+      
+      // Check if we're in week view (timeGridWeek)
+      const isWeekView = dayCell.classList.contains("fc-timegrid-day");
+      
+      let targetRow: HTMLTableRowElement | null = null;
+      
+      if (isWeekView) {
+        // In week view, find the timegrid body and get its LAST row (bottom of all time slots)
+        const timegridBody = dayCell.closest(".fc-timegrid-body");
+        if (timegridBody) {
+          const rows = timegridBody.querySelectorAll("tr");
+          if (rows.length > 0) {
+            targetRow = rows[rows.length - 1] as HTMLTableRowElement;
+          }
+        }
+        // Fallback: if we can't find the timegrid body, use the clicked cell's row
+        if (!targetRow) {
+          targetRow = dayCell.closest("tr");
+        }
+      } else {
+        // In month view, use the row containing the day cell
+        targetRow = dayCell.closest("tr");
+      }
+      
+      if (!targetRow) return;
 
       const container = document.createElement("tr");
       container.id = "day-events-container";
@@ -86,7 +113,7 @@ export function useDayEventsPanelEffect({
       div.id = "day-events-wrapper";
       td.appendChild(div);
       container.appendChild(td);
-      row.insertAdjacentElement("afterend", container);
+      targetRow.insertAdjacentElement("afterend", container);
 
       const root = createRoot(div);
       dayEventsRootRef.current = root;

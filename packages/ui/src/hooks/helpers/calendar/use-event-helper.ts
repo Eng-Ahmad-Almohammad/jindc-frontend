@@ -1,13 +1,14 @@
 "use client";
 
 import { addToast } from "@heroui/react";
-import { LangKey, localize, useI18n } from "@workspace/i18n";
+import {  localize, useI18n } from "@workspace/i18n";
 import {
   CreateEventPayload,
   DisplayEvent,
   Event,
   QueryClient,
 } from "@workspace/types";
+import { formatDateWithArabicMonths } from "@workspace/utils";
 import type { CustomResponse } from "@workspace/api";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -67,12 +68,7 @@ export function useEventHelper({
       const date = e.occurrence_date
         ? new Date(e.occurrence_date)
         : new Date(e.event_date);
-      const dateLocale = lang === LangKey.ARABIC ? "ar-EG" : "en-US";
-      return date.toLocaleDateString(dateLocale, {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
+      return formatDateWithArabicMonths(date, lang);
     },
     [lang],
   );

@@ -10,6 +10,13 @@
 .fc-day {
   position: relative !important;
 }
+.fc-timeGridWeek-view .fc-timegrid-body,
+.fc-timegrid-divider {
+  display: none !important;
+}
+.fc-daygrid-day-top {
+  flex-direction: row !important;
+}
 .fc-col-header {
   background-color: transparent !important;
   color: var(--color-green-1) !important;
@@ -22,12 +29,12 @@
 th {
   vertical-align: middle !important;
 }
-/* Button positioned on the right by default (for RTL/Arabic) */
+/* Button positioned on the left by default (for RTL/Arabic) - so number is on the right */
 .fc-day-plus-button {
   position: absolute !important;
   top: 4px !important;
-  right: 4px !important;
-  left: auto !important;
+  left: 4px !important;
+  right: auto !important;
   width: 28px !important;
   height: 28px !important;
   min-width: 28px !important;
@@ -48,10 +55,10 @@ th {
     transform 0.2s ease !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
 }
-/* For English (LTR), position button on the left */
+/* For English (LTR), position button on the right - so number is on the left */
 .fc-direction-ltr .fc-day-plus-button {
-  left: 4px !important;
-  right: auto !important;
+  right: 4px !important;
+  left: auto !important;
 }
 .fc-day-plus-button:hover {
   background-color: #16a34a !important;

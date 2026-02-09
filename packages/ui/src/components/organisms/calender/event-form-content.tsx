@@ -5,6 +5,7 @@ import { Uploader } from "@js-empire/emperor-ui";
 import { localize, useI18n } from "@workspace/i18n";
 import { EventSchema } from "@workspace/schemas";
 import { Event, Topic } from "@workspace/types";
+import { formatDateWithWeekdayAndArabicMonths } from "@workspace/utils";
 import {
   ColorPicker,
   CustomDropdown,
@@ -99,12 +100,7 @@ export function EventFormContent({
         : null;
 
   const formattedDate = displayDate
-    ? displayDate.toLocaleDateString(lang === "ar" ? "ar-EG" : "en-US", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
+    ? formatDateWithWeekdayAndArabicMonths(displayDate, lang)
     : "";
 
   return (

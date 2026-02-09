@@ -34,3 +34,113 @@ export function formatDateForAPI(
   const dayStr = String(day).padStart(2, '0');
   return `${yearStr}-${monthStr}-${dayStr}`;
 }
+
+/**
+ * Traditional Arabic month names mapping (month index 0-11)
+ */
+const ARABIC_MONTHS: Record<number, string> = {
+  0: "كانون الثاني", // January
+  1: "شباط", // February
+  2: "آذار", // March
+  3: "نيسان", // April
+  4: "أيار", // May
+  5: "حزيران", // June
+  6: "تموز", // July
+  7: "آب", // August
+  8: "أيلول", // September
+  9: "تشرين الأول", // October
+  10: "تشرين الثاني", // November
+  11: "كانون الأول", // December
+};
+
+/**
+ * Traditional Arabic month abbreviations mapping (month index 0-11)
+ */
+const ARABIC_MONTHS_SHORT: Record<number, string> = {
+  0: "كانون الثاني",
+  1: "شباط",
+  2: "آذار",
+  3: "نيسان",
+  4: "أيار",
+  5: "حزيران",
+  6: "تموز",
+  7: "آب",
+  8: "أيلول",
+  9: "تشرين الأول",
+  10: "تشرين الثاني",
+  11: "كانون الأول",
+};
+
+/**
+ * Gets the Arabic month name for a given date
+ * @param date - Date object
+ * @param lang - Language code ("ar" or "en")
+ * @returns Month name in the specified language
+ */
+export function getMonthName(date: Date, lang: "ar" | "en"): string {
+  if (lang === "ar") {
+    return ARABIC_MONTHS[date.getMonth()] || "";
+  }
+  return date.toLocaleDateString("en-US", { month: "long" });
+}
+
+/**
+ * Gets the Arabic month abbreviation for a given date
+ * @param date - Date object
+ * @param lang - Language code ("ar" or "en")
+ * @returns Month abbreviation in the specified language
+ */
+export function getMonthAbbr(date: Date, lang: "ar" | "en"): string {
+  if (lang === "ar") {
+    return ARABIC_MONTHS_SHORT[date.getMonth()] || "";
+  }
+  return date.toLocaleDateString("en-US", { month: "short" });
+}
+
+/**
+ * Formats a date with traditional Arabic month names
+ * @param date - Date object
+ * @param lang - Language code ("ar" or "en")
+ * @returns Formatted date string
+ */
+export function formatDateWithArabicMonths(
+  date: Date,
+  lang: "ar" | "en"
+): string {
+  if (lang === "ar") {
+    const day = date.getDate();
+    const month = ARABIC_MONTHS[date.getMonth()] || "";
+    const year = date.getFullYear();
+    return `${day} ${month} ${year}`;
+  }
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+/**
+ * Formats a date with weekday and traditional Arabic month names
+ * @param date - Date object
+ * @param lang - Language code ("ar" or "en")
+ * @returns Formatted date string with weekday
+ */
+export function formatDateWithWeekdayAndArabicMonths(
+  date: Date,
+  lang: "ar" | "en"
+): string {
+  if (lang === "ar") {
+    const weekday = date.toLocaleDateString("ar-EG", { weekday: "long" });
+    const day = date.getDate();
+    const month = ARABIC_MONTHS[date.getMonth()] || "";
+    const year = date.getFullYear();
+    return `${weekday}، ${day} ${month} ${year}`;
+  }
+  return date.toLocaleDateString("en-US", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
