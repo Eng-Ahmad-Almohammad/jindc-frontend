@@ -45,7 +45,7 @@ export function PlatformLanding() {
     <section className="flex flex-col gap-4 p-10">
       <BreadcrumbsComponent crumbs={crumbs} />
 
-      <div className="p-6 bg-white rounded-lg shadow-md">
+      <div className="p-6 bg-white dark:bg-[#18181b] rounded-lg shadow-md">
         <div className="flex justify-between mb-4">
           <h1 className="text-2xl font-bold">{title}</h1>
 

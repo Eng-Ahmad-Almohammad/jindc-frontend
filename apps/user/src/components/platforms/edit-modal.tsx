@@ -77,7 +77,12 @@ export function EditModal({
   };
 
   return (
-    <Modal placement="center" isOpen={isOpen} onOpenChange={onOpenChange}>
+    <Modal
+      size="3xl"
+      placement="center"
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
+    >
       <ModalContent
         className="px-4 py-2"
         as="form"
@@ -85,8 +90,9 @@ export function EditModal({
       >
         <ModalHeader>{editTitle}</ModalHeader>
 
-        <ModalBody className="flex flex-col gap-4">
+        <ModalBody className="flex flex-col">
           <MultilingualInput
+            containerClassName="grid grid-cols-2  gap-y-0"
             withAccordion={false}
             control={control}
             nameAr="name_ar"
@@ -101,7 +107,14 @@ export function EditModal({
             withCounter
           />
 
-          <CustomInput control={control} name="url" label={url} />
+          <CustomInput
+            control={control}
+            classNames={{
+              label: "font-bold",
+            }}
+            name="url"
+            label={url}
+          />
         </ModalBody>
 
         <ModalFooter>
