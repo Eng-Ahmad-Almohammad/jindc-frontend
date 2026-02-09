@@ -8,6 +8,7 @@ import React, { useMemo } from "react";
 import { Controller, useFormState } from "react-hook-form";
 
 export function MultilingualInput({
+  withTitle = true,
   control,
   nameAr,
   nameEn,
@@ -229,7 +230,9 @@ export function MultilingualInput({
       >
         <div>
           {displayError && (
-            <span className={cn("text-left text-danger", errorMessageClassName)}>
+            <span
+              className={cn("text-left text-danger", errorMessageClassName)}
+            >
               {displayError}
             </span>
           )}
@@ -250,7 +253,7 @@ export function MultilingualInput({
   if (!withAccordion) {
     return (
       <div className={cn("flex flex-col gap-5", className)}>
-        {titleElement}
+        {withTitle && titleElement}
         {accordionContent}
       </div>
     );

@@ -15,6 +15,10 @@
   color: var(--color-green-1) !important;
   height: 5vh !important;
 }
+.dark .fc-col-header {
+  background-color: var(--color-gray-8) !important;
+  color: var(--color-gray-6) !important;
+}
 th {
   vertical-align: middle !important;
 }
