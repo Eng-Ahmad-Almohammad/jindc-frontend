@@ -74,6 +74,7 @@ export enum BackendEndpoints {
   CREATE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/",
   DELETE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/",
 
+  GET_FOLDER_DETAILS = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/",
   GET_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/",
   UPDATE_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/METADATA_ID/",
   CREATE_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/",

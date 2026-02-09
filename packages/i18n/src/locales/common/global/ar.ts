@@ -16,6 +16,7 @@ export const globalAr = {
     dashboards: "لا يوجد لوحات بيانية متاحة",
     placements: "لا يوجد مواقع متاحة",
     sections: "لا يوجد مواضيع فرعية متاحة",
+    topics: "لا توجد مواضيع رئيسية بعد. أضف أول موضوع للبدء.",
   },
   search: {
     placeholder: "بحث",
@@ -146,6 +147,7 @@ export const globalAr = {
     logout: "تسجيل خروج",
   },
   validation: {
+    invalidColor: "يرجى تحديد لون صالح (#10b981)",
     invalidTime: "يرجى تحديد الوقت",
     timeToAfterTimeFrom: "يجب أن يكون وقت الانتهاء بعد وقت البدء",
     required: "هذا الحقل مطلوب",

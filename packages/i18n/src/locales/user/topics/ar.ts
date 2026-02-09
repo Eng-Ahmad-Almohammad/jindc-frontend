@@ -2,7 +2,9 @@ export const topicsAr = {
   mainTopics: "المواضيع الرئيسية",
   mainTopic: "الموضوع الرئيسي",
   section: "القسم",
+  folder: "المجلد",
   subTopics: "المواضيع الفرعية",
+  subTopic: "الموضوع الفرعي",
   folders: "المجلدات",
   addNewTopic: "إضافة موضوع رئيسي",
   addNewSubTopic: "إضافة موضوع فرعي",
@@ -30,5 +32,17 @@ export const topicsAr = {
     mainTopic: "موضوع رئيسي",
     subTopic: "موضوع فرعي",
     folder: "مجلد",
+  },
+  tabs: {
+    kpis: "مؤشرات الأداء",
+    trendingKpis: "المؤشرات الرائجة",
+    sections: "الأقسام",
+  },
+  trendingKpisEmpty: "ستظهر المؤشرات الرائجة هنا قريباً.",
+  publishStatusFilter: {
+    label: "حالة النشر",
+    all: "الكل",
+    published: "منشور",
+    unpublished: "غير منشور",
   },
 };

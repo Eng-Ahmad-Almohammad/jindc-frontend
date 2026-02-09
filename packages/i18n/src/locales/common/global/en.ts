@@ -16,6 +16,7 @@ export const globalEn = {
     kpis: "No KPIs available",
     placements: "No placements available",
     sections: "No sub-topics available",
+    topics: "No main topics yet. Add your first topic to get started.",
   },
   search: {
     placeholder: "Search...",
@@ -146,6 +147,7 @@ export const globalEn = {
     logout: "Logout",
   },
   validation: {
+    invalidColor: "Please select a valid color (e.g. #10b981)",
     invalidTime: "Please select a time",
     timeToAfterTimeFrom: "End time must be after start time",
     required: "This field is required",

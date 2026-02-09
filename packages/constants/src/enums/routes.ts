@@ -50,8 +50,14 @@ export enum UserRoutes {
 
   // contents
   TOPICS_PAGE = "/topics",
-  TOPIC_DETAILS_PAGE = "/topics/TOPIC_ID",
-  SECTION_DETAILS_PAGE = "/topics/TOPIC_ID/SECTION_ID",
+  TOPIC_KPIS_PAGE = "/topics/TOPIC_ID",
+  TOPIC_TRENDING_KPIS_PAGE = "/topics/TOPIC_ID/trending",
+  TOPIC_SECTIONS_PAGE = "/topics/TOPIC_ID/sections",
+  SECTION_DETAILS_PAGE = "/topics/TOPIC_ID/sections/SECTION_ID",
+  SECTION_TRENDING_KPIS_PAGE = "/topics/TOPIC_ID/sections/SECTION_ID/trending",
+  SECTION_DASHBOARDS_PAGE = "/topics/TOPIC_ID/sections/SECTION_ID/dashboards",
+  SECTION_FOLDERS_PAGE = "/topics/TOPIC_ID/sections/SECTION_ID/folders",
+  FOLDER_DETAILS_PAGE = "/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID",
 
   // charts
   LINEAR_DASHBOARDS_PAGE = "/linear",

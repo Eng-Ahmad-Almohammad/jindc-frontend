@@ -14,8 +14,14 @@ import React, { Fragment } from "react";
 export function CreateKPIHero() {
   const { locale, isRtl } = useI18n();
   const { push } = useCustomRouter();
-  const { isSafeToNavigate, clearKpiDraft, kpiDraft, setIsSafeToNavigate } =
-    useKPIsStore();
+  const {
+    isSafeToNavigate,
+    kpiDraft,
+    setIsSafeToNavigate,
+    href,
+    isPlacementsLocked,
+    abortKpiCreation,
+  } = useKPIsStore();
   const { mutateAsync: createKPI } = useCreateKPI();
 
   const { hero, addNewKPI } = locale.user.kpis;
@@ -38,8 +44,9 @@ export function CreateKPIHero() {
       });
 
       setTimeout(() => {
-        clearKpiDraft();
-        push({ href: UserRoutes.KPIS_PAGE });
+        const hrefToNavigate = href ?? UserRoutes.KPIS_PAGE;
+        abortKpiCreation();
+        push({ href: hrefToNavigate });
       }, 1000);
     } else {
       addToast({
@@ -52,27 +59,42 @@ export function CreateKPIHero() {
   const { prev, next, isFirstStep, isLastStep } = useStepsHelper({
     isSafeToNavigate,
     setIsSafeToNavigate,
-    steps: [
-      {
-        previousRoute: UserRoutes.KPIS_PAGE,
-        route: UserRoutes.KPI_CREATE_PAGE_STEP_1,
-        nextRoute: UserRoutes.KPI_CREATE_PAGE_STEP_2,
-      },
-      {
-        previousRoute: UserRoutes.KPI_CREATE_PAGE_STEP_1,
-        route: UserRoutes.KPI_CREATE_PAGE_STEP_2,
-        nextRoute: UserRoutes.KPI_CREATE_PAGE_STEP_3,
-      },
-      {
-        previousRoute: UserRoutes.KPI_CREATE_PAGE_STEP_2,
-        route: UserRoutes.KPI_CREATE_PAGE_STEP_3,
-        handleNext: handleCreateKPI,
-      },
-    ],
+    steps: isPlacementsLocked
+      ? [
+          {
+            previousRoute: UserRoutes.KPIS_PAGE,
+            route: UserRoutes.KPI_CREATE_PAGE_STEP_1,
+            nextRoute: UserRoutes.KPI_CREATE_PAGE_STEP_2,
+          },
+          {
+            previousRoute: UserRoutes.KPI_CREATE_PAGE_STEP_1,
+            route: UserRoutes.KPI_CREATE_PAGE_STEP_2,
+            handleNext: handleCreateKPI,
+          },
+        ]
+      : [
+          {
+            previousRoute: UserRoutes.KPIS_PAGE,
+            route: UserRoutes.KPI_CREATE_PAGE_STEP_1,
+            nextRoute: UserRoutes.KPI_CREATE_PAGE_STEP_2,
+          },
+          {
+            previousRoute: UserRoutes.KPI_CREATE_PAGE_STEP_1,
+            route: UserRoutes.KPI_CREATE_PAGE_STEP_2,
+            nextRoute: UserRoutes.KPI_CREATE_PAGE_STEP_3,
+          },
+          {
+            previousRoute: UserRoutes.KPI_CREATE_PAGE_STEP_2,
+            route: UserRoutes.KPI_CREATE_PAGE_STEP_3,
+            handleNext: handleCreateKPI,
+          },
+        ],
   });
 
   return (
     <Fragment>
+      <BreadcrumbsComponent crumbs={crumbs} />
+
       <HeroCard
         endContent={
           <section className="w-full flex items-center gap-2 flex-wrap">
@@ -124,9 +146,11 @@ export function CreateKPIHero() {
               color="danger"
               className="ms-auto"
               onPress={() => {
-                clearKpiDraft();
-                setIsSafeToNavigate(false);
-                push({ href: UserRoutes.KPIS_PAGE });
+                const hrefToNavigate = href || UserRoutes.KPIS_PAGE;
+
+                abortKpiCreation();
+
+                push({ href: hrefToNavigate });
               }}
             >
               <p>{buttons?.cancel}</p>
@@ -140,8 +164,6 @@ export function CreateKPIHero() {
 
         <CreateKPIPreviewBox />
       </HeroCard>
-
-      <BreadcrumbsComponent crumbs={crumbs} />
     </Fragment>
   );
 }

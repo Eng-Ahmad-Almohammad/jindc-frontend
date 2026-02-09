@@ -26,7 +26,10 @@ export function AuthGuard({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
 
-  if (status === "loading") {
+  if (
+    (status === "loading" || status === "unauthenticated") &&
+    !pathname?.includes("auth")
+  ) {
     return (
       <div className="flex h-screen w-screen items-center justify-center">
         <Spinner size="lg" color="primary" className="m-auto" />

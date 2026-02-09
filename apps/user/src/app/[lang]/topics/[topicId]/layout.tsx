@@ -1,23 +1,28 @@
-import { TopicDetails } from "@/components";
+import { TopicDetailsLayout } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
 import { apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
-import { PageCustomProps, Topic } from "@workspace/types";
+import { LayoutCustomProps, Topic } from "@workspace/types";
 import React from "react";
 
-export default async function Page({
+export default async function Layout({
+  children,
   params,
-}: PageCustomProps<{ topicId: string }>) {
-  const { lang, topicId } = await params;
+}: LayoutCustomProps<{ topicId: string }>) {
+  const { topicId, lang } = await params;
 
   const topic = await apiGet<Topic | null>({
     baseUrl: BASE_BACKEND_API,
-    lang: lang,
+    lang,
     endpoint: BackendEndpoints.GET_TOPIC_DETAILS,
     endpointReplacements: {
       TOPIC_ID: topicId,
     },
   });
 
-  return <TopicDetails topic={topic?.data} />;
+  return (
+    <TopicDetailsLayout topic={topic?.data ?? null}>
+      {children}
+    </TopicDetailsLayout>
+  );
 }

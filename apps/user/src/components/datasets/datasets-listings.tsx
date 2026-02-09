@@ -8,7 +8,7 @@ import { useI18n } from "@workspace/i18n";
 import React from "react";
 
 interface DatasetsListingsProps {
-  type: "published" | "unpublished";
+  type: "published" | "unpublished" | "all";
 }
 
 export function DatasetsListings({ type }: DatasetsListingsProps) {

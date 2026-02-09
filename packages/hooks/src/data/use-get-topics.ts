@@ -10,15 +10,17 @@ export function useGetTopics({
   BASE_BACKEND_API,
   query,
   withTree = false,
+  publishStatus,
 }: {
   BASE_BACKEND_API: string;
   query?: string;
   withTree?: boolean;
+  publishStatus?: string;
 }) {
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedResponse<Topic>>({
-    queryKey: ["GetTopics", query],
+    queryKey: ["GetTopics", query, publishStatus],
     queryFn: async () => {
       const topics = await apiGetPaginated<Topic>({
         baseUrl: BASE_BACKEND_API,
@@ -30,6 +32,9 @@ export function useGetTopics({
           limit: paginationLimit?.topics,
           offset: 0,
           q: query,
+          ...(publishStatus && publishStatus !== "all"
+            ? { publish_status: publishStatus }
+            : {}),
         },
       });
 

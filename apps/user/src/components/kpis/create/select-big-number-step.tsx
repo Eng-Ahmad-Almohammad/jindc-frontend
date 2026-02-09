@@ -20,7 +20,7 @@ export function SelectBigNumberStep() {
 
   const { control, watch, setValue } = useForm<CreateKPISchema>({
     mode: "all",
-    resolver: zodResolver(createKPISchema()),
+    resolver: zodResolver(createKPISchema({ locale })),
   });
 
   const supersetChartId = watch("superset_chart_id");

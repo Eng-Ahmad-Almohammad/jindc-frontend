@@ -9,15 +9,12 @@ import {
   BookOpen,
   Calendar,
   ChartNoAxesCombined,
-  ChartPie,
   Crown,
   ExternalLink,
   FileText,
-  LayoutDashboard,
   LayoutTemplate,
   LucideIcon,
   MapPin,
-  Table,
   UserCircle,
 } from "lucide-react";
 import React, { useMemo } from "react";
@@ -32,7 +29,7 @@ type RouteKey =
   | "topics"
   | "kpis"
   | "dashboards"
-  | "tables"
+  | "datasets"
   | "charts"
   | "noteManagement"
   | "users"
@@ -75,21 +72,6 @@ export function HomePage() {
         key: "topics",
         route: UserRoutes.TOPICS_PAGE,
         icon: BookOpen,
-      },
-      {
-        key: "kpis",
-        route: UserRoutes.KPIS_PAGE,
-        icon: ChartPie,
-      },
-      {
-        key: "dashboards",
-        route: UserRoutes.DASHBOARDS_UNPUBLISHED_PAGE,
-        icon: LayoutDashboard,
-      },
-      {
-        key: "tables",
-        route: UserRoutes.DATASETS_UNPUBLISHED_PAGE,
-        icon: Table,
       },
       {
         key: "charts",

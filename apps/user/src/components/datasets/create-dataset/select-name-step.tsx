@@ -19,7 +19,7 @@ export function SelectNameStep() {
 
   const { control, watch } = useForm<CreateDatasetSchema>({
     mode: "all",
-    resolver: zodResolver(createDatasetSchema()),
+    resolver: zodResolver(createDatasetSchema({ locale })),
   });
 
   const { addNewDataset } = locale.user.datasets;

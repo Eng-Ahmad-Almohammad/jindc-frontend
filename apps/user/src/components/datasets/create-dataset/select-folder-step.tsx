@@ -20,7 +20,7 @@ export function SelectFolderStep() {
 
   const { control, watch, setValue } = useForm<CreateDatasetSchema>({
     mode: "all",
-    resolver: zodResolver(createDatasetSchema()),
+    resolver: zodResolver(createDatasetSchema({ locale })),
   });
 
   const { addNewDataset } = locale.user.datasets;

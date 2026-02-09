@@ -1,7 +1,7 @@
 "use client";
 
 import { useTopicProcess } from "@/hooks";
-import { TopicSchema, topicSchema } from "@/schemas";
+import { ContentSchema, contentSchema } from "@/schemas";
 import {
   Button,
   Divider,
@@ -20,7 +20,7 @@ import { IconPicker, MultilingualInput, TopicChip } from "@workspace/ui";
 import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
-export function TopicModal({
+export function ContentModal({
   resourceType,
   resource,
   ...props
@@ -36,21 +36,27 @@ export function TopicModal({
   const { addNewTopic, addNewSubTopic, addNewFolder, addNewTopicForm } =
     locale.user.topics;
 
-  const { control, handleSubmit, reset, setValue } = useForm<TopicSchema>({
+  const defaultFormValues: ContentSchema = {
+    name_ar: "",
+    name_en: "",
+    description_ar: "",
+    description_en: "",
+    metadata: { icon: "smile" },
+  };
+
+  const { control, handleSubmit, reset, setValue } = useForm<ContentSchema>({
     mode: "all",
-    resolver: zodResolver(topicSchema()),
-    defaultValues: {
-      metadata: {
-        icon: "smile",
-      },
-    },
+    resolver: zodResolver(contentSchema({ locale })),
+    defaultValues: defaultFormValues,
   });
 
   useEffect(() => {
     if (resource) {
       Object.entries(resource).forEach(([key, value]) => {
-        setValue(key as keyof TopicSchema, value as string);
+        setValue(key as keyof ContentSchema, value as string);
       });
+    } else {
+      reset(defaultFormValues);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resource]);
@@ -71,7 +77,7 @@ export function TopicModal({
     }
   }, [resource, lang, resourceType, addNewTopic, addNewSubTopic, addNewFolder]);
 
-  const handleTreeProcess = async (data: TopicSchema) => {
+  const handleTreeProcess = async (data: ContentSchema) => {
     const response = await mutateAsync({
       data,
       resourceId: resource?.id || undefined,
@@ -81,8 +87,8 @@ export function TopicModal({
     });
 
     if (response?.success) {
+      reset(defaultFormValues);
       if (props?.onClose) props?.onClose();
-      reset();
 
       setTimeout(async () => {
         await queryClient.invalidateQueries({
@@ -94,8 +100,19 @@ export function TopicModal({
     }
   };
 
+  const handleOpenChange = (open: boolean) => {
+    if (!open) reset(defaultFormValues);
+    props.onOpenChange?.(open);
+  };
+
   return (
-    <Modal size="2xl" placement="center" {...props}>
+    <Modal
+      size="2xl"
+      placement="center"
+      {...props}
+      isDismissable={false}
+      onOpenChange={handleOpenChange}
+    >
       <ModalContent
         className="px-4 py-2"
         as="form"
@@ -152,8 +169,8 @@ export function TopicModal({
             color="danger"
             variant="ghost"
             onPress={() => {
-              if (props?.onClose) props?.onClose();
-              reset();
+              reset(defaultFormValues);
+              props?.onClose?.();
             }}
           >
             {buttons?.cancel}

@@ -142,3 +142,12 @@ export const phoneNumberSchema = ({ locale }: { locale: Locale }) =>
     .refine((value) => /^(00962|\+962|0)(77|78|79|2|3|5|6)\d{7}$/.test(value), {
       message: locale.common.global.validation.phone,
     });
+
+export const colorSchema = ({ locale }: { locale: Locale }) =>
+  z
+    .string({
+      message: locale.common.global.validation.required,
+    })
+    .refine((value) => /^#([0-9a-fA-F]{6})$/.test(value), {
+      message: locale.common.global.validation.invalidColor,
+    });

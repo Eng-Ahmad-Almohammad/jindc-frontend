@@ -1,14 +1,32 @@
+import { Locale } from "@workspace/i18n";
+import { textFieldSchema } from "@workspace/schemas";
 import * as z from "zod";
 
-export const topicSchema = () =>
+export const contentSchema = ({ locale }: { locale: Locale }) =>
   z.object({
-    name_ar: z.string().min(1).max(255),
-    name_en: z.string().min(1).max(255),
-    description_ar: z.string().min(1),
-    description_en: z.string().min(1),
+    name_ar: textFieldSchema({
+      locale,
+      minLength: 1,
+      maxLength: 255,
+    }),
+    name_en: textFieldSchema({
+      locale,
+      minLength: 1,
+      maxLength: 255,
+    }),
+    description_ar: textFieldSchema({
+      locale,
+      minLength: 1,
+      maxLength: 255,
+    }),
+    description_en: textFieldSchema({
+      locale,
+      minLength: 1,
+      maxLength: 255,
+    }),
     metadata: z.object({
       icon: z.string().min(1),
     }),
   });
 
-export type TopicSchema = z.infer<ReturnType<typeof topicSchema>>;
+export type ContentSchema = z.infer<ReturnType<typeof contentSchema>>;

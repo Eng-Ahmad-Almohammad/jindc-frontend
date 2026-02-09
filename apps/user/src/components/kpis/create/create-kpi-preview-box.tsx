@@ -90,7 +90,7 @@ export function CreateKPIPreviewBox() {
                   variant="bordered"
                   size="sm"
                 >
-                  {placement.place}
+                  {`${placement.place}: ${placement.id}`}
                 </Chip>
               ))}
             </menu>
@@ -102,7 +102,7 @@ export function CreateKPIPreviewBox() {
   );
 
   return (
-    <menu className="flex gap-x-6 gap-y-2 flex-wrap">
+    <menu className="flex gap-x-6 gap-y-2 p-5 flex-wrap">
       {previewBoxes.map((box) => (
         <PreviewBox key={box.title} title={box.title} content={box?.content} />
       ))}

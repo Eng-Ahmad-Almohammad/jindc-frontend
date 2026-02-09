@@ -15,9 +15,11 @@ export function CreateDatasetHero() {
   const { push } = useCustomRouter();
   const {
     isSafeToNavigate,
-    clearDatasetDraft,
+    abortDatasetCreation,
     datasetDraft,
     setIsSafeToNavigate,
+    href,
+    isNodeLocked,
   } = useDatasetStore();
   const { mutateAsync: createDataset } = useCreateDataset();
 
@@ -45,8 +47,10 @@ export function CreateDatasetHero() {
       });
 
       setTimeout(() => {
-        clearDatasetDraft();
-        push({ href: UserRoutes.DATASETS_UNPUBLISHED_PAGE });
+        const hrefToNavigate = href || UserRoutes.DATASETS_UNPUBLISHED_PAGE;
+
+        abortDatasetCreation();
+        push({ href: hrefToNavigate });
       }, 1000);
     } else {
       addToast({
@@ -103,32 +107,52 @@ export function CreateDatasetHero() {
   const { prev, next, isFirstStep, isLastStep } = useStepsHelper({
     isSafeToNavigate,
     setIsSafeToNavigate,
-    steps: [
-      {
-        previousRoute: UserRoutes.DATASETS_UNPUBLISHED_PAGE,
-        route: UserRoutes.DATASETS_CREATE_PAGE_STEP_1,
-        nextRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
-      },
-      {
-        previousRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_1,
-        route: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
-        nextRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_3,
-      },
-      {
-        previousRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
-        route: UserRoutes.DATASETS_CREATE_PAGE_STEP_3,
-        nextRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_4,
-      },
-      {
-        previousRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_3,
-        route: UserRoutes.DATASETS_CREATE_PAGE_STEP_4,
-        handleNext: handleCreateDataset,
-      },
-    ],
+    steps: isNodeLocked
+      ? [
+          {
+            previousRoute: UserRoutes.DATASETS_UNPUBLISHED_PAGE,
+            route: UserRoutes.DATASETS_CREATE_PAGE_STEP_1,
+            nextRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
+          },
+          {
+            previousRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_1,
+            route: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
+            nextRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_4,
+          },
+          {
+            previousRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
+            route: UserRoutes.DATASETS_CREATE_PAGE_STEP_4,
+            handleNext: handleCreateDataset,
+          },
+        ]
+      : [
+          {
+            previousRoute: UserRoutes.DATASETS_UNPUBLISHED_PAGE,
+            route: UserRoutes.DATASETS_CREATE_PAGE_STEP_1,
+            nextRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
+          },
+          {
+            previousRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_1,
+            route: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
+            nextRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_3,
+          },
+          {
+            previousRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
+            route: UserRoutes.DATASETS_CREATE_PAGE_STEP_3,
+            nextRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_4,
+          },
+          {
+            previousRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_3,
+            route: UserRoutes.DATASETS_CREATE_PAGE_STEP_4,
+            handleNext: handleCreateDataset,
+          },
+        ],
   });
 
   return (
     <Fragment>
+      <BreadcrumbsComponent crumbs={crumbs} />
+
       <HeroCard
         endContent={
           <section className="w-full flex items-center gap-2 flex-wrap">
@@ -180,9 +204,11 @@ export function CreateDatasetHero() {
               color="danger"
               className="ms-auto"
               onPress={() => {
-                clearDatasetDraft();
-                setIsSafeToNavigate(false);
-                push({ href: UserRoutes.DATASETS_UNPUBLISHED_PAGE });
+                const hrefToNavigate =
+                  href || UserRoutes.DATASETS_UNPUBLISHED_PAGE;
+
+                abortDatasetCreation();
+                push({ href: hrefToNavigate });
               }}
             >
               <p>{buttons?.cancel}</p>
@@ -194,12 +220,16 @@ export function CreateDatasetHero() {
           {addNewDataset.addNewDataset}
         </h1>
 
-        {previewBoxes.map((box) => (
-          <PreviewBox key={box.title} title={box.title} content={box.content} />
-        ))}
+        <menu className="flex gap-x-6 gap-y-2 p-5 flex-wrap">
+          {previewBoxes.map((box) => (
+            <PreviewBox
+              key={box.title}
+              title={box.title}
+              content={box.content}
+            />
+          ))}
+        </menu>
       </HeroCard>
-
-      <BreadcrumbsComponent crumbs={crumbs} />
     </Fragment>
   );
 }

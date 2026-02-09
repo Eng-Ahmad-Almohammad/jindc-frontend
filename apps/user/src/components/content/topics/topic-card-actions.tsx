@@ -1,13 +1,13 @@
 "use client";
 
-import { TopicModal } from "@/components";
-import { useTopicProcess } from "@/hooks";
-import { Button, Tooltip, useDisclosure } from "@heroui/react";
+import { ContentModal } from "@/components";
+import { usePublishContent, useTopicProcess } from "@/hooks";
+import { Button, Tooltip, addToast, useDisclosure } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { Folder, Section, Topic } from "@workspace/types";
 import { ConfirmationModal } from "@workspace/ui";
-import { Edit2, Trash2 } from "lucide-react";
+import { Edit2, Send, Trash2 } from "lucide-react";
 import React from "react";
 
 export function TopicCardActions({
@@ -21,6 +21,8 @@ export function TopicCardActions({
   const deleteDisclosure = useDisclosure();
   const editDisclosure = useDisclosure();
   const { mutateAsync, isPending } = useTopicProcess();
+  const { mutateAsync: publishContent, isPending: isPublishing } =
+    usePublishContent();
   const queryClient = useQueryClient();
 
   const { deleteTopic, deleteSection, deleteFolder } = locale.user.topics;
@@ -54,8 +56,44 @@ export function TopicCardActions({
     }
   };
 
+  const handlePublish = async () => {
+    const response = await publishContent({
+      resourceType,
+      resourceId: resource?.id || "",
+    });
+
+    addToast({
+      title: response?.message,
+      color: response?.success ? "success" : "danger",
+    });
+
+    if (response?.success) {
+      setTimeout(async () => {
+        await queryClient.invalidateQueries({
+          queryKey: [
+            `Get${resourceType.charAt(0).toUpperCase() + resourceType.slice(1)}s`,
+          ],
+        });
+      }, 500);
+    }
+  };
+
   return (
     <>
+      <Tooltip content={buttons?.publish}>
+        <Button
+          isIconOnly
+          size="sm"
+          variant="flat"
+          color="primary"
+          startContent={<Send className="size-4" />}
+          onClick={(e) => e.stopPropagation()}
+          onPress={handlePublish}
+          isDisabled={isPublishing}
+          isLoading={isPublishing}
+        />
+      </Tooltip>
+
       <Tooltip content={buttons?.edit}>
         <Button
           isIconOnly
@@ -84,7 +122,7 @@ export function TopicCardActions({
         />
       </Tooltip>
 
-      <TopicModal
+      <ContentModal
         resource={resource}
         resourceType={resourceType}
         isOpen={editDisclosure?.isOpen}
