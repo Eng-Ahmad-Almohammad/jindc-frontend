@@ -1,7 +1,7 @@
 import { Section } from "./sections";
 import { Topic } from "./topics";
 
-export type Event = {
+export type CalendarEvent = {
   id: string;
   event_date: string;
   name_ar: string;
@@ -52,7 +52,7 @@ export type DisplayEvent = {
   start: string;
   backgroundColor: string;
   borderColor: string;
-  extendedProps: Event & { description: string };
+  extendedProps: CalendarEvent & { description: string };
 };
 
 export type QueryClient = {

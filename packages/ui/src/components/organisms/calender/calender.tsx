@@ -49,8 +49,9 @@ export function CalendarComponent({
     onDatesSet,
   } = useCalendarDateRange();
 
-  const { queryClient, createEventMutation, updateEventMutation } =
-    useCalendarMutations({ baseBackendApi });
+  const { queryClient, updateEventMutation } = useCalendarMutations({
+    baseBackendApi,
+  });
 
   const fromDate = dateRange.start.toISOString();
   const toDate = dateRange.end.toISOString();
@@ -82,7 +83,6 @@ export function CalendarComponent({
     formatEventDateTime,
   } = useEventHelper({
     initialEvents: events,
-    createEventMutation,
     updateEventMutation,
     queryClient,
   });
@@ -240,6 +240,7 @@ export function CalendarComponent({
             formatEventDateTime={formatEventDateTime}
             lang={lang}
             locale={locale}
+            readOnly={readOnly}
           />,
           dayEventsContainer,
         )}

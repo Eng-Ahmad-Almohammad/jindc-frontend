@@ -25,6 +25,8 @@ export function DeleteEventComponent() {
     BASE_BACKEND_API: baseBackendApi,
   });
 
+  const { setAllEvents, setEventsList, setSelectedEvent } =
+    useCalendarContext();
   const { deleteConfirm } = locale.common.calender;
 
   const handleDeleteEvent = async () => {
@@ -44,6 +46,10 @@ export function DeleteEventComponent() {
 
       setDeletionIsOpen(false);
       setDeletionEventId(null);
+
+      setAllEvents((prev) => prev.filter((e) => e.id !== deletionEventId));
+      setEventsList((prev) => prev.filter((e) => e.id !== deletionEventId));
+      setSelectedEvent((prev) => (prev?.id === deletionEventId ? null : prev));
     }
   };
 

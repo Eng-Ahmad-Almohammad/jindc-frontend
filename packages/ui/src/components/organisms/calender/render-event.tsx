@@ -1,13 +1,13 @@
 "use client";
 import type { EventContentArg } from "@fullcalendar/core";
 import { Tooltip } from "@heroui/react";
-import { Event } from "@workspace/types";
+import { CalendarEvent } from "@workspace/types";
 import { TooltipContent } from "@workspace/ui";
 import React from "react";
 
 type CalendarEventItemProps = {
   eventInfo: EventContentArg;
-  onSelect?: (event: Event) => void;
+  onSelect?: (event: CalendarEvent) => void;
   readOnly?: boolean;
 };
 
@@ -19,7 +19,7 @@ export const RenderEvent = ({
   const { event } = eventInfo;
 
   const bgColor = event.backgroundColor || "#3b82f6";
-  const eventData = event.extendedProps as Event | undefined;
+  const eventData = event.extendedProps as CalendarEvent | undefined;
 
   return (
     <Tooltip

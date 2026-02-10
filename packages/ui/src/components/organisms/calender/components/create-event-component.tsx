@@ -13,12 +13,13 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useGetTopics } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { EventSchema, eventSchema } from "@workspace/schemas";
-import { CreateEventPayload } from "@workspace/types";
+import { CalendarEvent, CreateEventPayload } from "@workspace/types";
 import {
   EventFormContent,
   useCalendarContext,
   useCreateEvent,
 } from "@workspace/ui";
+import { normalizeDate } from "@workspace/utils";
 import { UploadCloud } from "lucide-react";
 import React from "react";
 import { useForm } from "react-hook-form";
@@ -31,6 +32,9 @@ export function CreateEventComponent() {
     setIsAddEventModalOpen,
     selectedDateForAdd,
     setSelectedDateForAdd,
+    setAllEvents,
+    setEventsList,
+    selectedDate,
   } = useCalendarContext();
   const queryClient = useQueryClient();
 
@@ -86,6 +90,7 @@ export function CreateEventComponent() {
 
   const onSubmit = async (data: EventSchema) => {
     const imageFile = uploaderProps?.files?.[0]?.file;
+
     if (!imageFile) {
       addToast({
         title: locale.common.global.validation.requiredField,
@@ -93,6 +98,7 @@ export function CreateEventComponent() {
       });
       return;
     }
+
     if (!selectedDateForAdd) {
       addToast({
         title: locale.common.global.validation.requiredField,
@@ -100,6 +106,7 @@ export function CreateEventComponent() {
       });
       return;
     }
+
     const eventDate = new Date(selectedDateForAdd);
     const event_date = eventDate.toISOString();
 
@@ -124,6 +131,23 @@ export function CreateEventComponent() {
 
       uploaderProps.setFiles([]);
       setIsAddEventModalOpen(false);
+
+      const createdEvent =
+        ((response.data ?? response.results) as CalendarEvent | null) ?? null;
+
+      if (createdEvent) {
+        setAllEvents((prev) => [...prev, createdEvent]);
+        setEventsList((prev) => {
+          const createdDate = normalizeDate(
+            (createdEvent as unknown as { occurrence_date?: string | Date })
+              .occurrence_date ?? createdEvent.event_date,
+          );
+          if (selectedDate && createdDate === selectedDate) {
+            return [...prev, createdEvent];
+          }
+          return prev;
+        });
+      }
     }
   };
 

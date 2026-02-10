@@ -2,12 +2,13 @@
 
 import { LandingHero } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
-import { Accordion, AccordionItem, Skeleton } from "@heroui/react";
+import { Accordion, AccordionItem, Button, Skeleton } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { useGetHelpCenter } from "@workspace/hooks";
 import { Lang, localize, useI18n } from "@workspace/i18n";
 import { HelpCenterCard } from "@workspace/types";
 import { BreadcrumbsComponent } from "@workspace/ui";
+import { Download } from "lucide-react";
 import React from "react";
 
 export function HelpCenterPage() {
@@ -22,7 +23,7 @@ export function HelpCenterPage() {
   const isEmpty = !isPending && cards.length === 0;
 
   const { home } = locale.common.global.breadcrumbs;
-  const { assistance } = locale.web.footer;
+  const { assistance, downloadMediaFile } = locale.web.footer;
   const { content: emptyContent } = locale.common.global.empty;
 
   const crumbs = [
@@ -58,6 +59,7 @@ export function HelpCenterPage() {
                 key={card.id}
                 classNames={{
                   trigger: "font-bold",
+                  content: "p-5",
                 }}
                 title={localize({
                   lang: lang as Lang,
@@ -65,13 +67,31 @@ export function HelpCenterPage() {
                   key: "name",
                 })}
               >
-                <p className="text-foreground/80 whitespace-pre-wrap">
-                  {localize({
-                    lang: lang as Lang,
-                    object: card,
-                    key: "description",
-                  })}
-                </p>
+                <section className="flex flex-col gap-3">
+                  <p className="text-foreground/80 whitespace-pre-wrap">
+                    {localize({
+                      lang: lang as Lang,
+                      object: card,
+                      key: "description",
+                    })}
+                  </p>
+
+                  {card?.media_file && (
+                    <div className="flex justify-end">
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        as="a"
+                        href={card.media_file}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        endContent={<Download className="size-4" />}
+                      >
+                        {downloadMediaFile}
+                      </Button>
+                    </div>
+                  )}
+                </section>
               </AccordionItem>
             ))}
           </Accordion>

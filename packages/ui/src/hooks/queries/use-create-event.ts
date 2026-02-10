@@ -5,7 +5,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiPost } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { Event } from "@workspace/types";
+import { CalendarEvent } from "@workspace/types";
 import { CreateEventPayload } from "@workspace/types";
 
 export function useCreateEvent({
@@ -27,7 +27,7 @@ export function useCreateEvent({
         }
       });
 
-      const response = await apiPost<Event, FormData>({
+      const response = await apiPost<CalendarEvent, FormData>({
         baseUrl: BASE_BACKEND_API,
         endpoint: BackendEndpoints.CREATE_EVENT,
         lang,

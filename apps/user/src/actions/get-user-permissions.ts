@@ -1,3 +1,5 @@
+"use server";
+
 import { BASE_BACKEND_API } from "@/constants";
 import { apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";

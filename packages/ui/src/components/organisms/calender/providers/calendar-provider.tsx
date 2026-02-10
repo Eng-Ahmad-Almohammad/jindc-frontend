@@ -1,5 +1,6 @@
 "use client";
 
+import { CalendarEvent } from "@workspace/types";
 import { CalendarContext, CalendarProviderProps } from "@workspace/ui";
 import React, { useMemo, useState } from "react";
 
@@ -12,6 +13,13 @@ export function CalendarProvider({
   const [isAddEventModalOpen, setIsAddEventModalOpen] = useState(false);
   const [selectedDateForAdd, setSelectedDateForAdd] = useState<string>("");
 
+  const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(
+    null,
+  );
+  const [eventsList, setEventsList] = useState<CalendarEvent[]>([]);
+  const [selectedDate, setSelectedDate] = useState<string>("");
+  const [allEvents, setAllEvents] = useState<CalendarEvent[]>([]);
+
   const value = useMemo(
     () => ({
       deletionIsOpen,
@@ -23,6 +31,14 @@ export function CalendarProvider({
       setIsAddEventModalOpen,
       selectedDateForAdd,
       setSelectedDateForAdd,
+      selectedEvent,
+      setSelectedEvent,
+      eventsList,
+      setEventsList,
+      selectedDate,
+      setSelectedDate,
+      allEvents,
+      setAllEvents,
     }),
     [
       deletionIsOpen,
@@ -34,6 +50,14 @@ export function CalendarProvider({
       setIsAddEventModalOpen,
       selectedDateForAdd,
       setSelectedDateForAdd,
+      selectedEvent,
+      setSelectedEvent,
+      eventsList,
+      setEventsList,
+      selectedDate,
+      setSelectedDate,
+      allEvents,
+      setAllEvents,
     ],
   );
 

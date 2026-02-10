@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CustomResponse, apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { Event, GetEventsParams } from "@workspace/types";
+import { CalendarEvent, GetEventsParams } from "@workspace/types";
 
 export function useGetEvents({
   params = {},
@@ -17,10 +17,10 @@ export function useGetEvents({
 }) {
   const { lang } = useI18n();
 
-  return useQuery<CustomResponse<Event[]>>({
+  return useQuery<CustomResponse<CalendarEvent[]>>({
     queryKey: ["GetEvents", ...Object.values(params)],
     queryFn: async () => {
-      const response = await apiGet<Event[]>({
+      const response = await apiGet<CalendarEvent[]>({
         baseUrl: BASE_BACKEND_API,
         endpoint: isPublic
           ? BackendEndpoints.GET_EVENTS

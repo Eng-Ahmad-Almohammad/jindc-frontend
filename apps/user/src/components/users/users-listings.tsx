@@ -56,14 +56,6 @@ export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
     isActive,
   });
 
-  if (!canReadUsers) {
-    push({
-      href: UserRoutes.HOME_PAGE,
-    });
-
-    return null;
-  }
-
   const { empty } = locale.common.global;
 
   const handleSelectionChange = (userId: string, selected: boolean) => {
@@ -98,6 +90,14 @@ export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
     setSelectedUserIds(new Set());
   };
 
+  if (!canReadUsers) {
+    push({
+      href: UserRoutes.HOME_PAGE,
+    });
+
+    return null;
+  }
+
   return (
     <div className="flex flex-col gap-4 relative">
       <UsersSearchCard />
@@ -115,7 +115,7 @@ export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
       )}
 
       <menu className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        {isPending && (
+        {isPending && !users && (
           <>
             {Array.from({ length: paginationLimit.users }).map((_, index) => (
               <Skeleton key={index} className="min-h-32 rounded-lg" />
@@ -123,22 +123,21 @@ export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
           </>
         )}
 
-        {!isPending && users?.data?.results?.length === 0 && (
+        {!isPending && users && users.data?.results?.length === 0 && (
           <p className="col-span-full mx-auto my-10">{empty?.users}</p>
         )}
 
-        {!isPending &&
-          users?.data?.results?.map((user) => (
-            <UserCard
-              key={user.id}
-              user={user}
-              isSelectionMode={isSelectionMode}
-              isSelected={selectedUserIds.has(user.id ?? "")}
-              onSelectionChange={(selected) =>
-                handleSelectionChange(user.id ?? "", selected)
-              }
-            />
-          ))}
+        {users?.data?.results?.map((user) => (
+          <UserCard
+            key={user.id}
+            user={user}
+            isSelectionMode={isSelectionMode}
+            isSelected={selectedUserIds.has(user.id ?? "")}
+            onSelectionChange={(selected) =>
+              handleSelectionChange(user.id ?? "", selected)
+            }
+          />
+        ))}
       </menu>
     </div>
   );

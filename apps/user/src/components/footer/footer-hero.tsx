@@ -24,7 +24,6 @@ export function FooterHero() {
 
   const {
     canEditContactUs,
-    canEditServiceInstructions,
     canEditSocialMedia,
     canEditRightToInformation,
     canEditFaq,
@@ -32,10 +31,6 @@ export function FooterHero() {
     () => ({
       canEditContactUs: isAuthorized({
         permissions: ["cms.contactus.write_contactus"],
-        permissionsMatrix,
-      }),
-      canEditServiceInstructions: isAuthorized({
-        permissions: ["cms.serviceinstruction.write_serviceinstruction"],
         permissionsMatrix,
       }),
       canEditSocialMedia: isAuthorized({
@@ -61,8 +56,7 @@ export function FooterHero() {
       {
         key: UserRoutes.FOOTER_TOOLS_PAGE,
         title: tools,
-        isVisible:
-          canEditServiceInstructions || canEditRightToInformation || canEditFaq,
+        isVisible: canEditRightToInformation || canEditFaq,
       },
       {
         key: UserRoutes.FOOTER_POLICIES_PAGE,
@@ -87,7 +81,6 @@ export function FooterHero() {
     ],
     [
       tools,
-      canEditServiceInstructions,
       canEditRightToInformation,
       canEditFaq,
       policies,

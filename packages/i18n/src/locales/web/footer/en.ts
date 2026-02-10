@@ -34,4 +34,5 @@ export const footerEn = {
   transToSearch: "Transfer to Search Service",
   serviceDataRequest: "Service Data Request",
   assistance: "Assistance",
+  downloadMediaFile: "Download uploaded file",
 };

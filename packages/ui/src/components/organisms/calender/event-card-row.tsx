@@ -2,7 +2,7 @@
 
 import { Button } from "@heroui/react";
 import { LangKey, type Locale, localize } from "@workspace/i18n";
-import { Event } from "@workspace/types";
+import { CalendarEvent } from "@workspace/types";
 import { useCalendarContext } from "@workspace/ui";
 import { Clock, MapPin, Pencil, Trash2 } from "lucide-react";
 import React from "react";
@@ -15,9 +15,9 @@ export function EventCardRow({
   locale,
   readOnly = false,
 }: {
-  event: Event;
+  event: CalendarEvent;
   onSelect: () => void;
-  formatDateTime: (e: Event) => string;
+  formatDateTime: (e: CalendarEvent) => string;
   lang: LangKey;
   locale: Locale;
   readOnly?: boolean;

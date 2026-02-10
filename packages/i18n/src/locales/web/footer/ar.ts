@@ -34,4 +34,5 @@ export const footerAr = {
   transToSearch: "خدمة تحويل إلى باحث",
   serviceDataRequest: "خدمة طلب بيانات احصائية",
   assistance: "المساعدة",
+  downloadMediaFile: "تحميل الملف المرفوع",
 };

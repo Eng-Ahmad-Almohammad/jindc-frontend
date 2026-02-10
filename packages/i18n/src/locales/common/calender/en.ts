@@ -93,6 +93,7 @@ export const calenderEn = {
   },
   dayPanel: {
     noEventsHint: "No events. Use the + button to add one.",
+    noEventsReadOnlyHint: "No events to display on this day.",
     noEvents: "No events",
   },
   deleteConfirm: "Are you sure you want to delete this event?",

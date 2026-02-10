@@ -8,7 +8,6 @@ import { HeroCard } from "@workspace/ui";
 import {
   BookOpen,
   Calendar,
-  ChartNoAxesCombined,
   Crown,
   ExternalLink,
   FileText,
@@ -27,10 +26,6 @@ type RouteKey =
   | "kingdomDetails"
   | "governorates"
   | "topics"
-  | "kpis"
-  | "dashboards"
-  | "datasets"
-  | "charts"
   | "noteManagement"
   | "users"
   | "platforms";
@@ -72,11 +67,6 @@ export function HomePage() {
         key: "topics",
         route: UserRoutes.TOPICS_PAGE,
         icon: BookOpen,
-      },
-      {
-        key: "charts",
-        route: UserRoutes.LINEAR_DASHBOARDS_PAGE,
-        icon: ChartNoAxesCombined,
       },
       {
         key: "noteManagement",

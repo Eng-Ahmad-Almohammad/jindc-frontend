@@ -4,7 +4,7 @@ import { Button, ModalFooter } from "@heroui/react";
 import { Uploader } from "@js-empire/emperor-ui";
 import { localize, useI18n } from "@workspace/i18n";
 import { EventSchema } from "@workspace/schemas";
-import { Event, Topic } from "@workspace/types";
+import { CalendarEvent, Topic } from "@workspace/types";
 import {
   ColorPicker,
   CustomDropdown,
@@ -33,7 +33,7 @@ function truncateLabel(
 
 interface EventFormContentProps {
   selectedDate?: string;
-  event?: Event | null;
+  event?: CalendarEvent | null;
   control: Control<EventSchema>;
   setValue: UseFormSetValue<EventSchema>;
   watch: UseFormWatch<EventSchema>;

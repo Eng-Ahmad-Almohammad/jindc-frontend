@@ -1,3 +1,4 @@
+import { CalendarEvent } from "@workspace/types";
 import { Dispatch, SetStateAction } from "react";
 
 export type CalendarContextValue = {
@@ -10,6 +11,14 @@ export type CalendarContextValue = {
   setIsAddEventModalOpen: Dispatch<SetStateAction<boolean>>;
   selectedDateForAdd: string;
   setSelectedDateForAdd: Dispatch<SetStateAction<string>>;
+  selectedEvent: CalendarEvent | null;
+  setSelectedEvent: Dispatch<SetStateAction<CalendarEvent | null>>;
+  eventsList: CalendarEvent[];
+  setEventsList: Dispatch<SetStateAction<CalendarEvent[]>>;
+  selectedDate: string;
+  setSelectedDate: Dispatch<SetStateAction<string>>;
+  allEvents: CalendarEvent[];
+  setAllEvents: Dispatch<SetStateAction<CalendarEvent[]>>;
 };
 
 export type CalendarProviderProps = {

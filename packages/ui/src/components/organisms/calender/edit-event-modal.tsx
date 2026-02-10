@@ -14,8 +14,8 @@ import { useGetTopics } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { EventSchema, eventSchema } from "@workspace/schemas";
 import {
+  CalendarEvent,
   CreateEventPayload,
-  Event,
   RecurrenceValue,
 } from "@workspace/types";
 import React, { useEffect } from "react";
@@ -33,7 +33,7 @@ interface EditEventModalProps extends Omit<ModalProps, "children"> {
     success: boolean;
     message?: string;
   }>;
-  event: Event | null;
+  event: CalendarEvent | null;
 }
 
 export function EditEventModal({
