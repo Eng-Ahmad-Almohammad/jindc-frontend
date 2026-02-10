@@ -1,5 +1,6 @@
 "use client";
 
+import { LandingHero } from "@/components";
 import { BASE_BACKEND_API } from "@/constants/urls";
 import { WebRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
@@ -27,10 +28,13 @@ export function CalendarPage() {
   ];
 
   return (
-    <section className="w-full flex flex-col gap-4 p-4 container mx-auto">
-      <BreadcrumbsComponent crumbs={crumbs} />
+    <>
+      <LandingHero />
+      <section className="w-full max-w-7xl mx-auto flex flex-col gap-3 p-4 container mx-auto">
+        <BreadcrumbsComponent crumbs={crumbs} />
 
-      <CalendarComponent baseBackendApi={BASE_BACKEND_API} readOnly />
-    </section>
+        <CalendarComponent baseBackendApi={BASE_BACKEND_API} readOnly />
+      </section>
+    </>
   );
 }

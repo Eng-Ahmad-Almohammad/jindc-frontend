@@ -18,9 +18,8 @@ export function useGetTopics({
   publishStatus?: string;
 }) {
   const { lang } = useI18n();
-
   return useQuery<CustomPaginatedResponse<Topic>>({
-    queryKey: ["GetTopics", query, publishStatus],
+    queryKey: ["GetTopics", query, publishStatus, withTree],
     queryFn: async () => {
       const topics = await apiGetPaginated<Topic>({
         baseUrl: BASE_BACKEND_API,
@@ -37,7 +36,6 @@ export function useGetTopics({
             : {}),
         },
       });
-
       return topics;
     },
   });

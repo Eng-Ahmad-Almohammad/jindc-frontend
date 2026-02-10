@@ -155,7 +155,7 @@ export function Sidebar() {
                         key={name}
                         lang={lang}
                         href={link}
-                        className="font-bold hover:bg-white/80 transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block"
+                        className="font-bold hover:bg-white/80 transition-colors rounded px-2 py-2 -mx-2 -my-1 inline-block"
                       >
                         <span className="text-sm text-gray-500 py-2">
                           {name}

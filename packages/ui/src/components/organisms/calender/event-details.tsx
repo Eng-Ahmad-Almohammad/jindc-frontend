@@ -66,20 +66,20 @@ export function EventDetails({
 
   const countdownItems = [
     {
-      label: days,
-      value: countdown.days,
-    },
-    {
-      label: hours,
-      value: countdown.hours,
+      label: seconds,
+      value: countdown.seconds,
     },
     {
       label: minutes,
       value: countdown.minutes,
     },
     {
-      label: seconds,
-      value: countdown.seconds,
+      label: hours,
+      value: countdown.hours,
+    },
+    {
+      label: days,
+      value: countdown.days,
     },
   ];
 
@@ -109,10 +109,10 @@ export function EventDetails({
         </div>
       </div>
       <div>
-        <h3 className="text-xl font-bold text-gray-800 text-center mb-2 leading-tight">
+        <h3 className="text-2xl font-bold text-gray-800  mb-2 leading-tight">
           {eventDescription}
         </h3>
-        <p className="text-xl font-bold text-gray-800 text-center mb-2 leading-tight">
+        <p className="text-xl font-medium text-gray-800  mb-2 leading-tight">
           {localize({ lang: lang as Lang, key: "description", object: event })}
         </p>
       </div>

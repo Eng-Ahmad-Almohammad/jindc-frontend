@@ -3,6 +3,7 @@ import { ReactNode } from "react";
 import { Control } from "react-hook-form";
 
 export type MultilingualInputProps = Omit<AccordionProps, "children"> & {
+  withTitle?: boolean;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   control: Control<any, any>;
   nameAr: string;

@@ -1,12 +1,10 @@
 "use client";
-import { Button } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
-import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
+import { MultilingualLink } from "@workspace/ui";
 
 export function SelectiveIndicatorsContent() {
-  const { locale } = useI18n();
-  const { push } = useCustomRouter();
+  const { locale, lang } = useI18n();
   const { maps } = locale.web.landingPage;
 
   const mapContent = [
@@ -34,18 +32,15 @@ export function SelectiveIndicatorsContent() {
     <div className="flex gap-3 justify-between text-lg">
       {mapContent?.map(({ isExternal, link, name }) => (
         <div key={name} className="w-full">
-          <Button
-            variant="light"
-            onPress={() =>
-              push({
-                href: link,
-                options: { isExternal, preserveParams: false },
-              })
-            }
-            className="hover:bg-transparent hover:underline transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-lg"
+          <MultilingualLink
+            lang={lang}
+            href={link}
+            isExternal={isExternal}
+            className="hover:underline transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-lg"
+            preserveParams={false}
           >
             {name}
-          </Button>
+          </MultilingualLink>
         </div>
       ))}
     </div>

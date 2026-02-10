@@ -72,6 +72,7 @@ export const calenderEn = {
     eventColor: "Event Color",
     mainTopic: "Main Topic",
     subTopic: "Sub Topic",
+    noItems: "No items available.",
   },
   tooltip: {
     status: {
@@ -92,6 +93,7 @@ export const calenderEn = {
   },
   dayPanel: {
     noEventsHint: "No events. Use the + button to add one.",
+    noEvents: "No events",
   },
   deleteConfirm: "Are you sure you want to delete this event?",
   toasts: {
@@ -109,4 +111,8 @@ export const calenderEn = {
     month: "Month",
   },
   eventFallbackLabel: "Event",
+  uploader: {
+    extensions: "JPG, PNG, file size no more than 5MB",
+    mainText: "Select a file or drag and drop here",
+  },
 };

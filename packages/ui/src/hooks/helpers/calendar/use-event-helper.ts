@@ -1,23 +1,28 @@
 "use client";
 
 import { addToast } from "@heroui/react";
-import { LangKey, localize, useI18n } from "@workspace/i18n";
+import {  localize, useI18n } from "@workspace/i18n";
 import {
   CreateEventPayload,
   DisplayEvent,
   Event,
   QueryClient,
 } from "@workspace/types";
+import { formatDateWithArabicMonths } from "@workspace/utils";
+import type { CustomResponse } from "@workspace/api";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const GET_EVENTS_QUERY_KEY = ["GetEvents"];
 
 type UseEventHelperParams = {
   initialEvents: Event[];
-  createEventMutation?: (payload: CreateEventPayload) => Promise<{
-    success: boolean;
-    message?: string;
-  }>;
+  createEventMutation?: (
+    payload: CreateEventPayload,
+  ) => Promise<CustomResponse<Event>>;
+  updateEventMutation?: (params: {
+    id: string;
+    data: Partial<CreateEventPayload>;
+  }) => Promise<CustomResponse<Event>>;
   deleteEventMutation?: (id: string) => Promise<{
     success: boolean;
     message?: string;
@@ -32,6 +37,7 @@ type UseEventHelperParams = {
 export function useEventHelper({
   initialEvents,
   createEventMutation,
+  updateEventMutation,
   deleteEventMutation,
   queryClient,
 }: UseEventHelperParams) {
@@ -62,12 +68,7 @@ export function useEventHelper({
       const date = e.occurrence_date
         ? new Date(e.occurrence_date)
         : new Date(e.event_date);
-      const dateLocale = lang === LangKey.ARABIC ? "ar-EG" : "en-US";
-      return date.toLocaleDateString(dateLocale, {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
+      return formatDateWithArabicMonths(date, lang);
     },
     [lang],
   );
@@ -109,18 +110,41 @@ export function useEventHelper({
           (response?.success ? labels.success : labels.error),
         color: response?.success ? "success" : "danger",
       });
+      // Optimistically update local state so the calendar reflects the new event immediately
+      if (response?.success) {
+        const createdEvent =
+          ((response.data ?? response.results) as Event | null) ?? null;
+        if (createdEvent) {
+          setAllEvents((prev) => [...prev, createdEvent]);
+          setEventsList((prev) => {
+            const createdDate = normalizeDate(
+              (createdEvent as unknown as { occurrence_date?: string | Date })
+                .occurrence_date ?? createdEvent.event_date,
+            );
+            if (selectedDate && createdDate === selectedDate) {
+              return [...prev, createdEvent];
+            }
+            return prev;
+          });
+        }
+      }
       if (response?.success && queryClient) {
         setTimeout(() => {
           queryClient.invalidateQueries({ queryKey: GET_EVENTS_QUERY_KEY });
+          if (queryClient.refetchQueries) {
+            queryClient.refetchQueries({ queryKey: GET_EVENTS_QUERY_KEY });
+          }
         }, 500);
       }
     },
-    [createEventMutation, queryClient],
+    [createEventMutation, queryClient, normalizeDate, selectedDate],
   );
 
   const handleDeleteEvent = useCallback(
     async (id: string) => {
-      if (!deleteEventMutation) return;
+      if (!deleteEventMutation) {
+        return { success: false, message: undefined };
+      }
       setAllEvents((prev) => prev.filter((e) => e.id !== id));
       setEventsList((prev) => prev.filter((e) => e.id !== id));
       setSelectedEvent((prev) => (prev?.id === id ? null : prev));
@@ -139,8 +163,81 @@ export function useEventHelper({
           queryClient.refetchQueries({ queryKey: GET_EVENTS_QUERY_KEY });
         }
       }
+      return response;
     },
     [deleteEventMutation, queryClient],
+  );
+
+  const handleUpdateEvent = useCallback(
+    async (id: string, payload: Partial<CreateEventPayload>) => {
+      if (!updateEventMutation) {
+        return { success: false, message: undefined };
+      }
+
+      // Optimistically update local state
+      setAllEvents((prev) =>
+        prev.map((e) => {
+          if (e.id === id) {
+            // Merge the updated fields into the existing event
+            return {
+              ...e,
+              ...payload,
+              // Preserve the id and other fields that might not be in payload
+            } as Event;
+          }
+          return e;
+        }),
+      );
+      setEventsList((prev) =>
+        prev.map((e) => {
+          if (e.id === id) {
+            return {
+              ...e,
+              ...payload,
+            } as Event;
+          }
+          return e;
+        }),
+      );
+
+      const response = await updateEventMutation({ id, data: payload });
+      const labels = toastLabelsRef.current;
+      addToast({
+        title:
+          response?.message ??
+          (response?.success
+            ? labels.updateSuccess ?? labels.success
+            : labels.updateError ?? labels.error),
+        color: response?.success ? "success" : "danger",
+      });
+
+      if (response?.success && queryClient) {
+        // If the API returned the updated event, use it to update local state more accurately
+        const updatedEvent =
+          ((response.data ?? response.results) as Event | null) ?? null;
+        if (updatedEvent) {
+          setAllEvents((prev) =>
+            prev.map((e) => (e.id === id ? updatedEvent : e)),
+          );
+          setEventsList((prev) =>
+            prev.map((e) => (e.id === id ? updatedEvent : e)),
+          );
+        }
+
+        setTimeout(() => {
+          queryClient.invalidateQueries({ queryKey: GET_EVENTS_QUERY_KEY });
+          if (queryClient.refetchQueries) {
+            queryClient.refetchQueries({ queryKey: GET_EVENTS_QUERY_KEY });
+          }
+        }, 500);
+      }
+
+      return {
+        success: response?.success ?? false,
+        message: response?.message,
+      };
+    },
+    [updateEventMutation, queryClient],
   );
 
   const handleDateClick = useCallback(
@@ -224,6 +321,7 @@ export function useEventHelper({
     setSelectedDateForAdd,
     openModalRef,
     handleCreateEvent,
+    handleUpdateEvent,
     handleDeleteEvent,
     handleDateClick,
     normalizeDate,
