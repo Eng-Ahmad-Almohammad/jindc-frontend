@@ -68,6 +68,7 @@ export const calenderAr = {
     eventColor: "اللون الحدث",
     mainTopic: "الموضوع الرئيسي",
     subTopic: "الموضوع الفرعي",
+    noItems: "لا توجد عناصر.",
   },
   tooltip: {
     status: {
@@ -88,6 +89,7 @@ export const calenderAr = {
   },
   dayPanel: {
     noEventsHint: "لا توجد أحداث. استخدم زر + لإضافة حدث.",
+    noEvents: "لا يوجد أحداث",
   },
   deleteConfirm: "هل أنت متأكد من حذف هذا الحدث؟",
   toasts: {
@@ -105,4 +107,8 @@ export const calenderAr = {
     month: "الشهر",
   },
   eventFallbackLabel: "حدث",
+  uploader: {
+    extensions: "JPG، PNG، حجم الملف لا يزيد عن 5MB",
+    mainText: "حدد ملفًا أو اسحبه وأفلته هنا",
+  },
 };

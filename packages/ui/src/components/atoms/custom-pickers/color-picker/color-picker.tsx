@@ -1,10 +1,6 @@
 "use client";
 
-import { Input, InputProps } from "@heroui/react";
-import { Button, cn } from "@heroui/react";
-import { useI18n } from "@workspace/i18n";
-import { copyToClipboard } from "@workspace/utils";
-import { Copy } from "lucide-react";
+import { Input, InputProps, cn } from "@heroui/react";
 import React from "react";
 import { Control, Controller } from "react-hook-form";
 
@@ -23,8 +19,6 @@ export function ColorPicker({
   onChange,
   ...props
 }: ColorPickerProps) {
-  const { locale } = useI18n();
-
   return (
     <Controller
       control={control}
@@ -35,19 +29,6 @@ export function ColorPicker({
         fieldState: { invalid, error },
       }) => (
         <Input
-          endContent={
-            <Button
-              startContent={<Copy className="pointer-events-none size-4" />}
-              isIconOnly
-              type="button"
-              radius="sm"
-              variant="bordered"
-              className="size-7 min-w-7 p-0!"
-              onPress={() =>
-                copyToClipboard(fieldValue, locale.toasts.COPIED_TO_CLIPBOARD)
-              }
-            />
-          }
           startContent={
             <input
               type="color"

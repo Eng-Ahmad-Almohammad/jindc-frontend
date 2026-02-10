@@ -3,6 +3,7 @@
 import type { CalendarApi } from "@fullcalendar/core";
 import { Button, ButtonGroup, Select, SelectItem } from "@heroui/react";
 import { Lang } from "@workspace/i18n";
+import { getMonthName } from "@workspace/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import React, { useCallback, useMemo } from "react";
 
@@ -45,19 +46,18 @@ export function CalendarToolbar({
   ariaYearLabel,
   ariaMonthLabel,
 }: CalendarToolbarProps) {
-  const localeCode = lang === "ar" ? "ar-EG" : "en-GB";
-
   const monthOptions = useMemo(
     () =>
       Array.from({ length: 12 }, (_, monthIndex) => {
-        const label = new Date(
+        const date = new Date(
           currentDate.getFullYear(),
           monthIndex,
           1,
-        ).toLocaleString(localeCode, { month: "long" });
+        );
+        const label = getMonthName(date, lang);
         return { value: monthIndex, label };
       }),
-    [currentDate, localeCode],
+    [currentDate, lang],
   );
 
   const yearOptions = useMemo(() => {

@@ -49,8 +49,8 @@ export function CalendarComponent({
   const {
     queryClient,
     createEventMutation,
+    updateEventMutation,
     deleteEventMutation,
-    handleUpdateEvent,
   } = useCalendarMutations({ baseBackendApi });
 
   const fromDate = dateRange.start.toISOString();
@@ -83,11 +83,14 @@ export function CalendarComponent({
     setSelectedDateForAdd,
     openModalRef,
     handleCreateEvent,
+    handleUpdateEvent,
+    handleDeleteEvent,
     handleDateClick,
     formatEventDateTime,
   } = useEventHelper({
     initialEvents: events,
     createEventMutation,
+    updateEventMutation,
     deleteEventMutation,
     queryClient,
   });
@@ -98,7 +101,7 @@ export function CalendarComponent({
     lang,
     locale,
     readOnly,
-    deleteEventMutation,
+    deleteEventMutation: handleDeleteEvent,
     formatEventDateTime,
     setSelectedEvent,
   });
@@ -183,7 +186,7 @@ export function CalendarComponent({
 
   return (
     <div className="p-4">
-      <section className="w-full h-full min-h-[60vh] p-5 rounded-xl bg-white flex flex-col gap-4">
+      <section className="w-full h-full min-h-[60vh] p-5 rounded-xl bg-white dark:bg-transparent   flex flex-col gap-4">
         <div className="flex flex-col gap-4">
           <CalendarToolbar
             calendarApi={calendarApi}
@@ -228,7 +231,6 @@ export function CalendarComponent({
         }}
         onUpdateEvent={handleUpdateEvent}
         event={selectedEvent}
-        queryClient={queryClient}
       />
 
       <AddEventModal

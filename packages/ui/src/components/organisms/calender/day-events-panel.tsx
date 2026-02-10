@@ -32,6 +32,7 @@ export function DayEventsPanel({
     <div>
       {eventsList.length === 0 ? (
         <p className="text-sm text-gray-500">
+          
           {locale.common.calender.dayPanel.noEventsHint}
         </p>
       ) : (

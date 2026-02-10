@@ -5,6 +5,7 @@ import { Uploader } from "@js-empire/emperor-ui";
 import { localize, useI18n } from "@workspace/i18n";
 import { EventSchema } from "@workspace/schemas";
 import { Event, Topic } from "@workspace/types";
+import { formatDateWithWeekdayAndArabicMonths } from "@workspace/utils";
 import {
   ColorPicker,
   CustomDropdown,
@@ -99,12 +100,7 @@ export function EventFormContent({
         : null;
 
   const formattedDate = displayDate
-    ? displayDate.toLocaleDateString("en-US", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
+    ? formatDateWithWeekdayAndArabicMonths(displayDate, lang)
     : "";
 
   return (
@@ -126,6 +122,7 @@ export function EventFormContent({
           {modal.eventTitle}
         </h3>
         <MultilingualInput
+          withTitle={false}
           control={control}
           nameAr="name_ar"
           nameEn="name_en"
@@ -161,18 +158,21 @@ export function EventFormContent({
               };
             })}
             onValueChange={() => setValue("section", null)}
-          />
+            
+          />    
           <CustomDropdown
             control={control}
             name="section"
             label={modal.subTopic}
             options={sectionOptions}
+            emptyContent={modal.noItems}
           />
         </div>
         <h3 className="font-bold border-b border-gray-5 pb-2">
           {modal.eventLocation}
         </h3>
         <MultilingualInput
+          withTitle={false}
           control={control}
           nameAr="place_ar"
           nameEn="place_en"
@@ -187,6 +187,7 @@ export function EventFormContent({
           {modal.eventDescription}
         </h3>
         <MultilingualInput
+          withTitle={false}
           control={control}
           nameAr="description_ar"
           nameEn="description_en"

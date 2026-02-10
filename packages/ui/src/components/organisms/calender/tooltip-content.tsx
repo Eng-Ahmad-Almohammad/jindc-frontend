@@ -2,9 +2,10 @@
 
 import { LangKey, localize, useI18n } from "@workspace/i18n";
 import { Event } from "@workspace/types";
-import { CountdownTime, EventStatus } from "@workspace/types";
+import { CountdownTime } from "@workspace/types";
+import { formatDateWithArabicMonths, getMonthAbbr } from "@workspace/utils";
 import { format } from "date-fns";
-import { Clock } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
@@ -47,30 +48,12 @@ function useCountdown(targetTimestamp: number): CountdownTime {
   return timeLeft;
 }
 
-function getEventStatus(eventDate: Date): EventStatus {
-  const now = new Date();
-  const event = new Date(eventDate);
-
-  // Assume event duration is 1 hour for simplicity
-  const eventEnd = new Date(event);
-  eventEnd.setHours(eventEnd.getHours() + 1);
-
-  if (now < event) {
-    return "startsIn";
-  } else if (now >= event && now <= eventEnd) {
-    return "inProgress";
-  } else {
-    return "expired";
-  }
-}
-
 export function TooltipContent({ event }: { event: Event }) {
   const { lang, locale } = useI18n();
   const eventDate = event.occurrence_date
     ? new Date(event.occurrence_date)
     : new Date(event.event_date);
 
-  const status = getEventStatus(eventDate);
   const countdown = useCountdown(eventDate.getTime());
 
   const title = localize({ lang, key: "name", object: event });
@@ -87,18 +70,14 @@ export function TooltipContent({ event }: { event: Event }) {
   // Get month abbreviation based on language
   const monthAbbr =
     lang === LangKey.ARABIC
-      ? eventDate.toLocaleDateString("ar", { month: "short" }).toUpperCase()
+      ? getMonthAbbr(eventDate, "ar").toUpperCase()
       : format(eventDate, "MMM").toUpperCase();
 
   // Format date based on language
-  const dateLocale = lang === LangKey.ARABIC ? "ar-EG" : "en-US";
-  const formattedDate = eventDate.toLocaleDateString(dateLocale, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-
-  const formattedDateTime = formattedDate;
+  const formattedDateTime =
+    lang === LangKey.ARABIC
+      ? formatDateWithArabicMonths(eventDate, "ar")
+      : formatDateWithArabicMonths(eventDate, "en");
 
   const tooltip = locale.common.calender.tooltip;
   const eventFallbackLabel = locale.common.calender.eventFallbackLabel;
@@ -154,7 +133,7 @@ export function TooltipContent({ event }: { event: Event }) {
       </div>
 
       {/* Content Section */}
-      <div className="pt-6 px-6 pb-4">
+      <div className="pt-8 px-6 pb-4">
         {/* Title */}
         <h3 className="text-xl font-bold text-gray-800 text-center mb-2 leading-tight">
           {title}
@@ -167,85 +146,58 @@ export function TooltipContent({ event }: { event: Event }) {
           </p>
         )}
 
-        {/* Status Indicators */}
-        <div className="flex justify-center gap-2 mb-4">
-          <span
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-              status === "startsIn"
-                ? "bg-[#22c55e] text-white"
-                : "bg-gray-200 text-gray-400"
-            }`}
-          >
-            {tooltip.status.startsIn}
-          </span>
-          <span
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-              status === "inProgress"
-                ? "bg-[#22c55e] text-white"
-                : "bg-gray-200 text-gray-400"
-            }`}
-          >
-            {tooltip.status.inProgress}
-          </span>
-          <span
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-              status === "expired"
-                ? "bg-[#22c55e] text-white"
-                : "bg-gray-200 text-gray-400"
-            }`}
-          >
-            {tooltip.status.expired}
-          </span>
-        </div>
-
         {/* Countdown Timer */}
-        {status === "startsIn" && (
-          <div className="flex justify-center items-center gap-4 mb-4">
-            <div className="text-center">
-              <div className="text-2xl font-bold text-gray-800">
-                {countdown.days}
-              </div>
-              <div className="text-xs text-gray-500 mt-1">
-                {tooltip.countdown.days}
-              </div>
+        <div className="flex justify-center items-center gap-4 mb-4">
+          <div className="text-center">
+            <div className="text-2xl font-bold text-gray-800">
+              {countdown.seconds}
             </div>
-            <div className="h-12 w-px bg-gray-300" />
-            <div className="text-center">
-              <div className="text-2xl font-bold text-gray-800">
-                {countdown.hours}
-              </div>
-              <div className="text-xs text-gray-500 mt-1">
-                {tooltip.countdown.hours}
-              </div>
-            </div>
-            <div className="h-12 w-px bg-gray-300" />
-            <div className="text-center">
-              <div className="text-2xl font-bold text-gray-800">
-                {countdown.minutes}
-              </div>
-              <div className="text-xs text-gray-500 mt-1">
-                {tooltip.countdown.minutes}
-              </div>
-            </div>
-            <div className="h-12 w-px bg-gray-300" />
-            <div className="text-center">
-              <div className="text-2xl font-bold text-gray-800">
-                {countdown.seconds}
-              </div>
-              <div className="text-xs text-gray-500 mt-1">
-                {tooltip.countdown.seconds}
-              </div>
+            <div className="text-xs text-gray-500 mt-1">
+              {tooltip.countdown.seconds}
             </div>
           </div>
-        )}
+          <div className="h-12 w-px bg-gray-300" />
+          <div className="text-center">
+            <div className="text-2xl font-bold text-gray-800">
+              {countdown.minutes}
+            </div>
+            <div className="text-xs text-gray-500 mt-1">
+              {tooltip.countdown.minutes}
+            </div>
+          </div>
+          <div className="h-12 w-px bg-gray-300" />
+          <div className="text-center">
+            <div className="text-2xl font-bold text-gray-800">
+              {countdown.hours}
+            </div>
+            <div className="text-xs text-gray-500 mt-1">
+              {tooltip.countdown.hours}
+            </div>
+          </div>
+          <div className="h-12 w-px bg-gray-300" />
+          <div className="text-center">
+            <div className="text-2xl font-bold text-gray-800">
+              {countdown.days}
+            </div>
+            <div className="text-xs text-gray-500 mt-1">
+              {tooltip.countdown.days}
+            </div>
+          </div>
+        </div>
 
         {/* Separator */}
         <div className="border-t border-gray-200 my-4" />
 
         {/* Event Date and Time */}
-        <div className="flex items-center justify-center gap-2 text-sm text-gray-700">
-          <Clock className="size-4 shrink-0" />
-          <span>{formattedDateTime}</span>
+        <div className="flex flex-col  gap-2 text-sm text-gray-700">
+          <div className="flex  gap-2">
+            <Clock className="size-4 shrink-0" />
+            <span>{formattedDateTime}</span>
+          </div>
+          <div className="flex  gap-2">
+            <MapPin className="size-4 shrink-0" />
+            <span>{localize({ lang, key: "place", object: event })}</span>
+          </div>
         </div>
       </div>
     </div>

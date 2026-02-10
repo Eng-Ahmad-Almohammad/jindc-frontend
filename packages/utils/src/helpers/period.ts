@@ -1,4 +1,5 @@
 import { RefreshPeriod } from "@workspace/types";
+import { getMonthName } from "./date";
 
 const getArabicQuarterOrdinal = (quarter: number): string => {
   const arabicOrdinals: Record<number, string> = {
@@ -15,7 +16,6 @@ export const getCurrentPeriod = (
   lang: "ar" | "en",
 ): string => {
   const now = new Date();
-  const locale = lang === "ar" ? "ar-EG" : "en-US";
 
   if (period === "year") {
     const year = now.getFullYear().toString();
@@ -31,7 +31,7 @@ export const getCurrentPeriod = (
   }
 
   // month
-  return now.toLocaleDateString(locale, { month: "long" });
+  return getMonthName(now, lang);
 };
 
 export const getPreviousPeriod = (
@@ -39,7 +39,6 @@ export const getPreviousPeriod = (
   lang: "ar" | "en",
 ): string => {
   const now = new Date();
-  const locale = lang === "ar" ? "ar-EG" : "en-US";
 
   if (period === "year") {
     const year = (now.getFullYear() - 1).toString();
@@ -58,5 +57,5 @@ export const getPreviousPeriod = (
 
   // month
   const previousMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-  return previousMonth.toLocaleDateString(locale, { month: "long" });
+  return getMonthName(previousMonth, lang);
 };

@@ -60,7 +60,7 @@ export function DesktopTabs() {
           lang={lang}
           href="https://fsmis.dos.gov.jo/superset/dashboard/f6939a35-1620-4538-81e4-703199797a69/?standalone=1&native_filters_key=OGJ53trHxrtp7nf0DQSI17RQOiJgMMtcL_r9XQ5VQ6mhg2RJa7x8zR4oJjDkkT1G"
           isExternal={true}
-          className="hover:underline transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-lg"
+          className="hover:underline transition-colors text-white rounded px-2 py-1 -mx-2 -my-1 text-xl"
         >
           {tabs.inistryPlanningIndicators}
         </MultilingualLink>

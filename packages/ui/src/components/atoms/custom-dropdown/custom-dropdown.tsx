@@ -15,6 +15,7 @@ type CustomDropdownProps<T extends FieldValues = FieldValues> = Omit<
   options: SelectOption[];
   label: React.ReactNode;
   onValueChange?: (value: string) => void;
+  emptyContent?: React.ReactNode;
 };
 
 export function CustomDropdown<T extends FieldValues = FieldValues>({
@@ -25,6 +26,7 @@ export function CustomDropdown<T extends FieldValues = FieldValues>({
   options,
   onValueChange,
   label,
+  emptyContent,
   ...props
 }: CustomDropdownProps<T>) {
   return (
@@ -57,9 +59,15 @@ export function CustomDropdown<T extends FieldValues = FieldValues>({
           {...field}
           {...props}
         >
-          {options?.map((option) => (
-            <SelectItem key={option?.id}>{option?.label}</SelectItem>
-          ))}
+          {options.length > 0 ? (
+            options?.map((option) => (
+              <SelectItem key={option?.id}>{option?.label}</SelectItem>
+            ))
+          ) : (
+            <SelectItem key="empty" isDisabled>
+              {emptyContent}
+            </SelectItem>
+          )}
         </Select>
       )}
     />

@@ -1,15 +1,11 @@
 "use client";
 
 import { Lang, getLocales } from "@workspace/i18n";
+import { getMonthName as getMonthNameUtil } from "@workspace/utils";
 import { DateCountersProps, DateSegmentCounter } from "@workspace/ui";
 import React from "react";
 
 export const weekdayLabels: Record<Lang, Intl.Locale> = {
-  en: new Intl.Locale("en-US"),
-  ar: new Intl.Locale("ar-EG"),
-};
-
-export const monthLabels: Record<Lang, Intl.Locale> = {
   en: new Intl.Locale("en-US"),
   ar: new Intl.Locale("ar-EG"),
 };
@@ -26,14 +22,7 @@ export const getWeekdayName = (date: Date, lang: Lang) => {
 };
 
 export const getMonthName = (date: Date, lang: Lang) => {
-  const locale = monthLabels[lang] ?? monthLabels.en;
-
-  return date.toLocaleDateString(
-    locale?.baseName ?? (lang === "ar" ? "ar-EG" : "en-US"),
-    {
-      month: "long",
-    },
-  );
+  return getMonthNameUtil(date, lang);
 };
 
 export function DayCounter({

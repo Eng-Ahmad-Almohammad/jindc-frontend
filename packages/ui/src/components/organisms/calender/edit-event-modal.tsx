@@ -16,7 +16,6 @@ import { EventSchema, eventSchema } from "@workspace/schemas";
 import {
   CreateEventPayload,
   Event,
-  QueryClient,
   RecurrenceValue,
 } from "@workspace/types";
 import React, { useEffect } from "react";
@@ -35,7 +34,6 @@ interface EditEventModalProps extends Omit<ModalProps, "children"> {
     message?: string;
   }>;
   event: Event | null;
-  queryClient?: QueryClient;
 }
 
 export function EditEventModal({
@@ -44,7 +42,6 @@ export function EditEventModal({
   onOpenChange,
   onUpdateEvent,
   event,
-  queryClient,
 }: EditEventModalProps) {
   const { locale } = useI18n();
   const { modal, toasts } = locale.common.calender;
@@ -104,6 +101,12 @@ export function EditEventModal({
     }
   }, [event, isOpen, reset]);
 
+  const handleClose = () => {
+    reset();
+    uploaderProps.setFiles([]);
+    onOpenChange(false);
+  };
+
   const onSubmit = async (data: EventSchema) => {
     if (!event?.id) {
       addToast({
@@ -142,24 +145,12 @@ export function EditEventModal({
       try {
         const response = await onUpdateEvent(event.id, payload);
         if (response?.success) {
-          addToast({
-            title: response?.message ?? toasts.updateSuccess,
-            color: "success",
-          });
-          if (queryClient) {
-            queryClient.invalidateQueries({ queryKey: ["GetEvents"] });
-            if (queryClient.refetchQueries) {
-              queryClient.refetchQueries({ queryKey: ["GetEvents"] });
-            }
-          }
+          // handleUpdateEvent already shows toast and invalidates queries
           reset();
+          uploaderProps.setFiles([]);
           onOpenChange(false);
-        } else {
-          addToast({
-            title: response?.message ?? toasts.updateError,
-            color: "danger",
-          });
         }
+        // handleUpdateEvent already shows error toast on failure
       } catch (error) {
         console.error("Error updating event:", error);
         addToast({
@@ -177,7 +168,14 @@ export function EditEventModal({
       placement="center"
       size="3xl"
       isOpen={isOpen}
-      onOpenChange={onOpenChange}
+      onOpenChange={(open) => {
+        // Only allow closing via explicit handler (Cancel/X button)
+        // Prevent backdrop clicks from closing the modal
+        if (!open) {
+          handleClose();
+        }
+      }}
+      isDismissable={false}
     >
       <ModalContent>
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -192,10 +190,7 @@ export function EditEventModal({
               topicOptions={topicOptions}
               uploaderProps={uploaderProps}
               onSubmit={onSubmit}
-              onCancel={() => {
-                reset();
-                onOpenChange(false);
-              }}
+              onCancel={handleClose}
               isEditMode={true}
               submitLabel={modal.buttons.edit}
               cancelLabel={modal.buttons.cancel}
