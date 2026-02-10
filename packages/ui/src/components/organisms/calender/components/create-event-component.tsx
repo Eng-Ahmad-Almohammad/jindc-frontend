@@ -5,57 +5,60 @@ import {
   ModalBody,
   ModalContent,
   ModalHeader,
-  ModalProps,
   addToast,
 } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useUploader } from "@js-empire/emperor-ui";
+import { useQueryClient } from "@tanstack/react-query";
 import { useGetTopics } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { EventSchema, eventSchema } from "@workspace/schemas";
-import { CreateEventPayload, RecurrenceValue } from "@workspace/types";
+import { CreateEventPayload } from "@workspace/types";
+import {
+  EventFormContent,
+  useCalendarContext,
+  useCreateEvent,
+} from "@workspace/ui";
 import { UploadCloud } from "lucide-react";
 import React from "react";
 import { useForm } from "react-hook-form";
 
-import { EventFormContent } from "./event-form-content";
+export function CreateEventComponent() {
+  const { locale } = useI18n();
+  const {
+    baseBackendApi,
+    isAddEventModalOpen,
+    setIsAddEventModalOpen,
+    selectedDateForAdd,
+    setSelectedDateForAdd,
+  } = useCalendarContext();
+  const queryClient = useQueryClient();
 
-const DEFAULT_EVENT_COLOR = "#10b981";
+  const { mutateAsync: createEvent, isPending: isCreating } = useCreateEvent({
+    BASE_BACKEND_API: baseBackendApi,
+  });
 
-interface AddEventModalProps extends Omit<ModalProps, "children"> {
-  baseBackendApi: string;
-  onOpenChange: (open: boolean) => void;
-  onCreateEvent?: (payload: CreateEventPayload) => Promise<void>;
-  selectedDate?: string;
-}
+  const { modal } = locale.common.calender;
 
-export function AddEventModal({
-  baseBackendApi,
-  isOpen,
-  onOpenChange,
-  onCreateEvent,
-  selectedDate,
-}: AddEventModalProps) {
-  const {  locale } = useI18n();
   const { uploader } = locale.common.calender;
+
   const { control, handleSubmit, setValue, watch, reset } =
     useForm<EventSchema>({
       mode: "all",
       resolver: zodResolver(eventSchema({ locale })),
       defaultValues: {
         recurrence: "no_repeat",
-        event_color: DEFAULT_EVENT_COLOR,
+        event_color: "#10b981",
       },
     });
-  const { modal } = locale.common.calender;
+
   const { data: topics } = useGetTopics({
     BASE_BACKEND_API: baseBackendApi,
     withTree: true,
   });
+
   const topicOptions = topics?.data ?? [];
-
   const uploaderMainText = uploader.mainText;
-
   const uploaderHelpText = uploader.extensions;
 
   const uploaderProps = useUploader({
@@ -78,7 +81,7 @@ export function AddEventModal({
   const handleClose = () => {
     reset();
     uploaderProps.setFiles([]);
-    onOpenChange(false);
+    setIsAddEventModalOpen(false);
   };
 
   const onSubmit = async (data: EventSchema) => {
@@ -90,34 +93,37 @@ export function AddEventModal({
       });
       return;
     }
-    if (!selectedDate) {
+    if (!selectedDateForAdd) {
       addToast({
         title: locale.common.global.validation.requiredField,
         color: "danger",
       });
       return;
     }
-    const eventDate = new Date(selectedDate);
+    const eventDate = new Date(selectedDateForAdd);
     const event_date = eventDate.toISOString();
-    const payload: CreateEventPayload = {
+
+    const response = await createEvent({
       event_date,
-      name_ar: data.name_ar,
-      name_en: data.name_en,
-      topic: data.topic,
-      section: data.section ?? null,
-      description_ar: data.description_ar,
-      description_en: data.description_en,
-      place_ar: data.place_ar,
-      place_en: data.place_en,
-      recurrence: data.recurrence as RecurrenceValue,
-      event_color: data.event_color ?? DEFAULT_EVENT_COLOR,
+      ...data,
+      event_color: data.event_color ?? "#10b981",
       image: imageFile,
-    };
-    if (onCreateEvent) {
-      await onCreateEvent(payload);
+    } as CreateEventPayload);
+
+    addToast({
+      title: response?.message,
+      color: response?.success ? "success" : "danger",
+    });
+
+    if (response?.success) {
+      setTimeout(async () => {
+        await queryClient.invalidateQueries({ queryKey: ["GetEvents"] });
+      }, 500);
+
       reset();
+
       uploaderProps.setFiles([]);
-      onOpenChange(false);
+      setIsAddEventModalOpen(false);
     }
   };
 
@@ -125,12 +131,11 @@ export function AddEventModal({
     <Modal
       placement="center"
       size="3xl"
-      isOpen={isOpen}
+      isOpen={isAddEventModalOpen}
       onOpenChange={(open) => {
-        // Only allow closing via explicit handler (Cancel/X button)
-        // Prevent backdrop clicks from closing the modal
         if (!open) {
-          handleClose();
+          setIsAddEventModalOpen(false);
+          setSelectedDateForAdd("");
         }
       }}
       isDismissable={false}
@@ -138,9 +143,11 @@ export function AddEventModal({
       <ModalContent>
         <form onSubmit={handleSubmit(onSubmit)}>
           <ModalHeader>{modal.title.addEvent}</ModalHeader>
+
           <ModalBody className="max-h-[75vh] overflow-y-scroll">
             <EventFormContent
-              selectedDate={selectedDate}
+              isLoading={isCreating}
+              selectedDate={selectedDateForAdd}
               control={control}
               setValue={setValue}
               watch={watch}

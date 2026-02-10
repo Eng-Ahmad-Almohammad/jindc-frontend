@@ -1,15 +1,16 @@
 "use client";
 
 import { addToast } from "@heroui/react";
-import {  localize, useI18n } from "@workspace/i18n";
+import type { CustomResponse } from "@workspace/api";
+import { localize, useI18n } from "@workspace/i18n";
 import {
   CreateEventPayload,
   DisplayEvent,
   Event,
   QueryClient,
 } from "@workspace/types";
+import { useCalendarContext } from "@workspace/ui";
 import { formatDateWithArabicMonths } from "@workspace/utils";
-import type { CustomResponse } from "@workspace/api";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const GET_EVENTS_QUERY_KEY = ["GetEvents"];
@@ -23,10 +24,6 @@ type UseEventHelperParams = {
     id: string;
     data: Partial<CreateEventPayload>;
   }) => Promise<CustomResponse<Event>>;
-  deleteEventMutation?: (id: string) => Promise<{
-    success: boolean;
-    message?: string;
-  }>;
   queryClient?: QueryClient;
 };
 
@@ -38,7 +35,6 @@ export function useEventHelper({
   initialEvents,
   createEventMutation,
   updateEventMutation,
-  deleteEventMutation,
   queryClient,
 }: UseEventHelperParams) {
   const { lang, locale } = useI18n();
@@ -48,11 +44,12 @@ export function useEventHelper({
   const [eventsList, setEventsList] = useState<Event[]>([]);
   const [selectedDate, setSelectedDate] = useState<string>("");
   const [allEvents, setAllEvents] = useState<Event[]>(initialEvents);
-  const [isAddEventModalOpen, setIsAddEventModalOpen] = useState(false);
-  const [selectedDateForAdd, setSelectedDateForAdd] = useState<string>("");
   const openModalRef = useRef<{ open: (date: string) => void }>({
     open: () => {},
   });
+
+  const { setIsAddEventModalOpen, setSelectedDateForAdd } =
+    useCalendarContext();
 
   const normalizeDate = useCallback((date: string | Date): string => {
     if (typeof date === "string") return date.slice(0, 10);
@@ -140,33 +137,11 @@ export function useEventHelper({
     [createEventMutation, queryClient, normalizeDate, selectedDate],
   );
 
-  const handleDeleteEvent = useCallback(
-    async (id: string) => {
-      if (!deleteEventMutation) {
-        return { success: false, message: undefined };
-      }
-      setAllEvents((prev) => prev.filter((e) => e.id !== id));
-      setEventsList((prev) => prev.filter((e) => e.id !== id));
-      setSelectedEvent((prev) => (prev?.id === id ? null : prev));
-
-      const response = await deleteEventMutation(id);
-      const labels = toastLabelsRef.current;
-      addToast({
-        title:
-          response?.message ??
-          (response?.success ? labels.success : labels.error),
-        color: response?.success ? "success" : "danger",
-      });
-      if (queryClient) {
-        queryClient.invalidateQueries({ queryKey: GET_EVENTS_QUERY_KEY });
-        if (queryClient.refetchQueries) {
-          queryClient.refetchQueries({ queryKey: GET_EVENTS_QUERY_KEY });
-        }
-      }
-      return response;
-    },
-    [deleteEventMutation, queryClient],
-  );
+  const handleDeleteEvent = useCallback(async (id: string) => {
+    setAllEvents((prev) => prev.filter((e) => e.id !== id));
+    setEventsList((prev) => prev.filter((e) => e.id !== id));
+    setSelectedEvent((prev) => (prev?.id === id ? null : prev));
+  }, []);
 
   const handleUpdateEvent = useCallback(
     async (id: string, payload: Partial<CreateEventPayload>) => {
@@ -206,8 +181,8 @@ export function useEventHelper({
         title:
           response?.message ??
           (response?.success
-            ? labels.updateSuccess ?? labels.success
-            : labels.updateError ?? labels.error),
+            ? (labels.updateSuccess ?? labels.success)
+            : (labels.updateError ?? labels.error)),
         color: response?.success ? "success" : "danger",
       });
 
@@ -287,6 +262,7 @@ export function useEventHelper({
       setSelectedDateForAdd(date);
       setIsAddEventModalOpen(true);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const initialEventsSignature = useMemo(
@@ -315,10 +291,6 @@ export function useEventHelper({
     selectedDate,
     allEvents,
     displayEvents,
-    isAddEventModalOpen,
-    setIsAddEventModalOpen,
-    selectedDateForAdd,
-    setSelectedDateForAdd,
     openModalRef,
     handleCreateEvent,
     handleUpdateEvent,

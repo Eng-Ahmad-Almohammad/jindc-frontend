@@ -6,25 +6,28 @@ import { useGetEvents } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import type { RecurrenceValue } from "@workspace/types";
 import {
-  AddEventModal,
   CalendarGrid,
   CalendarToolbar,
+  CreateEventComponent,
+  DayEventsPanel,
+  DeleteEventComponent,
   EditEventModal,
+  EventCardRow,
   PlusButtonEvent,
   RenderEvent,
+  useCalendarContext,
   useCalendarDateRange,
   useCalendarFiltersFromUrl,
   useCalendarMutations,
   useDayEventsPanelEffect,
   useEventHelper,
 } from "@workspace/ui";
-import React, { useCallback, useEffect, useRef } from "react";
+import React, { Fragment, useCallback, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 export function CalendarComponent({
-  baseBackendApi,
   readOnly = false,
 }: {
-  baseBackendApi: string;
   readOnly?: boolean;
 }) {
   const { lang, locale } = useI18n();
@@ -35,6 +38,7 @@ export function CalendarComponent({
   const expectedInitialRef = useRef<{ month: number; year: number } | null>(
     null,
   );
+  const { baseBackendApi } = useCalendarContext();
 
   const {
     currentDate,
@@ -45,12 +49,8 @@ export function CalendarComponent({
     onDatesSet,
   } = useCalendarDateRange();
 
-  const {
-    queryClient,
-    createEventMutation,
-    updateEventMutation,
-    deleteEventMutation,
-  } = useCalendarMutations({ baseBackendApi });
+  const { queryClient, createEventMutation, updateEventMutation } =
+    useCalendarMutations({ baseBackendApi });
 
   const fromDate = dateRange.start.toISOString();
   const toDate = dateRange.end.toISOString();
@@ -76,34 +76,17 @@ export function CalendarComponent({
     eventsList,
     selectedDate,
     displayEvents,
-    isAddEventModalOpen,
-    setIsAddEventModalOpen,
-    selectedDateForAdd,
-    setSelectedDateForAdd,
     openModalRef,
-    handleCreateEvent,
     handleUpdateEvent,
-    handleDeleteEvent,
     handleDateClick,
     formatEventDateTime,
   } = useEventHelper({
     initialEvents: events,
     createEventMutation,
     updateEventMutation,
-    deleteEventMutation,
     queryClient,
   });
-
-  useDayEventsPanelEffect({
-    selectedDate,
-    eventsList,
-    lang,
-    locale,
-    readOnly,
-    deleteEventMutation: handleDeleteEvent,
-    formatEventDateTime,
-    setSelectedEvent,
-  });
+  const dayEventsContainer = useDayEventsPanelEffect(selectedDate);
 
   const calendarApi = useCallback(
     () => calendarRef.current?.getApi() ?? null,
@@ -135,6 +118,7 @@ export function CalendarComponent({
   );
 
   const { calender } = locale.common;
+
   const dayCellDidMount = useCallback(
     (arg: { date: Date; el: HTMLElement }) => {
       if (!readOnly) {
@@ -188,64 +172,80 @@ export function CalendarComponent({
   );
 
   return (
-    <div className="p-4">
-      <section className="w-full h-full min-h-[60vh] p-5 rounded-xl bg-white dark:bg-transparent   flex flex-col gap-4">
-        <div className="flex flex-col gap-4">
-          <CalendarToolbar
-            calendarApi={calendarApi}
-            currentDate={currentDate}
-            currentView={currentView}
+    <Fragment>
+      <div className="p-4">
+        <section className="w-full h-full min-h-[60vh] p-5 rounded-xl bg-white dark:bg-transparent   flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
+            <CalendarToolbar
+              calendarApi={calendarApi}
+              currentDate={currentDate}
+              currentView={currentView}
+              lang={lang}
+              todayLabel={calender.actions.today}
+              weekLabel={calender.views.week}
+              monthLabel={calender.views.month}
+              onDateChange={setCurrentDate}
+              onViewChange={setCurrentView}
+              onBeforeViewChange={onBeforeViewChange}
+              baseBackendApi={baseBackendApi}
+              filters={filters}
+              onFiltersChange={setFilters}
+              ariaYearLabel={calender.aria.year}
+              ariaMonthLabel={calender.aria.month}
+            />
+
+            <CalendarGrid
+              calendarRef={calendarRef}
+              initialDate={currentDate}
+              isPending={isPending}
+              displayEvents={displayEvents}
+              handleDateClick={handleDateClick}
+              renderEventContent={renderEventContent}
+              dayCellDidMount={dayCellDidMount}
+              onDatesSet={handleDatesSet}
+              todayLabel={calender.actions.today}
+              monthLabel={calender.views.month}
+              weekLabel={calender.views.week}
+              lang={lang}
+            />
+          </div>
+        </section>
+
+        <EditEventModal
+          isOpen={!!selectedEvent}
+          baseBackendApi={baseBackendApi}
+          onOpenChange={(open) => {
+            if (!open) setSelectedEvent(null);
+          }}
+          onUpdateEvent={handleUpdateEvent}
+          event={selectedEvent}
+        />
+      </div>
+
+      {dayEventsContainer &&
+        createPortal(
+          <DayEventsPanel
+            eventsList={eventsList}
+            EventCardRow={({ event, formatDateTime, onSelect }) => (
+              <EventCardRow
+                event={event}
+                onSelect={onSelect}
+                formatDateTime={formatDateTime}
+                lang={lang}
+                locale={locale}
+                readOnly={readOnly}
+              />
+            )}
+            setSelectedEvent={(event) => setSelectedEvent(event)}
+            formatEventDateTime={formatEventDateTime}
             lang={lang}
-            todayLabel={calender.actions.today}
-            weekLabel={calender.views.week}
-            monthLabel={calender.views.month}
-            onDateChange={setCurrentDate}
-            onViewChange={setCurrentView}
-            onBeforeViewChange={onBeforeViewChange}
-            baseBackendApi={baseBackendApi}
-            filters={filters}
-            onFiltersChange={setFilters}
-            ariaYearLabel={calender.aria.year}
-            ariaMonthLabel={calender.aria.month}
-          />
+            locale={locale}
+          />,
+          dayEventsContainer,
+        )}
 
-          <CalendarGrid
-            calendarRef={calendarRef}
-            initialDate={currentDate}
-            isPending={isPending}
-            displayEvents={displayEvents}
-            handleDateClick={handleDateClick}
-            renderEventContent={renderEventContent}
-            dayCellDidMount={dayCellDidMount}
-            onDatesSet={handleDatesSet}
-            todayLabel={calender.actions.today}
-            monthLabel={calender.views.month}
-            weekLabel={calender.views.week}
-            lang={lang}
-          />
-        </div>
-      </section>
-
-      <EditEventModal
-        isOpen={!!selectedEvent}
-        baseBackendApi={baseBackendApi}
-        onOpenChange={(open) => {
-          if (!open) setSelectedEvent(null);
-        }}
-        onUpdateEvent={handleUpdateEvent}
-        event={selectedEvent}
-      />
-
-      <AddEventModal
-        isOpen={isAddEventModalOpen}
-        baseBackendApi={baseBackendApi}
-        onCreateEvent={handleCreateEvent}
-        onOpenChange={(open) => {
-          setIsAddEventModalOpen(open);
-          if (!open) setSelectedDateForAdd("");
-        }}
-        selectedDate={selectedDateForAdd}
-      />
-    </div>
+      <DeleteEventComponent />
+      <CreateEventComponent />
+    </Fragment>
   );
 }
