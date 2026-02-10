@@ -29,4 +29,19 @@ export const contentSchema = ({ locale }: { locale: Locale }) =>
     }),
   });
 
+export const folderSchema = ({ locale }: { locale: Locale }) =>
+  z.object({
+    name_ar: textFieldSchema({
+      locale,
+      minLength: 1,
+      maxLength: 255,
+    }),
+    name_en: textFieldSchema({
+      locale,
+      minLength: 1,
+      maxLength: 255,
+    }),
+  });
+
 export type ContentSchema = z.infer<ReturnType<typeof contentSchema>>;
+export type FolderSchema = z.infer<ReturnType<typeof folderSchema>>;

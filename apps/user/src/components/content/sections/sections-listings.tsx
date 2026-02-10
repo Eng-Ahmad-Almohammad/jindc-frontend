@@ -1,6 +1,6 @@
 "use client";
 
-import { TopicCardActions } from "@/components";
+import { ContentCardActions } from "@/components";
 import { useGetTopicSections } from "@/hooks";
 import { Skeleton } from "@heroui/react";
 import { UserRoutes, paginationLimit } from "@workspace/constants";
@@ -35,7 +35,7 @@ export function SectionsListings({ topicId }: { topicId: string }) {
           resource={section}
           resourceType="section"
           actions={
-            <TopicCardActions resource={section} resourceType="section" />
+            <ContentCardActions resource={section} resourceType="section" />
           }
           isPressable
           className="min-h-32"

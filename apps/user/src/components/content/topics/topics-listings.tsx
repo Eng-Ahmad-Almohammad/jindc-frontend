@@ -1,6 +1,6 @@
 "use client";
 
-import { ContentModal, TopicCardActions } from "@/components";
+import { ContentCardActions, ContentModal } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
 import {
   Button,
@@ -120,7 +120,7 @@ export function TopicsListings() {
               resource={topic}
               resourceType="topic"
               actions={
-                <TopicCardActions resource={topic} resourceType="topic" />
+                <ContentCardActions resource={topic} resourceType="topic" />
               }
               isPressable
               className="min-h-32"
