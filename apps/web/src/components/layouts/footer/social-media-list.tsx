@@ -42,7 +42,7 @@ export function SocialMediaList() {
           return (
             <li
               key={id}
-              className="size-10 p-3 flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
+              className="size-10 p-3 flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 transition-colors dark:bg-dark-gray-2 "
             >
               <a href={url} target="_blank" rel="noopener noreferrer">
                 <Icon />

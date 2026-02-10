@@ -82,7 +82,7 @@ export function TrendChartCard({
       key={card?.id}
       shadow="lg"
       className={cn(
-        "bg-white p-4 border border-gray-10 gap-4 justify-between items-center",
+        "bg-white p-4 border border-gray-10 gap-4 justify-between items-center dark:bg-dark-gray-2",
         "flex flex-col md:flex-row",
         "min-h-92 md:min-h-fit",
         isSelected && "bg-gray-6 border-green-3",

@@ -20,16 +20,6 @@ export function CustomTextarea<T extends FieldValues>({
   withCounter = false,
   ...props
 }: CustomTextareaProps<T>) {
-  const getCounterDescription = (value: string) => {
-    const maxLength = props?.maxLength;
-
-    if (withCounter) {
-      return `${value?.length || 0} / ${maxLength || 1000}`;
-    }
-
-    return undefined;
-  };
-
   return (
     <Controller
       control={control}
@@ -42,9 +32,8 @@ export function CustomTextarea<T extends FieldValues>({
             variant="faded"
             isInvalid={invalid}
             errorMessage={undefined}
-            description={getCounterDescription(field?.value as string)}
             classNames={{
-              helperWrapper: withCounter && "!text-end",
+              helperWrapper: withCounter && "!w-fit",
               ...classNames,
             }}
             {...field}

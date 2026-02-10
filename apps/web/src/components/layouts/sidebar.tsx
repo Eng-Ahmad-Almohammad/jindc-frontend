@@ -59,7 +59,7 @@ export function Sidebar() {
         size="sm"
         placement={isRtl ? "right" : "left"}
       >
-        <DrawerContent className="text-black py-5 px-3">
+        <DrawerContent className="text-black py-5 px-3 dark:text-white">
           <>
             <DrawerHeader>
               <h2 className="font-bold">{mainPage}</h2>
@@ -157,7 +157,7 @@ export function Sidebar() {
                         href={link}
                         className="font-bold hover:bg-white/80 transition-colors rounded px-2 py-2 -mx-2 -my-1 inline-block"
                       >
-                        <span className="text-sm text-gray-500 py-2">
+                        <span className="text-sm text-gray-500 dark:text-white py-2">
                           {name}
                         </span>
                       </MultilingualLink>
