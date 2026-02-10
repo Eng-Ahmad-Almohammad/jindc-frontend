@@ -173,6 +173,10 @@ export function ContentModal({
             isRequiredAr
             isRequiredEn
             defaultExpandedKeys={["lang"]}
+            inputProps={{
+              maxLength: 100,
+            }}
+            withCounter
           />
 
           {resourceType !== "folder" && (
@@ -186,6 +190,10 @@ export function ContentModal({
                 isRequiredAr
                 isRequiredEn
                 defaultExpandedKeys={["lang"]}
+                textareaProps={{
+                  maxLength: 500,
+                }}
+                withCounter
               />
 
               <IconPicker

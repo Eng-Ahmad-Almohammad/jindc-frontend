@@ -2,10 +2,7 @@
 
 import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
-import {
-  CustomPaginatedSupersetResponse,
-  apiGetPaginated,
-} from "@workspace/api";
+import { CustomPaginatedResponse, apiGetPaginated } from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { User } from "@workspace/types";
@@ -25,35 +22,34 @@ export function useGetUsers({
 }) {
   const { lang } = useI18n();
 
-  return useQuery<CustomPaginatedSupersetResponse<User>>({
+  return useQuery<CustomPaginatedResponse<User>>({
     queryKey: [
       "GetUsers",
       search,
-      roleIds?.join(","),
-      permissionCodes?.join(","),
+      roleIds,
+      permissionCodes,
       ordering,
       isActive,
     ],
     queryFn: async () => {
-      const params: Record<string, string | number | boolean | undefined> = {
-        limit: paginationLimit.users,
-        offset: 0,
-        is_active: isActive,
-      };
-      if (search) params.search = search;
-      if (ordering) params.ordering = ordering;
-      if (roleIds?.length) params.roles = roleIds.join(",");
-      if (permissionCodes?.length)
-        params.permissions = permissionCodes.join(",");
-
       const response = await apiGetPaginated<User>({
         baseUrl: BASE_BACKEND_API,
         endpoint: BackendEndpoints.GET_USERS,
         lang,
-        params,
+        params: {
+          limit: paginationLimit.users,
+          offset: 0,
+          ...(isActive ? { is_active: isActive } : {}),
+          ...(search ? { search: search } : {}),
+          ...(ordering ? { ordering: ordering } : {}),
+          ...(roleIds?.length ? { roles: roleIds.join(",") } : {}),
+          ...(permissionCodes?.length
+            ? { permissions: permissionCodes.join(",") }
+            : {}),
+        },
       });
 
-      return response as unknown as CustomPaginatedSupersetResponse<User>;
+      return response;
     },
   });
 }

@@ -8,11 +8,13 @@ import React from "react";
 type CalendarEventItemProps = {
   eventInfo: EventContentArg;
   onSelect?: (event: Event) => void;
+  readOnly?: boolean;
 };
 
 export const RenderEvent = ({
   eventInfo,
   onSelect,
+  readOnly = false,
 }: CalendarEventItemProps) => {
   const { event } = eventInfo;
 
@@ -24,9 +26,14 @@ export const RenderEvent = ({
       content={eventData ? <TooltipContent event={eventData} /> : event.title}
     >
       <div
-        className="text-xs px-1 py-0.5 rounded mb-1 truncate w-full cursor-pointer font-medium text-white"
+        className={`text-xs px-1 py-0.5 rounded mb-1 truncate w-full font-medium text-white ${readOnly ? "cursor-default" : "cursor-pointer"}`}
         style={{ backgroundColor: bgColor }}
-        onClick={() => eventData && onSelect?.(eventData)}
+        onClick={() => {
+          if (readOnly) return;
+          if (eventData) {
+            onSelect?.(eventData);
+          }
+        }}
       >
         {event.title}
       </div>

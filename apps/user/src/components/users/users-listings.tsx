@@ -48,11 +48,7 @@ export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
     }
   }, [selectedUserIds.size]);
 
-  const {
-    isPending,
-    isRefetching,
-    data: users,
-  } = useGetUsers({
+  const { isPending, data: users } = useGetUsers({
     search,
     roleIds,
     permissionCodes,
@@ -119,7 +115,7 @@ export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
       )}
 
       <menu className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        {(isPending || isRefetching) && (
+        {isPending && (
           <>
             {Array.from({ length: paginationLimit.users }).map((_, index) => (
               <Skeleton key={index} className="min-h-32 rounded-lg" />
@@ -127,12 +123,11 @@ export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
           </>
         )}
 
-        {!isPending && !isRefetching && users?.data?.results?.length === 0 && (
+        {!isPending && users?.data?.results?.length === 0 && (
           <p className="col-span-full mx-auto my-10">{empty?.users}</p>
         )}
 
         {!isPending &&
-          !isRefetching &&
           users?.data?.results?.map((user) => (
             <UserCard
               key={user.id}

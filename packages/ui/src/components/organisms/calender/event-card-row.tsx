@@ -48,6 +48,7 @@ export function EventCardRow({
       console.error("Error deleting event:", error);
     }
   };
+
   const title = localize({ lang, key: "name", object: event });
   const place = localize({ lang, key: "place", object: event });
   const iconBg = event.event_color || "#6b7280";
@@ -104,6 +105,7 @@ export function EventCardRow({
           )}
         </div>
       </div>
+
       {!readOnly && (
         <div className="flex items-center gap-2">
           <Button
@@ -116,6 +118,7 @@ export function EventCardRow({
           >
             <Pencil className="size-5 text-white" />
           </Button>
+
           <Button
             isIconOnly
             size="sm"

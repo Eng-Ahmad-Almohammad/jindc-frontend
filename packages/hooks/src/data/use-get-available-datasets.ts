@@ -9,21 +9,25 @@ import { AvailableDataset } from "@workspace/types";
 
 export function useGetAvailableDatasets({
   BASE_BACKEND_API,
+  page = 1,
+  pageSize = paginationLimit?.datasets,
 }: {
   BASE_BACKEND_API: string;
+  page?: number;
+  pageSize?: number;
 }) {
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedSupersetResponse<AvailableDataset>>({
-    queryKey: ["GetAvailableDatasets"],
+    queryKey: ["GetAvailableDatasets", page, pageSize],
     queryFn: async () => {
       const datasets = await apiGetPaginated<AvailableDataset>({
         baseUrl: BASE_BACKEND_API,
         endpoint: BackendEndpoints.GET_AVAILABLE_DATASETS,
         lang,
         params: {
-          limit: paginationLimit?.datasets,
-          offset: 0,
+          page_size: pageSize,
+          page,
         },
       });
 

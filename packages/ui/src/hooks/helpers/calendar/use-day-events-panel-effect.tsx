@@ -36,6 +36,7 @@ export function useDayEventsPanelEffect({
   setSelectedEvent,
 }: UseDayEventsPanelEffectParams) {
   const dayEventsRootRef = useRef<Root | null>(null);
+
   const propsRef = useRef({
     locale,
     readOnly,
@@ -43,6 +44,7 @@ export function useDayEventsPanelEffect({
     formatEventDateTime,
     setSelectedEvent,
   });
+
   propsRef.current = {
     locale,
     readOnly,

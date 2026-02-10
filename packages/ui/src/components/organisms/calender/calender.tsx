@@ -7,19 +7,18 @@ import { useI18n } from "@workspace/i18n";
 import type { RecurrenceValue } from "@workspace/types";
 import {
   AddEventModal,
+  CalendarGrid,
+  CalendarToolbar,
   EditEventModal,
+  PlusButtonEvent,
   RenderEvent,
+  useCalendarDateRange,
   useCalendarFiltersFromUrl,
+  useCalendarMutations,
+  useDayEventsPanelEffect,
   useEventHelper,
 } from "@workspace/ui";
 import React, { useCallback, useEffect, useRef } from "react";
-
-import { useCalendarDateRange } from "../../../hooks/helpers/calendar/use-calendar-date-range";
-import { useCalendarMutations } from "../../../hooks/helpers/calendar/use-calendar-mutations";
-import { useDayEventsPanelEffect } from "../../../hooks/helpers/calendar/use-day-events-panel-effect";
-import { CalendarGrid } from "./calendar-grid";
-import { CalendarToolbar } from "./calendar-toolbar";
-import { PlusButtonEvent } from "./plus-button-event";
 
 export function CalendarComponent({
   baseBackendApi,
@@ -123,9 +122,13 @@ export function CalendarComponent({
 
   const renderEventContent = useCallback(
     (eventInfo: EventContentArg) => (
-      <RenderEvent eventInfo={eventInfo} onSelect={setSelectedEvent} />
+      <RenderEvent
+        eventInfo={eventInfo}
+        onSelect={readOnly ? undefined : setSelectedEvent}
+        readOnly={readOnly}
+      />
     ),
-    [setSelectedEvent],
+    [setSelectedEvent, readOnly],
   );
 
   const { calender } = locale.common;
