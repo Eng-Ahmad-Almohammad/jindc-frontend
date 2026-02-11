@@ -1,7 +1,12 @@
 "use client";
 
 import { useTopicProcess } from "@/hooks";
-import { ContentSchema, contentSchema } from "@/schemas";
+import {
+  ContentSchema,
+  FolderSchema,
+  contentSchema,
+  folderSchema,
+} from "@/schemas";
 import {
   Button,
   Divider,
@@ -11,6 +16,7 @@ import {
   ModalFooter,
   ModalHeader,
   ModalProps,
+  addToast,
 } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
@@ -19,6 +25,14 @@ import { Folder, Section, Topic } from "@workspace/types";
 import { IconPicker, MultilingualInput, TopicChip } from "@workspace/ui";
 import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
+
+const defaultFormValues: ContentSchema = {
+  name_ar: "",
+  name_en: "",
+  description_ar: "",
+  description_en: "",
+  metadata: { icon: "smile" },
+};
 
 export function ContentModal({
   resourceType,
@@ -36,24 +50,23 @@ export function ContentModal({
   const { addNewTopic, addNewSubTopic, addNewFolder, addNewTopicForm } =
     locale.user.topics;
 
-  const defaultFormValues: ContentSchema = {
-    name_ar: "",
-    name_en: "",
-    description_ar: "",
-    description_en: "",
-    metadata: { icon: "smile" },
-  };
-
-  const { control, handleSubmit, reset, setValue } = useForm<ContentSchema>({
+  const { control, handleSubmit, reset, setValue } = useForm<
+    ContentSchema | FolderSchema
+  >({
     mode: "all",
-    resolver: zodResolver(contentSchema({ locale })),
+    resolver: zodResolver(
+      resourceType === "folder"
+        ? folderSchema({ locale })
+        : contentSchema({ locale }),
+    ),
     defaultValues: defaultFormValues,
   });
 
   useEffect(() => {
     if (resource) {
       Object.entries(resource).forEach(([key, value]) => {
-        setValue(key as keyof ContentSchema, value as string);
+        if (key === "topic_metadata") setValue("metadata.icon", value?.icon);
+        else setValue(key as keyof ContentSchema & FolderSchema, value);
       });
     } else {
       reset(defaultFormValues);
@@ -77,7 +90,7 @@ export function ContentModal({
     }
   }, [resource, lang, resourceType, addNewTopic, addNewSubTopic, addNewFolder]);
 
-  const handleTreeProcess = async (data: ContentSchema) => {
+  const handleTreeProcess = async (data: ContentSchema | FolderSchema) => {
     const response = await mutateAsync({
       data,
       resourceId: resource?.id || undefined,
@@ -90,14 +103,39 @@ export function ContentModal({
       reset(defaultFormValues);
       if (props?.onClose) props?.onClose();
 
+      const resourceKey = `Get${resourceType
+        .charAt(0)
+        .toUpperCase()}${resourceType.slice(1)}s`;
+
       setTimeout(async () => {
         await queryClient.invalidateQueries({
-          queryKey: [
-            `Get${resourceType.charAt(0).toUpperCase() + resourceType.slice(1)}s`,
-          ],
+          queryKey: [resourceKey],
         });
+
+        if (resourceType === "topic") {
+          await queryClient.invalidateQueries({
+            queryKey: ["topics-tree"],
+          });
+        }
+
+        if (queryClient.refetchQueries) {
+          await queryClient.refetchQueries({
+            queryKey: [resourceKey],
+          });
+
+          if (resourceType === "topic") {
+            await queryClient.refetchQueries({
+              queryKey: ["topics-tree"],
+            });
+          }
+        }
       }, 500);
     }
+
+    addToast({
+      title: response?.message,
+      color: response?.success ? "success" : "danger",
+    });
   };
 
   const handleOpenChange = (open: boolean) => {
@@ -135,25 +173,37 @@ export function ContentModal({
             isRequiredAr
             isRequiredEn
             defaultExpandedKeys={["lang"]}
+            inputProps={{
+              maxLength: 100,
+            }}
+            withCounter
           />
 
-          <MultilingualInput
-            control={control}
-            inputType="textarea"
-            nameAr="description_ar"
-            nameEn="description_en"
-            label={addNewTopicForm?.description}
-            isRequiredAr
-            isRequiredEn
-            defaultExpandedKeys={["lang"]}
-          />
+          {resourceType !== "folder" && (
+            <>
+              <MultilingualInput
+                control={control}
+                inputType="textarea"
+                nameAr="description_ar"
+                nameEn="description_en"
+                label={addNewTopicForm?.description}
+                isRequiredAr
+                isRequiredEn
+                defaultExpandedKeys={["lang"]}
+                textareaProps={{
+                  maxLength: 500,
+                }}
+                withCounter
+              />
 
-          <IconPicker
-            control={control}
-            name="metadata.icon"
-            label={addNewTopicForm?.icon}
-            defaultIcon="smile"
-          />
+              <IconPicker
+                control={control}
+                name="metadata.icon"
+                label={addNewTopicForm?.icon}
+                defaultIcon="smile"
+              />
+            </>
+          )}
         </ModalBody>
 
         <ModalFooter>

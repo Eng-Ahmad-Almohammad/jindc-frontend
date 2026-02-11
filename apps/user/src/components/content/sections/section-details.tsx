@@ -1,6 +1,6 @@
 "use client";
 
-import { ContentModal, TopicCardActions } from "@/components";
+import { ContentCardActions, ContentModal } from "@/components";
 import { useGetSectionFolders } from "@/hooks";
 import { Button, Skeleton, useDisclosure } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
@@ -80,7 +80,7 @@ export function SectionDetails({ section }: { section?: Section | null }) {
             resource={folder}
             resourceType="folder"
             actions={
-              <TopicCardActions resource={folder} resourceType="folder" />
+              <ContentCardActions resource={folder} resourceType="folder" />
             }
             className="min-h-32"
           />

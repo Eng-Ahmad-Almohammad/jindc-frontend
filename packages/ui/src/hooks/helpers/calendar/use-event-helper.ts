@@ -1,32 +1,26 @@
 "use client";
 
 import { addToast } from "@heroui/react";
-import {  localize, useI18n } from "@workspace/i18n";
+import type { CustomResponse } from "@workspace/api";
+import { localize, useI18n } from "@workspace/i18n";
 import {
+  CalendarEvent,
   CreateEventPayload,
   DisplayEvent,
-  Event,
   QueryClient,
 } from "@workspace/types";
+import { useCalendarContext } from "@workspace/ui";
 import { formatDateWithArabicMonths } from "@workspace/utils";
-import type { CustomResponse } from "@workspace/api";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 
 const GET_EVENTS_QUERY_KEY = ["GetEvents"];
 
 type UseEventHelperParams = {
-  initialEvents: Event[];
-  createEventMutation?: (
-    payload: CreateEventPayload,
-  ) => Promise<CustomResponse<Event>>;
+  initialEvents: CalendarEvent[];
   updateEventMutation?: (params: {
     id: string;
     data: Partial<CreateEventPayload>;
-  }) => Promise<CustomResponse<Event>>;
-  deleteEventMutation?: (id: string) => Promise<{
-    success: boolean;
-    message?: string;
-  }>;
+  }) => Promise<CustomResponse<CalendarEvent>>;
   queryClient?: QueryClient;
 };
 
@@ -36,23 +30,30 @@ type UseEventHelperParams = {
  */
 export function useEventHelper({
   initialEvents,
-  createEventMutation,
   updateEventMutation,
-  deleteEventMutation,
   queryClient,
 }: UseEventHelperParams) {
   const { lang, locale } = useI18n();
   const toastLabelsRef = useRef(locale.common.calender.toasts);
-  toastLabelsRef.current = locale.common.calender.toasts;
-  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
-  const [eventsList, setEventsList] = useState<Event[]>([]);
-  const [selectedDate, setSelectedDate] = useState<string>("");
-  const [allEvents, setAllEvents] = useState<Event[]>(initialEvents);
-  const [isAddEventModalOpen, setIsAddEventModalOpen] = useState(false);
-  const [selectedDateForAdd, setSelectedDateForAdd] = useState<string>("");
+
   const openModalRef = useRef<{ open: (date: string) => void }>({
     open: () => {},
   });
+
+  toastLabelsRef.current = locale.common.calender.toasts;
+
+  const {
+    allEvents,
+    eventsList,
+    selectedDate,
+    selectedEvent,
+    setIsAddEventModalOpen,
+    setSelectedDateForAdd,
+    setAllEvents,
+    setEventsList,
+    setSelectedDate,
+    setSelectedEvent,
+  } = useCalendarContext();
 
   const normalizeDate = useCallback((date: string | Date): string => {
     if (typeof date === "string") return date.slice(0, 10);
@@ -64,7 +65,7 @@ export function useEventHelper({
   }, []);
 
   const formatEventDateTime = useCallback(
-    (e: Event): string => {
+    (e: CalendarEvent): string => {
       const date = e.occurrence_date
         ? new Date(e.occurrence_date)
         : new Date(e.event_date);
@@ -74,7 +75,7 @@ export function useEventHelper({
   );
 
   const toDisplayEvents = useCallback(
-    (events: Event[]): DisplayEvent[] =>
+    (events: CalendarEvent[]): DisplayEvent[] =>
       events.map((e) => {
         const title = localize({ lang, key: "name", object: e }) || "";
         const start = normalizeDate(
@@ -88,7 +89,7 @@ export function useEventHelper({
           start,
           backgroundColor: color,
           borderColor: color,
-          extendedProps: e as Event & { description: string },
+          extendedProps: e as CalendarEvent & { description: string },
         };
       }),
     [lang, normalizeDate],
@@ -97,75 +98,6 @@ export function useEventHelper({
   const displayEvents = useMemo(
     () => toDisplayEvents(allEvents),
     [toDisplayEvents, allEvents],
-  );
-
-  const handleCreateEvent = useCallback(
-    async (payload: CreateEventPayload) => {
-      if (!createEventMutation) return;
-      const response = await createEventMutation(payload);
-      const labels = toastLabelsRef.current;
-      addToast({
-        title:
-          response?.message ??
-          (response?.success ? labels.success : labels.error),
-        color: response?.success ? "success" : "danger",
-      });
-      // Optimistically update local state so the calendar reflects the new event immediately
-      if (response?.success) {
-        const createdEvent =
-          ((response.data ?? response.results) as Event | null) ?? null;
-        if (createdEvent) {
-          setAllEvents((prev) => [...prev, createdEvent]);
-          setEventsList((prev) => {
-            const createdDate = normalizeDate(
-              (createdEvent as unknown as { occurrence_date?: string | Date })
-                .occurrence_date ?? createdEvent.event_date,
-            );
-            if (selectedDate && createdDate === selectedDate) {
-              return [...prev, createdEvent];
-            }
-            return prev;
-          });
-        }
-      }
-      if (response?.success && queryClient) {
-        setTimeout(() => {
-          queryClient.invalidateQueries({ queryKey: GET_EVENTS_QUERY_KEY });
-          if (queryClient.refetchQueries) {
-            queryClient.refetchQueries({ queryKey: GET_EVENTS_QUERY_KEY });
-          }
-        }, 500);
-      }
-    },
-    [createEventMutation, queryClient, normalizeDate, selectedDate],
-  );
-
-  const handleDeleteEvent = useCallback(
-    async (id: string) => {
-      if (!deleteEventMutation) {
-        return { success: false, message: undefined };
-      }
-      setAllEvents((prev) => prev.filter((e) => e.id !== id));
-      setEventsList((prev) => prev.filter((e) => e.id !== id));
-      setSelectedEvent((prev) => (prev?.id === id ? null : prev));
-
-      const response = await deleteEventMutation(id);
-      const labels = toastLabelsRef.current;
-      addToast({
-        title:
-          response?.message ??
-          (response?.success ? labels.success : labels.error),
-        color: response?.success ? "success" : "danger",
-      });
-      if (queryClient) {
-        queryClient.invalidateQueries({ queryKey: GET_EVENTS_QUERY_KEY });
-        if (queryClient.refetchQueries) {
-          queryClient.refetchQueries({ queryKey: GET_EVENTS_QUERY_KEY });
-        }
-      }
-      return response;
-    },
-    [deleteEventMutation, queryClient],
   );
 
   const handleUpdateEvent = useCallback(
@@ -183,7 +115,7 @@ export function useEventHelper({
               ...e,
               ...payload,
               // Preserve the id and other fields that might not be in payload
-            } as Event;
+            } as CalendarEvent;
           }
           return e;
         }),
@@ -194,7 +126,7 @@ export function useEventHelper({
             return {
               ...e,
               ...payload,
-            } as Event;
+            } as CalendarEvent;
           }
           return e;
         }),
@@ -206,15 +138,15 @@ export function useEventHelper({
         title:
           response?.message ??
           (response?.success
-            ? labels.updateSuccess ?? labels.success
-            : labels.updateError ?? labels.error),
+            ? (labels.updateSuccess ?? labels.success)
+            : (labels.updateError ?? labels.error)),
         color: response?.success ? "success" : "danger",
       });
 
       if (response?.success && queryClient) {
         // If the API returned the updated event, use it to update local state more accurately
         const updatedEvent =
-          ((response.data ?? response.results) as Event | null) ?? null;
+          ((response.data ?? response.results) as CalendarEvent | null) ?? null;
         if (updatedEvent) {
           setAllEvents((prev) =>
             prev.map((e) => (e.id === id ? updatedEvent : e)),
@@ -237,6 +169,7 @@ export function useEventHelper({
         message: response?.message,
       };
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [updateEventMutation, queryClient],
   );
 
@@ -258,6 +191,7 @@ export function useEventHelper({
       setEventsList(dayEvents);
       setSelectedDate(clickDate);
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [allEvents, normalizeDate, selectedDate],
   );
 
@@ -280,6 +214,7 @@ export function useEventHelper({
       }
       return prev;
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allEvents, selectedDate, normalizeDate]);
 
   useEffect(() => {
@@ -287,6 +222,7 @@ export function useEventHelper({
       setSelectedDateForAdd(date);
       setIsAddEventModalOpen(true);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const initialEventsSignature = useMemo(
@@ -306,6 +242,7 @@ export function useEventHelper({
     if (lastAppliedSignatureRef.current === initialEventsSignature) return;
     lastAppliedSignatureRef.current = initialEventsSignature;
     setAllEvents(initialEvents);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialEventsSignature, initialEvents]);
 
   return {
@@ -315,14 +252,8 @@ export function useEventHelper({
     selectedDate,
     allEvents,
     displayEvents,
-    isAddEventModalOpen,
-    setIsAddEventModalOpen,
-    selectedDateForAdd,
-    setSelectedDateForAdd,
     openModalRef,
-    handleCreateEvent,
     handleUpdateEvent,
-    handleDeleteEvent,
     handleDateClick,
     normalizeDate,
     formatEventDateTime,

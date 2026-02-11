@@ -1,15 +1,18 @@
+import { FolderDetailsLayout } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
 import { apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
-import { LayoutCustomProps, Folder } from "@workspace/types";
+import { Folder, LayoutCustomProps } from "@workspace/types";
 import React from "react";
-
-import { FolderDetailsLayout } from "@/components";
 
 export default async function Layout({
   children,
   params,
-}: LayoutCustomProps<{ topicId: string; sectionId: string; folderId: string }>) {
+}: LayoutCustomProps<{
+  topicId: string;
+  sectionId: string;
+  folderId: string;
+}>) {
   const { folderId, topicId, sectionId, lang } = await params;
 
   const folder = await apiGet<Folder | null>({
@@ -29,4 +32,3 @@ export default async function Layout({
     </FolderDetailsLayout>
   );
 }
-

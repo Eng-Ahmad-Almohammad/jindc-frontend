@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiPatch } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { CreateEventPayload, Event } from "@workspace/types";
+import { CalendarEvent, CreateEventPayload } from "@workspace/types";
 
 export function useUpdateEvent({
   BASE_BACKEND_API,
@@ -39,7 +39,7 @@ export function useUpdateEvent({
         }
       });
 
-      const response = await apiPatch<Event, FormData>({
+      const response = await apiPatch<CalendarEvent, FormData>({
         baseUrl: BASE_BACKEND_API,
         endpoint: BackendEndpoints.UPDATE_EVENT,
         lang,

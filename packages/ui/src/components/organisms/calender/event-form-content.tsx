@@ -4,14 +4,14 @@ import { Button, ModalFooter } from "@heroui/react";
 import { Uploader } from "@js-empire/emperor-ui";
 import { localize, useI18n } from "@workspace/i18n";
 import { EventSchema } from "@workspace/schemas";
-import { Event, Topic } from "@workspace/types";
-import { formatDateWithWeekdayAndArabicMonths } from "@workspace/utils";
+import { CalendarEvent, Topic } from "@workspace/types";
 import {
   ColorPicker,
   CustomDropdown,
   MultilingualInput,
   RecurrenceCard,
 } from "@workspace/ui";
+import { formatDateWithWeekdayAndArabicMonths } from "@workspace/utils";
 import { CalendarRange, RefreshCw } from "lucide-react";
 import React, { useMemo } from "react";
 import {
@@ -33,7 +33,7 @@ function truncateLabel(
 
 interface EventFormContentProps {
   selectedDate?: string;
-  event?: Event | null;
+  event?: CalendarEvent | null;
   control: Control<EventSchema>;
   setValue: UseFormSetValue<EventSchema>;
   watch: UseFormWatch<EventSchema>;
@@ -45,6 +45,7 @@ interface EventFormContentProps {
   submitLabel?: string;
   cancelLabel?: string;
   isEditMode?: boolean;
+  isLoading?: boolean;
 }
 
 export function EventFormContent({
@@ -59,6 +60,7 @@ export function EventFormContent({
   submitLabel,
   cancelLabel,
   isEditMode = false,
+  isLoading = false,
 }: EventFormContentProps) {
   const { lang, locale } = useI18n();
   const { modal } = locale.common.calender;
@@ -158,8 +160,7 @@ export function EventFormContent({
               };
             })}
             onValueChange={() => setValue("section", null)}
-            
-          />    
+          />
           <CustomDropdown
             control={control}
             name="section"
@@ -217,10 +218,12 @@ export function EventFormContent({
           </p>
         )}
       </div>
+
       <ModalFooter>
-        <Button color="primary" type="submit">
+        <Button color="primary" type="submit" isLoading={isLoading}>
           {submitLabel ?? (isEditMode ? modal.buttons.edit : modal.buttons.add)}
         </Button>
+
         <Button color="danger" type="button" variant="ghost" onPress={onCancel}>
           {cancelLabel ?? modal.buttons.cancel}
         </Button>

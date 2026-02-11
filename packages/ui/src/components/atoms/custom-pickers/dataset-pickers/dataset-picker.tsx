@@ -1,10 +1,11 @@
 "use client";
 
 import { Card, CardBody, Spinner } from "@heroui/react";
+import { paginationLimit } from "@workspace/constants";
 import { useGetAvailableDatasets } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { DatasetPickerProps, cn } from "@workspace/ui";
-import React from "react";
+import { DatasetPickerProps, PaginationComponent, cn } from "@workspace/ui";
+import React, { useState } from "react";
 import { Controller, FieldValues, Path } from "react-hook-form";
 
 export function DatasetPicker<T extends FieldValues>({
@@ -17,8 +18,10 @@ export function DatasetPicker<T extends FieldValues>({
   defaultValue,
 }: DatasetPickerProps<T>) {
   const { locale } = useI18n();
+  const [page, setPage] = useState(1);
   const { data, isPending } = useGetAvailableDatasets({
     BASE_BACKEND_API,
+    page,
   });
 
   const { empty } = locale.common.global;
@@ -73,6 +76,13 @@ export function DatasetPicker<T extends FieldValues>({
               </Card>
             );
           })}
+
+          <PaginationComponent
+            totalRecords={data?.data?.count || 0}
+            page={page}
+            pageSize={paginationLimit?.datasets}
+            setPage={setPage}
+          />
         </menu>
       )}
     />

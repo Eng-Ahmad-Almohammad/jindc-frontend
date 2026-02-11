@@ -1,6 +1,6 @@
 "use client";
 
-import { TopicCardActions } from "@/components";
+import { ContentCardActions } from "@/components";
 import { useGetSectionFolders } from "@/hooks";
 import { Skeleton } from "@heroui/react";
 import { UserRoutes, paginationLimit } from "@workspace/constants";
@@ -43,7 +43,9 @@ export function FoldersListings({
           key={folder?.id}
           resource={folder}
           resourceType="folder"
-          actions={<TopicCardActions resource={folder} resourceType="folder" />}
+          actions={
+            <ContentCardActions resource={folder} resourceType="folder" />
+          }
           isPressable
           className="min-h-32"
           onPress={() =>

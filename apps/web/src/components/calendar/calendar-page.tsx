@@ -8,6 +8,7 @@ import {
   Breadcrumb,
   BreadcrumbsComponent,
   CalendarComponent,
+  CalendarProvider,
 } from "@workspace/ui";
 import React from "react";
 
@@ -30,10 +31,12 @@ export function CalendarPage() {
   return (
     <>
       <LandingHero />
-      <section className="w-full max-w-7xl mx-auto flex flex-col gap-3 p-4 container mx-auto">
+      <section className="w-full max-w-7xl mx-auto flex flex-col gap-3 p-4 container">
         <BreadcrumbsComponent crumbs={crumbs} />
 
-        <CalendarComponent baseBackendApi={BASE_BACKEND_API} readOnly />
+        <CalendarProvider baseBackendApi={BASE_BACKEND_API}>
+          <CalendarComponent readOnly />
+        </CalendarProvider>
       </section>
     </>
   );

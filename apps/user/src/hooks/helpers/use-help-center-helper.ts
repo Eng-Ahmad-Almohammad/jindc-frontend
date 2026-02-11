@@ -40,6 +40,8 @@ export function useHelpCenterHelper({
     maxCount: 1,
   });
 
+  const { files, setFiles, handleClearFile } = uploaderProps;
+
   const { control, handleSubmit, reset } = useForm<FooterHelpCenterSchema>({
     resolver: zodResolver(footerHelpCenterSchema({ locale })),
     defaultValues: {
@@ -71,12 +73,12 @@ export function useHelpCenterHelper({
 
   useEffect(() => {
     if (!isOpen) {
-      uploaderProps.setFiles([]);
+      setFiles([]);
     }
-  }, [isOpen, uploaderProps]);
+  }, [isOpen, setFiles]);
 
   const onCreate = async (data: FooterHelpCenterSchema) => {
-    const mediaFile = uploaderProps?.files?.[0]?.file;
+    const mediaFile = files?.[0]?.file;
 
     const response = await createHelpCenter({
       data: {
@@ -93,7 +95,7 @@ export function useHelpCenterHelper({
     if (response?.success) {
       reset();
       onClose();
-      uploaderProps.setFiles([]);
+      setFiles([]);
 
       setTimeout(() => {
         queryClient.invalidateQueries({
@@ -104,7 +106,7 @@ export function useHelpCenterHelper({
   };
 
   const onUpdate = async (data: FooterHelpCenterSchema) => {
-    const mediaFile = uploaderProps?.files?.[0]?.file;
+    const mediaFile = files?.[0]?.file;
 
     const response = await updateHelpCenter({
       id: card?.id || "",
@@ -117,7 +119,7 @@ export function useHelpCenterHelper({
     if (response?.success) {
       onClose();
 
-      uploaderProps.setFiles([]);
+      setFiles([]);
 
       setTimeout(() => {
         queryClient.invalidateQueries({
@@ -147,7 +149,7 @@ export function useHelpCenterHelper({
     if (response?.success) {
       onClose();
 
-      uploaderProps?.handleClearFile();
+      handleClearFile();
 
       setTimeout(() => {
         queryClient.invalidateQueries({

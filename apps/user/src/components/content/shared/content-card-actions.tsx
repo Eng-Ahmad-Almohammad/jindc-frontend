@@ -10,7 +10,7 @@ import { ConfirmationModal } from "@workspace/ui";
 import { Edit2, Send, Trash2 } from "lucide-react";
 import React from "react";
 
-export function TopicCardActions({
+export function ContentCardActions({
   resource,
   resourceType,
 }: {
@@ -34,6 +34,34 @@ export function TopicCardActions({
     folder: deleteFolder,
   };
 
+  const invalidateResourceQueries = async () => {
+    const resourceKey = `Get${resourceType
+      .charAt(0)
+      .toUpperCase()}${resourceType.slice(1)}s`;
+
+    await queryClient.invalidateQueries({
+      queryKey: [resourceKey],
+    });
+
+    if (resourceType === "topic") {
+      await queryClient.invalidateQueries({
+        queryKey: ["topics-tree"],
+      });
+    }
+
+    if (queryClient.refetchQueries) {
+      await queryClient.refetchQueries({
+        queryKey: [resourceKey],
+      });
+
+      if (resourceType === "topic") {
+        await queryClient.refetchQueries({
+          queryKey: ["topics-tree"],
+        });
+      }
+    }
+  };
+
   const handleDelete = async () => {
     const response = await mutateAsync({
       data: {},
@@ -47,13 +75,14 @@ export function TopicCardActions({
       deleteDisclosure.onClose();
 
       setTimeout(async () => {
-        await queryClient.invalidateQueries({
-          queryKey: [
-            `Get${resourceType.charAt(0).toUpperCase() + resourceType.slice(1)}s`,
-          ],
-        });
+        await invalidateResourceQueries();
       }, 500);
     }
+
+    addToast({
+      title: response?.message,
+      color: response?.success ? "success" : "danger",
+    });
   };
 
   const handlePublish = async () => {
@@ -69,11 +98,7 @@ export function TopicCardActions({
 
     if (response?.success) {
       setTimeout(async () => {
-        await queryClient.invalidateQueries({
-          queryKey: [
-            `Get${resourceType.charAt(0).toUpperCase() + resourceType.slice(1)}s`,
-          ],
-        });
+        await invalidateResourceQueries();
       }, 500);
     }
   };

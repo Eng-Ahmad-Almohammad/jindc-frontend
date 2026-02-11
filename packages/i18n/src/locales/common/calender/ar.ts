@@ -89,6 +89,7 @@ export const calenderAr = {
   },
   dayPanel: {
     noEventsHint: "لا توجد أحداث. استخدم زر + لإضافة حدث.",
+    noEventsReadOnlyHint: "لا توجد أحداث لعرضها في هذا اليوم.",
     noEvents: "لا يوجد أحداث",
   },
   deleteConfirm: "هل أنت متأكد من حذف هذا الحدث؟",

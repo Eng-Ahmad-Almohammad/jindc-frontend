@@ -18,7 +18,6 @@ export * from "./use-update-faq";
 export * from "./use-create-faq";
 export * from "./use-delete-policy";
 export * from "./use-create-policy";
-export * from "./use-create-event";
 export * from "./use-update-event";
 export * from "./use-delete-event";
 export * from "./use-create-help-center";

@@ -111,28 +111,55 @@ export const textFieldSchema = ({
   locale,
   maxLength = 500,
   minLength = 2,
+  isOptional = false,
 }: {
   locale: Locale;
   maxLength?: number;
   minLength?: number;
+  isOptional?: boolean;
 }) =>
   z
     .string({
-      message: locale.common.global.validation.required,
+      message: isOptional
+        ? undefined
+        : locale.common.global.validation.required,
     })
     .trim()
-    .min(minLength, {
-      message: locale.common.global.validation.minLength?.replace(
-        "NUMBER",
-        minLength.toString(),
-      ),
-    })
-    .max(maxLength, {
-      message: locale.common.global.validation.maxLength?.replace(
-        "NUMBER",
-        maxLength.toString(),
-      ),
-    });
+    .refine(
+      (value) => {
+        if (!value && isOptional) return true;
+        return true;
+      },
+      {
+        message: locale.common.global.validation.required,
+      },
+    )
+    .refine(
+      (value) => {
+        if (!value && isOptional) return true;
+        if (value.length < minLength) return false;
+        return true;
+      },
+      {
+        message: locale.common.global.validation.minLength?.replace(
+          "NUMBER",
+          minLength.toString(),
+        ),
+      },
+    )
+    .refine(
+      (value) => {
+        if (!value && isOptional) return true;
+        if (value.length > maxLength) return false;
+        return true;
+      },
+      {
+        message: locale.common.global.validation.maxLength?.replace(
+          "NUMBER",
+          maxLength.toString(),
+        ),
+      },
+    );
 
 export const phoneNumberSchema = ({ locale }: { locale: Locale }) =>
   z

@@ -1,6 +1,6 @@
 "use client";
 import { Lang, Locale, localize } from "@workspace/i18n";
-import { Event } from "@workspace/types";
+import { CalendarEvent } from "@workspace/types";
 import { CountdownTime } from "@workspace/types";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
@@ -50,7 +50,7 @@ export function EventDetails({
   locale,
   lang,
 }: {
-  event: Event;
+  event: CalendarEvent;
   locale: Locale;
   lang: "ar" | "en";
 }) {

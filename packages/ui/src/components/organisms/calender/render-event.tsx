@@ -1,32 +1,39 @@
 "use client";
 import type { EventContentArg } from "@fullcalendar/core";
 import { Tooltip } from "@heroui/react";
-import { Event } from "@workspace/types";
+import { CalendarEvent } from "@workspace/types";
 import { TooltipContent } from "@workspace/ui";
 import React from "react";
 
 type CalendarEventItemProps = {
   eventInfo: EventContentArg;
-  onSelect?: (event: Event) => void;
+  onSelect?: (event: CalendarEvent) => void;
+  readOnly?: boolean;
 };
 
 export const RenderEvent = ({
   eventInfo,
   onSelect,
+  readOnly = false,
 }: CalendarEventItemProps) => {
   const { event } = eventInfo;
 
   const bgColor = event.backgroundColor || "#3b82f6";
-  const eventData = event.extendedProps as Event | undefined;
+  const eventData = event.extendedProps as CalendarEvent | undefined;
 
   return (
     <Tooltip
       content={eventData ? <TooltipContent event={eventData} /> : event.title}
     >
       <div
-        className="text-xs px-1 py-0.5 rounded mb-1 truncate w-full cursor-pointer font-medium text-white"
+        className={`text-xs px-1 py-0.5 rounded mb-1 truncate w-full font-medium text-white ${readOnly ? "cursor-default" : "cursor-pointer"}`}
         style={{ backgroundColor: bgColor }}
-        onClick={() => eventData && onSelect?.(eventData)}
+        onClick={() => {
+          if (readOnly) return;
+          if (eventData) {
+            onSelect?.(eventData);
+          }
+        }}
       >
         {event.title}
       </div>

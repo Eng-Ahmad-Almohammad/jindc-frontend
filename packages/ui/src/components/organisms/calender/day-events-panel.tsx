@@ -1,7 +1,7 @@
 "use client";
 import { Accordion, AccordionItem } from "@heroui/react";
 import { Locale } from "@workspace/i18n";
-import { Event } from "@workspace/types";
+import { CalendarEvent } from "@workspace/types";
 import React from "react";
 
 import { EventDetails } from "./event-details";
@@ -13,27 +13,30 @@ export function DayEventsPanel({
   formatEventDateTime,
   lang,
   locale,
+  readOnly,
 }: {
-  eventsList: Event[];
+  eventsList: CalendarEvent[];
   EventCardRow: (props: {
-    event: Event;
+    event: CalendarEvent;
     onSelect: () => void;
     onDelete?: (id: string) => Promise<void>;
-    formatDateTime: (event: Event) => string;
+    formatDateTime: (event: CalendarEvent) => string;
     lang: "ar" | "en";
     locale: Locale;
   }) => React.ReactNode;
-  setSelectedEvent: (event: Event) => void;
-  formatEventDateTime: (event: Event) => string;
+  setSelectedEvent: (event: CalendarEvent) => void;
+  formatEventDateTime: (event: CalendarEvent) => string;
   lang: "ar" | "en";
   locale: Locale;
+  readOnly?: boolean;
 }) {
   return (
     <div>
       {eventsList.length === 0 ? (
         <p className="text-sm text-gray-500">
-          
-          {locale.common.calender.dayPanel.noEventsHint}
+          {readOnly
+            ? locale.common.calender.dayPanel.noEventsReadOnlyHint
+            : locale.common.calender.dayPanel.noEventsHint}
         </p>
       ) : (
         <div className="overflow-hidden bg-white">

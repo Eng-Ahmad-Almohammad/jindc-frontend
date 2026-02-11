@@ -1,7 +1,7 @@
 "use client";
 
 import { LangKey, localize, useI18n } from "@workspace/i18n";
-import { Event } from "@workspace/types";
+import { CalendarEvent } from "@workspace/types";
 import { CountdownTime } from "@workspace/types";
 import { formatDateWithArabicMonths, getMonthAbbr } from "@workspace/utils";
 import { format } from "date-fns";
@@ -48,7 +48,7 @@ function useCountdown(targetTimestamp: number): CountdownTime {
   return timeLeft;
 }
 
-export function TooltipContent({ event }: { event: Event }) {
+export function TooltipContent({ event }: { event: CalendarEvent }) {
   const { lang, locale } = useI18n();
   const eventDate = event.occurrence_date
     ? new Date(event.occurrence_date)

@@ -1,21 +1,7 @@
 import { Section } from "./sections";
 import { Topic } from "./topics";
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-export type Event = {
+export type CalendarEvent = {
   id: string;
   event_date: string;
   name_ar: string;
@@ -50,21 +36,25 @@ export type CreateEventPayload = {
   event_color: string;
   image: File;
 };
+
 export type EventStatus = "startsIn" | "inProgress" | "expired";
+
 export type CountdownTime = {
   days: number;
   hours: number;
   minutes: number;
   seconds: number;
 };
+
 export type DisplayEvent = {
   id: string;
   title: string;
   start: string;
   backgroundColor: string;
   borderColor: string;
-  extendedProps: Event & { description: string };
+  extendedProps: CalendarEvent & { description: string };
 };
+
 export type QueryClient = {
   invalidateQueries: (options: {
     queryKey: string[];

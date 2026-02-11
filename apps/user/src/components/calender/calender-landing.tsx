@@ -9,6 +9,7 @@ import {
   Breadcrumb,
   BreadcrumbsComponent,
   CalendarComponent,
+  CalendarProvider,
   UnauthorizedAlert,
 } from "@workspace/ui";
 import React, { useMemo } from "react";
@@ -44,7 +45,9 @@ export function CalendarLanding() {
       <BreadcrumbsComponent crumbs={crumbs} />
 
       {canEditCalendar ? (
-        <CalendarComponent baseBackendApi={BASE_BACKEND_API} />
+        <CalendarProvider baseBackendApi={BASE_BACKEND_API}>
+          <CalendarComponent />
+        </CalendarProvider>
       ) : (
         <UnauthorizedAlert />
       )}

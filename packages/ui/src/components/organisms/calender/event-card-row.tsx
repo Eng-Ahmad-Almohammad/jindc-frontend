@@ -1,53 +1,30 @@
 "use client";
 
 import { Button } from "@heroui/react";
-import { addToast } from "@heroui/react";
 import { LangKey, type Locale, localize } from "@workspace/i18n";
-import { Event } from "@workspace/types";
+import { CalendarEvent } from "@workspace/types";
+import { useCalendarContext } from "@workspace/ui";
 import { Clock, MapPin, Pencil, Trash2 } from "lucide-react";
 import React from "react";
 
 export function EventCardRow({
   event,
   onSelect,
-  onDelete,
   formatDateTime,
   lang,
   locale,
   readOnly = false,
 }: {
-  event: Event;
+  event: CalendarEvent;
   onSelect: () => void;
-  onDelete?: (id: string) => Promise<{
-    success: boolean;
-    message?: string;
-  }>;
-  formatDateTime: (e: Event) => string;
+  formatDateTime: (e: CalendarEvent) => string;
   lang: LangKey;
   locale: Locale;
   readOnly?: boolean;
 }) {
-  const { deleteConfirm, toasts, aria } = locale.common.calender;
+  const { setDeletionIsOpen, setDeletionEventId } = useCalendarContext();
 
-  const handleDelete = async () => {
-    if (!onDelete) return;
-
-    const confirmed = window.confirm(deleteConfirm);
-
-    if (!confirmed) return;
-
-    try {
-      const response = await onDelete(event.id);
-      if (response?.success) {
-        addToast({
-          title: response?.message ?? toasts.deleteSuccess,
-          color: "success",
-        });
-      }
-    } catch (error) {
-      console.error("Error deleting event:", error);
-    }
-  };
+  const { aria } = locale.common.calender;
   const title = localize({ lang, key: "name", object: event });
   const place = localize({ lang, key: "place", object: event });
   const iconBg = event.event_color || "#6b7280";
@@ -59,6 +36,7 @@ export function EventCardRow({
     lang === "ar" ? "ar" : "en-US",
     { month: "long" },
   );
+
   return (
     <div
       role="button"
@@ -104,6 +82,7 @@ export function EventCardRow({
           )}
         </div>
       </div>
+
       {!readOnly && (
         <div className="flex items-center gap-2">
           <Button
@@ -113,19 +92,21 @@ export function EventCardRow({
             color="warning"
             aria-label={aria.edit}
             onPress={onSelect}
-          >
-            <Pencil className="size-5 text-white" />
-          </Button>
+            startContent={<Pencil className="size-5 text-white" />}
+          />
+
           <Button
             isIconOnly
             size="sm"
             variant="solid"
             color="danger"
             aria-label={aria.delete}
-            onPress={handleDelete}
-          >
-            <Trash2 className="size-5 text-white" />
-          </Button>
+            onPress={() => {
+              setDeletionEventId(event.id);
+              setDeletionIsOpen(true);
+            }}
+            startContent={<Trash2 className="size-5 text-white" />}
+          />
         </div>
       )}
     </div>

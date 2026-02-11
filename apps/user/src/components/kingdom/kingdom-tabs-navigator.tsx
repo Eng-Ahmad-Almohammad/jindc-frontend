@@ -21,8 +21,8 @@ export function KingdomTabsNavigator() {
     () => ({
       canEditGlobalClock: isAuthorized({
         permissions: [
-          "config.populationglobalvariables.update_populationglobalvariables",
-          "config.populationglobalvariables.create_populationglobalvariables",
+          "config.populationglobalvariables.write_populationglobalvariables",
+          "config.populationglobalvariables.read_populationglobalvariables",
         ],
         permissionsMatrix,
         operation: "or",
