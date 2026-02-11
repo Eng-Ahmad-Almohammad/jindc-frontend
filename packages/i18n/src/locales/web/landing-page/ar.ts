@@ -11,12 +11,12 @@ export const landingPageAr = {
   mainTopics: "المواضيع الرئيسية",
   statisticalTopics: "المواضيع الإحصائية",
   tabs: {
-    main: "المواضيع الإحصائية",
-    modeling: "النمذجة",
-    platforms: "المنصات",
-    selectiveIndicators: "راصد",
+    main: "الاحصاءات",
+    modeling: "نمذجة",
+    platforms: "منصات",
+    selectiveIndicators: "منتجات",
     statisticalServices: "الخدمات الإحصائية",
-    inistryPlanningIndicators: "البوصلة الإقتصادية",
+    inistryPlanningIndicators: "الاداء الاقتصادي",
   },
   banner: {
     title: "مركز البيانات الوطني",
@@ -84,9 +84,9 @@ export const landingPageAr = {
     StatisticalDataRequestServices: "خدمة طلب بيانات احصائية",
   },
   modelingContent: {
-    foodChain: "نموذج السلسة التغذوية",
-    populationCensus: "نموذج التعدادات السكانية",
-    nationalAccounts: "نموذج الحسابات القومية",
-    timeSeries: "نموذج السلاسل الزمنية",
+    foodChain: "نماذج السلسة التغذوية",
+    populationCensus: "نماذج التعدادات السكانية",
+    nationalAccounts: "نماذج الحسابات القومية",
+    timeSeries: "نماذج السلاسل الزمنية",
   },
 };
