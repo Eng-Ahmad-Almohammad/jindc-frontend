@@ -26,6 +26,7 @@ type CalendarGridProps = {
   monthLabel: string;
   weekLabel: string;
   lang: "ar" | "en";
+  readOnly?: boolean;
 };
 
 /**
@@ -45,6 +46,7 @@ export function CalendarGrid({
   monthLabel,
   weekLabel,
   lang,
+  readOnly = false,
 }: CalendarGridProps) {
   return (
     <div className="relative rounded-xl overflow-hidden border border-gray-200">
@@ -65,8 +67,17 @@ export function CalendarGrid({
           dayGridMonth: {
             buttonText: monthLabel,
             dayMaxEvents: 3,
+            showNonCurrentDates: false, // Show dates from adjacent months
           },
-          timeGridWeek: { buttonText: weekLabel },
+          // When readOnly, use dayGridWeek to show week days without hour grid
+          // Otherwise use timeGridWeek to show hours
+          ...(readOnly
+            ? {
+                dayGridWeek: { buttonText: weekLabel },
+              }
+            : {
+                timeGridWeek: { buttonText: weekLabel },
+              }),
         }}
         events={displayEvents}
         dateClick={handleDateClick}
