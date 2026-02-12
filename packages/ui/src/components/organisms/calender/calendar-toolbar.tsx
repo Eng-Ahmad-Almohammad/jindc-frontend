@@ -27,6 +27,7 @@ type CalendarToolbarProps = {
   onFiltersChange: (filters: EventFilters) => void;
   ariaYearLabel: string;
   ariaMonthLabel: string;
+  readOnly?: boolean;
 };
 
 export function CalendarToolbar({
@@ -45,6 +46,7 @@ export function CalendarToolbar({
   onFiltersChange,
   ariaYearLabel,
   ariaMonthLabel,
+  readOnly = false,
 }: CalendarToolbarProps) {
   const monthOptions = useMemo(
     () =>
@@ -95,13 +97,21 @@ export function CalendarToolbar({
     (view: "dayGridMonth" | "timeGridWeek") => {
       const api = calendarApi?.();
       if (!api) return;
-      onBeforeViewChange?.(currentDate);
-      onDateChange?.(currentDate);
-      api.changeView(view);
-      api.gotoDate(currentDate);
+      
+      // When switching to week view, use today's date instead of currentDate
+      // This ensures we show the week containing today, not the month start
+      const dateToUse = view === "timeGridWeek" ? new Date() : currentDate;
+      
+      onBeforeViewChange?.(dateToUse);
+      onDateChange?.(dateToUse);
+      
+      // Map timeGridWeek to dayGridWeek when readOnly is true
+      const actualView = readOnly && view === "timeGridWeek" ? "dayGridWeek" : view;
+      api.changeView(actualView);
+      api.gotoDate(dateToUse);
       onViewChange?.(view);
     },
-    [calendarApi, currentDate, onBeforeViewChange, onDateChange, onViewChange],
+    [calendarApi, currentDate, onBeforeViewChange, onDateChange, onViewChange, readOnly],
   );
 
   const handleMonthChange = useCallback(
