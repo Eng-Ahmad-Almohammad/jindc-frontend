@@ -59,7 +59,7 @@ export function CustomDropdown<T extends FieldValues = FieldValues>({
           {...field}
           {...props}
         >
-          {options.length > 0 ? (
+          {options?.length > 0 ? (
             options?.map((option) => (
               <SelectItem key={option?.id}>{option?.label}</SelectItem>
             ))

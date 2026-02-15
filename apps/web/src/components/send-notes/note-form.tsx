@@ -23,7 +23,7 @@ export function NoteForm() {
     resolver: zodResolver(notesSchema({ errorMessages })),
   });
   const { data: categories } = useGetCategories();
-
+  console.log(categories);
   const { name, email, subject, noteText, send, cancel, subjectType } =
     locale.web.sendNotes;
 
@@ -55,7 +55,7 @@ export function NoteForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="w-full grid md:grid-cols-1 lg:grid-cols-2 items-start p-8 bg-white rounded-lg gap-9"
+      className="w-full grid md:grid-cols-1 lg:grid-cols-2 items-start p-8 bg-white dark:bg-dark-gray-2 rounded-lg gap-9"
     >
       <CustomInput
         control={control}
@@ -79,8 +79,9 @@ export function NoteForm() {
         label={subject}
         placeholder={subject}
         maxLength={200}
-        description={`${(watch("subject") || "").length}/200`}
+        withCounter
         isRequired
+        description={`${(watch("subject") || "").length}/200`}
       />
 
       <CustomDropdown
@@ -107,6 +108,7 @@ export function NoteForm() {
         withCounter
         minRows={10}
         maxLength={5000}
+        description={`${(watch("feedback") || "").length}/5000`}
       />
 
       <div className="flex gap-2 col-span-full justify-end">

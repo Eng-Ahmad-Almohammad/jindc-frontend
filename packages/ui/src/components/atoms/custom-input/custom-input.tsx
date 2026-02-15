@@ -13,6 +13,7 @@ type CustomInputProps<T extends FieldValues> = Omit<
   name: Path<T>;
   onChange?: (value: string) => void;
   isRequired?: boolean;
+  withCounter?: boolean;
 };
 
 const RequiredLabel = ({ label }: { label: string }) => (
@@ -25,12 +26,12 @@ const RequiredLabel = ({ label }: { label: string }) => (
 export function CustomInput<T extends FieldValues>({
   control,
   name,
-  errorMessage,
   onChange,
   description,
   className,
   classNames,
   label,
+  withCounter = false,
   isRequired = true,
   ...props
 }: CustomInputProps<T>) {
@@ -39,9 +40,6 @@ export function CustomInput<T extends FieldValues>({
       control={control}
       name={name}
       render={({ field, fieldState }) => {
-        const displayError =
-          errorMessage || fieldState?.error?.message || undefined;
-
         return (
           <div className="flex flex-col gap-1">
             <Input
@@ -53,7 +51,6 @@ export function CustomInput<T extends FieldValues>({
               radius="sm"
               isInvalid={fieldState.invalid}
               errorMessage={undefined}
-              description={undefined}
               label={
                 isRequired && typeof label === "string"
                   ? RequiredLabel({ label })
@@ -61,6 +58,7 @@ export function CustomInput<T extends FieldValues>({
               }
               classNames={{
                 ...classNames,
+                helperWrapper: withCounter && "!text-end",
               }}
               value={
                 field.value !== undefined && field.value !== null
@@ -78,13 +76,13 @@ export function CustomInput<T extends FieldValues>({
                 }
               }}
             />
-            {(description || displayError) && (
+            {(description || fieldState?.error?.message) && (
               <div className="flex justify-between w-full items-center text-xs px-2">
                 <div>
-                  {displayError && (
+                  {fieldState?.error?.message && (
                     <span
                       className={cn(
-                        "text-left text-danger",
+                        "text-right text-danger",
                         classNames?.errorMessage,
                       )}
                     >
@@ -94,7 +92,7 @@ export function CustomInput<T extends FieldValues>({
                 </div>
                 <div>
                   {description && (
-                    <span className={cn("text-right", classNames?.description)}>
+                    <span className={cn("text-left", classNames?.description)}>
                       {description}
                     </span>
                   )}

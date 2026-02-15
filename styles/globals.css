@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @plugin "./hero.ts";
 @source "../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}";
-
+@import "./calendar.css";
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -30,7 +30,7 @@
   --color-gray-13: #384250;
   --color-gray-14: #131615;
   --color-dark-gray: #222;
-
+  --color-dark-gray-2: #18181b;
   --color-black-1: #061210;
   --color-black-2: #18181a;
 }
@@ -65,6 +65,7 @@
 
   --color-black-1: var(--color-black-1);
   --color-black-2: var(--color-black-2);
+  --color-dark-gray-2: var(--color-dark-gray-2);
 }
 
 html,

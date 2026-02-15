@@ -69,7 +69,7 @@ export function NotesLanding() {
     <section className="   p-4 m-7">
       <BreadcrumbsComponent crumbs={crumbs} className="my-6" />
 
-      <div className="items-center space-y-4  rounded-2xl  shadow-md bg-white">
+      <div className="items-center space-y-4  rounded-2xl  shadow-md bg-white dark:bg-dark-gray-2">
         <SearchBanner onSearch={handleSearch} />
 
         <NotesTable

@@ -83,7 +83,7 @@ export function TooltipContent({ event }: { event: CalendarEvent }) {
   const eventFallbackLabel = locale.common.calender.eventFallbackLabel;
 
   return (
-    <div className="w-[400px] bg-white rounded-lg overflow-hidden shadow-lg">
+    <div className="w-[400px] bg-white dark:bg-dark-gray-2 rounded-lg overflow-hidden shadow-lg">
       {/* Header Image with Tags and Date Overlay */}
       <div className="relative w-full h-48">
         {event.image ? (
@@ -135,13 +135,13 @@ export function TooltipContent({ event }: { event: CalendarEvent }) {
       {/* Content Section */}
       <div className="pt-8 px-6 pb-4">
         {/* Title */}
-        <h3 className="text-xl font-bold text-gray-800 text-center mb-2 leading-tight">
+        <h3 className="text-xl font-bold  text-center mb-2 leading-tight">
           {title}
         </h3>
 
         {/* Description */}
         {description && (
-          <p className="text-sm text-gray-600 text-center mb-4 leading-relaxed">
+          <p className="text-sm  text-center mb-4 leading-relaxed">
             {description}
           </p>
         )}
@@ -149,47 +149,31 @@ export function TooltipContent({ event }: { event: CalendarEvent }) {
         {/* Countdown Timer */}
         <div className="flex justify-center items-center gap-4 mb-4">
           <div className="text-center">
-            <div className="text-2xl font-bold text-gray-800">
-              {countdown.seconds}
-            </div>
-            <div className="text-xs text-gray-500 mt-1">
-              {tooltip.countdown.seconds}
-            </div>
+            <div className="text-2xl font-bold ">{countdown.seconds}</div>
+            <div className="text-xs  mt-1">{tooltip.countdown.seconds}</div>
           </div>
           <div className="h-12 w-px bg-gray-300" />
           <div className="text-center">
-            <div className="text-2xl font-bold text-gray-800">
-              {countdown.minutes}
-            </div>
-            <div className="text-xs text-gray-500 mt-1">
-              {tooltip.countdown.minutes}
-            </div>
+            <div className="text-2xl font-bold ">{countdown.minutes}</div>
+            <div className="text-xs  mt-1">{tooltip.countdown.minutes}</div>
           </div>
-          <div className="h-12 w-px bg-gray-300" />
+          <div className="h-12 w-px bg-gray-300 dark:bg-white" />
           <div className="text-center">
-            <div className="text-2xl font-bold text-gray-800">
-              {countdown.hours}
-            </div>
-            <div className="text-xs text-gray-500 mt-1">
-              {tooltip.countdown.hours}
-            </div>
+            <div className="text-2xl font-bold ">{countdown.hours}</div>
+            <div className="text-xs  mt-1">{tooltip.countdown.hours}</div>
           </div>
-          <div className="h-12 w-px bg-gray-300" />
+          <div className="h-12 w-px bg-gray-300 dark:bg-white" />
           <div className="text-center">
-            <div className="text-2xl font-bold text-gray-800">
-              {countdown.days}
-            </div>
-            <div className="text-xs text-gray-500 mt-1">
-              {tooltip.countdown.days}
-            </div>
+            <div className="text-2xl font-bold ">{countdown.days}</div>
+            <div className="text-xs  mt-1">{tooltip.countdown.days}</div>
           </div>
         </div>
 
         {/* Separator */}
-        <div className="border-t border-gray-200 my-4" />
+        <div className="border-t border-gray-200    my-4" />
 
         {/* Event Date and Time */}
-        <div className="flex flex-col  gap-2 text-sm text-gray-700">
+        <div className="flex flex-col  gap-2 text-sm ">
           <div className="flex  gap-2">
             <Clock className="size-4 shrink-0" />
             <span>{formattedDateTime}</span>

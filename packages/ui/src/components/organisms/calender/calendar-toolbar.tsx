@@ -51,11 +51,7 @@ export function CalendarToolbar({
   const monthOptions = useMemo(
     () =>
       Array.from({ length: 12 }, (_, monthIndex) => {
-        const date = new Date(
-          currentDate.getFullYear(),
-          monthIndex,
-          1,
-        );
+        const date = new Date(currentDate.getFullYear(), monthIndex, 1);
         const label = getMonthName(date, lang);
         return { value: monthIndex, label };
       }),
@@ -155,6 +151,7 @@ export function CalendarToolbar({
           onPress={handlePrev}
           color="primary"
           isIconOnly
+          className={`${lang === "ar" ? "!rounded-r-lg" : "!rounded-l-lg"}`}
           startContent={
             <ChevronRight
               className={`${lang === "en" ? "rotate-180" : ""} size-4`}
@@ -162,7 +159,12 @@ export function CalendarToolbar({
           }
         />
 
-        <Button type="button" onPress={handleToday} color="primary">
+        <Button
+          type="button"
+          onPress={handleToday}
+          color="primary"
+          className="border-x-1 border-gray-200"
+        >
           {todayLabel}
         </Button>
 
@@ -170,6 +172,7 @@ export function CalendarToolbar({
           onPress={handleNext}
           isIconOnly
           color="primary"
+          className={`${lang === "ar" ? "!rounded-l-lg" : "!rounded-r-lg"}`}
           startContent={
             <ChevronLeft
               className={`${lang === "en" ? "rotate-180" : ""} size-4`}
@@ -220,7 +223,7 @@ export function CalendarToolbar({
           className={`px-3 py-2 rounded-none text-sm ${
             currentView === "timeGridWeek"
               ? "bg-primary text-white"
-              : "bg-slate-100 text-primary hover:bg-slate-200"
+              : "bg-slate-100 dark:bg-dark-gray-2 border border-primary text-primary dark:text-white hover:bg-slate-200"
           }`}
         >
           {weekLabel}
@@ -232,7 +235,7 @@ export function CalendarToolbar({
           className={`px-3 py-2 rounded-none text-sm ${
             currentView === "dayGridMonth"
               ? "bg-primary text-white"
-              : "bg-slate-100 text-primary hover:bg-slate-200"
+              : "bg-slate-100 dark:bg-dark-gray-2 border border-primary text-primary dark:text-white hover:bg-slate-200"
           }`}
         >
           {monthLabel}

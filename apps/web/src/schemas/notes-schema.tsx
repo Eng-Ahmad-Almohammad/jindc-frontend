@@ -15,7 +15,7 @@ export const notesSchema = ({
     feedback: z
       .string(errorMessages.required)
       .min(2, errorMessages.minCharacters)
-      .max(5000, errorMessages.maxNoteText),
+     .max(4999, errorMessages.maxNoteText),
     category: z.string(errorMessages.required).min(1, errorMessages.required),
   });
 
