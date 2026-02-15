@@ -43,7 +43,7 @@ export function ExpendCell({
           control={control}
           size="lg"
           classNames={{
-            inputWrapper: `${note.status !== "open" ? "bg-gray-100" : "bg-white"}`,
+            inputWrapper: `${note.status !== "open" ? "bg-gray-100 dark:bg-[#18181b]" : "bg-white dark:bg-[#18181b]"}`,
           }}
           minRows={10}
           label={sendNote.reply}

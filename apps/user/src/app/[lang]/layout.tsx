@@ -5,7 +5,6 @@ import { cn } from "@workspace/ui";
 import React from "react";
 
 import "../../../../../styles/globals.css";
-import "../../styles/user-globals.css";
 
 export default async function RootLayout({
   children,

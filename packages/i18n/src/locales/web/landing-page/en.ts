@@ -10,12 +10,12 @@ export const landingPageEn = {
   },
   mainTopics: "Main Topics",
   tabs: {
-    main: "Main Topics",
+    main: "Statistics",
     modeling: "Modeling",
     platforms: "Platforms",
-    selectiveIndicators: "Observer",
+    selectiveIndicators: "Products",
     statisticalServices: "Statistical Services",
-    inistryPlanningIndicators: "Economic Compass",
+    inistryPlanningIndicators: "Economic Performance",
   },
   banner: {
     title: "National Data Center",
@@ -83,9 +83,9 @@ export const landingPageEn = {
     StatisticalDataRequestServices: "Statistical Data Request Service",
   },
   modelingContent: {
-    foodChain: "Food Chain Model",
-    populationCensus: "Population Census Model",
-    nationalAccounts: "National Accounts Model",
-    timeSeries: "Time Series Model",
+    foodChain: "Food Chain Models",
+    populationCensus: "Population Census Models",
+    nationalAccounts: "National Accounts Models",
+    timeSeries: "Time Series Models",
   },
 };

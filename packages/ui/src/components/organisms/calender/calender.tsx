@@ -145,9 +145,13 @@ export function CalendarComponent({
       if (!hasInitialGoto.current) {
         if (
           arg.view.type === "dayGridMonth" ||
-          arg.view.type === "timeGridWeek"
+          arg.view.type === "timeGridWeek" ||
+          arg.view.type === "dayGridWeek"
         ) {
-          setCurrentView(arg.view.type);
+          // Normalize dayGridWeek to timeGridWeek for state management
+          const viewType =
+            arg.view.type === "dayGridWeek" ? "timeGridWeek" : arg.view.type;
+          setCurrentView(viewType as "dayGridMonth" | "timeGridWeek");
         }
         return;
       }
@@ -162,9 +166,13 @@ export function CalendarComponent({
       setCurrentDate(arg.start);
       if (
         arg.view.type === "dayGridMonth" ||
-        arg.view.type === "timeGridWeek"
+        arg.view.type === "timeGridWeek" ||
+        arg.view.type === "dayGridWeek"
       ) {
-        setCurrentView(arg.view.type);
+        // Normalize dayGridWeek to timeGridWeek for state management
+        const viewType =
+          arg.view.type === "dayGridWeek" ? "timeGridWeek" : arg.view.type;
+        setCurrentView(viewType as "dayGridMonth" | "timeGridWeek");
       }
       onDatesSet(arg);
     },
@@ -192,6 +200,7 @@ export function CalendarComponent({
               onFiltersChange={setFilters}
               ariaYearLabel={calender.aria.year}
               ariaMonthLabel={calender.aria.month}
+              readOnly={readOnly}
             />
 
             <CalendarGrid
@@ -207,6 +216,7 @@ export function CalendarComponent({
               monthLabel={calender.views.month}
               weekLabel={calender.views.week}
               lang={lang}
+              readOnly={readOnly}
             />
           </div>
         </section>

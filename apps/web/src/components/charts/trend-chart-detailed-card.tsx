@@ -108,7 +108,7 @@ export function TrendChartDetailedCard({
     <Card
       shadow="lg"
       className={cn(
-        "grid bg-white gap-4 transition z-50 border-green-3 overflow-hidden",
+        "grid bg-white gap-4 transition z-50 border-green-3 overflow-hidden dark:bg-dark-gray-2",
         "md:grid-cols-[33%_auto]",
         isDark && "bg-gray-8",
         selectedChart ? "p-3 min-h-80 border" : "max-h-0 p-0",

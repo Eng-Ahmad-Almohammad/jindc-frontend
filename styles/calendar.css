@@ -43,7 +43,7 @@ th {
   display: none !important;
   align-items: center !important;
   justify-content: center !important;
-  background-color: #22c55e !important;
+  background-color: var(--color-orange-1) !important;
   color: white !important;
   border: none !important;
   border-radius: 50% !important;
@@ -61,7 +61,7 @@ th {
   left: auto !important;
 }
 .fc-day-plus-button:hover {
-  background-color: #16a34a !important;
+  background-color: var(--color-orange-1) !important;
   transform: scale(1.05) !important;
 }
 .fc-daygrid-day:hover .fc-day-plus-button,
