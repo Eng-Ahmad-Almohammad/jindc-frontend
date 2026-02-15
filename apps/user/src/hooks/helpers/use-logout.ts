@@ -8,12 +8,14 @@ import {
   PreservedKeys,
   UserRoutes,
 } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { deleteCookieAction, getCookieAction } from "@workspace/utils";
+import { getCookieAction } from "@workspace/utils";
 import { signOut } from "next-auth/react";
 
 export function useLogout() {
   const { lang } = useI18n();
+  const { push } = useCustomRouter();
 
   return useMutation({
     mutationFn: async () => {
@@ -32,14 +34,15 @@ export function useLogout() {
         },
       });
 
-      await deleteCookieAction(PreservedKeys.ACCESS_TOKEN);
-      await deleteCookieAction(PreservedKeys.REFRESH_TOKEN);
-      await deleteCookieAction(PreservedKeys.LANG);
-
       await signOut({
-        redirect: true,
-        callbackUrl: UserRoutes.LOGIN_PAGE,
+        redirect: false,
       });
+
+      await fetch(`${BASE_BACKEND_API}${UserRoutes.CLEAR_SESSION_PAGE}`, {
+        method: "GET",
+      });
+
+      push({ href: UserRoutes.LOGIN_PAGE });
     },
   });
 }

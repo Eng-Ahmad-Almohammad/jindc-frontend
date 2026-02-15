@@ -41,7 +41,7 @@ export async function apiPatch<ResType, ReqType>({
       });
 
       if (tokens) {
-        return await apiPatch<ResType, ReqType>(props);
+        return await apiPatch<ResType, ReqType>({ ...props, body });
       } else {
         return {
           data: null,
@@ -59,7 +59,7 @@ export async function apiPatch<ResType, ReqType>({
       locale,
     });
   } catch (error) {
-    console.error(error);
+    console.error("Error at apiPatch: ", error);
 
     return {
       data: null,

@@ -38,7 +38,7 @@ export async function apiPost<ResType, ReqType>({
       });
 
       if (tokens) {
-        return await apiPost<ResType, ReqType>(props);
+        return await apiPost<ResType, ReqType>({ ...props, body });
       } else {
         return {
           data: null,
@@ -56,7 +56,7 @@ export async function apiPost<ResType, ReqType>({
       locale,
     });
   } catch (error) {
-    console.error(error);
+    console.error("Error at apiPost: ", error);
 
     return {
       data: null,

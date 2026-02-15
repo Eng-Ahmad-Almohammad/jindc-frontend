@@ -1,11 +1,11 @@
 "use server";
 
-import { BackendEndpoints, PreservedKeys } from "@workspace/constants";
 import {
-  clearAuthCookies,
-  getCookieAction,
-  setCookieAction,
-} from "@workspace/utils";
+  BackendEndpoints,
+  PreservedKeys,
+  UserRoutes,
+} from "@workspace/constants";
+import { getCookieAction, setCookieAction } from "@workspace/utils";
 
 /**
  * Attempts to refresh the access token using the refresh token from cookies.
@@ -24,8 +24,9 @@ export async function refreshAccessToken({
     const refreshToken = await getCookieAction(PreservedKeys.REFRESH_TOKEN);
 
     if (!refreshToken?.value) {
-      await clearAuthCookies();
-      return null;
+      await fetch(`${baseUrl}${UserRoutes.CLEAR_SESSION_PAGE}`, {
+        method: "GET",
+      });
     }
 
     const refreshUrl = `${baseUrl}/api/v1${BackendEndpoints.REFRESH_TOKEN}`;
@@ -40,15 +41,10 @@ export async function refreshAccessToken({
       }),
     });
 
-    if (
-      !response?.ok ||
-      !response?.status ||
-      response?.status === 401 ||
-      response?.status === 400
-    ) {
-      // Refresh token is also invalid or expired
-      await clearAuthCookies();
-      return null;
+    if (!response?.ok || !response?.status || response?.status > 299) {
+      await fetch(`${baseUrl}${UserRoutes.CLEAR_SESSION_PAGE}`, {
+        method: "GET",
+      });
     }
 
     const parsedResponse = await response.json();
@@ -68,7 +64,11 @@ export async function refreshAccessToken({
     return null;
   } catch (error) {
     console.error("Error refreshing access token:", error);
-    await clearAuthCookies();
+
+    await fetch(`${baseUrl}${UserRoutes.CLEAR_SESSION_PAGE}`, {
+      method: "GET",
+    });
+
     return null;
   }
 }

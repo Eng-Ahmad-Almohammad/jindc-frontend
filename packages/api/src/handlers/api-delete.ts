@@ -49,7 +49,8 @@ export async function apiDelete<ResType>(
       locale,
     });
   } catch (error) {
-    console.error(error);
+    console.error("Error at apiDelete: ", error);
+
     return {
       data: null,
       success: false,

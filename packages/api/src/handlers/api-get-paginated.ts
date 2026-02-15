@@ -60,7 +60,7 @@ export async function apiGetPaginated<ResType>(
 
     return { ...refinedResponse } as CustomPaginatedResponse<ResType>;
   } catch (error) {
-    console.error(error);
+    console.error("Error at apiGetPaginated: ", error);
 
     return {
       data: [],

@@ -1,6 +1,5 @@
 "use server";
 
-import { PreservedKeys } from "@workspace/constants";
 import { Cookie } from "@workspace/types";
 import { cookies } from "next/headers";
 
@@ -50,19 +49,5 @@ export async function deleteCookieAction(key: string): Promise<void> {
     });
   } catch (error) {
     console.error(error);
-  }
-}
-
-/**
- * Clears all authentication-related cookies.
- * Client-side code (like auth guard) will detect missing tokens and handle redirect.
- */
-export async function clearAuthCookies(): Promise<void> {
-  try {
-    await deleteCookieAction(PreservedKeys.ACCESS_TOKEN);
-    await deleteCookieAction(PreservedKeys.REFRESH_TOKEN);
-    await deleteCookieAction(PreservedKeys.LANG);
-  } catch (error) {
-    console.error("Error clearing auth cookies:", error);
   }
 }
