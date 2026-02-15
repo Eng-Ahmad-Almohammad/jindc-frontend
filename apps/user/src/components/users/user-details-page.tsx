@@ -24,22 +24,25 @@ export function UserDetailsPage({ canReadUsers }: { canReadUsers: boolean }) {
   const assignRolesDisclosure = useDisclosure();
   const { userDetails } = locale.user.usersSettings;
 
-  const permissionsByRole =
-    user?.data?.effective_permissions?.reduce<
-      Record<string, { code: string; description: string }[]>
-    >((acc, permission) => {
-      permission?.source?.forEach((source) => {
-        if (!acc[source]) acc[source] = [];
+  const permissionsByRole = useMemo(
+    () =>
+      user?.data?.effective_permissions?.reduce<
+        Record<string, { code: string; description: string }[]>
+      >((acc, permission) => {
+        permission?.source?.forEach((source) => {
+          if (!acc[source]) acc[source] = [];
 
-        acc[source].push({
-          code: permission?.code ?? "",
-          description:
-            localize({ key: "description", lang, object: permission }) ?? "",
+          acc[source].push({
+            code: permission?.code ?? "",
+            description:
+              localize({ key: "description", lang, object: permission }) ?? "",
+          });
         });
-      });
 
-      return acc;
-    }, {}) ?? {};
+        return acc;
+      }, {}) ?? {},
+    [user?.data?.effective_permissions, lang],
+  );
 
   const hasPermissions = Object.keys(permissionsByRole).length > 0;
 

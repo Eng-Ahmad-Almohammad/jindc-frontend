@@ -29,7 +29,7 @@ export function RoleDetailsPage({ canReadRoles }: { canReadRoles: boolean }) {
   const permissionIds =
     role?.data?.permissions?.map((p) => p?.id).filter(Boolean) ?? [];
 
-  const hasPermissions = role?.data?.permissions?.length ?? 0 > 0;
+  const hasPermissions = (role?.data?.permissions?.length ?? 0) > 0;
   const hasUsers = !!role?.data?.users && role?.data?.users?.length > 0;
 
   const { canViewUsers } = useMemo(
@@ -91,12 +91,13 @@ export function RoleDetailsPage({ canReadRoles }: { canReadRoles: boolean }) {
 
       {hasPermissions && (
         <ul className="flex flex-col gap-2 list-disc list-inside">
-          {role?.data?.permissions?.map((permission) => (
-            <li key={permission?.id} className="text-sm">
-              {localize({ key: "description", lang, object: permission }) ||
-                permission?.code}
-            </li>
-          ))}
+          {hasPermissions &&
+            role?.data?.permissions?.map((permission) => (
+              <li key={permission?.id} className="text-sm">
+                {localize({ key: "description", lang, object: permission }) ||
+                  permission?.code}
+              </li>
+            ))}
         </ul>
       )}
 

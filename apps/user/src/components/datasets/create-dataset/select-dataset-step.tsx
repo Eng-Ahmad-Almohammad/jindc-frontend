@@ -46,11 +46,17 @@ export function SelectDatasetStep() {
       BASE_BACKEND_API={BASE_BACKEND_API}
       label={addNewDataset.selectDataset}
       defaultValue={datasetDraft?.superset_id}
-      onChange={(value) => {
+      onChange={({ value, superset_table_name }) => {
         if (value) {
           appendToDatasetDraft({
             superset_id: value as string,
+            superset_table_name,
           });
+
+          removeFromDatasetDraft("selected_columns");
+          removeFromDatasetDraft("name_en");
+          removeFromDatasetDraft("name_ar");
+
           setIsSafeToNavigate(true);
         } else {
           removeFromDatasetDraft("superset_id");

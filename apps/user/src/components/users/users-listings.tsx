@@ -9,23 +9,12 @@ import { Skeleton } from "@heroui/react";
 import { UserRoutes, paginationLimit } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { useSearchParams } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 
 export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
   const { locale } = useI18n();
   const { push } = useCustomRouter();
   const { permissionsMatrix } = useAuthStore();
-  const searchParams = useSearchParams();
-
-  const search = searchParams.get("search") ?? undefined;
-  const ordering = searchParams.get("ordering") ?? undefined;
-  const isActive = searchParams.get("is_active") !== "false";
-  const roleIds = searchParams.get("roles")?.split(",").filter(Boolean);
-  const permissionCodes = searchParams
-    .get("permissions")
-    ?.split(",")
-    .filter(Boolean);
 
   const [selectedUserIds, setSelectedUserIds] = useState<Set<string>>(
     new Set(),
@@ -48,13 +37,7 @@ export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
     }
   }, [selectedUserIds.size]);
 
-  const { isPending, data: users } = useGetUsers({
-    search,
-    roleIds,
-    permissionCodes,
-    ordering: ordering || undefined,
-    isActive,
-  });
+  const { isPending, data: users } = useGetUsers();
 
   const { empty } = locale.common.global;
 

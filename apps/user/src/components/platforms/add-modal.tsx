@@ -13,6 +13,7 @@ import {
 } from "@heroui/react";
 import { addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { CustomInput, MultilingualInput } from "@workspace/ui";
 import React from "react";
@@ -27,7 +28,7 @@ export function AddModal({
 }) {
   const { locale } = useI18n();
   const { platformModal } = locale.user.platformManagement;
-
+  const queryClient = useQueryClient();
   const { control, handleSubmit, reset } = useForm({
     mode: "all",
     resolver: zodResolver(platformSchema({ locale })),
@@ -35,22 +36,24 @@ export function AddModal({
 
   const { mutateAsync: createPlatform } = useCreatePlatform();
 
-  const onSubmit = (data: PlatformSchema) => {
-    createPlatform({ data }).then((response) => {
-      if (response?.success) {
-        addToast({
-          title: response?.message,
-          color: "success",
-        });
-      } else {
-        addToast({
-          title: response?.message,
-          color: "danger",
-        });
-      }
+  const onSubmit = async (data: PlatformSchema) => {
+    const response = await createPlatform({ data });
+
+    addToast({
+      title: response?.message,
+      color: response?.success ? "success" : "danger",
     });
-    onOpenChange(false);
-    reset();
+
+    if (response?.success) {
+      setTimeout(async () => {
+        await queryClient.invalidateQueries({
+          queryKey: ["GetPlatforms"],
+        });
+      }, 1000);
+
+      onOpenChange(false);
+      reset();
+    }
   };
 
   const handleCancel = () => {

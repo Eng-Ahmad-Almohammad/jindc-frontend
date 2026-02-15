@@ -65,7 +65,7 @@ export function RolesListings({ canReadRoles }: { canReadRoles: boolean }) {
         </div>
       )}
 
-      <menu className="flex flex-col gap-3">
+      <menu className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {(isPending || isRefetching) && (
           <>
             {Array.from({ length: 6 }).map((_, index) => (

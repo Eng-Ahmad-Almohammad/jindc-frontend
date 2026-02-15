@@ -111,6 +111,7 @@ export function RoleFormModal({
       onOpenChange={onOpenChange}
       placement="center"
       isDismissable={false}
+      hideCloseButton
       size="2xl"
     >
       <ModalContent
@@ -138,6 +139,7 @@ export function RoleFormModal({
             label={roleFormModal.description}
             minRows={5}
             isDisabled={isSubmitting}
+            isRequired
           />
 
           <CustomCheckbox<RoleFormSchema>
