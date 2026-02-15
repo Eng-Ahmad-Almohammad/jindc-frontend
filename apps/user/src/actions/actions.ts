@@ -71,26 +71,24 @@ export async function deleteCookieAction({
 }
 
 /**
- * Returns a callback to persist refreshed auth tokens via app cookies.
+ * Persists refreshed auth tokens via app cookies.
  * Pass as onTokensRefreshed when calling api Get/Post/Put/Patch/Delete so 401 refresh works.
  */
-export async function onTokensRefreshed() {
-  return async ({
-    accessToken,
-    refreshToken,
-  }: {
-    accessToken: string;
-    refreshToken: string;
-  }) => {
-    await setCookieAction({
-      key: PreservedKeys.ACCESS_TOKEN,
-      value: accessToken,
-    });
-    await setCookieAction({
-      key: PreservedKeys.REFRESH_TOKEN,
-      value: refreshToken,
-    });
-  };
+export async function onTokensRefreshed({
+  accessToken,
+  refreshToken,
+}: {
+  accessToken: string;
+  refreshToken: string;
+}) {
+  await setCookieAction({
+    key: PreservedKeys.ACCESS_TOKEN,
+    value: accessToken,
+  });
+  await setCookieAction({
+    key: PreservedKeys.REFRESH_TOKEN,
+    value: refreshToken,
+  });
 }
 
 export async function clearSession() {

@@ -33,7 +33,11 @@ export async function apiGet<ResType>(
       const tokens = await refreshAccessToken(props);
 
       if (tokens) {
-        return await apiGet<ResType>(props);
+        return await apiGet<ResType>({
+          ...props,
+          accessToken: tokens.newAccessToken,
+          refreshToken: tokens.newRefreshToken,
+        });
       } else {
         return {
           data: null,

@@ -31,7 +31,11 @@ export async function apiDelete<ResType>(
       const tokens = await refreshAccessToken(props);
 
       if (tokens) {
-        return await apiDelete<ResType>(props);
+        return await apiDelete<ResType>({
+          ...props,
+          accessToken: tokens.newAccessToken,
+          refreshToken: tokens.newRefreshToken,
+        });
       } else {
         return {
           data: null,

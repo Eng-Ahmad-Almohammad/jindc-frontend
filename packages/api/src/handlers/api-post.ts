@@ -36,7 +36,12 @@ export async function apiPost<ResType, ReqType>({
       const tokens = await refreshAccessToken(props);
 
       if (tokens) {
-        return await apiPost<ResType, ReqType>({ ...props, body });
+        return await apiPost<ResType, ReqType>({
+          ...props,
+          body,
+          accessToken: tokens.newAccessToken,
+          refreshToken: tokens.newRefreshToken,
+        });
       } else {
         return {
           data: null,

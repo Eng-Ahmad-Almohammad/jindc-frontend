@@ -39,7 +39,12 @@ export async function apiPatch<ResType, ReqType>({
       const tokens = await refreshAccessToken(props);
 
       if (tokens) {
-        return await apiPatch<ResType, ReqType>({ ...props, body });
+        return await apiPatch<ResType, ReqType>({
+          ...props,
+          body,
+          accessToken: tokens.newAccessToken,
+          refreshToken: tokens.newRefreshToken,
+        });
       } else {
         return {
           data: null,

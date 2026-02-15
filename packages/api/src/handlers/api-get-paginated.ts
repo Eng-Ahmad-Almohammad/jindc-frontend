@@ -31,7 +31,11 @@ export async function apiGetPaginated<ResType>(
       const tokens = await refreshAccessToken(props);
 
       if (tokens) {
-        return await apiGetPaginated<ResType>(props);
+        return await apiGetPaginated<ResType>({
+          ...props,
+          accessToken: tokens.newAccessToken,
+          refreshToken: tokens.newRefreshToken,
+        });
       } else {
         return {
           data: [],
