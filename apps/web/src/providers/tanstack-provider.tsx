@@ -1,34 +1,13 @@
 "use client";
 
-import {
-  MutationCache,
-  QueryCache,
-  QueryClient,
-  QueryClientProvider,
-} from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import React, { ReactNode, useState } from "react";
-
-async function handleSessionExpired(error: unknown) {
-  console.error("Error at TanStackProvider: ", error);
-}
 
 export const TanStackProvider = ({ children }: { children: ReactNode }) => {
   const [queryClient] = useState(
     () =>
       new QueryClient({
-        queryCache: new QueryCache({
-          onError: handleSessionExpired,
-          onSettled: (_data, error) => {
-            if (error) handleSessionExpired(error);
-          },
-        }),
-        mutationCache: new MutationCache({
-          onError: handleSessionExpired,
-          onSettled: (_data, error) => {
-            if (error) handleSessionExpired(error);
-          },
-        }),
         defaultOptions: {
           queries: {
             staleTime: 1000 * 60 * 5, // 5 minutes

@@ -1,7 +1,5 @@
 import { ApiClientProps, CacheProps } from "@workspace/api";
-import { PreservedKeys } from "@workspace/constants";
 import { getLocales } from "@workspace/i18n";
-import { getCookieAction } from "@workspace/utils";
 
 export async function refineRequest({
   baseUrl,
@@ -14,6 +12,7 @@ export async function refineRequest({
   cacheTags,
   cacheTime,
   isFormData = false,
+  accessToken,
 }: Omit<ApiClientProps<null>, "body">) {
   const locale = getLocales(lang);
 
@@ -28,12 +27,11 @@ export async function refineRequest({
   let cacheProps: CacheProps = {};
 
   // Check for access token from cookies and add it to Authorization header
-  const accessToken = await getCookieAction(PreservedKeys.ACCESS_TOKEN);
 
-  if (withAuth && accessToken?.value) {
+  if (withAuth && accessToken) {
     refinedHeaders = {
       ...refinedHeaders,
-      Authorization: `Bearer ${accessToken.value}`,
+      Authorization: `Bearer ${accessToken}`,
     };
   }
 

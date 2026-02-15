@@ -36,9 +36,7 @@ export async function apiPut<ResType, ReqType>({
     });
 
     if (!response?.status || response?.status === 401) {
-      const tokens = await refreshAccessToken({
-        baseUrl: props.baseUrl,
-      });
+      const tokens = await refreshAccessToken(props);
 
       if (tokens) {
         return await apiPut<ResType, ReqType>({ ...props, body });

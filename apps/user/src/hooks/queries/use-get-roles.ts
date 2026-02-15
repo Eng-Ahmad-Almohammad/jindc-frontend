@@ -2,7 +2,8 @@
 
 import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
-import { CustomPaginatedResponse, apiGetPaginated } from "@workspace/api";
+import { apiGetPaginated } from "@/api";
+import { CustomPaginatedResponse } from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Role } from "@workspace/types";
