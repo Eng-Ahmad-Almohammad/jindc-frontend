@@ -2,7 +2,7 @@
 
 import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
-import { apiGet } from "@workspace/api";
+import { apiGet } from "@/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { User } from "@workspace/types";

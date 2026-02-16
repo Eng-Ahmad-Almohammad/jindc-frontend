@@ -1,11 +1,7 @@
 "use server";
 
-import {
-  BackendEndpoints,
-  PreservedKeys,
-  UserRoutes,
-} from "@workspace/constants";
-import { getCookieAction, setCookieAction } from "@workspace/utils";
+import type { ApiClientProps } from "@workspace/api";
+import { BackendEndpoints } from "@workspace/constants";
 
 /**
  * Attempts to refresh the access token using the refresh token from cookies.
@@ -17,16 +13,17 @@ import { getCookieAction, setCookieAction } from "@workspace/utils";
  */
 export async function refreshAccessToken({
   baseUrl,
-}: {
-  baseUrl: string;
-}): Promise<{ newAccessToken: string; newRefreshToken: string } | null> {
+  onTokensRefreshed,
+  clearSession,
+  refreshToken,
+}: ApiClientProps<null>): Promise<{
+  newAccessToken: string;
+  newRefreshToken: string;
+} | null> {
   try {
-    const refreshToken = await getCookieAction(PreservedKeys.REFRESH_TOKEN);
-
-    if (!refreshToken?.value) {
-      await fetch(`${baseUrl}${UserRoutes.CLEAR_SESSION_PAGE}`, {
-        method: "GET",
-      });
+    if (!refreshToken) {
+      console.error("\n\nNo refresh token found\n\n");
+      await clearSession?.();
     }
 
     const refreshUrl = `${baseUrl}/api/v1${BackendEndpoints.REFRESH_TOKEN}`;
@@ -37,14 +34,13 @@ export async function refreshAccessToken({
         "content-type": "application/json",
       },
       body: JSON.stringify({
-        refresh: refreshToken?.value,
+        refresh: refreshToken,
       }),
     });
 
-    if (!response?.ok || !response?.status || response?.status > 299) {
-      await fetch(`${baseUrl}${UserRoutes.CLEAR_SESSION_PAGE}`, {
-        method: "GET",
-      });
+    if (response?.status === 401) {
+      console.error("\n\nFailed to refresh access token\n\n");
+      await clearSession?.();
     }
 
     const parsedResponse = await response.json();
@@ -55,19 +51,22 @@ export async function refreshAccessToken({
     const newRefreshToken = parsedResponse?.data?.refresh;
 
     if (newAccessToken) {
-      await setCookieAction(PreservedKeys.ACCESS_TOKEN, newAccessToken);
-      await setCookieAction(PreservedKeys.REFRESH_TOKEN, newRefreshToken);
+      await onTokensRefreshed?.({
+        accessToken: newAccessToken,
+        refreshToken: newRefreshToken,
+      });
 
       return { newAccessToken, newRefreshToken };
     }
 
     return null;
   } catch (error) {
-    console.error("Error refreshing access token:", error);
-
-    await fetch(`${baseUrl}${UserRoutes.CLEAR_SESSION_PAGE}`, {
-      method: "GET",
-    });
+    console.error(
+      "\n\nUnknown error while refreshing access token:",
+      error,
+      "\n\n",
+    );
+    await clearSession?.();
 
     return null;
   }

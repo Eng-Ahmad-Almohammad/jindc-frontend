@@ -30,12 +30,14 @@ export async function apiGet<ResType>(
     });
 
     if (response?.status && response?.status === 401) {
-      const tokens = await refreshAccessToken({
-        baseUrl: props.baseUrl,
-      });
+      const tokens = await refreshAccessToken(props);
 
       if (tokens) {
-        return await apiGet<ResType>(props);
+        return await apiGet<ResType>({
+          ...props,
+          accessToken: tokens.newAccessToken,
+          refreshToken: tokens.newRefreshToken,
+        });
       } else {
         return {
           data: null,

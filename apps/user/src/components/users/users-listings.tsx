@@ -6,14 +6,13 @@ import { UserCard } from "@/components/users/user-card";
 import { useGetUsers } from "@/hooks";
 import { useAuthStore } from "@/stores";
 import { Skeleton } from "@heroui/react";
-import { UserRoutes, paginationLimit } from "@workspace/constants";
-import { useCustomRouter } from "@workspace/hooks";
+import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
+import { UnauthorizedAlert } from "@workspace/ui";
 import React, { useEffect, useMemo, useState } from "react";
 
-export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
+export function UsersListings() {
   const { locale } = useI18n();
-  const { push } = useCustomRouter();
   const { permissionsMatrix } = useAuthStore();
 
   const [selectedUserIds, setSelectedUserIds] = useState<Set<string>>(
@@ -21,10 +20,14 @@ export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
   );
   const [isSelectionMode, setIsSelectionMode] = useState(false);
 
-  const { canAssignRoles } = useMemo(
+  const { canAssignRoles, canReadUsers } = useMemo(
     () => ({
       canAssignRoles: isAuthorized({
         permissions: ["identity.user_role.write_user_role"],
+        permissionsMatrix,
+      }),
+      canReadUsers: isAuthorized({
+        permissions: ["identity.user.read_user"],
         permissionsMatrix,
       }),
     }),
@@ -74,11 +77,7 @@ export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
   };
 
   if (!canReadUsers) {
-    push({
-      href: UserRoutes.HOME_PAGE,
-    });
-
-    return null;
+    return <UnauthorizedAlert />;
   }
 
   return (

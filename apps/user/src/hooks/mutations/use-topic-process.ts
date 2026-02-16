@@ -3,7 +3,7 @@
 import { BASE_BACKEND_API } from "@/constants";
 import { ContentSchema } from "@/schemas";
 import { useMutation } from "@tanstack/react-query";
-import { apiDelete, apiPatch, apiPost } from "@workspace/api";
+import { apiDelete, apiPatch, apiPost } from "@/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Topic, TopicMetadata } from "@workspace/types";

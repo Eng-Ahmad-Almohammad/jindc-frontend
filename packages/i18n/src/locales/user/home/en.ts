@@ -14,6 +14,7 @@ export const homeEn = {
     noteManagement: "Note Management",
     platformConfig: "Platforms",
     users: "Users Settings",
+    roles: "Roles Settings",
     platforms: "Platforms",
   },
 };

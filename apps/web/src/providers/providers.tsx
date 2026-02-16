@@ -3,10 +3,11 @@
 import { getEmperorUIConfig } from "@/configs";
 import { HeroUIProvider, ToastProvider } from "@heroui/react";
 import { EmperorUIProvider } from "@js-empire/emperor-ui";
-import { TanStackProvider } from "@workspace/api";
 import { useI18n } from "@workspace/i18n";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import React, { Fragment } from "react";
+
+import { TanStackProvider } from "./tanstack-provider";
 
 type ProvidersProps = {
   children?: React.ReactNode;

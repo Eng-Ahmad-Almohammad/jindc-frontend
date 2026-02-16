@@ -1,6 +1,6 @@
 import { GovClockForm } from "@/components/govs";
 import { BASE_BACKEND_API } from "@/constants";
-import { apiGet } from "@workspace/api";
+import { apiGet } from "@/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { Governorate, PageCustomProps } from "@workspace/types";
 import React from "react";
