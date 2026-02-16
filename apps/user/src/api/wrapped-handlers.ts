@@ -1,6 +1,5 @@
 "use server";
 
-import { clearSession, getCookieAction, onTokensRefreshed } from "@/actions";
 import {
   ApiClientProps,
   CustomPaginatedResponse,
@@ -12,7 +11,8 @@ import {
   apiPost as apiPostBase,
   apiPut as apiPutBase,
 } from "@workspace/api";
-import { PreservedKeys } from "@workspace/constants";
+
+import { getAuthProps } from "./auth-props";
 
 /** Injects app onTokensRefreshed so 401 refresh can set cookies in this app. */
 async function withAuthProps<T extends ApiClientProps<unknown>>(
@@ -20,10 +20,7 @@ async function withAuthProps<T extends ApiClientProps<unknown>>(
 ): Promise<T> {
   return {
     ...props,
-    accessToken: await getCookieAction({ key: PreservedKeys.ACCESS_TOKEN }),
-    refreshToken: await getCookieAction({ key: PreservedKeys.REFRESH_TOKEN }),
-    onTokensRefreshed,
-    clearSession,
+    ...(await getAuthProps()),
   };
 }
 

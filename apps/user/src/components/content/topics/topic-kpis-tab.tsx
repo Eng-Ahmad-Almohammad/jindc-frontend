@@ -20,7 +20,8 @@ export function TopicKpisTab({ topicId }: { topicId: string }) {
 
   const { filters } = useFilters<{ workflow_status?: WorkflowStatus }>();
 
-  const { addNewKPI, workflowStatus } = locale.user.kpis;
+  const { addNewKPI } = locale.user.kpis;
+  const { workflowStatus } = locale.common.global;
 
   const workflowStatusOptions = [
     { key: "published", label: workflowStatus.published },

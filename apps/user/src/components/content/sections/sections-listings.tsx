@@ -12,7 +12,9 @@ import React from "react";
 export function SectionsListings({ topicId }: { topicId: string }) {
   const { locale } = useI18n();
   const { push } = useCustomRouter();
-  const { data, isPending, isRefetching } = useGetTopicSections({ topicId });
+  const { data, isPending, isRefetching } = useGetTopicSections({
+    topicId,
+  });
   const { noSections } = locale.user.topics;
 
   return (
@@ -25,11 +27,11 @@ export function SectionsListings({ topicId }: { topicId: string }) {
         </>
       )}
 
-      {data?.data?.length === 0 && (
+      {data?.data?.results?.length === 0 && (
         <p className="text-center text-gray-500 col-span-full">{noSections}</p>
       )}
 
-      {data?.data?.map((section) => (
+      {data?.data?.results?.map((section) => (
         <ContentCard
           key={section?.id}
           resource={section}

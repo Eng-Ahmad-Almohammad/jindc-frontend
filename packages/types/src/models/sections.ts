@@ -1,3 +1,5 @@
+import { WorkflowStatus } from "@workspace/types";
+
 import { Dashboard } from "./dashboards";
 import { Folder } from "./folders";
 import { Topic } from "./topics";
@@ -18,6 +20,7 @@ export type Section = {
   dashboards?: Dashboard[];
   title_en?: string;
   title_ar?: string;
+  status?: WorkflowStatus;
 };
 
 export type SectionMetadata = {

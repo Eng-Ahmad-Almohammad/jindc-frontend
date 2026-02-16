@@ -49,12 +49,4 @@ export const kpisAr = {
     enterPreviousValue: "القيمة السابقة",
     selectIconColor: "لون الأيقونة",
   },
-  workflowStatus: {
-    published: "منشور",
-    draft: "مسودة",
-    submitted: "مقدم",
-    underReview: "قيد المراجعة",
-    rejected: "مرفوض",
-    label: "الحالة",
-  },
 };

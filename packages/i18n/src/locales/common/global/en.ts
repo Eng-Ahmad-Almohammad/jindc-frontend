@@ -165,4 +165,12 @@ export const globalEn = {
     invalidPositiveInteger: "The input must be a positive integer number",
     invalidUrl: "The URL is invalid",
   },
+  workflowStatus: {
+    published: "Published",
+    draft: "Draft",
+    submitted: "Submitted",
+    underReview: "Under Review",
+    rejected: "Rejected",
+    label: "Status",
+  },
 };

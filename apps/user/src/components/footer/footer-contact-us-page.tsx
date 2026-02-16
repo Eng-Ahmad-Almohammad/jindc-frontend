@@ -8,7 +8,7 @@ import { useAuthStore } from "@/stores";
 import { Button, Spinner, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { useGetContactUs } from "@workspace/hooks";
+import { useGetContactUs } from "@/hooks";
 import { ar, en, useI18n } from "@workspace/i18n";
 import {
   CustomInput,

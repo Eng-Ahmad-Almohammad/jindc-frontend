@@ -2,6 +2,7 @@
 
 import { BASE_BACKEND_API } from "@/constants";
 import { useDeletePlatform } from "@/hooks";
+import { useGetPlatforms } from "@/hooks";
 import {
   Button,
   Spinner,
@@ -16,7 +17,6 @@ import {
   useDisclosure,
 } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useGetPlatforms } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Platform } from "@workspace/types";
 import { ConfirmationModal, MultilingualLink } from "@workspace/ui";
@@ -33,7 +33,6 @@ export function PlatformTable({
 
   const { data: platforms, isPending } = useGetPlatforms({
     BASE_BACKEND_API,
-    isPublic: false,
   });
 
   const { mutateAsync: deletePlatform, isPending: isDeleting } =

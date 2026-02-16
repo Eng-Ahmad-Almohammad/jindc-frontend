@@ -6,7 +6,7 @@ import { useDeleteHelpCenter } from "@/hooks";
 import { Button, Spinner, addToast } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useGetHelpCenter } from "@workspace/hooks";
+import { useGetHelpCenter } from "@/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { HelpCenterCard } from "@workspace/types";
 import { ConfirmationModal } from "@workspace/ui";

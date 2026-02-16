@@ -42,7 +42,7 @@ export enum BackendEndpoints {
   GET_TREND_CHARTS = "/kpis/with-trends/public/topic-kpis/",
   GET_TREND_DETAILS = "/kpis/with-trends/public/CHART_ID/",
 
-  // topics
+  // topics (public)
   GET_TOPIC_DETAILS = "/content/topics/TOPIC_ID/",
   GET_TOPICS = "/content/topics/",
   CREATE_TOPIC = "/content/topics/",
@@ -54,33 +54,70 @@ export enum BackendEndpoints {
   CREATE_TOPIC_METADATA = "/content/topics/TOPIC_ID/metadata/",
   DELETE_TOPIC_METADATA = "/content/topics/TOPIC_ID/metadata/METADATA_ID/",
 
-  // sections
-  GET_TOPIC_SECTIONS = "/content/topics/TOPIC_ID/sections/",
+  // topics (admin)
+  GET_TOPIC_DETAILS_ADMIN = "/content/admin/topics/TOPIC_ID/",
+  GET_TOPICS_ADMIN = "/content/admin/topics/",
+  CREATE_TOPIC_ADMIN = "/content/admin/topics/",
+  UPDATE_TOPIC_ADMIN = "/content/admin/topics/TOPIC_ID/",
+  DELETE_TOPIC_ADMIN = "/content/admin/topics/TOPIC_ID/",
+
+  GET_TOPIC_METADATA_ADMIN = "/content/admin/topics/TOPIC_ID/metadata/",
+  UPDATE_TOPIC_METADATA_ADMIN = "/content/admin/topics/TOPIC_ID/metadata/METADATA_ID/",
+  CREATE_TOPIC_METADATA_ADMIN = "/content/admin/topics/TOPIC_ID/metadata/",
+  DELETE_TOPIC_METADATA_ADMIN = "/content/admin/topics/TOPIC_ID/metadata/METADATA_ID/",
+
+  // sections (public)
+  GET_TOPIC_SECTIONS = "/content/sections/",
   GET_SECTIONS_TRENDS = "/superset/dashboards/topic-sections/",
   GET_SECTION_DASHBOARDS = "/superset/dashboards/",
-  GET_SECTION_DETAILS = "/content/topics/TOPIC_ID/sections/SECTION_ID/",
-  UPDATE_SECTION = "/content/topics/TOPIC_ID/sections/SECTION_ID/",
-  CREATE_SECTION = "/content/topics/TOPIC_ID/sections/",
-  DELETE_SECTION = "/content/topics/TOPIC_ID/sections/SECTION_ID/",
+  GET_SECTION_DETAILS = "/content/sections/SECTION_ID/",
+  UPDATE_SECTION = "/content/sections/SECTION_ID/",
+  CREATE_SECTION = "/content/sections/",
+  DELETE_SECTION = "/content/sections/SECTION_ID/",
 
-  GET_SECTION_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/metadata/",
-  UPDATE_SECTION_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/metadata/METADATA_ID/",
-  CREATE_SECTION_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/metadata/",
-  DELETE_SECTION_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/metadata/METADATA_ID/",
+  GET_SECTION_METADATA = "/content/sections/SECTION_ID/metadata/",
+  UPDATE_SECTION_METADATA = "/content/sections/SECTION_ID/metadata/METADATA_ID/",
+  CREATE_SECTION_METADATA = "/content/sections/SECTION_ID/metadata/",
+  DELETE_SECTION_METADATA = "/content/sections/SECTION_ID/metadata/METADATA_ID/",
 
-  // folders
-  GET_SECTION_FOLDERS = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/",
-  UPDATE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/",
-  CREATE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/",
-  DELETE_FOLDER = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/",
+  // sections (admin)
+  GET_TOPIC_SECTIONS_ADMIN = "/content/admin/sections/",
+  GET_SECTION_DETAILS_ADMIN = "/content/admin/sections/SECTION_ID/",
+  UPDATE_SECTION_ADMIN = "/content/admin/sections/SECTION_ID/",
+  CREATE_SECTION_ADMIN = "/content/admin/sections/",
+  DELETE_SECTION_ADMIN = "/content/admin/sections/SECTION_ID/",
 
-  GET_FOLDER_DETAILS = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/",
-  GET_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/",
-  UPDATE_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/METADATA_ID/",
-  CREATE_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/",
-  DELETE_FOLDER_METADATA = "/content/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID/metadata/METADATA_ID/",
+  GET_SECTION_METADATA_ADMIN = "/content/admin/sections/SECTION_ID/metadata/",
+  UPDATE_SECTION_METADATA_ADMIN = "/content/admin/sections/SECTION_ID/metadata/METADATA_ID/",
+  CREATE_SECTION_METADATA_ADMIN = "/content/admin/sections/SECTION_ID/metadata/",
+  DELETE_SECTION_METADATA_ADMIN = "/content/admin/sections/SECTION_ID/metadata/METADATA_ID/",
+
+  // folders (public)
+  GET_SECTION_FOLDERS = "/content/folders/",
+  UPDATE_FOLDER = "/content/folders/FOLDER_ID/",
+  CREATE_FOLDER = "/content/folders/",
+  DELETE_FOLDER = "/content/folders/FOLDER_ID/",
+
+  GET_FOLDER_DETAILS = "/content/folders/FOLDER_ID/",
+  GET_FOLDER_METADATA = "/content/folders/FOLDER_ID/metadata/",
+  UPDATE_FOLDER_METADATA = "/content/folders/FOLDER_ID/metadata/METADATA_ID/",
+  CREATE_FOLDER_METADATA = "/content/folders/FOLDER_ID/metadata/",
+  DELETE_FOLDER_METADATA = "/content/folders/FOLDER_ID/metadata/METADATA_ID/",
   CREATE_FOLDER_API = "/superset/dataset-configurations/",
 
+  // folders (admin)
+  GET_SECTION_FOLDERS_ADMIN = "/content/admin/folders/",
+  UPDATE_FOLDER_ADMIN = "/content/admin/folders/FOLDER_ID/",
+  CREATE_FOLDER_ADMIN = "/content/admin/folders/",
+  DELETE_FOLDER_ADMIN = "/content/admin/folders/FOLDER_ID/",
+
+  GET_FOLDER_DETAILS_ADMIN = "/content/admin/folders/FOLDER_ID/",
+  GET_FOLDER_METADATA_ADMIN = "/content/admin/folders/FOLDER_ID/metadata/",
+  UPDATE_FOLDER_METADATA_ADMIN = "/content/admin/folders/FOLDER_ID/metadata/METADATA_ID/",
+  CREATE_FOLDER_METADATA_ADMIN = "/content/admin/folders/FOLDER_ID/metadata/",
+  DELETE_FOLDER_METADATA_ADMIN = "/content/admin/folders/FOLDER_ID/metadata/METADATA_ID/",
+
+  // others
   GET_SEARCH = "/search/",
   GET_SEARCH_SUGGESTIONS = "/search/autocomplete/",
   GET_MAIN_INDICATORS = "/indicators/main/",

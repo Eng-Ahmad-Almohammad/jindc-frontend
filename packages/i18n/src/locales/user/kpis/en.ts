@@ -49,12 +49,4 @@ export const kpisEn = {
     enterPreviousValue: "Previous value",
     selectIconColor: "Icon color",
   },
-  workflowStatus: {
-    published: "Published",
-    draft: "Draft",
-    submitted: "Submitted",
-    underReview: "Under Review",
-    rejected: "Rejected",
-    label: "Status",
-  },
 };

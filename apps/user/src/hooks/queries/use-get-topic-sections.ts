@@ -1,6 +1,6 @@
+import { apiGetPaginated } from "@/api";
 import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
-import { apiGetPaginated } from "@/api";
 import { CustomPaginatedResponse } from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
@@ -10,11 +10,11 @@ export function useGetTopicSections({ topicId }: { topicId: string }) {
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedResponse<Section>>({
-    queryKey: ["GetSections"],
+    queryKey: ["GetSections", topicId],
     queryFn: async () => {
       const topics = await apiGetPaginated<Section>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.GET_TOPIC_SECTIONS,
+        endpoint: BackendEndpoints.GET_TOPIC_SECTIONS_ADMIN,
         lang,
         params: {
           limit: paginationLimit?.topics,

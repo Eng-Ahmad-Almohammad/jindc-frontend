@@ -3,7 +3,7 @@
 import { FaqSection, FooterInstructionForm, FooterLinks } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
 import { Spinner } from "@heroui/react";
-import { useGetInstructions } from "@workspace/hooks";
+import { useGetInstructions } from "@/hooks";
 import React, { useMemo } from "react";
 
 export function FooterToolsPage() {

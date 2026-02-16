@@ -2,85 +2,61 @@
 
 import { ContentCardActions, ContentModal } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
-import {
-  Button,
-  Select,
-  SelectItem,
-  Skeleton,
-  useDisclosure,
-} from "@heroui/react";
-import { useFilters } from "@js-empire/emperor-ui";
+import { useGetTopics } from "@/hooks";
+import { Button, Skeleton, useDisclosure } from "@heroui/react";
+import { Filter, useFilters } from "@js-empire/emperor-ui";
 import { UserRoutes, paginationLimit } from "@workspace/constants";
-import {
-  useCustomRouter,
-  useGetTopics,
-  useSearchParamsHandler,
-} from "@workspace/hooks";
+import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
+import { WorkflowStatus } from "@workspace/types";
 import { ContentCard, HeroCard } from "@workspace/ui";
 import { Plus } from "lucide-react";
 import React from "react";
 
-const PUBLISH_STATUS_ALL = "all";
-const PUBLISH_STATUS_PUBLISHED = "published";
-const PUBLISH_STATUS_UNPUBLISHED = "unpublished";
-
 export function TopicsListings() {
   const { locale } = useI18n();
-  const { appendQueryString } = useSearchParamsHandler();
 
-  const { filters } = useFilters<{ publish_status?: string }>();
+  const { filters } = useFilters<{
+    workflow_status?: WorkflowStatus;
+  }>();
 
   const { data, isPending, isRefetching } = useGetTopics({
     BASE_BACKEND_API,
-    publish_status: filters?.publish_status,
+    ...filters,
   });
   const createTopicDisclosure = useDisclosure();
   const { push } = useCustomRouter();
 
-  const { mainTopics, addNewTopic, publishStatusFilter } = locale.user.topics;
-  const { empty } = locale.common.global;
+  const { mainTopics, addNewTopic } = locale.user.topics;
+  const { workflowStatus, empty } = locale.common.global;
+
   const isEmpty =
-    !isPending && !isRefetching && (data?.data?.length ?? 0) === 0;
+    !isPending && !isRefetching && (data?.data?.results?.length ?? 0) === 0;
 
-  const publishStatusOptions = [
-    { key: PUBLISH_STATUS_ALL, label: publishStatusFilter?.all },
-    { key: PUBLISH_STATUS_PUBLISHED, label: publishStatusFilter?.published },
-    {
-      key: PUBLISH_STATUS_UNPUBLISHED,
-      label: publishStatusFilter?.unpublished,
-    },
+  const workflowStatusOptions = [
+    { key: "published", label: workflowStatus.published },
+    { key: "draft", label: workflowStatus.draft },
+    { key: "submitted", label: workflowStatus.submitted },
+    { key: "under_review", label: workflowStatus.underReview },
+    { key: "rejected", label: workflowStatus.rejected },
   ];
-
-  const handlePublishStatusChange = (keys: "all" | Set<string | number>) => {
-    const value = (
-      typeof keys === "string"
-        ? PUBLISH_STATUS_ALL
-        : (Array.from(keys)[0] ?? PUBLISH_STATUS_ALL)
-    ) as string;
-
-    appendQueryString({ publish_status: value });
-  };
 
   return (
     <div className="flex flex-col gap-4">
       <HeroCard
         endContent={
-          <section className="flex w-full gap-5 items-end">
-            <Select
-              size="sm"
-              label={publishStatusFilter?.label}
-              labelPlacement="outside"
-              className="max-w-[180px] ms-auto"
-              selectedKeys={[filters?.publish_status || PUBLISH_STATUS_ALL]}
-              onSelectionChange={handlePublishStatusChange}
-            >
-              {publishStatusOptions.map(({ key, label }) => (
-                <SelectItem key={key} textValue={label}>
-                  {label}
-                </SelectItem>
-              ))}
-            </Select>
+          <section className="flex w-full gap-5 items-end justify-end">
+            <Filter
+              paramKey="workflow_status"
+              type="select"
+              options={workflowStatusOptions}
+              className="w-fit"
+              selectProps={{
+                size: "sm",
+                className: "max-w-[180px] ms-auto",
+                label: workflowStatus.label,
+              }}
+            />
 
             <Button
               size="sm"
@@ -112,7 +88,7 @@ export function TopicsListings() {
         )}
 
         {!isEmpty &&
-          data?.data?.map((topic) => (
+          data?.data?.results?.map((topic) => (
             <ContentCard
               key={topic?.id}
               resource={topic}

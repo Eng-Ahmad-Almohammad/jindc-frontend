@@ -4,7 +4,7 @@ import { BASE_BACKEND_API } from "@/constants";
 import { useKPIsStore } from "@/stores";
 import { Button, Tooltip, addToast } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useRefreshKPIValue } from "@workspace/hooks";
+import { useRefreshKPIValue } from "@/hooks";
 import { useI18n } from "@workspace/i18n";
 import { KPI } from "@workspace/types";
 import { Edit2, RefreshCcw, Trash2 } from "lucide-react";

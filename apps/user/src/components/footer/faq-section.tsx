@@ -8,7 +8,7 @@ import {
   Spinner,
   useDisclosure,
 } from "@heroui/react";
-import { useGetFaqs } from "@workspace/hooks";
+import { useGetFaqs } from "@/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Plus } from "lucide-react";
 import React from "react";

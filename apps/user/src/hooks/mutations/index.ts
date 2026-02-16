@@ -40,3 +40,4 @@ export * from "./use-create-role";
 export * from "./use-update-role";
 export * from "./use-delete-role";
 export * from "./use-assign-permissions-to-role";
+export * from "./use-refresh-kpi-value";
