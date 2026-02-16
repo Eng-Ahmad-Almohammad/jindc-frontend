@@ -137,14 +137,10 @@ export function FaqModal({
             nameAr="question_ar"
             nameEn="question_en"
             label={question}
-            variant="bordered"
             inputType="input"
             isRequiredAr
             isRequiredEn
             withCounter
-            withAccordion={false}
-            isDisabled={isSubmitting}
-            defaultExpandedKeys={["lang"]}
             inputProps={{
               minLength: 2,
               maxLength: 500,
@@ -156,14 +152,10 @@ export function FaqModal({
             nameAr="answer_ar"
             nameEn="answer_en"
             label={answer}
-            variant="bordered"
             inputType="textarea"
             isRequiredAr
             isRequiredEn
             withCounter
-            withAccordion={false}
-            isDisabled={isSubmitting}
-            defaultExpandedKeys={["lang"]}
             textareaProps={{
               minRows: 10,
               maxRows: 10,

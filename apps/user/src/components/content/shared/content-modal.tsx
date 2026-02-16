@@ -172,7 +172,6 @@ export function ContentModal({
             inputType="input"
             isRequiredAr
             isRequiredEn
-            defaultExpandedKeys={["lang"]}
             inputProps={{
               maxLength: 100,
             }}
@@ -189,7 +188,6 @@ export function ContentModal({
                 label={addNewTopicForm?.description}
                 isRequiredAr
                 isRequiredEn
-                defaultExpandedKeys={["lang"]}
                 textareaProps={{
                   maxLength: 500,
                 }}

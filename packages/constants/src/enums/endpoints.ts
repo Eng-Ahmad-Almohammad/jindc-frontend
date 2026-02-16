@@ -95,6 +95,8 @@ export enum BackendEndpoints {
   GET_AVAILABLE_CHARTS = "/superset/chart/",
   GET_AVAILABLE_PLACEMENTS = "/kpis/admin/available-placements/",
   REFRESH_KPI_VALUE = "/kpis/admin/KPI_ID/refresh/",
+  DELETE_KPI = "/kpis/admin/KPI_ID/",
+  UPDATE_KPI = "/kpis/admin/KPI_ID/",
 
   // dashboards
   GET_DASHBOARDS = "/superset/dashboards/",

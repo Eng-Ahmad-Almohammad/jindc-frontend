@@ -39,4 +39,22 @@ export const kpisEn = {
     placements: "Placements",
     unit: "Unit",
   },
+  deleteKPI: {
+    title: "Delete Main Indicator",
+    content: "Are you sure you want to delete this main indicator?",
+  },
+  updateKPI: {
+    title: "Edit Main Indicator",
+    enterDescription: "Enter description",
+    enterPreviousValue: "Previous value",
+    selectIconColor: "Icon color",
+  },
+  workflowStatus: {
+    published: "Published",
+    draft: "Draft",
+    submitted: "Submitted",
+    underReview: "Under Review",
+    rejected: "Rejected",
+    label: "Status",
+  },
 };

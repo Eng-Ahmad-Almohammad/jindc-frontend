@@ -5,7 +5,7 @@ import { useKPIsStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
 import {
-  ColorPicker,
+  CustomColorPicker,
   CustomSelect,
   IconPicker,
   MultilingualInput,
@@ -107,7 +107,6 @@ export function AdditionalInfoStep() {
         isRequiredAr
         isRequiredEn
         label={addNewKPI.enterKPIName}
-        defaultExpandedKeys={["lang"]}
         onChangeAr={(value) => handleChange({ name: "name_ar", value })}
         onChangeEn={(value) => handleChange({ name: "name_en", value })}
       />
@@ -120,7 +119,6 @@ export function AdditionalInfoStep() {
         isRequiredAr
         isRequiredEn
         label={addNewKPI.enterUnitName}
-        defaultExpandedKeys={["lang"]}
         onChangeAr={(value) => handleChange({ name: "unit_ar", value })}
         onChangeEn={(value) => handleChange({ name: "unit_en", value })}
       />
@@ -148,7 +146,8 @@ export function AdditionalInfoStep() {
         ]}
       />
 
-      <ColorPicker
+      <CustomColorPicker
+        inputType="free"
         control={control}
         name="positive_change_color"
         label={addNewKPI.selectPositiveChangeColor}
@@ -159,7 +158,8 @@ export function AdditionalInfoStep() {
         }
       />
 
-      <ColorPicker
+      <CustomColorPicker
+        inputType="free"
         control={control}
         name="negative_change_color"
         label={addNewKPI.selectNegativeChangeColor}

@@ -1,5 +1,6 @@
 import { CreateKPISchema } from "@/schemas";
 import { PreservedKeys } from "@workspace/constants";
+import { KPI } from "@workspace/types";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -18,6 +19,12 @@ export interface KPIsStoreState {
   setHref: (href?: string) => void;
   isHydrated: boolean;
   setIsHydrated: (value: boolean) => void;
+  selectedKpi: KPI | null;
+  setSelectedKpi: (kpi: KPI | null) => void;
+  isUpdateModalOpen: boolean;
+  setIsUpdateModalOpen: (isUpdateModalOpen: boolean) => void;
+  isDeleteModalOpen: boolean;
+  setIsDeleteModalOpen: (isDeleteModalOpen: boolean) => void;
 }
 
 const getInitialState = (set: {
@@ -73,12 +80,31 @@ const getInitialState = (set: {
   setHref: (href) => {
     set((state) => ({ ...state, href }));
   },
+  selectedKpi: null,
+  setSelectedKpi: (kpi) => {
+    set((state) => ({ ...state, selectedKpi: kpi }));
+  },
+  isUpdateModalOpen: false,
+  setIsUpdateModalOpen: (isUpdateModalOpen) => {
+    set((state) => ({ ...state, isUpdateModalOpen }));
+  },
+  isDeleteModalOpen: false,
+  setIsDeleteModalOpen: (isDeleteModalOpen) => {
+    set((state) => ({ ...state, isDeleteModalOpen }));
+  },
 });
 
 export const useKPIsStore = create<KPIsStoreState>()(
   persist((set) => getInitialState(set), {
     name: PreservedKeys.KPI_STORAGE_KEY,
     storage: createJSONStorage(() => localStorage),
+    partialize: (state) => ({
+      kpiDraft: state.kpiDraft,
+      isSafeToNavigate: state.isSafeToNavigate,
+      isPlacementsLocked: state.isPlacementsLocked,
+      href: state.href,
+      isHydrated: state.isHydrated,
+    }),
     onRehydrateStorage: () => (state) => {
       if (state) {
         state.setIsHydrated(true); // This will be called when the persisted state is hydrated

@@ -50,7 +50,6 @@ export function DashboardAdditionalInfoStep() {
         isRequiredAr
         isRequiredEn
         label={addNewDashboard.enterDashboardName}
-        defaultExpandedKeys={["lang"]}
         onChangeAr={(value) => {
           if (value) {
             appendToDashboardDraft({
@@ -81,7 +80,6 @@ export function DashboardAdditionalInfoStep() {
         isRequiredAr
         isRequiredEn
         label={addNewDashboard.enterDashboardDescription}
-        defaultExpandedKeys={["lang"]}
         onChangeAr={(value) => {
           if (value) {
             appendToDashboardDraft({

@@ -9,6 +9,7 @@ import {
   Skeleton,
   useDisclosure,
 } from "@heroui/react";
+import { useFilters } from "@js-empire/emperor-ui";
 import { UserRoutes, paginationLimit } from "@workspace/constants";
 import {
   useCustomRouter,
@@ -18,7 +19,6 @@ import {
 import { useI18n } from "@workspace/i18n";
 import { ContentCard, HeroCard } from "@workspace/ui";
 import { Plus } from "lucide-react";
-import { useSearchParams } from "next/navigation";
 import React from "react";
 
 const PUBLISH_STATUS_ALL = "all";
@@ -27,15 +27,13 @@ const PUBLISH_STATUS_UNPUBLISHED = "unpublished";
 
 export function TopicsListings() {
   const { locale } = useI18n();
-  const searchParams = useSearchParams();
   const { appendQueryString } = useSearchParamsHandler();
 
-  const publishStatus =
-    searchParams.get("publish_status") ?? PUBLISH_STATUS_ALL;
+  const { filters } = useFilters<{ publish_status?: string }>();
 
   const { data, isPending, isRefetching } = useGetTopics({
     BASE_BACKEND_API,
-    publishStatus,
+    publish_status: filters?.publish_status,
   });
   const createTopicDisclosure = useDisclosure();
   const { push } = useCustomRouter();
@@ -74,7 +72,7 @@ export function TopicsListings() {
               label={publishStatusFilter?.label}
               labelPlacement="outside"
               className="max-w-[180px] ms-auto"
-              selectedKeys={[publishStatus]}
+              selectedKeys={[filters?.publish_status || PUBLISH_STATUS_ALL]}
               onSelectionChange={handlePublishStatusChange}
             >
               {publishStatusOptions.map(({ key, label }) => (

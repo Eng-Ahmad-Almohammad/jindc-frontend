@@ -179,11 +179,9 @@ export function FooterContactUsPage() {
         nameEn="address_en"
         label={address}
         inputType="input"
-        defaultSelectedKeys={["lang"]}
         className="col-span-full"
         isRequiredAr
         isRequiredEn
-        withAccordion={false}
       />
 
       <CustomInput

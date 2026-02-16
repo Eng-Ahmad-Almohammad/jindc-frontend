@@ -1,8 +1,8 @@
-import { AccordionProps, InputProps, TextAreaProps } from "@heroui/react";
+import { InputProps, TextAreaProps } from "@heroui/react";
 import { ReactNode } from "react";
 import { Control } from "react-hook-form";
 
-export type MultilingualInputProps = Omit<AccordionProps, "children"> & {
+export type MultilingualInputProps = {
   withTitle?: boolean;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   control: Control<any, any>;
@@ -25,6 +25,11 @@ export type MultilingualInputProps = Omit<AccordionProps, "children"> & {
   textareaProps?: TextAreaProps;
   withCounter?: boolean;
   endContent?: ReactNode;
-  withAccordion?: boolean;
   containerClassName?: string;
+};
+
+export type FieldsSharedProps = {
+  inputSharedProps: InputProps;
+  textareaSharedProps: TextAreaProps;
+  getCounterDescription: (value: string) => string | undefined;
 };

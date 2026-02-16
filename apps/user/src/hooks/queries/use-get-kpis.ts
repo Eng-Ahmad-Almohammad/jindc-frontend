@@ -6,7 +6,7 @@ import {
 } from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { KPI } from "@workspace/types";
+import { KPI, WorkflowStatus } from "@workspace/types";
 
 export function useGetKPIs({
   page,
@@ -14,17 +14,19 @@ export function useGetKPIs({
   entityId,
   isDetailsKpi = false,
   place = "main",
+  workflow_status,
 }: {
   page: number;
   pageSize?: number;
   entityId?: string;
   isDetailsKpi?: boolean;
   place?: "main" | "gov" | "topic" | "section";
+  workflow_status?: WorkflowStatus;
 }) {
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedSupersetResponse<KPI>>({
-    queryKey: ["GetKPIs", page, place, entityId, isDetailsKpi],
+    queryKey: ["GetKPIs", page, place, entityId, isDetailsKpi, workflow_status],
     queryFn: async () => {
       const kpis = await apiGetPaginated<KPI>({
         baseUrl: BASE_BACKEND_API,
@@ -36,6 +38,7 @@ export function useGetKPIs({
           place,
           ...(entityId ? { id: entityId } : {}),
           ...(isDetailsKpi ? { is_main: isDetailsKpi } : {}),
+          ...(workflow_status ? { workflow_status } : {}),
         },
       });
 

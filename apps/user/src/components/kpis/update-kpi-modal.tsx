@@ -1,0 +1,221 @@
+"use client";
+
+import { BASE_BACKEND_API } from "@/constants";
+import { useUpdateKPI } from "@/hooks";
+import { UpdateKPIFormSchema, updateKPISchema } from "@/schemas";
+import { useKPIsStore } from "@/stores";
+import {
+  Button,
+  Divider,
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  addToast,
+} from "@heroui/react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
+import { useI18n } from "@workspace/i18n";
+import {
+  BigNumberPicker,
+  CustomColorPicker,
+  CustomInput,
+  CustomSelect,
+  IconPicker,
+  MultilingualInput,
+} from "@workspace/ui";
+import React, { useEffect } from "react";
+import { useForm } from "react-hook-form";
+
+export function UpdateKpiModal() {
+  const { locale } = useI18n();
+  const queryClient = useQueryClient();
+  const {
+    selectedKpi,
+    setSelectedKpi,
+    isUpdateModalOpen,
+    setIsUpdateModalOpen,
+  } = useKPIsStore();
+
+  const { addNewKPI, updateKPI: updateKPILocale } = locale.user.kpis;
+  const { refreshPeriod } = locale.common.forms.select;
+  const { buttons } = locale.common.global;
+
+  const { mutateAsync: updateKPI, isPending: isUpdating } = useUpdateKPI();
+
+  const { control, handleSubmit, reset } = useForm<UpdateKPIFormSchema>({
+    mode: "all",
+    resolver: zodResolver(updateKPISchema({ locale })),
+  });
+
+  useEffect(() => {
+    if (!selectedKpi || !isUpdateModalOpen) return;
+    reset({ ...selectedKpi });
+  }, [selectedKpi, isUpdateModalOpen, reset]);
+
+  const onSubmit = async (data: UpdateKPIFormSchema) => {
+    const response = await updateKPI({
+      kpiId: selectedKpi?.id ?? "",
+      data,
+    });
+
+    addToast({
+      title: response?.message,
+      color: response?.success ? "success" : "danger",
+    });
+
+    if (response?.success) {
+      setSelectedKpi(null);
+
+      setTimeout(async () => {
+        await queryClient.invalidateQueries({
+          queryKey: ["GetKPIs"],
+        });
+      }, 500);
+
+      setIsUpdateModalOpen(false);
+      reset();
+    }
+  };
+
+  const handleCancel = () => {
+    setIsUpdateModalOpen(false);
+    reset();
+  };
+
+  return (
+    <Modal
+      size="5xl"
+      placement="center"
+      isOpen={isUpdateModalOpen}
+      onOpenChange={setIsUpdateModalOpen}
+      scrollBehavior="inside"
+    >
+      <ModalContent
+        className="px-4 py-2"
+        as="form"
+        onSubmit={handleSubmit(onSubmit)}
+      >
+        <ModalHeader>{updateKPILocale.title}</ModalHeader>
+
+        <Divider />
+
+        <ModalBody className="grid md:grid-cols-6 gap-x-4 gap-y-6">
+          <MultilingualInput
+            inputType="input"
+            control={control}
+            nameAr="name_ar"
+            nameEn="name_en"
+            isRequiredAr
+            isRequiredEn
+            label={addNewKPI.enterKPIName}
+            className="md:col-span-3"
+          />
+
+          <MultilingualInput
+            inputType="input"
+            control={control}
+            nameAr="unit_ar"
+            nameEn="unit_en"
+            isRequiredAr
+            isRequiredEn
+            label={addNewKPI.enterUnitName}
+            className="md:col-span-3"
+          />
+
+          <MultilingualInput
+            inputType="textarea"
+            className="md:col-span-full"
+            control={control}
+            nameAr="description_ar"
+            nameEn="description_en"
+            label={updateKPILocale.enterDescription}
+          />
+
+          <IconPicker
+            control={control}
+            name="icon"
+            label={addNewKPI.selectIcon}
+            className="md:col-span-2"
+          />
+
+          <CustomInput
+            control={control}
+            name="previous_value"
+            label={updateKPILocale.enterPreviousValue}
+            className="md:col-span-2"
+          />
+
+          <CustomSelect
+            control={control}
+            name="refresh_period"
+            variant="bordered"
+            labelPlacement="outside-top"
+            label={addNewKPI.selectRefreshPeriod}
+            options={[
+              { id: "year", label: refreshPeriod.year },
+              { id: "quarter", label: refreshPeriod.quarter },
+            ]}
+            className="md:col-span-2"
+          />
+
+          <CustomColorPicker
+            inputType="free"
+            control={control}
+            name="icon_color"
+            label={updateKPILocale.selectIconColor}
+            className="md:col-span-2"
+          />
+
+          <CustomColorPicker
+            inputType="free"
+            control={control}
+            name="positive_change_color"
+            label={addNewKPI.selectPositiveChangeColor}
+            description={addNewKPI.selectPositiveChangeColorDefault}
+            className="md:col-span-2"
+          />
+
+          <CustomColorPicker
+            inputType="free"
+            control={control}
+            name="negative_change_color"
+            label={addNewKPI.selectNegativeChangeColor}
+            description={addNewKPI.selectNegativeChangeColorDefault}
+            className="md:col-span-2"
+          />
+
+          <BigNumberPicker<UpdateKPIFormSchema>
+            control={control}
+            name="superset_chart_id"
+            BASE_BACKEND_API={BASE_BACKEND_API}
+            label={addNewKPI.selectBigNumber}
+            className="md:col-span-full mb-10"
+          />
+        </ModalBody>
+
+        <ModalFooter>
+          <Button
+            type="submit"
+            size="sm"
+            color="primary"
+            isLoading={isUpdating}
+          >
+            {buttons?.save}
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            color="danger"
+            variant="ghost"
+            onPress={handleCancel}
+            isDisabled={isUpdating}
+          >
+            {buttons?.cancel}
+          </Button>
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
+  );
+}

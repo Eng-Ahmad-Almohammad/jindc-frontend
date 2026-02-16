@@ -48,7 +48,6 @@ export function SelectNameStep() {
         isRequiredAr
         isRequiredEn
         label={addNewDataset.enterDatasetName}
-        defaultExpandedKeys={["lang"]}
         onChangeAr={(value) => {
           if (value) {
             appendToDatasetDraft({

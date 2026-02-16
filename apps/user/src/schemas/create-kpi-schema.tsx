@@ -57,3 +57,14 @@ export const createKPISchema = ({ locale }: { locale: Locale }) =>
   });
 
 export type CreateKPISchema = z.infer<ReturnType<typeof createKPISchema>>;
+
+export const updateKPISchema = ({ locale }: { locale: Locale }) =>
+  createKPISchema({ locale }).extend({
+    icon_color: z.string().optional(),
+  });
+
+export type UpdateKPIFormSchema = z.infer<ReturnType<typeof updateKPISchema>>;
+
+export type UpdateKPIPayload = Partial<CreateKPISchema> & {
+  icon_color?: string;
+};
