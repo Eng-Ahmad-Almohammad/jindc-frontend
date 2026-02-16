@@ -1,9 +1,9 @@
 "use client";
 
+import { getCookieAction } from "@/actions";
 import { useLogout } from "@/hooks/helpers";
 import { Spinner } from "@heroui/react";
 import { PreservedKeys } from "@workspace/constants";
-import { getCookieAction } from "@workspace/utils";
 import { useSession } from "next-auth/react";
 import { redirect, usePathname } from "next/navigation";
 import React, { Fragment, ReactNode, useEffect } from "react";
@@ -17,7 +17,9 @@ export function AuthGuard({ children }: { children: ReactNode }) {
     (async () => {
       if (pathname?.includes("auth")) return;
 
-      const accessToken = await getCookieAction(PreservedKeys.ACCESS_TOKEN);
+      const accessToken = await getCookieAction({
+        key: PreservedKeys.ACCESS_TOKEN,
+      });
 
       if (status === "unauthenticated" || !accessToken) {
         await logout();

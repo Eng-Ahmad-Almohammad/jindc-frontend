@@ -1,6 +1,6 @@
 import { SectionDetailsLayout } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
-import { apiGet } from "@workspace/api";
+import { apiGet } from "@/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { LayoutCustomProps, Section } from "@workspace/types";
 import React from "react";

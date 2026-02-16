@@ -24,7 +24,7 @@ export function RouterCards({ items }: RouterCardsProps) {
   const { push } = useCustomRouter();
 
   const handleCardPress = (route: string) => {
-    push({ href: route, options: { preserveParams: false } });
+    push({ href: route });
   };
 
   return (

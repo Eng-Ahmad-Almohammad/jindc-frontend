@@ -28,12 +28,14 @@ export async function apiDelete<ResType>(
     });
 
     if (!response?.status || response?.status === 401) {
-      const tokens = await refreshAccessToken({
-        baseUrl: props.baseUrl,
-      });
+      const tokens = await refreshAccessToken(props);
 
       if (tokens) {
-        return await apiDelete<ResType>(props);
+        return await apiDelete<ResType>({
+          ...props,
+          accessToken: tokens.newAccessToken,
+          refreshToken: tokens.newRefreshToken,
+        });
       } else {
         return {
           data: null,
@@ -49,7 +51,8 @@ export async function apiDelete<ResType>(
       locale,
     });
   } catch (error) {
-    console.error(error);
+    console.error("Error at apiDelete: ", error);
+
     return {
       data: null,
       success: false,

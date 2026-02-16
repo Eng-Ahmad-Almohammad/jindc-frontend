@@ -7,6 +7,9 @@ export const globalAr = {
     long: "English",
     short: "EN",
   },
+  labels: {
+    tableId: "معرف الجدول: ",
+  },
   empty: {
     content: "لا يوجد محتوى متاح",
     users: "لا يوجد مستخدمون متاحون",

@@ -3,7 +3,7 @@
 import { GovHero, GovTabsNavigator } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
 import { Divider } from "@heroui/react";
-import { apiGet } from "@workspace/api";
+import { apiGet } from "@/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { Governorate, LayoutCustomProps } from "@workspace/types";
 import React from "react";

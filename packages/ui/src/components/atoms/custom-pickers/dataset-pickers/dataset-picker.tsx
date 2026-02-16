@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, CardBody, Spinner } from "@heroui/react";
+import { Card, CardBody, CardHeader, Spinner } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
 import { useGetAvailableDatasets } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
@@ -24,7 +24,7 @@ export function DatasetPicker<T extends FieldValues>({
     page,
   });
 
-  const { empty } = locale.common.global;
+  const { empty, labels } = locale.common.global;
 
   if (isPending) {
     return <Spinner color="primary" size="lg" />;
@@ -38,11 +38,14 @@ export function DatasetPicker<T extends FieldValues>({
       render={({ field: { onChange: fieldOnChange, value: fieldValue } }) => (
         <menu
           className={cn(
-            "grid gap-4 md:grid-cols-3 lg:grid-cols-5 w-full",
+            "grid gap-4 md:grid-cols-3 lg:grid-cols-4 w-full",
             className,
           )}
         >
-          <label htmlFor={name} className="font-medium w-full col-span-full">
+          <label
+            htmlFor={name}
+            className="text-xl font-bold w-full col-span-full"
+          >
             {label}
           </label>
 
@@ -53,14 +56,18 @@ export function DatasetPicker<T extends FieldValues>({
 
             return (
               <Card
-                shadow="sm"
+                shadow="none"
                 key={dataset.id}
                 onPress={() => {
                   const newValue = isSelected ? null : dataset.id;
 
                   fieldOnChange(newValue);
 
-                  if (onChange) onChange(newValue as T[Path<T>] | null);
+                  if (onChange)
+                    onChange({
+                      value: newValue as T[Path<T>] | null,
+                      superset_table_name: dataset.table_name,
+                    });
                 }}
                 isPressable
                 className={cn(
@@ -68,9 +75,16 @@ export function DatasetPicker<T extends FieldValues>({
                   isSelected && "bg-success-100 border-success-400",
                 )}
               >
-                <CardBody>
-                  <p className="text-sm font-medium text-start">
+                <CardHeader>
+                  <p className="text-lg font-bold text-start">
                     {dataset.table_name}
+                  </p>
+                </CardHeader>
+
+                <CardBody>
+                  <p className="text-sm font-medium text-start text-gray-500">
+                    {labels.tableId}
+                    {dataset.id}
                   </p>
                 </CardBody>
               </Card>
@@ -78,7 +92,7 @@ export function DatasetPicker<T extends FieldValues>({
           })}
 
           <PaginationComponent
-            totalRecords={data?.data?.count || 0}
+            totalRecords={data?.data?.total || 0}
             page={page}
             pageSize={paginationLimit?.datasets}
             setPage={setPage}

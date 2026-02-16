@@ -14,6 +14,7 @@ export const homeAr = {
     noteManagement: "إدارة الملاحظات",
     platformConfig: "إعدادات المنصات",
     users: "إعدادات المستخدمين",
+    roles: "إعدادات الأدوار",
     platforms: "المنصات",
   },
 };

@@ -1,3 +1,5 @@
+"use client";
+
 import { useQuery } from "@tanstack/react-query";
 import { CustomResponse, apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
@@ -23,6 +25,7 @@ export function useGetPlatforms({
           : BackendEndpoints.GET_PLATFORMS,
         lang,
       });
+
       return response;
     },
   });

@@ -1,8 +1,10 @@
 "use client";
 
+import { BASE_BACKEND_API } from "@/constants";
 import { useDeletePlatform } from "@/hooks";
 import {
   Button,
+  Spinner,
   Table,
   TableBody,
   TableCell,
@@ -14,6 +16,7 @@ import {
   useDisclosure,
 } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useGetPlatforms } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Platform } from "@workspace/types";
 import { ConfirmationModal, MultilingualLink } from "@workspace/ui";
@@ -21,16 +24,21 @@ import { Edit2, Trash2 } from "lucide-react";
 import React, { Fragment, useState } from "react";
 
 export function PlatformTable({
-  platforms,
   onEdit,
 }: {
-  platforms: Platform[];
   onEdit: (platform: Platform) => void;
 }) {
   const { locale, lang } = useI18n();
   const queryClient = useQueryClient();
+
+  const { data: platforms, isPending } = useGetPlatforms({
+    BASE_BACKEND_API,
+    isPublic: false,
+  });
+
   const { mutateAsync: deletePlatform, isPending: isDeleting } =
     useDeletePlatform();
+
   const { isOpen, onOpen, onClose, onOpenChange } = useDisclosure();
   const [selectedPlatform, setSelectedPlatform] = useState<Platform | null>(
     null,
@@ -52,9 +60,17 @@ export function PlatformTable({
     });
 
     if (response?.success) {
-      await queryClient.invalidateQueries({ queryKey: ["GetPlatforms"] });
       setSelectedPlatform(null);
       onClose();
+
+      setTimeout(async () => {
+        await queryClient.invalidateQueries({
+          queryKey: ["GetPlatforms"],
+        });
+        await queryClient.refetchQueries({
+          queryKey: ["GetPlatforms"],
+        });
+      }, 500);
     }
 
     addToast({
@@ -65,18 +81,21 @@ export function PlatformTable({
 
   return (
     <Fragment>
-      <Table aria-label="جدول المنصات">
+      <Table>
         <TableHeader>
           {headers?.map((item) => (
             <TableColumn key={item.key}>{item.label}</TableColumn>
           ))}
         </TableHeader>
 
-        <TableBody>
-          {platforms.map((platform) => (
+        <TableBody
+          isLoading={isPending}
+          loadingState={isPending ? "loading" : "idle"}
+          loadingContent={<Spinner color="primary" size="lg" />}
+        >
+          {(platforms?.data || [])?.map((platform) => (
             <TableRow key={platform.id}>
               <TableCell>{platform.name_ar}</TableCell>
-
               <TableCell>{platform.name_en}</TableCell>
 
               <TableCell>

@@ -7,18 +7,16 @@ import { useAuthStore } from "@/stores";
 import { Button } from "@heroui/react";
 import { Skeleton } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
-import { UserRoutes } from "@workspace/constants";
-import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Role } from "@workspace/types";
+import { UnauthorizedAlert } from "@workspace/ui";
 import React, { useMemo, useState } from "react";
 
-export function RolesListings({ canReadRoles }: { canReadRoles: boolean }) {
+export function RolesListings() {
   const { locale } = useI18n();
   const { data: roles, isPending, isRefetching } = useGetRoles();
   const { permissionsMatrix } = useAuthStore();
   const [editingRole, setEditingRole] = useState<Role | null>(null);
-  const { push } = useCustomRouter();
 
   const createDisclosure = useDisclosure();
   const editDisclosure = useDisclosure();
@@ -27,13 +25,17 @@ export function RolesListings({ canReadRoles }: { canReadRoles: boolean }) {
   const empty = rolesSettings.empty;
   const createRoleLabel = rolesSettings.createRole;
 
-  const canWriteRoles = useMemo(
-    () =>
-      isAuthorized({
+  const { canWriteRoles, canReadRoles } = useMemo(
+    () => ({
+      canWriteRoles: isAuthorized({
         permissions: ["identity.role.write_role"],
         permissionsMatrix,
-        operation: "or",
       }),
+      canReadRoles: isAuthorized({
+        permissions: ["identity.role.read_role"],
+        permissionsMatrix,
+      }),
+    }),
     [permissionsMatrix],
   );
 
@@ -47,14 +49,6 @@ export function RolesListings({ canReadRoles }: { canReadRoles: boolean }) {
     editDisclosure.onClose();
   };
 
-  if (!canReadRoles) {
-    push({
-      href: UserRoutes.HOME_PAGE,
-    });
-
-    return null;
-  }
-
   return (
     <div className="flex flex-col gap-4 relative">
       {canWriteRoles && (
@@ -65,29 +59,35 @@ export function RolesListings({ canReadRoles }: { canReadRoles: boolean }) {
         </div>
       )}
 
-      <menu className="flex flex-col gap-3">
-        {(isPending || isRefetching) && (
-          <>
-            {Array.from({ length: 6 }).map((_, index) => (
-              <Skeleton key={index} className="min-h-32 rounded-lg" />
+      {!canReadRoles && <UnauthorizedAlert />}
+
+      {canReadRoles && (
+        <menu className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {(isPending || isRefetching) && (
+            <>
+              {Array.from({ length: 6 }).map((_, index) => (
+                <Skeleton key={index} className="min-h-32 rounded-lg" />
+              ))}
+            </>
+          )}
+
+          {!isPending &&
+            !isRefetching &&
+            roles?.data?.results?.length === 0 && (
+              <p className="col-span-full mx-auto my-10">{empty}</p>
+            )}
+
+          {!isPending &&
+            !isRefetching &&
+            roles?.data?.results?.map((role) => (
+              <RoleCard
+                key={role?.id ?? role.name}
+                role={role}
+                onEdit={handleEdit}
+              />
             ))}
-          </>
-        )}
-
-        {!isPending && !isRefetching && roles?.data?.results?.length === 0 && (
-          <p className="col-span-full mx-auto my-10">{empty}</p>
-        )}
-
-        {!isPending &&
-          !isRefetching &&
-          roles?.data?.results?.map((role) => (
-            <RoleCard
-              key={role?.id ?? role.name}
-              role={role}
-              onEdit={handleEdit}
-            />
-          ))}
-      </menu>
+        </menu>
+      )}
 
       <RoleFormModal
         isOpen={createDisclosure.isOpen}

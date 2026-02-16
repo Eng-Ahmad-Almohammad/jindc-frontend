@@ -1,11 +1,11 @@
 "use client";
 
+import { setCookieAction } from "@/actions";
 import { BASE_BACKEND_API } from "@/constants";
 import { addToast } from "@heroui/react";
 import { BackendEndpoints, PreservedKeys } from "@workspace/constants";
 import { useRunOnce } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { setCookieAction } from "@workspace/utils";
 import { useSearchParams } from "next/navigation";
 
 export function useLogin() {
@@ -24,7 +24,10 @@ export function useLogin() {
   });
 
   const handleLogin = async () => {
-    await setCookieAction(PreservedKeys.LANG, lang);
+    await setCookieAction({
+      key: PreservedKeys.LANG,
+      value: lang,
+    });
     window.location.href = `${BASE_BACKEND_API}/api/v1${BackendEndpoints.LOGIN}`;
   };
 

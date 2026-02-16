@@ -29,13 +29,15 @@ export async function apiGet<ResType>(
       //   next,
     });
 
-    if (!response?.status || response?.status === 401) {
-      const tokens = await refreshAccessToken({
-        baseUrl: props.baseUrl,
-      });
+    if (response?.status && response?.status === 401) {
+      const tokens = await refreshAccessToken(props);
 
       if (tokens) {
-        return await apiGet<ResType>(props);
+        return await apiGet<ResType>({
+          ...props,
+          accessToken: tokens.newAccessToken,
+          refreshToken: tokens.newRefreshToken,
+        });
       } else {
         return {
           data: null,
@@ -56,8 +58,7 @@ export async function apiGet<ResType>(
       locale,
     });
   } catch (error) {
-    console.error(error);
-
+    console.error("Error at apiGet: ", error);
     return {
       data: null,
       success: false,
