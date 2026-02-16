@@ -1,7 +1,7 @@
 "use server";
 
 import { BASE_BACKEND_API } from "@/constants";
-import { apiGet } from "@workspace/api";
+import { apiGet } from "@/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { AuthUser, PermissionsMatrix } from "@workspace/types";
 

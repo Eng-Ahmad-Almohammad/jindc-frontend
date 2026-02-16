@@ -1,9 +1,9 @@
+import { setCookieAction } from "@/actions";
+import { apiGet } from "@/api";
 import { BASE_BACKEND_API } from "@/constants";
-import { apiGet } from "@workspace/api";
 import { BackendEndpoints, PreservedKeys } from "@workspace/constants";
 import { LangKey } from "@workspace/i18n";
 import { AuthUser } from "@workspace/types";
-import { setCookieAction } from "@workspace/utils";
 import { jwtDecode } from "jwt-decode";
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
@@ -24,8 +24,14 @@ export const { handlers, signOut, auth } = NextAuth({
             return null;
           }
 
-          await setCookieAction(PreservedKeys.ACCESS_TOKEN, accessToken);
-          await setCookieAction(PreservedKeys.REFRESH_TOKEN, refreshToken);
+          await setCookieAction({
+            key: PreservedKeys.ACCESS_TOKEN,
+            value: accessToken,
+          });
+          await setCookieAction({
+            key: PreservedKeys.REFRESH_TOKEN,
+            value: refreshToken,
+          });
 
           const decodedToken = jwtDecode(accessToken);
 

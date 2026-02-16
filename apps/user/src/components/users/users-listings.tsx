@@ -6,36 +6,28 @@ import { UserCard } from "@/components/users/user-card";
 import { useGetUsers } from "@/hooks";
 import { useAuthStore } from "@/stores";
 import { Skeleton } from "@heroui/react";
-import { UserRoutes, paginationLimit } from "@workspace/constants";
-import { useCustomRouter } from "@workspace/hooks";
+import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { useSearchParams } from "next/navigation";
+import { UnauthorizedAlert } from "@workspace/ui";
 import React, { useEffect, useMemo, useState } from "react";
 
-export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
+export function UsersListings() {
   const { locale } = useI18n();
-  const { push } = useCustomRouter();
   const { permissionsMatrix } = useAuthStore();
-  const searchParams = useSearchParams();
-
-  const search = searchParams.get("search") ?? undefined;
-  const ordering = searchParams.get("ordering") ?? undefined;
-  const isActive = searchParams.get("is_active") !== "false";
-  const roleIds = searchParams.get("roles")?.split(",").filter(Boolean);
-  const permissionCodes = searchParams
-    .get("permissions")
-    ?.split(",")
-    .filter(Boolean);
 
   const [selectedUserIds, setSelectedUserIds] = useState<Set<string>>(
     new Set(),
   );
   const [isSelectionMode, setIsSelectionMode] = useState(false);
 
-  const { canAssignRoles } = useMemo(
+  const { canAssignRoles, canReadUsers } = useMemo(
     () => ({
       canAssignRoles: isAuthorized({
         permissions: ["identity.user_role.write_user_role"],
+        permissionsMatrix,
+      }),
+      canReadUsers: isAuthorized({
+        permissions: ["identity.user.read_user"],
         permissionsMatrix,
       }),
     }),
@@ -48,13 +40,7 @@ export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
     }
   }, [selectedUserIds.size]);
 
-  const { isPending, data: users } = useGetUsers({
-    search,
-    roleIds,
-    permissionCodes,
-    ordering: ordering || undefined,
-    isActive,
-  });
+  const { isPending, data: users } = useGetUsers();
 
   const { empty } = locale.common.global;
 
@@ -91,11 +77,7 @@ export function UsersListings({ canReadUsers }: { canReadUsers: boolean }) {
   };
 
   if (!canReadUsers) {
-    push({
-      href: UserRoutes.HOME_PAGE,
-    });
-
-    return null;
+    return <UnauthorizedAlert />;
   }
 
   return (

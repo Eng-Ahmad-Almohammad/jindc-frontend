@@ -7,6 +7,9 @@ export const globalEn = {
     long: "العربية",
     short: "ع",
   },
+  labels: {
+    tableId: "Table ID: ",
+  },
   empty: {
     content: "No content available",
     users: "No users available",

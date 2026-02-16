@@ -6,16 +6,13 @@ import { useGetUserDetails } from "@/hooks";
 import { useAuthStore } from "@/stores";
 import { Button, Skeleton } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
-import { UserRoutes } from "@workspace/constants";
-import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
-import { HeroCard } from "@workspace/ui";
+import { HeroCard, UnauthorizedAlert } from "@workspace/ui";
 import { useParams } from "next/navigation";
 import React, { useMemo } from "react";
 
-export function UserDetailsPage({ canReadUsers }: { canReadUsers: boolean }) {
+export function UserDetailsPage() {
   const params = useParams();
-  const { push } = useCustomRouter();
   const { permissionsMatrix } = useAuthStore();
   const userId = params.userId as string;
 
@@ -24,26 +21,29 @@ export function UserDetailsPage({ canReadUsers }: { canReadUsers: boolean }) {
   const assignRolesDisclosure = useDisclosure();
   const { userDetails } = locale.user.usersSettings;
 
-  const permissionsByRole =
-    user?.data?.effective_permissions?.reduce<
-      Record<string, { code: string; description: string }[]>
-    >((acc, permission) => {
-      permission?.source?.forEach((source) => {
-        if (!acc[source]) acc[source] = [];
+  const permissionsByRole = useMemo(
+    () =>
+      user?.data?.effective_permissions?.reduce<
+        Record<string, { code: string; description: string }[]>
+      >((acc, permission) => {
+        permission?.source?.forEach((source) => {
+          if (!acc[source]) acc[source] = [];
 
-        acc[source].push({
-          code: permission?.code ?? "",
-          description:
-            localize({ key: "description", lang, object: permission }) ?? "",
+          acc[source].push({
+            code: permission?.code ?? "",
+            description:
+              localize({ key: "description", lang, object: permission }) ?? "",
+          });
         });
-      });
 
-      return acc;
-    }, {}) ?? {};
+        return acc;
+      }, {}) ?? {},
+    [user?.data?.effective_permissions, lang],
+  );
 
   const hasPermissions = Object.keys(permissionsByRole).length > 0;
 
-  const { canAssignRoles, canReadPermissions } = useMemo(
+  const { canAssignRoles, canReadPermissions, canReadUsers } = useMemo(
     () => ({
       canAssignRoles: isAuthorized({
         permissions: ["identity.user_role.write_user_role"],
@@ -53,16 +53,15 @@ export function UserDetailsPage({ canReadUsers }: { canReadUsers: boolean }) {
         permissions: ["identity.permission.read_permission"],
         permissionsMatrix,
       }),
+      canReadUsers: isAuthorized({
+        permissions: ["identity.user.read_user"],
+        permissionsMatrix,
+      }),
     }),
     [permissionsMatrix],
   );
 
-  if (!canReadUsers || isPending) {
-    if (!canReadUsers)
-      push({
-        href: UserRoutes.HOME_PAGE,
-      });
-
+  if (isPending) {
     return (
       <div className="flex flex-col gap-4 p-5">
         <Skeleton className="h-8 w-64 rounded" />
@@ -78,6 +77,10 @@ export function UserDetailsPage({ canReadUsers }: { canReadUsers: boolean }) {
         <p className="text-default-500">User not found</p>
       </div>
     );
+  }
+
+  if (!canReadUsers) {
+    return <UnauthorizedAlert />;
   }
 
   return (

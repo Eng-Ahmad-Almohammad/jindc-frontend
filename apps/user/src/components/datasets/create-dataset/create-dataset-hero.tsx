@@ -5,7 +5,7 @@ import { useDatasetStore } from "@/stores";
 import { Button, Chip, addToast } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter, useStepsHelper } from "@workspace/hooks";
-import { useI18n } from "@workspace/i18n";
+import { localize, useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent, HeroCard, PreviewBox } from "@workspace/ui";
 import { ArrowLeft, ArrowRight, XIcon } from "lucide-react";
 import React, { Fragment } from "react";
@@ -21,6 +21,7 @@ export function CreateDatasetHero() {
     href,
     isNodeLocked,
   } = useDatasetStore();
+  const { lang } = useI18n();
   const { mutateAsync: createDataset } = useCreateDataset();
 
   const { addNewDataset, hero } = locale.user.datasets;
@@ -63,7 +64,27 @@ export function CreateDatasetHero() {
   const previewBoxes = [
     {
       title: addNewDataset.selectedDataset,
-      content: datasetDraft?.superset_id,
+      content:
+        datasetDraft?.superset_id &&
+        (datasetDraft?.superset_table_name || datasetDraft?.superset_id),
+    },
+    {
+      title: addNewDataset.selectedFolder,
+      content:
+        (datasetDraft?.node &&
+          localize({ key: "node_name", lang, object: datasetDraft })) ||
+        datasetDraft?.node,
+    },
+    {
+      title: addNewDataset.enteredDatasetName,
+      content:
+        datasetDraft?.name_en && datasetDraft?.name_ar ? (
+          <div className="flex flex-wrap gap-3">
+            <p>{datasetDraft?.name_en}</p>
+            <span>{"-"}</span>
+            <p>{datasetDraft?.name_ar}</p>
+          </div>
+        ) : null,
     },
     {
       title: addNewDataset.selectedColumns,
@@ -84,21 +105,6 @@ export function CreateDatasetHero() {
                 <span>{column?.label}</span>
               </Chip>
             ))}
-          </div>
-        ) : null,
-    },
-    {
-      title: addNewDataset.selectedFolder,
-      content: datasetDraft?.node,
-    },
-    {
-      title: addNewDataset.enteredDatasetName,
-      content:
-        datasetDraft?.name_en && datasetDraft?.name_ar ? (
-          <div className="flex flex-wrap gap-3">
-            <p>{datasetDraft?.name_en}</p>
-            <span>{"-"}</span>
-            <p>{datasetDraft?.name_ar}</p>
           </div>
         ) : null,
     },
@@ -220,7 +226,7 @@ export function CreateDatasetHero() {
           {addNewDataset.addNewDataset}
         </h1>
 
-        <menu className="flex gap-x-6 gap-y-2 p-5 flex-wrap">
+        <menu className="flex flex-col gap-x-6 gap-y-2 p-5">
           {previewBoxes.map((box) => (
             <PreviewBox
               key={box.title}

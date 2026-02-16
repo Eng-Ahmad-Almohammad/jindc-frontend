@@ -36,12 +36,15 @@ export async function apiPut<ResType, ReqType>({
     });
 
     if (!response?.status || response?.status === 401) {
-      const tokens = await refreshAccessToken({
-        baseUrl: props.baseUrl,
-      });
+      const tokens = await refreshAccessToken(props);
 
       if (tokens) {
-        return await apiPut<ResType, ReqType>(props);
+        return await apiPut<ResType, ReqType>({
+          ...props,
+          body,
+          accessToken: tokens.newAccessToken,
+          refreshToken: tokens.newRefreshToken,
+        });
       } else {
         return {
           data: null,
@@ -59,7 +62,7 @@ export async function apiPut<ResType, ReqType>({
       locale,
     });
   } catch (error) {
-    console.error(error);
+    console.error("Error at apiPut: ", error);
 
     return {
       data: null,

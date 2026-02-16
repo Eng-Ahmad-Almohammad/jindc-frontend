@@ -9,10 +9,11 @@ import { useDisclosure } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
+import { UnauthorizedAlert } from "@workspace/ui";
 import { useParams } from "next/navigation";
 import React, { useMemo, useState } from "react";
 
-export function RoleDetailsPage({ canReadRoles }: { canReadRoles: boolean }) {
+export function RoleDetailsPage() {
   const params = useParams();
   const { permissionsMatrix } = useAuthStore();
   const roleId = params.roleId as string;
@@ -29,32 +30,22 @@ export function RoleDetailsPage({ canReadRoles }: { canReadRoles: boolean }) {
   const permissionIds =
     role?.data?.permissions?.map((p) => p?.id).filter(Boolean) ?? [];
 
-  const hasPermissions = role?.data?.permissions?.length ?? 0 > 0;
+  const hasPermissions = (role?.data?.permissions?.length ?? 0) > 0;
   const hasUsers = !!role?.data?.users && role?.data?.users?.length > 0;
 
-  const { canViewUsers } = useMemo(
+  const { canViewUsers, canReadRoles } = useMemo(
     () => ({
       canViewUsers: isAuthorized({
         permissions: ["identity.user.read_user"],
         permissionsMatrix,
       }),
+      canReadRoles: isAuthorized({
+        permissions: ["identity.role.read_role"],
+        permissionsMatrix,
+      }),
     }),
     [permissionsMatrix],
   );
-
-  if (!canReadRoles) {
-    push({
-      href: UserRoutes.HOME_PAGE,
-    });
-
-    return (
-      <div className="flex flex-col gap-4 p-5">
-        <Skeleton className="h-8 w-64 rounded" />
-        <Skeleton className="h-40 rounded-lg" />
-        <Skeleton className="h-32 rounded-lg" />
-      </div>
-    );
-  }
 
   if (isPending) {
     return (
@@ -74,6 +65,10 @@ export function RoleDetailsPage({ canReadRoles }: { canReadRoles: boolean }) {
     );
   }
 
+  if (!canReadRoles) {
+    return <UnauthorizedAlert />;
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <RolesHero
@@ -91,12 +86,13 @@ export function RoleDetailsPage({ canReadRoles }: { canReadRoles: boolean }) {
 
       {hasPermissions && (
         <ul className="flex flex-col gap-2 list-disc list-inside">
-          {role?.data?.permissions?.map((permission) => (
-            <li key={permission?.id} className="text-sm">
-              {localize({ key: "description", lang, object: permission }) ||
-                permission?.code}
-            </li>
-          ))}
+          {hasPermissions &&
+            role?.data?.permissions?.map((permission) => (
+              <li key={permission?.id} className="text-sm">
+                {localize({ key: "description", lang, object: permission }) ||
+                  permission?.code}
+              </li>
+            ))}
         </ul>
       )}
 

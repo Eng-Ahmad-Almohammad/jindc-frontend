@@ -28,12 +28,14 @@ export async function apiGetPaginated<ResType>(
     });
 
     if (!response?.status || response?.status === 401) {
-      const tokens = await refreshAccessToken({
-        baseUrl: props.baseUrl,
-      });
+      const tokens = await refreshAccessToken(props);
 
       if (tokens) {
-        return await apiGetPaginated<ResType>(props);
+        return await apiGetPaginated<ResType>({
+          ...props,
+          accessToken: tokens.newAccessToken,
+          refreshToken: tokens.newRefreshToken,
+        });
       } else {
         return {
           data: [],
@@ -60,7 +62,7 @@ export async function apiGetPaginated<ResType>(
 
     return { ...refinedResponse } as CustomPaginatedResponse<ResType>;
   } catch (error) {
-    console.error(error);
+    console.error("Error at apiGetPaginated: ", error);
 
     return {
       data: [],

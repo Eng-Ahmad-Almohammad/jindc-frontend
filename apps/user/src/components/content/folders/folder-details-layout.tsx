@@ -31,6 +31,8 @@ export function FolderDetailsLayout({
 
     appendToDatasetDraft({
       node: folderId as string,
+      node_name_en: folder?.name_en || "",
+      node_name_ar: folder?.name_ar || "",
     });
     setIsNodeLocked(true);
     setHref(hrefToNavigate);

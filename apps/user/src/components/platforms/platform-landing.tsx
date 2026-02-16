@@ -1,9 +1,7 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
 import { Button, useDisclosure } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
-import { useGetPlatforms } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Platform } from "@workspace/types";
 import { BreadcrumbsComponent } from "@workspace/ui";
@@ -16,13 +14,10 @@ import { PlatformTable } from "./platform-table";
 
 export function PlatformLanding() {
   const { locale } = useI18n();
-  const { data: platforms } = useGetPlatforms({
-    BASE_BACKEND_API,
-    isPublic: false,
-  });
-  const dummyPlatforms = platforms?.data ?? [];
+
   const [editPlatform, setEditPlatform] = useState<Platform | null>(null);
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
+
   const {
     isOpen: isEditOpen,
     onOpen: onEditOpen,
@@ -59,7 +54,7 @@ export function PlatformLanding() {
           </Button>
         </div>
 
-        <PlatformTable platforms={dummyPlatforms} onEdit={handleEdit} />
+        <PlatformTable onEdit={handleEdit} />
 
         <AddModal isOpen={isOpen} onOpenChange={onOpenChange} />
 

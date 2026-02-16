@@ -4,7 +4,7 @@ import { BASE_BACKEND_API } from "@/constants";
 import { Skeleton } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { useGetInstructions } from "@workspace/hooks";
-import { localize, useI18n } from "@workspace/i18n";
+import { useI18n } from "@workspace/i18n";
 import { MultilingualLink } from "@workspace/ui";
 import React, { useMemo } from "react";
 
@@ -17,8 +17,15 @@ type Tool = {
 export function ToolsSection() {
   const { locale, lang } = useI18n();
 
-  const { toolsAndServices, faq, assistance, statisticalCalendar, sendNotes } =
-    locale.web.footer;
+  const {
+    toolsAndServices,
+    faq,
+    assistance,
+    statisticalCalendar,
+    sendNotes,
+    transToSearch,
+    serviceDataRequest,
+  } = locale.web.footer;
 
   const { data: instructions, isPending: isInstructionsPending } =
     useGetInstructions({
@@ -30,10 +37,14 @@ export function ToolsSection() {
     const array: Tool[] = [];
 
     const instructionsItems = (instructions?.data || []).map(
-      ({ id, ...rest }) =>
+      ({ id, service }) =>
         ({
           key: id,
-          value: localize({ key: "text", lang, object: rest }),
+          value:
+            {
+              transfer_to_researcher: transToSearch,
+              statistical_data_request: serviceDataRequest,
+            }[service] || "",
           href: WebRoutes.UNDER_PROCESS_PAGE,
         }) as Tool,
     );
@@ -71,7 +82,15 @@ export function ToolsSection() {
     );
 
     return array;
-  }, [instructions, assistance, faq, statisticalCalendar, sendNotes, lang]);
+  }, [
+    instructions?.data,
+    assistance,
+    faq,
+    sendNotes,
+    statisticalCalendar,
+    transToSearch,
+    serviceDataRequest,
+  ]);
 
   return (
     <div className="flex flex-col gap-2">

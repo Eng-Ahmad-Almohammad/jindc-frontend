@@ -110,6 +110,8 @@ export function RoleCard({
     });
   };
 
+  if (role?.name === "admin") return null;
+
   return (
     <>
       <Card

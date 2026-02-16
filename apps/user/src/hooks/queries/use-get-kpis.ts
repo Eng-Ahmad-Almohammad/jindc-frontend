@@ -1,9 +1,7 @@
+import { apiGetPaginated } from "@/api";
 import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
-import {
-  CustomPaginatedSupersetResponse,
-  apiGetPaginated,
-} from "@workspace/api";
+import { CustomPaginatedSupersetResponse } from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { KPI, WorkflowStatus } from "@workspace/types";

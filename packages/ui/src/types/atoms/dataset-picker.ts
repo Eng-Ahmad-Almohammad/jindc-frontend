@@ -6,7 +6,10 @@ export type DatasetPickerProps<T extends FieldValues = FieldValues> = {
   BASE_BACKEND_API: string;
   label: string;
   className?: string;
-  onChange?: (value: T[Path<T>] | null) => void;
+  onChange?: (props: {
+    value: T[Path<T>] | null;
+    superset_table_name?: string;
+  }) => void;
   defaultValue?: T[Path<T>];
 };
 

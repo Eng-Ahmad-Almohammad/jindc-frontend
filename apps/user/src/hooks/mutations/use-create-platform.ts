@@ -2,14 +2,14 @@
 
 import { BASE_BACKEND_API } from "@/constants";
 import { PlatformSchema } from "@/schemas";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { CustomResponse, apiPost } from "@workspace/api";
+import { useMutation } from "@tanstack/react-query";
+import { apiPost } from "@/api";
+import { CustomResponse } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 
 export function useCreatePlatform() {
   const { lang } = useI18n();
-  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: async ({ data }: { data: Partial<PlatformSchema> }) => {
@@ -24,9 +24,6 @@ export function useCreatePlatform() {
       });
 
       return response;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["GetPlatforms"] });
     },
   });
 }
