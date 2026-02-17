@@ -11,7 +11,7 @@ import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import { Spinner } from "@heroui/react";
 import type { DisplayEvent } from "@workspace/types";
-import React from "react";
+import React, { useEffect } from "react";
 
 type CalendarGridProps = {
   calendarRef: React.RefObject<FullCalendar | null>;
@@ -46,8 +46,38 @@ export function CalendarGrid({
   monthLabel,
   weekLabel,
   lang,
-  readOnly = false,
 }: CalendarGridProps) {
+  // Set fixed height for all calendar day cells
+  useEffect(() => {
+    const styleId = "calendar-cell-height";
+    let styleElement = document.getElementById(styleId) as HTMLStyleElement;
+
+    if (!styleElement) {
+      styleElement = document.createElement("style");
+      styleElement.id = styleId;
+      document.head.appendChild(styleElement);
+    }
+
+    styleElement.textContent = `
+      .fc-daygrid-day,
+      .fc-daygrid-day-frame {
+        min-height: 150px !important;
+        height: 150px !important;
+      }
+      .fc-daygrid-day-events {
+        min-height: 0;
+      }
+    `;
+
+    return () => {
+      // Cleanup on unmount
+      const existingStyle = document.getElementById(styleId);
+      if (existingStyle) {
+        existingStyle.remove();
+      }
+    };
+  }, []);
+
   return (
     <div className="relative rounded-xl overflow-hidden border border-gray-200">
       {isPending && (
@@ -69,15 +99,11 @@ export function CalendarGrid({
             dayMaxEvents: 3,
             showNonCurrentDates: false, // Show dates from adjacent months
           },
-          // When readOnly, use dayGridWeek to show week days without hour grid
-          // Otherwise use timeGridWeek to show hours
-          ...(readOnly
-            ? {
-                dayGridWeek: { buttonText: weekLabel },
-              }
-            : {
-                timeGridWeek: { buttonText: weekLabel },
-              }),
+          // Always use dayGridWeek to show week days without hour grid
+          dayGridWeek: {
+            buttonText: weekLabel,
+            dayMaxEvents: 3, // Limit to 3 events per day, show "+X more" for additional events
+          },
         }}
         events={displayEvents}
         dateClick={handleDateClick}

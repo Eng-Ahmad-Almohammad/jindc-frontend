@@ -83,7 +83,7 @@ export function TooltipContent({ event }: { event: CalendarEvent }) {
   const eventFallbackLabel = locale.common.calender.eventFallbackLabel;
 
   return (
-    <div className="w-[400px] bg-white dark:bg-dark-gray-2 rounded-lg overflow-hidden shadow-lg">
+    <div className="w-[267px] bg-white dark:bg-dark-gray-2 rounded-lg overflow-hidden shadow-lg">
       {/* Header Image with Tags and Date Overlay */}
       <div className="relative w-full h-48">
         {event.image ? (

@@ -24,6 +24,8 @@ export const RenderEvent = ({
   return (
     <Tooltip
       content={eventData ? <TooltipContent event={eventData} /> : event.title}
+      delay={700}
+      closeDelay={200}
     >
       <div
         className={`text-xs px-1 py-0.5 rounded mb-1 truncate w-full font-medium text-white ${readOnly ? "cursor-default" : "cursor-pointer"}`}

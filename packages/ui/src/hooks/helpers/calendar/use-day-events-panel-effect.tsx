@@ -28,22 +28,24 @@ export function useDayEventsPanelEffect(selectedDate: string) {
       if (cancelled) return;
 
       const dayCell =
-        document.querySelector(`[data-date="${selectedDate}"]`) ??
+        document.querySelector(`td[data-date="${selectedDate}"]`) ??
         document.querySelector(
-          `.fc-daygrid-day[data-date="${selectedDate}"]`,
-        ) ??
-        document.querySelector(`.fc-timegrid-day[data-date="${selectedDate}"]`);
-
+          `td.fc-daygrid-day[data-date="${selectedDate}"]`,
+        ) 
       if (!dayCell) return;
 
-      const isWeekView = dayCell.classList.contains("fc-timegrid-day");
-
+      // Check if we're in week view by looking for fc-dayGridWeek-view class
+      const dayGrid = dayCell.closest(".fc-daygrid");
+      const isWeekView = dayGrid?.classList.contains("fc-dayGridWeek-view") ?? false;
+      
       let targetRow: HTMLTableRowElement | null = null;
 
       if (isWeekView) {
-        const timegridBody = dayCell.closest(".fc-timegrid-body");
-        if (timegridBody) {
-          const rows = timegridBody.querySelectorAll("tr");
+
+        // In week view, find the tbody and get the last row
+        const tbody = dayCell.closest("tbody");
+        if (tbody) {
+          const rows = tbody.querySelectorAll("tr");
           if (rows.length > 0) {
             targetRow = rows[rows.length - 1] as HTMLTableRowElement;
           }
@@ -52,6 +54,7 @@ export function useDayEventsPanelEffect(selectedDate: string) {
           targetRow = dayCell.closest("tr");
         }
       } else {
+        // In month view, just find the row containing the day cell
         targetRow = dayCell.closest("tr");
       }
 

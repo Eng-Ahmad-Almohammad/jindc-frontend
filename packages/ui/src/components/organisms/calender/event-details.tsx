@@ -13,10 +13,13 @@ function useCountdown(targetDate: Date): CountdownTime {
     seconds: 0,
   });
 
+  // Use timestamp to avoid infinite loops from Date object reference changes
+  const targetTimestamp = targetDate.getTime();
+
   useEffect(() => {
     const calculateTimeLeft = () => {
       const now = new Date().getTime();
-      const target = targetDate.getTime();
+      const target = targetTimestamp;
       const difference = target - now;
 
       if (difference <= 0) {
@@ -40,7 +43,7 @@ function useCountdown(targetDate: Date): CountdownTime {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [targetDate]);
+  }, [targetTimestamp]);
 
   return timeLeft;
 }
@@ -108,7 +111,7 @@ export function EventDetails({
           ))}
         </div>
       </div>
-      <div>
+      <div className="text-start">
         <h3 className="text-2xl font-bold text-gray-800  mb-2 leading-tight">
           {eventDescription}
         </h3>
