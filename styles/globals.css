@@ -14,6 +14,7 @@
   --color-blue-1: #1f2a37;
 
   --color-orange-1: #c56a5a;
+  --color-orange-1-50: #c56a5a5b;
 
   --color-gray-1: #394140;
   --color-gray-2: #697170;
@@ -46,7 +47,7 @@
   --color-primary-3-50: var(--color-green-3-50);
 
   --color-orange-1: var(--color-orange-1);
-
+  --color-orange-1-50: var(--color-orange-1-50);
   --color-gray-1: var(--color-gray-1);
   --color-gray-2: var(--color-gray-2);
   --color-gray-3: var(--color-gray-3);

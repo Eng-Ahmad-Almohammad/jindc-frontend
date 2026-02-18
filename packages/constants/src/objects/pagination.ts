@@ -12,4 +12,5 @@ export const paginationLimit = {
   policies: 24,
   users: 24,
   roles: 100,
+  reviewPool: 24,
 };

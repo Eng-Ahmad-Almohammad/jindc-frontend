@@ -1,0 +1,114 @@
+"use client";
+import { DetailsCard } from "@/components";
+import { localize, useI18n } from "@workspace/i18n";
+import type { ContentDetail, DetailsWithContent } from "@workspace/types";
+import { getLucideIconComponent } from "@workspace/utils";
+import {
+  Calendar,
+  Info,
+  PaintbrushVertical,
+  Percent,
+  Tag,
+  Target,
+} from "lucide-react";
+import React from "react";
+
+/** KPI content from pool details API (content_object_detail when content_type is kpi). */
+
+function formatPercent(value: number | string | null | undefined): string {
+  if (value == null) return "—";
+  const n = typeof value === "string" ? parseFloat(value) : value;
+  if (Number.isNaN(n)) return "—";
+  return `${n}%`;
+}
+
+export function KPIs({ details }: { details: DetailsWithContent }) {
+  const { locale, lang } = useI18n();
+  const { indicatorDetails } = locale.user.applications;
+  const content = (details?.content_object_detail ??
+    null) as ContentDetail | null;
+  const currentValue = content?.current_value;
+  const previousValue = content?.previous_value;
+  const LucideIcon = getLucideIconComponent(content?.icon ?? undefined);
+
+  const currentValueCard = [
+    {
+      icon: <Percent className="size-4 shrink-0" />,
+      title: indicatorDetails.currentValue,
+      content: formatPercent(currentValue),
+    },
+    {
+      icon: <Calendar className="size-4 shrink-0" />,
+      title: indicatorDetails.previousValue,
+      content: formatPercent(previousValue),
+    },
+    {
+      icon: <Target className="size-4 shrink-0" />,
+      title: indicatorDetails.icon,
+      content: LucideIcon ? (
+        <LucideIcon className="size-8" />
+      ) : (
+        <span className="text-default-500">—</span>
+      ),
+    },
+    {
+      icon: <Tag className="size-4 shrink-0" />,
+      title: indicatorDetails.deuration,
+      content: content?.refresh_period ?? "—",
+    },
+    {
+      icon: <PaintbrushVertical className="size-4 shrink-0" />,
+      title: indicatorDetails.positiveColor,
+      content: (
+        <div
+          className=" h-10 w-10  rounded-md "
+          style={{
+            backgroundColor: content?.positive_change_color ?? undefined,
+          }}
+        />
+      ),
+    },
+    {
+      icon: <PaintbrushVertical className="size-4 shrink-0" />,
+      title: indicatorDetails.negativeColor,
+      content: (
+        <div
+          className=" h-10 w-10  rounded-md "
+          style={{
+            backgroundColor: content?.negative_change_color ?? undefined,
+          }}
+        />
+      ),
+    },
+    {
+      icon: <Tag className="size-4 shrink-0" />,
+      title: indicatorDetails.unit,
+      content: localize({ object: content, key: "unit", lang: lang }) ?? "—",
+    },
+    {
+      icon: <PaintbrushVertical className="size-4 shrink-0" />,
+      title: indicatorDetails.iconColor,
+      content: (
+        <div
+          className=" h-10 w-10  rounded-md "
+          style={{
+            backgroundColor: content?.icon_color ?? undefined,
+          }}
+        />
+      ),
+    },
+  ];
+  return (
+    <div className="space-y-4">
+      <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+        <Info className="size-5 shrink-0 text-default-500" />
+        {indicatorDetails.title}
+      </h3>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {currentValueCard.map((card) => (
+          <DetailsCard key={card.title} {...card} />
+        ))}
+      </div>
+    </div>
+  );
+}

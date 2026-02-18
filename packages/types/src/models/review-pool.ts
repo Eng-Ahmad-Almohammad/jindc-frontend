@@ -1,0 +1,104 @@
+import { TopicMetadata } from "./topics";
+
+export interface ReviewPoolItem {
+  id: string;
+  content_type?: string;
+  content_object_detail?: Record<string, unknown> | null;
+  content_type_display?: string;
+  object_id?: string;
+  content_name_en?: string | null;
+  content_name_ar?: string | null;
+  workflow?: string;
+  current_step?: string;
+  status?: string;
+  assignment_status?: "unassigned" | "assigned";
+  submitted_at?: string | null;
+  submitted_by?: string | null;
+  last_activity?: string | null;
+}
+
+export interface ReviewPoolNote {
+  id: string;
+  action_type?: string;
+  action_type_display?: string;
+  notes?: string;
+  actor_name?: string;
+  timestamp?: string;
+}
+
+export interface ReviewPoolAvailableAction {
+  id: string;
+  action_name_en?: string;
+  action_name_ar?: string;
+  action_type?: string;
+  action_status?: string;
+  next_step_id?: string | null;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface ReviewPoolDetail {
+  id: string;
+  workflow?: string;
+  workflow_version?: number;
+  current_step?: string;
+  status: string;
+  assigned_to?: string | null;
+  assignment_status?: "unassigned" | "assigned";
+  assigned_at: string | null;
+  submitted_by?: string | null;
+  submitted_at: string | null;
+  started_at: string | null;
+  completed_at: string | null;
+  published_at: string | null;
+  content_type: string;
+  content_type_display: string;
+  object_id: string;
+  content_object_detail?: Record<string, unknown> | null;
+  notes: ReviewPoolNote[];
+  last_activity: string | null;
+  available_actions?: ReviewPoolAvailableAction[];
+}
+export type ReviewPoolAssignmentResponse = {
+  id: string;
+  content_type: string;
+  object_id: string;
+  workflow: string;
+  workflow_version: number;
+  current_step: string;
+  status: string;
+  started_at: string | null;
+  completed_at: string | null;
+  published_at: string | null;
+  submitted_by: string | null;
+  submitted_at: string | null;
+  assigned_to: string | null;
+  assigned_at: string | null;
+  assignment_status: string;
+  metadata: Record<string, unknown>;
+  priority: unknown;
+  last_activity: string | null;
+};
+
+export type ContentDetail = {
+  current_value?: number | string | null;
+  change_from_previous?: number | string | null;
+  previous_value?: number | string | null;
+  previous_value_period?: string | null;
+  target_value?: number | string | null;
+  gap?: number | string | null;
+  classification?: string[] | null;
+  icon?: string;
+  refresh_period?: string | null;
+  positive_change_color?: string | null;
+  negative_change_color?: string | null;
+  unit?: string | null;
+  icon_color?: string | null;
+  name_en?: string | null;
+  name_ar?: string | null;
+  topic_metadata?: TopicMetadata;
+};
+
+export type DetailsWithContent = ReviewPoolItem & {
+  content_object_detail?: Record<string, unknown> | null;
+};

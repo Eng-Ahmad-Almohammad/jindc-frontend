@@ -13,6 +13,7 @@ import {
   LucideIcon,
   MapPin,
   Shield,
+  Pen,
   UserCircle,
 } from "lucide-react";
 import React, { useMemo } from "react";
@@ -29,6 +30,7 @@ type RouteKey =
   | "users"
   | "roles"
   | "platforms";
+  | "applications"
 
 interface RouteConfig {
   key: RouteKey;
@@ -86,6 +88,11 @@ export function HomePage() {
         key: "roles",
         route: UserRoutes.ROLES_SETTINGS_PAGE,
         icon: Shield,
+      },
+      {
+        key: "applications",
+        route: UserRoutes.APPLICATIONS_PAGE,
+        icon: Pen,
       },
     ];
 

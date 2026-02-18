@@ -18,3 +18,4 @@ export * from "./platform-schema";
 export * from "./create-reply-schema";
 export * from "./footer-right-to-access-information-schema";
 export * from "./role-form-schema";
+export * from "./application-notes-schema";
