@@ -6,7 +6,6 @@ export * from "./use-get-tree-range";
 export * from "./use-get-search-results";
 export * from "./use-get-population-global-variables";
 export * from "./use-get-governorate-by-code";
-export * from "./use-get-sections-trends";
 export * from "./use-get-section-dashboards";
 export * from "./use-generate-superset-embed-token";
 export * from "./use-get-search-suggestions";

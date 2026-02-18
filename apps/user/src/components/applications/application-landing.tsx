@@ -116,11 +116,7 @@ export function ApplicationLanding() {
         ? assignedPoolData
         : reviewPoolData;
     return data?.data?.results ?? [];
-  }, [
-    selectedTab,
-    assignedPoolData?.data?.results,
-    reviewPoolData?.data?.results,
-  ]);
+  }, [selectedTab, assignedPoolData, reviewPoolData]);
 
   const isPending =
     selectedTab === ApplicationsStatus.Picked
@@ -137,7 +133,7 @@ export function ApplicationLanding() {
       { lable: applicationTypes.folders, value: "folders" },
       { lable: applicationTypes.datasets, value: "datasets" },
     ],
-    [applicationTypes, assignedPoolData, reviewPoolData],
+    [applicationTypes],
   );
 
   const crumbs = [
