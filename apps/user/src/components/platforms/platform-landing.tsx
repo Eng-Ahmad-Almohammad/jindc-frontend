@@ -1,6 +1,7 @@
 "use client";
 
 import { isAuthorized } from "@/auth";
+import { AddModal, EditModal, PlatformTable } from "@/components";
 import { useAuthStore } from "@/stores";
 import { Button, useDisclosure } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
@@ -9,10 +10,6 @@ import { Platform } from "@workspace/types";
 import { BreadcrumbsComponent, UnauthorizedAlert } from "@workspace/ui";
 import { Plus } from "lucide-react";
 import React, { useMemo, useState } from "react";
-
-import { AddModal } from "./add-modal";
-import { EditModal } from "./edit-modal";
-import { PlatformTable } from "./platform-table";
 
 export function PlatformLanding() {
   const { locale } = useI18n();

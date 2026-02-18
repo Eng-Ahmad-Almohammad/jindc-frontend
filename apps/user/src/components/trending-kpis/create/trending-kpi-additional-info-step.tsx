@@ -1,6 +1,6 @@
 "use client";
 
-import { createTrendingKPISchema } from "@/schemas";
+import { CreateTrendingKPISchema, createTrendingKPISchema } from "@/schemas";
 import { useTrendingKPIsStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
@@ -154,7 +154,7 @@ export function TrendingKpiAdditionalInfoStep() {
         className="md:col-span-3"
       />
 
-      <CustomColorPicker
+      <CustomColorPicker<CreateTrendingKPISchema>
         control={control}
         name="positive_change_color"
         label={addNewKPI.selectPositiveChangeColor}
@@ -167,7 +167,7 @@ export function TrendingKpiAdditionalInfoStep() {
         }
       />
 
-      <CustomColorPicker
+      <CustomColorPicker<CreateTrendingKPISchema> 
         control={control}
         name="negative_change_color"
         label={addNewKPI.selectNegativeChangeColor}
@@ -180,7 +180,7 @@ export function TrendingKpiAdditionalInfoStep() {
         }
       />
 
-      <CustomColorPicker
+      <CustomColorPicker<CreateTrendingKPISchema>
         control={control}
         name="cached_trend_color"
         label={addNewKPITexts.selectCachedTrendColor}

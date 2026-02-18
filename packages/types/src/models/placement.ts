@@ -1,4 +1,4 @@
-import { Topic } from "./topics";
+import { Topic } from "@workspace/types";
 
 export type AvailablePlacementObject = {
   id: string;

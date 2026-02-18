@@ -1,6 +1,7 @@
 "use client";
 
 import { isAuthorized } from "@/auth";
+import { TrendingKpiCardFooter } from "@/components";
 import { useAuthStore } from "@/stores";
 import {
   Card,
@@ -16,8 +17,6 @@ import { TrendingKpi } from "@workspace/types";
 import { WorkflowStatusChip, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import React, { useMemo } from "react";
-
-import { TrendingKpiCardFooter } from "./trending-kpi-card-footer";
 
 export function TrendingKpiCard({
   kpi,

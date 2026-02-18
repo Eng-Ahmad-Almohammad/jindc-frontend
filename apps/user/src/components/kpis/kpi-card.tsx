@@ -1,6 +1,7 @@
 "use client";
 
 import { isAuthorized } from "@/auth";
+import { KpiCardFooter } from "@/components";
 import { useAuthStore } from "@/stores";
 import {
   Card,
@@ -17,8 +18,6 @@ import { cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import React, { useMemo } from "react";
-
-import { KpiCardFooter } from "./kpi-card-footer";
 
 export function KPICard({
   kpi,

@@ -1,6 +1,7 @@
 "use client";
 
 import { isAuthorized } from "@/auth";
+import { FaqModal, FooterFaq } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
 import { useGetFaqs } from "@/hooks";
 import { useAuthStore } from "@/stores";
@@ -16,11 +17,6 @@ import { FeatureBlockedMessage } from "@workspace/ui";
 import { Plus } from "lucide-react";
 import React, { useMemo } from "react";
 
-import { FaqModal } from "./faq-modal";
-import { FooterFaq } from "./footer-faq";
-
-const FAQ_WRITE_PERMISSION = "cms.faq.write_faq";
-
 export function FaqSection() {
   const { locale } = useI18n();
   const { permissionsMatrix } = useAuthStore();
@@ -29,7 +25,7 @@ export function FaqSection() {
   const canWriteFaq = useMemo(
     () =>
       isAuthorized({
-        permissions: [FAQ_WRITE_PERMISSION],
+        permissions: ["cms.faq.write_faq"],
         permissionsMatrix,
       }),
     [permissionsMatrix],

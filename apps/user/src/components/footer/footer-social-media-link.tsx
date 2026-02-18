@@ -1,5 +1,6 @@
 "use client";
 
+import { SocialMediaLinkModal } from "@/components";
 import { useDeleteSocialMediaLink } from "@/hooks";
 import { Button, addToast, useDisclosure } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -9,8 +10,6 @@ import { ConfirmationModal, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { Edit2, Trash2 } from "lucide-react";
 import React from "react";
-
-import { SocialMediaLinkModal } from "./social-media-link-modal";
 
 type FooterSocialMediaLinkProps = {
   link: SocialMediaLink;

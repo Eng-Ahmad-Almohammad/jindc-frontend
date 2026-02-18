@@ -146,7 +146,7 @@ export function AdditionalInfoStep() {
         ]}
       />
 
-      <CustomColorPicker
+      <CustomColorPicker<CreateKPISchema>
         control={control}
         name="positive_change_color"
         label={addNewKPI.selectPositiveChangeColor}
@@ -157,7 +157,7 @@ export function AdditionalInfoStep() {
         }
       />
 
-      <CustomColorPicker
+      <CustomColorPicker<CreateKPISchema>
         control={control}
         name="negative_change_color"
         label={addNewKPI.selectNegativeChangeColor}

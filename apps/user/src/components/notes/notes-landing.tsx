@@ -1,6 +1,7 @@
 "use client";
 
 import { isAuthorized } from "@/auth";
+import { NotesTable, SearchBanner, SearchItems } from "@/components";
 import { useGetFeedback } from "@/hooks/queries";
 import { useAuthStore } from "@/stores";
 import { UserRoutes } from "@workspace/constants";
@@ -8,9 +9,6 @@ import { useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent, UnauthorizedAlert } from "@workspace/ui";
 import { formatDateForAPI } from "@workspace/utils";
 import React, { useMemo, useState } from "react";
-
-import { NotesTable } from "./notes-table";
-import { SearchBanner, SearchItems } from "./search-banner";
 
 export function NotesLanding() {
   const [page, setPage] = useState(1);

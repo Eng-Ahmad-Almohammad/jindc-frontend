@@ -163,14 +163,14 @@ export function UpdateKpiModal() {
             className="md:col-span-2"
           />
 
-          <CustomColorPicker
+          <CustomColorPicker<UpdateKPIFormSchema>
             control={control}
             name="icon_color"
             label={updateKPILocale.selectIconColor}
             className="md:col-span-2"
           />
 
-          <CustomColorPicker
+          <CustomColorPicker<UpdateKPIFormSchema>
             control={control}
             name="positive_change_color"
             label={addNewKPI.selectPositiveChangeColor}
@@ -178,7 +178,7 @@ export function UpdateKpiModal() {
             className="md:col-span-2"
           />
 
-          <CustomColorPicker
+          <CustomColorPicker<UpdateKPIFormSchema>
             control={control}
             name="negative_change_color"
             label={addNewKPI.selectNegativeChangeColor}

@@ -182,21 +182,21 @@ export function UpdateTrendingKpiModal() {
             className="md:col-span-3"
           />
 
-          <CustomColorPicker
+          <CustomColorPicker<UpdateTrendingKPIFormSchema>
             control={control}
             name="positive_change_color"
             label={addNewKPI.selectPositiveChangeColor}
             className="md:col-span-2"
           />
 
-          <CustomColorPicker
+          <CustomColorPicker<UpdateTrendingKPIFormSchema>
             control={control}
             name="negative_change_color"
             label={addNewKPI.selectNegativeChangeColor}
             className="md:col-span-2"
           />
 
-          <CustomColorPicker
+          <CustomColorPicker<UpdateTrendingKPIFormSchema>
             control={control}
             name="cached_trend_color"
             label={addNewKPITexts.selectCachedTrendColor}
