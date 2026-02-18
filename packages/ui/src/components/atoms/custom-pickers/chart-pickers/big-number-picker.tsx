@@ -1,7 +1,6 @@
 "use client";
 
 import { Card, CardBody, Spinner } from "@heroui/react";
-import { useGetAvailableCharts } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { BigNumberPickerProps, cn } from "@workspace/ui";
 import React from "react";
@@ -11,17 +10,13 @@ export function BigNumberPicker<T extends FieldValues>({
   control,
   name,
   label,
-  BASE_BACKEND_API,
   className = "",
   onChange,
   defaultValue,
+  isPending,
+  data,
 }: BigNumberPickerProps<T>) {
   const { locale } = useI18n();
-
-  const { data, isPending } = useGetAvailableCharts({
-    BASE_BACKEND_API,
-    chart_type: "big_number",
-  });
 
   const { empty } = locale.common.global;
 
@@ -41,7 +36,10 @@ export function BigNumberPicker<T extends FieldValues>({
             className,
           )}
         >
-          <label htmlFor={name} className="font-medium w-full col-span-full">
+          <label
+            htmlFor={name}
+            className="text-xl font-bold w-full col-span-full mb-5"
+          >
             {label}
           </label>
 
@@ -67,10 +65,9 @@ export function BigNumberPicker<T extends FieldValues>({
                   isSelected && "bg-success-100 border-success-400",
                 )}
               >
-                <CardBody>
-                  <p className="text-sm font-medium text-start">
-                    {chart.slice_name}
-                  </p>
+                <CardBody className="p-4 flex flex-col gap-2">
+                  <p className="font-bold text-start">{chart.slice_name}</p>
+                  <p className="text-sm text-start text-gray-500">{chart.id}</p>
                 </CardBody>
               </Card>
             );

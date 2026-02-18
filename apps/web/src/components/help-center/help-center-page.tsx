@@ -1,10 +1,9 @@
 "use client";
 
 import { LandingHero } from "@/components";
-import { BASE_BACKEND_API } from "@/constants";
+import { useGetHelpCenter } from "@/hooks";
 import { Accordion, AccordionItem, Button, Skeleton } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
-import { useGetHelpCenter } from "@workspace/hooks";
 import { Lang, localize, useI18n } from "@workspace/i18n";
 import { HelpCenterCard } from "@workspace/types";
 import { BreadcrumbsComponent } from "@workspace/ui";
@@ -14,10 +13,7 @@ import React from "react";
 export function HelpCenterPage() {
   const { locale, lang } = useI18n();
 
-  const { data: helpCenterResponse, isPending } = useGetHelpCenter({
-    BASE_BACKEND_API,
-    isPublic: true,
-  });
+  const { data: helpCenterResponse, isPending } = useGetHelpCenter();
 
   const cards = helpCenterResponse?.data ?? [];
   const isEmpty = !isPending && cards.length === 0;

@@ -22,7 +22,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { localize, useI18n } from "@workspace/i18n";
 import { Folder, Section, Topic } from "@workspace/types";
-import { IconPicker, MultilingualInput, TopicChip } from "@workspace/ui";
+import { ContentNodeChip, IconPicker, MultilingualInput } from "@workspace/ui";
 import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
@@ -160,7 +160,7 @@ export function ContentModal({
       >
         <ModalHeader className="flex items-center gap-2">
           <p>{title}</p>
-          {resource?.id && <TopicChip type={resourceType} />}
+          {resource?.id && <ContentNodeChip type={resourceType} />}
         </ModalHeader>
 
         <Divider />

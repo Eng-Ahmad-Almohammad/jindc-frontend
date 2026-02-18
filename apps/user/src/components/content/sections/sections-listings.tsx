@@ -1,21 +1,42 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { ContentCardActions } from "@/components";
 import { useGetTopicSections } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import { Skeleton } from "@heroui/react";
 import { UserRoutes, paginationLimit } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { ContentCard } from "@workspace/ui";
-import React from "react";
+import { ContentCard, UnauthorizedAlert } from "@workspace/ui";
+import React, { useMemo } from "react";
 
 export function SectionsListings({ topicId }: { topicId: string }) {
   const { locale } = useI18n();
   const { push } = useCustomRouter();
+  const { permissionsMatrix } = useAuthStore();
+
   const { data, isPending, isRefetching } = useGetTopicSections({
     topicId,
   });
+
   const { noSections } = locale.user.topics;
+
+  const { canWriteSection, canReadSection } = useMemo(
+    () => ({
+      canWriteSection: isAuthorized({
+        permissions: ["content.contentnode.write_contentnode"],
+        permissionsMatrix,
+      }),
+      canReadSection: isAuthorized({
+        permissions: ["content.contentnode.read_contentnode"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
+  if (!canReadSection && !canWriteSection) return <UnauthorizedAlert />;
 
   return (
     <menu className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
@@ -37,7 +58,9 @@ export function SectionsListings({ topicId }: { topicId: string }) {
           resource={section}
           resourceType="section"
           actions={
-            <ContentCardActions resource={section} resourceType="section" />
+            canWriteSection && (
+              <ContentCardActions resource={section} resourceType="section" />
+            )
           }
           isPressable
           className="min-h-32"

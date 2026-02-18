@@ -1,6 +1,6 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
+import { useGetAvailableKpiPlacements } from "@/hooks";
 import { CreateKPISchema, createKPISchema } from "@/schemas";
 import { useKPIsStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,6 +17,8 @@ export function SelectPlaceStep() {
     setIsSafeToNavigate,
     removeFromKpiDraft,
   } = useKPIsStore();
+
+  const { data, isPending } = useGetAvailableKpiPlacements({});
 
   const { control } = useForm<CreateKPISchema>({
     mode: "all",
@@ -40,7 +42,8 @@ export function SelectPlaceStep() {
       control={control}
       name="placements"
       label={addNewKPI.selectPlacements}
-      BASE_BACKEND_API={BASE_BACKEND_API}
+      isPending={isPending}
+      data={data}
       defaultValue={
         kpiDraft?.placements?.map((placement) => ({
           id: placement.id || "",

@@ -5,7 +5,7 @@ import { useGetTopicTrendDetails } from "@/hooks";
 import { Card, CardBody, CardFooter, Spinner } from "@heroui/react";
 import { useWindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
-import { TopicTrendChartType } from "@workspace/types";
+import { TrendingKpi } from "@workspace/types";
 import { cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { useTheme } from "next-themes";
@@ -15,13 +15,13 @@ import { ChartType, TrendChartRef } from "./trend-chart";
 
 interface TrendChartDetailedCardProps {
   selectedChart:
-    | (TopicTrendChartType & {
+    | (TrendingKpi & {
         index: number;
       })
     | null;
   setSelectedChart: (
     chart:
-      | (TopicTrendChartType & {
+      | (TrendingKpi & {
           index: number;
         })
       | null,

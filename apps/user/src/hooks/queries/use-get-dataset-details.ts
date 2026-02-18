@@ -1,17 +1,12 @@
 import { apiGet } from "@/api";
+import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
 import { CustomResponse } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { DatasetDetails } from "@workspace/types";
 
-export function useGetDatasetDetails({
-  BASE_BACKEND_API,
-  datasetId,
-}: {
-  BASE_BACKEND_API: string;
-  datasetId?: string;
-}) {
+export function useGetDatasetDetails({ datasetId }: { datasetId?: string }) {
   const { lang } = useI18n();
 
   return useQuery<CustomResponse<DatasetDetails>>({

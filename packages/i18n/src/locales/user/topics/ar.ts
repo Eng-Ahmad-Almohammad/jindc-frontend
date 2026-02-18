@@ -35,7 +35,7 @@ export const topicsAr = {
   },
   tabs: {
     kpis: "مؤشرات الأداء",
-    trendingKpis: "المؤشرات الرائجة",
+    trendingKpis: "مؤشرات الرسومات البيانية",
     sections: "الأقسام",
   },
   trendingKpisEmpty: "ستظهر المؤشرات الرائجة هنا قريباً.",

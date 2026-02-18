@@ -1,7 +1,6 @@
 "use client";
 
 import { Spinner } from "@heroui/react";
-import { useGetAvailablePlacements } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import {
   PlacementCard,
@@ -16,17 +15,13 @@ export function PlacementPicker<T extends FieldValues>({
   control,
   name,
   label,
-  BASE_BACKEND_API,
   className = "",
   onChange,
-  maxPlacementsAllowed = 12,
   defaultValue,
+  isPending,
+  data,
 }: PlacementPickerProps<T>) {
   const { locale } = useI18n();
-
-  const { data, isPending } = useGetAvailablePlacements({
-    BASE_BACKEND_API,
-  });
 
   const { empty } = locale.common.global;
   const { placements: placementsText } = locale.user.kpis.addNewKPI;
@@ -62,8 +57,6 @@ export function PlacementPicker<T extends FieldValues>({
       name={name}
       defaultValue={defaultValue}
       render={({ field: { onChange: fieldOnChange, value: fieldValue } }) => {
-        const isMaxValueReached = fieldValue?.length >= maxPlacementsAllowed;
-
         return (
           <div className={cn("flex flex-col gap-4 w-full", className)}>
             <label htmlFor={name} className="text-lg font-bold">
@@ -90,9 +83,6 @@ export function PlacementPicker<T extends FieldValues>({
                           value?.id === object?.id,
                       );
 
-                      const isActive =
-                        (object?.available && !isMaxValueReached) || isSelected;
-
                       return (
                         <PlacementCard
                           key={object?.id}
@@ -101,7 +91,6 @@ export function PlacementPicker<T extends FieldValues>({
                           placementType={placementType as PlacementType}
                           fieldOnChange={fieldOnChange}
                           onChange={onChange}
-                          isActive={isActive}
                           isSelected={isSelected}
                         />
                       );

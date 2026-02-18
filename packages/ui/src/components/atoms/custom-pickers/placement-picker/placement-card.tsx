@@ -18,7 +18,6 @@ export function PlacementCard({
   fieldValue,
   fieldOnChange,
   onChange,
-  isActive,
   placementType,
 }: PlacementCardProps) {
   const { lang, locale } = useI18n();
@@ -31,12 +30,19 @@ export function PlacementCard({
       onPress={() => {
         const newValue = isSelected
           ? fieldValue?.filter(
-              (value: { id: string; place: string }) => value?.id !== place?.id,
+              (value: { id: string; place: string; name?: string }) =>
+                value?.id !== place?.id,
             )
           : [
               ...fieldValue,
               {
                 id: place?.id,
+                name:
+                  localize({
+                    lang,
+                    key: "name",
+                    object: place,
+                  }) || "",
                 place: placementTypeMapping[placementType] as PlacementType,
               },
             ];
@@ -45,8 +51,7 @@ export function PlacementCard({
 
         if (onChange) onChange(newValue);
       }}
-      isPressable={isActive}
-      isDisabled={!isActive}
+      isPressable
       className={cn(
         "border border-gray-200 transition-all duration-300 ease-out",
         isSelected && "bg-success-100 border-success-400",

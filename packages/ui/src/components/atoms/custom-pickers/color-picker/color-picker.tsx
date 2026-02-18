@@ -8,11 +8,12 @@ import {
 import React from "react";
 import { Control, Controller } from "react-hook-form";
 
-type ColorPickerProps = EmperorColorPickerProps & {
+type ColorPickerProps = Omit<EmperorColorPickerProps, "inputType"> & {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   control: Control<any, any>;
   name: string;
   onChange?: (value: string) => void;
+  inputType?: EmperorColorPickerProps["inputType"];
 };
 
 export function CustomColorPicker({
@@ -21,6 +22,8 @@ export function CustomColorPicker({
   className,
   classNames,
   onChange,
+  inputType = "free",
+  ...props
 }: ColorPickerProps) {
   return (
     <Controller
@@ -29,20 +32,37 @@ export function CustomColorPicker({
       render={({
         field: { onChange: onChangeField, value: fieldValue },
         fieldState: { invalid, error },
-      }) => (
-        <ColorPicker
-          inputType="free"
-          value={fieldValue}
-          onValueChange={(value) => {
-            onChangeField(value);
-            onChange?.(value);
-          }}
-          className={cn(className)}
-          classNames={classNames}
-          isInvalid={invalid}
-          errorMessage={error?.message}
-        />
-      )}
+      }) => {
+        const normalizedValue = typeof fieldValue === "string" ? fieldValue : "";
+
+        return (
+          <ColorPicker
+            inputType={inputType}
+            value={normalizedValue}
+            selectedKeys={
+              inputType === "preset" && normalizedValue
+                ? [normalizedValue]
+                : undefined
+            }
+            onSelectionChange={(value) => {
+              onChangeField([...value][0] as string);
+              onChange?.([...value][0] as string);
+            }}
+            onValueChange={(value) => {
+              onChangeField(value);
+              onChange?.(value);
+            }}
+            className={cn(className)}
+            classNames={{
+              ...classNames,
+            }}
+            endContent={null}
+            isInvalid={invalid}
+            errorMessage={error?.message}
+            {...props}
+          />
+        );
+      }}
     />
   );
 }

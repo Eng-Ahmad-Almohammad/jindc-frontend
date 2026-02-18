@@ -3,7 +3,7 @@
 import { TrendChart } from "@/components";
 import { Card, CardBody, CardFooter } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
-import { TopicTrendChartType } from "@workspace/types";
+import { TrendingKpi } from "@workspace/types";
 import { cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { useTheme } from "next-themes";
@@ -11,18 +11,18 @@ import React, { useMemo } from "react";
 
 interface TrendChartCardProps {
   selectedChart:
-    | (TopicTrendChartType & {
+    | (TrendingKpi & {
         index: number;
       })
     | null;
   setSelectedChart: (
     chart:
-      | (TopicTrendChartType & {
+      | (TrendingKpi & {
           index: number;
         })
       | null,
   ) => void;
-  card: TopicTrendChartType & {
+  card: TrendingKpi & {
     index: number;
   };
   index: number;

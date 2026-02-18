@@ -1,13 +1,15 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { ContentCardActions } from "@/components";
 import { useGetSectionFolders } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import { Skeleton } from "@heroui/react";
 import { UserRoutes, paginationLimit } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { ContentCard } from "@workspace/ui";
-import React from "react";
+import { ContentCard, UnauthorizedAlert } from "@workspace/ui";
+import React, { useMemo } from "react";
 
 export function FoldersListings({
   topicId,
@@ -18,11 +20,29 @@ export function FoldersListings({
 }) {
   const { locale } = useI18n();
   const { push } = useCustomRouter();
+  const { permissionsMatrix } = useAuthStore();
+
   const { data, isPending, isRefetching } = useGetSectionFolders({
     topicId,
     sectionId,
   });
   const { noFolders } = locale.user.topics;
+
+  const { canReadFolder, canWriteFolder } = useMemo(
+    () => ({
+      canReadFolder: isAuthorized({
+        permissions: ["content.contentnode.read_contentnode"],
+        permissionsMatrix,
+      }),
+      canWriteFolder: isAuthorized({
+        permissions: ["content.contentnode.write_contentnode"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
+  if (!canReadFolder && !canWriteFolder) return <UnauthorizedAlert />;
 
   return (
     <menu className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">

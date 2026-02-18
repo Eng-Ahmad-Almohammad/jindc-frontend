@@ -1,3 +1,5 @@
+import { WorkflowStatus } from "@workspace/types";
+
 export type KPI = {
   id?: string;
   name_en?: string;
@@ -15,6 +17,7 @@ export type KPI = {
   icon_color?: string;
   unit_en?: string;
   unit_ar?: string;
+  status?: WorkflowStatus;
   placements_count?: number;
   placements?: KPIPlacement[];
   created_at?: string;

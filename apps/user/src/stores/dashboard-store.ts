@@ -13,6 +13,8 @@ export interface DashboardStoreState {
   setIsSafeToNavigate: (value: boolean) => void;
   isHydrated: boolean;
   setIsHydrated: (value: boolean) => void;
+  href?: string;
+  setHref: (href?: string) => void;
 }
 
 const getInitialState = (set: {
@@ -23,6 +25,13 @@ const getInitialState = (set: {
   ): void;
 }): DashboardStoreState => ({
   dashboardDraft: {},
+  href: undefined,
+  setHref: (href) => {
+    set((state) => ({
+      ...state,
+      href,
+    }));
+  },
   appendToDashboardDraft: (dashboardDraft) => {
     set((state) => ({
       ...state,
@@ -39,6 +48,8 @@ const getInitialState = (set: {
     set((state) => ({
       ...state,
       dashboardDraft: {},
+      href: undefined,
+      isSafeToNavigate: false,
     }));
   },
   setDashboardDraft: (dashboardDraft) => {

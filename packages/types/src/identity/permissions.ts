@@ -13,30 +13,38 @@ export interface Permission {
 }
 
 export type PermissionCode =
-  | "superset_integration.chart.read_superset_chart"
-  | "content.governorate.write_governorate"
-  | "calendar_events.calendarevent.write_calendarevent" // !done
-  | "config.populationglobalvariables.read_populationglobalvariables" // !done
-  | "config.populationglobalvariables.write_populationglobalvariables" // !done
-  | "kpi.kpi.read_kpi"
-  | "kpi.kpiwithtrends.write_kpiwithtrends"
-  | "kpi.kpiwithtrends.read_kpiwithtrends"
-  | "kpi.kpi.write_kpi"
-  | "identity.user_role.write_user_role" // !done
-  | "identity.role.read_role" // !done
-  | "identity.permission.read_permission" // !done
-  | "identity.role_permission.write_role_permission" // !done
-  | "identity.role.write_role" // !done
-  | "identity.user.read_user" // !done
-  | "cms.faq.write_faq" // !done
-  | "cms.contactus.write_contactus" // !done
-  | "cms.socialmedia.write_socialmedia" // !done
-  | "cms.righttoaccessinformation.write_righttoaccessinformation" // !done
-  | "cms.feedback.read_feedback"
-  | "cms.feedback.export_feedback"
-  | "cms.feedback.write_feedback"
+  | "calendar_events.calendarevent.write_calendarevent"
+  | "config.populationglobalvariables.read_populationglobalvariables"
+  | "config.populationglobalvariables.write_populationglobalvariables"
+  | "cms.serviceinstruction.write_serviceinstruction"
+  | "cms.faq.write_faq"
+  | "cms.righttoaccessinformation.write_righttoaccessinformation"
+  | "cms.policypage.write_policypage"
+  | "cms.contactus.write_contactus"
+  | "cms.socialmedia.write_socialmedia"
   | "cms.helpcenter.write_helpcenter"
   | "cms.platform.write_platform"
-  | "cms.policypage.write_policypage";
+  | "cms.feedback.read_feedback"
+  | "cms.feedback.write_feedback"
+  | "identity.user_role.write_user_role"
+  | "identity.role.read_role"
+  | "identity.permission.read_permission"
+  | "identity.role_permission.write_role_permission"
+  | "identity.role.write_role"
+  | "identity.user.read_user"
+  | "content.contentnode.read_contentnode"
+  | "content.contentnode.write_contentnode"
+  | "kpi.kpi.read_kpi"
+  | "kpi.kpi.write_kpi"
+  | "kpi.kpiwithtrends.write_kpiwithtrends"
+  | "kpi.kpiwithtrends.read_kpiwithtrends"
+  | "superset_integration.chart.read_superset_chart"
+  | "superset_integration.dataset.read_dataset"
+  | "superset_integration.dataset.write_dataset"
+  | "superset_integration.dashboard.read_dashboard"
+  | "superset_integration.dashboard.write_dashboard"
+
+  // ! ============= not done yet ==============
+  | "cms.feedback.export_feedback";
 
 export type PermissionsMatrix = Record<PermissionCode, boolean>;

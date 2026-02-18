@@ -1,6 +1,7 @@
 export enum PreservedKeys {
   DATASET_STORAGE_KEY = "dataset-storage-key",
   KPI_STORAGE_KEY = "kpi-storage-key",
+  TRENDING_KPI_STORAGE_KEY = "trending-kpi-storage-key",
   DASHBOARD_STORAGE_KEY = "dashboard-storage-key",
   SEARCH_TERM_QUERY = "searchTerm",
   SEARCH_CATEGORY_QUERY = "searchCategory",

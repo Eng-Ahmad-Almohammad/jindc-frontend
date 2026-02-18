@@ -1,6 +1,6 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
+import { useGetAvailableDashboards } from "@/hooks";
 import { CreateDashboardSchema, createDashboardSchema } from "@/schemas";
 import { useDashboardStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,6 +17,8 @@ export function SelectDashboardStep() {
     setIsSafeToNavigate,
     removeFromDashboardDraft,
   } = useDashboardStore();
+
+  const { data, isPending } = useGetAvailableDashboards();
 
   const { control, watch, setValue } = useForm<CreateDashboardSchema>({
     mode: "all",
@@ -43,9 +45,10 @@ export function SelectDashboardStep() {
       control={control}
       name="superset_dashboard_id"
       className="mt-5"
-      BASE_BACKEND_API={BASE_BACKEND_API}
       label={addNewDashboard.selectDashboard}
       defaultValue={dashboardDraft?.superset_dashboard_id}
+      isPending={isPending}
+      data={data}
       onChange={(value) => {
         if (value) {
           appendToDashboardDraft({

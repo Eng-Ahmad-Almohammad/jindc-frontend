@@ -2,7 +2,6 @@
 "use client";
 
 import { Button, Checkbox, Spinner } from "@heroui/react";
-import { useGetDatasetDetails } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import {
   DatasetColumnCell,
@@ -18,15 +17,10 @@ export function DatasetColumnsPicker<T extends FieldValues>({
   label,
   className = "",
   defaultValue,
-  BASE_BACKEND_API,
-  datasetId,
+  isPending,
+  data,
 }: DatasetColumnsPickerProps<T>) {
   const { locale } = useI18n();
-
-  const { data: details, isPending } = useGetDatasetDetails({
-    BASE_BACKEND_API,
-    datasetId,
-  });
 
   const { fields, append, remove, replace } = useFieldArray({
     control,
@@ -36,7 +30,7 @@ export function DatasetColumnsPicker<T extends FieldValues>({
   const { addNewDataset } = locale.user.datasets;
   const { selectAll, deselectAll } = locale.common.global.buttons;
 
-  const columns = details?.data?.columns ?? [];
+  const columns = data?.data?.columns ?? [];
   const allSelected = columns.length > 0 && fields.length === columns.length;
 
   const handleSelectAll = () => {
@@ -72,7 +66,7 @@ export function DatasetColumnsPicker<T extends FieldValues>({
       </div>
 
       <menu className="w-full flex gap-6 flex-wrap">
-        {details?.data?.columns?.map((column) => {
+        {data?.data?.columns?.map((column) => {
           const isSelected = fields.some(
             (field) => (field as any).name === column,
           );

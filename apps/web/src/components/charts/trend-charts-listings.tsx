@@ -5,7 +5,7 @@ import { useGetTrendCharts } from "@/hooks";
 import { CityCode } from "@workspace/types";
 import { Spinner } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
-import { TopicTrendChartType } from "@workspace/types";
+import { TrendingKpi } from "@workspace/types";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
@@ -31,7 +31,7 @@ export function TrendChartsListings({
   });
 
   const [selectedChart, setSelectedChart] = useState<
-    | (TopicTrendChartType & {
+    | (TrendingKpi & {
         index: number;
       })
     | null

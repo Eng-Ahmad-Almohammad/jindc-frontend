@@ -9,11 +9,9 @@ import { CalendarEvent, GetEventsParams } from "@workspace/types";
 export function useGetEvents({
   params = {},
   BASE_BACKEND_API,
-  isPublic = true,
 }: {
   params?: GetEventsParams;
   BASE_BACKEND_API: string;
-  isPublic?: boolean;
 }) {
   const { lang } = useI18n();
 
@@ -22,9 +20,7 @@ export function useGetEvents({
     queryFn: async () => {
       const response = await apiGet<CalendarEvent[]>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: isPublic
-          ? BackendEndpoints.GET_EVENTS
-          : BackendEndpoints.GET_EVENTS_ADMIN,
+        endpoint: BackendEndpoints.GET_EVENTS,
         lang,
         params: {
           ...(params?.from_date ? { from_date: params.from_date } : {}),

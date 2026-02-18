@@ -1,6 +1,6 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
+import { useGetAvailableSections } from "@/hooks";
 import { CreateDashboardSchema, createDashboardSchema } from "@/schemas";
 import { useDashboardStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,6 +17,8 @@ export function SelectDashboardPlacementStep() {
     setIsSafeToNavigate,
     removeFromDashboardDraft,
   } = useDashboardStore();
+
+  const { data, isPending } = useGetAvailableSections({});
 
   const { control, watch, setValue } = useForm<CreateDashboardSchema>({
     mode: "all",
@@ -43,9 +45,10 @@ export function SelectDashboardPlacementStep() {
       control={control}
       name="entity_id"
       label={addNewDashboard.selectPlace}
-      BASE_BACKEND_API={BASE_BACKEND_API}
       className="my-5"
       defaultValue={dashboardDraft?.entity_id}
+      isPending={isPending}
+      data={data}
       onChange={(value) => {
         if (value) {
           appendToDashboardDraft({

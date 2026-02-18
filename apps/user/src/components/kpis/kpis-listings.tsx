@@ -1,15 +1,20 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { KPICard, UpdateKpiModal } from "@/components";
 import { useDeleteKPI, useGetKPIs } from "@/hooks";
-import { useKPIsStore } from "@/stores";
+import { useAuthStore, useKPIsStore } from "@/stores";
 import { Skeleton, addToast } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { WorkflowStatus } from "@workspace/types";
-import { ConfirmationModal, PaginationComponent } from "@workspace/ui";
-import React, { useState } from "react";
+import { WorkflowFilterStatus } from "@workspace/types";
+import {
+  ConfirmationModal,
+  PaginationComponent,
+  UnauthorizedAlert,
+} from "@workspace/ui";
+import React, { useMemo, useState } from "react";
 
 export function KPIsListings({
   pageSize = paginationLimit?.kpis,
@@ -22,11 +27,12 @@ export function KPIsListings({
   entityId?: string;
   isDetailsKpi?: boolean;
   place?: "main" | "gov" | "topic" | "section";
-  workflow_status?: WorkflowStatus;
+  workflow_status?: WorkflowFilterStatus;
 }) {
   const { locale } = useI18n();
   const [page, setPage] = useState(1);
   const queryClient = useQueryClient();
+  const { permissionsMatrix } = useAuthStore();
 
   const { selectedKpi, isDeleteModalOpen, setIsDeleteModalOpen } =
     useKPIsStore();
@@ -47,6 +53,20 @@ export function KPIsListings({
 
   const isEmpty = data?.data?.results?.length === 0;
 
+  const { canReadKPI, canWriteKPI } = useMemo(
+    () => ({
+      canReadKPI: isAuthorized({
+        permissions: ["kpi.kpi.read_kpi"],
+        permissionsMatrix,
+      }),
+      canWriteKPI: isAuthorized({
+        permissions: ["kpi.kpi.write_kpi"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
   const handleDelete = async () => {
     const response = await deleteKPI({ kpiId: selectedKpi?.id || "" });
 
@@ -65,6 +85,8 @@ export function KPIsListings({
       }, 500);
     }
   };
+
+  if (!canReadKPI && !canWriteKPI) return <UnauthorizedAlert />;
 
   return (
     <menu className="grid gap-4 p-5 md:grid-cols-3 lg:grid-cols-4">

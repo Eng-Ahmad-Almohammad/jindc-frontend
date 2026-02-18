@@ -1,17 +1,13 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
+import { useGetSocialMediaLinks } from "@/hooks";
 import { Skeleton } from "@heroui/react";
-import { useGetSocialMediaLinks } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { getLucideIconComponent } from "@workspace/utils";
 import React from "react";
 
 export function SocialMediaList() {
-  const { data: socialMediaLinks, isPending } = useGetSocialMediaLinks({
-    BASE_BACKEND_API: BASE_BACKEND_API,
-    isPublic: true,
-  });
+  const { data: socialMediaLinks, isPending } = useGetSocialMediaLinks();
   const { locale } = useI18n();
 
   const { contactLinks } = locale.web.footer;

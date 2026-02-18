@@ -1,10 +1,9 @@
 "use client";
 
 import { LandingHero } from "@/components";
-import { BASE_BACKEND_API } from "@/constants";
+import { useGetFaqs } from "@/hooks";
 import { Accordion, AccordionItem, Skeleton } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
-import { useGetFaqs } from "@workspace/hooks";
 import { Lang, localize, useI18n } from "@workspace/i18n";
 import { Faq } from "@workspace/types";
 import { BreadcrumbsComponent } from "@workspace/ui";
@@ -13,10 +12,7 @@ import React from "react";
 export function FaqPage() {
   const { locale, lang } = useI18n();
 
-  const { data: faqsResponse, isPending } = useGetFaqs({
-    BASE_BACKEND_API,
-    isPublic: true,
-  });
+  const { data: faqsResponse, isPending } = useGetFaqs();
 
   const faqs = faqsResponse?.data ?? [];
   const isEmpty = !isPending && faqs.length === 0;

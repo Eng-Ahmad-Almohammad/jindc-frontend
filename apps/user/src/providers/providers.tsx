@@ -2,7 +2,12 @@
 
 import { AuthGuard } from "@/auth";
 import { getEmperorUIConfig } from "@/configs";
-import { useAuthStore, useDatasetStore, useKPIsStore } from "@/stores";
+import {
+  useAuthStore,
+  useDatasetStore,
+  useKPIsStore,
+  useTrendingKPIsStore,
+} from "@/stores";
 import { HeroUIProvider, ToastProvider } from "@heroui/react";
 import { EmperorUIProvider } from "@js-empire/emperor-ui";
 import { useI18n } from "@workspace/i18n";
@@ -22,12 +27,18 @@ export function Providers({ children }: ProvidersProps) {
   const { lang } = useI18n();
   const { isHydrated: datasetIsHydrated } = useDatasetStore();
   const { isHydrated: kpiIsHydrated } = useKPIsStore();
+  const { isHydrated: trendingKpiIsHydrated } = useTrendingKPIsStore();
   const { isHydrated: authIsHydrated } = useAuthStore();
 
   return (
     <Fragment>
       <ZustandHydrateGate
-        isHydrated={datasetIsHydrated && kpiIsHydrated && authIsHydrated}
+        isHydrated={
+          datasetIsHydrated &&
+          kpiIsHydrated &&
+          trendingKpiIsHydrated &&
+          authIsHydrated
+        }
       >
         <HeroUIProvider>
           <NextThemesProvider attribute="class" defaultTheme="light">

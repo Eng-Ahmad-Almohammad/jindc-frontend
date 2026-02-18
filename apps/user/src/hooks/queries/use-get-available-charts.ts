@@ -1,4 +1,5 @@
 import { apiGetPaginated } from "@/api";
+import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
 import { CustomPaginatedSupersetResponse } from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
@@ -6,15 +7,13 @@ import { useI18n } from "@workspace/i18n";
 import { AvailableChart } from "@workspace/types";
 
 export function useGetAvailableCharts({
-  BASE_BACKEND_API,
   search = "",
   chart_type = "big_number",
   page_size = paginationLimit?.charts,
   page = 1,
 }: {
-  BASE_BACKEND_API: string;
   search?: string;
-  chart_type?: "big_number" | "line";
+  chart_type?: "big_number" | "big_number_with_trend";
   page_size?: number;
   page?: number;
 }) {

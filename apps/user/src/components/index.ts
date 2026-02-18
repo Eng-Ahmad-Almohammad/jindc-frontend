@@ -2,6 +2,7 @@ export * from "./layouts";
 export * from "./content";
 export * from "./datasets";
 export * from "./kpis";
+export * from "./trending-kpis";
 export * from "./dashboards";
 export * from "./footer";
 export * from "./home";

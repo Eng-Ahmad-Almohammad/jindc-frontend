@@ -1,36 +1,22 @@
 "use client";
 
-import { Input, Spinner } from "@heroui/react";
-import { useGetContent } from "@workspace/hooks";
+import { Spinner } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import { ContentCard, DatasetFolderPickerProps, cn } from "@workspace/ui";
-import { Search } from "lucide-react";
-import React, { useState } from "react";
+import React from "react";
 import { Controller, FieldValues, Path } from "react-hook-form";
-import { useDebounce } from "use-debounce";
 
 export function DatasetFolderPicker<T extends FieldValues>({
   control,
   name,
   label,
-  BASE_BACKEND_API,
   className = "",
   onChange,
   defaultValue,
-  query,
-  providers,
-  type,
+  isPending,
+  data,
 }: DatasetFolderPickerProps<T>) {
   const { locale } = useI18n();
-  const [searchValue, setSearchValue] = useState(query || "");
-  const [debouncedSearchValue] = useDebounce(searchValue, 700);
-
-  const { data, isPending } = useGetContent({
-    BASE_BACKEND_API,
-    query: debouncedSearchValue,
-    providers,
-    type,
-  });
 
   const { empty } = locale.common.global;
 
@@ -39,16 +25,6 @@ export function DatasetFolderPicker<T extends FieldValues>({
       <label htmlFor={name} className="font-medium w-full">
         {label}
       </label>
-
-      <Input
-        variant="bordered"
-        size="sm"
-        className="max-w-xs me-auto"
-        radius="sm"
-        startContent={<Search className="size-4" />}
-        onValueChange={setSearchValue}
-        value={searchValue}
-      />
 
       <Controller
         control={control}

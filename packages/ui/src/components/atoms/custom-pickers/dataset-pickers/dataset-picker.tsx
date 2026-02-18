@@ -2,27 +2,24 @@
 
 import { Card, CardBody, CardHeader, Spinner } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
-import { useGetAvailableDatasets } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { DatasetPickerProps, PaginationComponent, cn } from "@workspace/ui";
-import React, { useState } from "react";
+import React from "react";
 import { Controller, FieldValues, Path } from "react-hook-form";
 
 export function DatasetPicker<T extends FieldValues>({
   control,
   name,
   label,
-  BASE_BACKEND_API,
   className = "",
   onChange,
   defaultValue,
+  isPending,
+  data,
+  page = 1,
+  setPage = () => {},
 }: DatasetPickerProps<T>) {
   const { locale } = useI18n();
-  const [page, setPage] = useState(1);
-  const { data, isPending } = useGetAvailableDatasets({
-    BASE_BACKEND_API,
-    page,
-  });
 
   const { empty, labels } = locale.common.global;
 

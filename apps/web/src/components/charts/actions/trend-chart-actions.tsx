@@ -9,7 +9,7 @@ import {
 } from "@/components";
 import { Button, Tooltip } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
-import { TopicTrendChartType } from "@workspace/types";
+import { TrendingKpi } from "@workspace/types";
 import { ToggleLeftIcon, XIcon } from "lucide-react";
 import React from "react";
 
@@ -29,7 +29,7 @@ interface TrendChartActionsProps {
   chartRef?: React.RefObject<TrendChartRef>;
   setSelectedChart: (
     chart:
-      | (TopicTrendChartType & {
+      | (TrendingKpi & {
           index: number;
         })
       | null,

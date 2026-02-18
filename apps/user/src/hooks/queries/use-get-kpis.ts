@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CustomPaginatedSupersetResponse } from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { KPI, WorkflowStatus } from "@workspace/types";
+import { KPI, WorkflowFilterStatus } from "@workspace/types";
 
 export function useGetKPIs({
   page,
@@ -19,7 +19,7 @@ export function useGetKPIs({
   entityId?: string;
   isDetailsKpi?: boolean;
   place?: "main" | "gov" | "topic" | "section";
-  workflow_status?: WorkflowStatus;
+  workflow_status?: WorkflowFilterStatus;
 }) {
   const { lang } = useI18n();
 

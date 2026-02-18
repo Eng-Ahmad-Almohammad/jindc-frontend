@@ -32,8 +32,9 @@ export function RolesListings() {
         permissionsMatrix,
       }),
       canReadRoles: isAuthorized({
-        permissions: ["identity.role.read_role"],
+        permissions: ["identity.role.read_role", "identity.role.write_role"],
         permissionsMatrix,
+        operation: "or",
       }),
     }),
     [permissionsMatrix],

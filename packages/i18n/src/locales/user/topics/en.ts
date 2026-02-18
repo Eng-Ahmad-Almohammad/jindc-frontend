@@ -35,7 +35,7 @@ export const topicsEn = {
   },
   tabs: {
     kpis: "KPIs",
-    trendingKpis: "Trending KPIs",
+    trendingKpis: "KPIs with Charts",
     sections: "Sections",
   },
   trendingKpisEmpty: "Trending KPIs will be available here soon.",

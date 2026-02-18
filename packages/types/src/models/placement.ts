@@ -1,3 +1,5 @@
+import { Topic } from "./topics";
+
 export type AvailablePlacementObject = {
   id: string;
   name_en: string;
@@ -7,9 +9,17 @@ export type AvailablePlacementObject = {
   max_allowed: number;
 };
 
-export type AvailablePlacement = {
-  main: AvailablePlacementObject[];
-  governorates: AvailablePlacementObject[];
-  topics: AvailablePlacementObject[];
-  sections: AvailablePlacementObject[];
+export type AvailableKpiPlacement = {
+  main?: AvailablePlacementObject[];
+  governorates?: AvailablePlacementObject[];
+  topics?: AvailablePlacementObject[];
+  sections?: AvailablePlacementObject[];
+};
+
+export type AvailableTrendingKpiPlacement = {
+  topics: Array<
+    Topic & {
+      sections: AvailablePlacementObject[];
+    }
+  >;
 };

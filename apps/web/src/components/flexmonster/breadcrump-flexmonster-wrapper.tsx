@@ -1,7 +1,6 @@
 "use client";
-import { BASE_BACKEND_API } from "@/constants";
+import { useGetDataset } from "@/hooks";
 import { WebRoutes } from "@workspace/constants";
-import { useGetDataset } from "@workspace/hooks";
 import { getLocales, localize, useI18n } from "@workspace/i18n";
 import { Dataset } from "@workspace/types";
 import { Breadcrumb, BreadcrumbsComponent } from "@workspace/ui";
@@ -11,7 +10,6 @@ export function BreadcrumbsFlexmonsterWrapper({ id }: { id: string }) {
   const { lang } = useI18n();
   const locale = getLocales(lang);
   const { data: dataset } = useGetDataset({
-    BASE_BACKEND_API: BASE_BACKEND_API,
     datasetId: id,
   });
   const { breadcrumbs } = locale.common.global;

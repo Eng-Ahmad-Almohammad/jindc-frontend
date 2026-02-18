@@ -16,6 +16,7 @@ export const globalAr = {
     datasets: "لا يوجد جداول إحصائية متاحة",
     folders: "لا يوجد مجلدات متاحة",
     kpis: "لا يوجد مؤشرات أداء رئيسية متاحة",
+    trendingKpis: "لا يوجد مؤشرات أداء مع الرسومات البيانية متاحة",
     dashboards: "لا يوجد لوحات بيانية متاحة",
     placements: "لا يوجد مواقع متاحة",
     sections: "لا يوجد مواضيع فرعية متاحة",
@@ -94,6 +95,7 @@ export const globalAr = {
     resetZoom: "إعادة تعيين",
     add: "إضافة",
     reset: "إعادة تعيين",
+    submit: "إرسال",
   },
   numbers: {
     billion: "مليار",
@@ -129,6 +131,7 @@ export const globalAr = {
     description:
       "ليس لديك صلاحية لعرض هذه الصفحة. إذا كنت تعتقد أن هذا خطأ، يرجى التواصل مع المسؤول.",
     backHome: "العودة للرئيسية",
+    featureBlocked: "ليس لديك صلاحية للوصول إلى هذه الميزة: {feature}",
   },
   underProcess: {
     title: "هذه الصفحة قيد التطوير حاليًا",

@@ -1,10 +1,9 @@
 "use client";
 
 import { LandingHero } from "@/components";
-import { BASE_BACKEND_API } from "@/constants";
+import { useGetPolicy } from "@/hooks";
 import { Skeleton } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
-import { useGetPolicy } from "@workspace/hooks";
 import { Lang, localize, useI18n } from "@workspace/i18n";
 import { Policy } from "@workspace/types";
 import { Breadcrumb, BreadcrumbsComponent } from "@workspace/ui";
@@ -16,9 +15,7 @@ export function PolicyPage() {
   const { locale, lang } = useI18n();
 
   const { data: policyResponse, isPending } = useGetPolicy({
-    BASE_BACKEND_API,
     policySlug: slug,
-    isPublic: true,
   });
 
   const rawData = policyResponse?.data;

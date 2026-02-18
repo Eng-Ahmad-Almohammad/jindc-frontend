@@ -6,7 +6,7 @@ import { Button, Skeleton, useDisclosure } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
 import { localize, useI18n } from "@workspace/i18n";
 import { Section } from "@workspace/types";
-import { ContentCard, HeroCard, TopicChip } from "@workspace/ui";
+import { ContentCard, ContentNodeChip, HeroCard } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { Plus } from "lucide-react";
 import { useParams } from "next/navigation";
@@ -51,7 +51,7 @@ export function SectionDetails({ section }: { section?: Section | null }) {
         <div className="flex items-center gap-2">
           {LucideIcon && <LucideIcon className="size-5" />}
           <h1 className="text-start font-bold text-lg">{sectionName}</h1>
-          <TopicChip type="section" />
+          <ContentNodeChip type="section" />
         </div>
 
         <p className="text-start opacity-60">{sectionDescription}</p>

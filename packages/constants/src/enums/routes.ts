@@ -43,6 +43,10 @@ export enum UserRoutes {
   KPI_CREATE_PAGE_STEP_1 = "/kpis/create",
   KPI_CREATE_PAGE_STEP_2 = "/kpis/create/info",
   KPI_CREATE_PAGE_STEP_3 = "/kpis/create/placement",
+  TRENDING_KPI_CREATE_PAGE_STEP_1 = "/kpis-with-trends/create",
+  TRENDING_KPI_CREATE_PAGE_STEP_2 = "/kpis-with-trends/create/placement",
+  TRENDING_KPI_CREATE_PAGE_STEP_3 = "/kpis-with-trends/create/info",
+  TRENDING_KPI_CREATE_PAGE_STEP_4 = "/kpis-with-trends/create/name",
 
   // clock
   CLOCK_PAGE = "/clock",

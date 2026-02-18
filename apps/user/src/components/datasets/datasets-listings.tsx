@@ -1,11 +1,14 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { DatasetCard } from "@/components";
 import { useGetDatasets } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import { Skeleton } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import React from "react";
+import { UnauthorizedAlert } from "@workspace/ui";
+import React, { useMemo } from "react";
 
 interface DatasetsListingsProps {
   type: "published" | "unpublished" | "all";
@@ -13,7 +16,24 @@ interface DatasetsListingsProps {
 
 export function DatasetsListings({ type }: DatasetsListingsProps) {
   const { locale } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
   const { isPending, isRefetching, data } = useGetDatasets({ type });
+
+  const { canReadDataset, canWriteDataset } = useMemo(
+    () => ({
+      canReadDataset: isAuthorized({
+        permissions: ["superset_integration.dataset.read_dataset"],
+        permissionsMatrix,
+      }),
+      canWriteDataset: isAuthorized({
+        permissions: ["superset_integration.dataset.write_dataset"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
+  if (!canReadDataset && !canWriteDataset) return <UnauthorizedAlert />;
 
   const { empty } = locale.common.global;
 

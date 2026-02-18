@@ -1,12 +1,13 @@
 "use client";
 
-import { useDatasetStore } from "@/stores";
+import { isAuthorized } from "@/auth";
+import { useAuthStore, useDatasetStore } from "@/stores";
 import { Button } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Folder } from "@workspace/types";
-import { HeroCard, TopicChip } from "@workspace/ui";
+import { ContentNodeChip, HeroCard } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { Plus } from "lucide-react";
 import { useParams, usePathname } from "next/navigation";
@@ -25,6 +26,17 @@ export function FolderDetailsLayout({
   const { addNewDataset } = locale.user.datasets;
   const pathname = usePathname();
   const { setHref, setIsNodeLocked, appendToDatasetDraft } = useDatasetStore();
+  const { permissionsMatrix } = useAuthStore();
+
+  const { canWriteDataset } = useMemo(
+    () => ({
+      canWriteDataset: isAuthorized({
+        permissions: ["superset_integration.dataset.write_dataset"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
 
   const handleAddNewDataset = () => {
     const hrefToNavigate = pathname?.slice(3);
@@ -56,21 +68,23 @@ export function FolderDetailsLayout({
         <div className="flex items-center gap-2">
           {LucideIcon && <LucideIcon className="size-5" />}
           <h1 className="text-start text-lg font-bold">{folderName}</h1>
-          <TopicChip type="folder" />
+          <ContentNodeChip type="folder" />
         </div>
 
         <p className="text-start opacity-60">{folderDescription}</p>
       </HeroCard>
 
-      <Button
-        size="sm"
-        color="primary"
-        startContent={<Plus />}
-        className="ms-auto"
-        onPress={handleAddNewDataset}
-      >
-        {addNewDataset.addNewDataset}
-      </Button>
+      {canWriteDataset && (
+        <Button
+          size="sm"
+          color="primary"
+          startContent={<Plus />}
+          className="ms-auto"
+          onPress={handleAddNewDataset}
+        >
+          {addNewDataset.addNewDataset}
+        </Button>
+      )}
 
       {children}
     </div>

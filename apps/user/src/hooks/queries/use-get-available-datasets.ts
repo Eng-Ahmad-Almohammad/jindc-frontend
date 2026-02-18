@@ -1,4 +1,5 @@
 import { apiGetPaginated } from "@/api";
+import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
 import { CustomPaginatedSupersetResponse } from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
@@ -6,11 +7,9 @@ import { useI18n } from "@workspace/i18n";
 import { AvailableDataset } from "@workspace/types";
 
 export function useGetAvailableDatasets({
-  BASE_BACKEND_API,
   page = 1,
   pageSize = paginationLimit?.datasets,
 }: {
-  BASE_BACKEND_API: string;
   page?: number;
   pageSize?: number;
 }) {

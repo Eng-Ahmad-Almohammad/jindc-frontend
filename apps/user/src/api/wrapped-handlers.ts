@@ -19,8 +19,8 @@ async function withAuthProps<T extends ApiClientProps<unknown>>(
   props: T,
 ): Promise<T> {
   return {
-    ...props,
     ...(await getAuthProps()),
+    ...props,
   };
 }
 

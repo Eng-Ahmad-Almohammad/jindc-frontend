@@ -1,7 +1,6 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
-import { useUpdateKPI } from "@/hooks";
+import { useGetAvailableCharts, useUpdateKPI } from "@/hooks";
 import { UpdateKPIFormSchema, updateKPISchema } from "@/schemas";
 import { useKPIsStore } from "@/stores";
 import {
@@ -47,6 +46,10 @@ export function UpdateKpiModal() {
   const { control, handleSubmit, reset } = useForm<UpdateKPIFormSchema>({
     mode: "all",
     resolver: zodResolver(updateKPISchema({ locale })),
+  });
+
+  const { data, isPending } = useGetAvailableCharts({
+    chart_type: "big_number",
   });
 
   useEffect(() => {
@@ -161,7 +164,6 @@ export function UpdateKpiModal() {
           />
 
           <CustomColorPicker
-            inputType="free"
             control={control}
             name="icon_color"
             label={updateKPILocale.selectIconColor}
@@ -169,7 +171,6 @@ export function UpdateKpiModal() {
           />
 
           <CustomColorPicker
-            inputType="free"
             control={control}
             name="positive_change_color"
             label={addNewKPI.selectPositiveChangeColor}
@@ -178,7 +179,6 @@ export function UpdateKpiModal() {
           />
 
           <CustomColorPicker
-            inputType="free"
             control={control}
             name="negative_change_color"
             label={addNewKPI.selectNegativeChangeColor}
@@ -189,9 +189,10 @@ export function UpdateKpiModal() {
           <BigNumberPicker<UpdateKPIFormSchema>
             control={control}
             name="superset_chart_id"
-            BASE_BACKEND_API={BASE_BACKEND_API}
             label={addNewKPI.selectBigNumber}
             className="md:col-span-full mb-10"
+            isPending={isPending}
+            data={data}
           />
         </ModalBody>
 

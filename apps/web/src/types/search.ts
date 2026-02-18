@@ -6,7 +6,7 @@ import {
   KPI,
   Section,
   Topic,
-  TopicTrendChartType,
+  TrendingKpi,
 } from "@workspace/types";
 
 export type SearchObjectSource =
@@ -37,7 +37,7 @@ export type SearchObject = Topic &
   KPI &
   Dashboard &
   Dataset &
-  TopicTrendChartType & {
+  TrendingKpi & {
     type?: SearchObjectType;
     source: SearchObjectSource;
     parent?: Topic | null;

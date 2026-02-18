@@ -1,23 +1,25 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { ContentCardActions, ContentModal } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
 import { useGetTopics } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import { Button, Skeleton, useDisclosure } from "@heroui/react";
 import { Filter, useFilters } from "@js-empire/emperor-ui";
 import { UserRoutes, paginationLimit } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { WorkflowStatus } from "@workspace/types";
-import { ContentCard, HeroCard } from "@workspace/ui";
+import { WorkflowFilterStatus } from "@workspace/types";
+import { ContentCard, HeroCard, UnauthorizedAlert } from "@workspace/ui";
 import { Plus } from "lucide-react";
-import React from "react";
+import React, { useMemo } from "react";
 
 export function TopicsListings() {
   const { locale } = useI18n();
 
   const { filters } = useFilters<{
-    workflow_status?: WorkflowStatus;
+    workflow_status?: WorkflowFilterStatus;
   }>();
 
   const { data, isPending, isRefetching } = useGetTopics({
@@ -26,6 +28,7 @@ export function TopicsListings() {
   });
   const createTopicDisclosure = useDisclosure();
   const { push } = useCustomRouter();
+  const { permissionsMatrix } = useAuthStore();
 
   const { mainTopics, addNewTopic } = locale.user.topics;
   const { workflowStatus, empty } = locale.common.global;
@@ -40,6 +43,22 @@ export function TopicsListings() {
     { key: "under_review", label: workflowStatus.underReview },
     { key: "rejected", label: workflowStatus.rejected },
   ];
+
+  const { canWriteTopic, canReadTopic } = useMemo(
+    () => ({
+      canWriteTopic: isAuthorized({
+        permissions: ["content.contentnode.write_contentnode"],
+        permissionsMatrix,
+      }),
+      canReadTopic: isAuthorized({
+        permissions: ["content.contentnode.read_contentnode"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
+  if (!canReadTopic && !canWriteTopic) return <UnauthorizedAlert />;
 
   return (
     <div className="flex flex-col gap-4">
@@ -58,14 +77,16 @@ export function TopicsListings() {
               }}
             />
 
-            <Button
-              size="sm"
-              startContent={<Plus />}
-              color="primary"
-              onPress={createTopicDisclosure?.onOpen}
-            >
-              <p>{addNewTopic}</p>
-            </Button>
+            {canWriteTopic && (
+              <Button
+                size="sm"
+                startContent={<Plus />}
+                color="primary"
+                onPress={createTopicDisclosure?.onOpen}
+              >
+                <p>{addNewTopic}</p>
+              </Button>
+            )}
           </section>
         }
       >

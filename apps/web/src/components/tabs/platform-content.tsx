@@ -1,7 +1,7 @@
 "use client";
 
 import { BASE_BACKEND_API } from "@/constants";
-import { useGetPlatforms } from "@workspace/hooks";
+import { useGetPlatforms } from "@/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { MultilingualLink } from "@workspace/ui";
 
@@ -10,7 +10,6 @@ export function PlatformContent() {
 
   const { data: platforms } = useGetPlatforms({
     BASE_BACKEND_API,
-    isPublic: true,
   });
 
   return (

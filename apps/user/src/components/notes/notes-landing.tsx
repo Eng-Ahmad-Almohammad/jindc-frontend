@@ -1,11 +1,13 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { useGetFeedback } from "@/hooks/queries";
+import { useAuthStore } from "@/stores";
 import { UserRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { BreadcrumbsComponent } from "@workspace/ui";
+import { BreadcrumbsComponent, UnauthorizedAlert } from "@workspace/ui";
 import { formatDateForAPI } from "@workspace/utils";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 
 import { NotesTable } from "./notes-table";
 import { SearchBanner, SearchItems } from "./search-banner";
@@ -13,6 +15,7 @@ import { SearchBanner, SearchItems } from "./search-banner";
 export function NotesLanding() {
   const [page, setPage] = useState(1);
   const { locale } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
   const { breadcrumbs } = locale.user.noteManagement;
 
   const crumbs = [
@@ -65,20 +68,37 @@ export function NotesLanding() {
     setPage(1);
   };
 
+  const canReadFeedback = useMemo(
+    () =>
+      isAuthorized({
+        permissions: [
+          "cms.feedback.read_feedback",
+          "cms.feedback.write_feedback",
+        ],
+        permissionsMatrix,
+        operation: "or",
+      }),
+    [permissionsMatrix],
+  );
+
   return (
     <section className="   p-4 m-7">
       <BreadcrumbsComponent crumbs={crumbs} className="my-6" />
 
-      <div className="items-center space-y-4  rounded-2xl  shadow-md bg-white dark:bg-dark-gray-2">
-        <SearchBanner onSearch={handleSearch} />
+      {!canReadFeedback && <UnauthorizedAlert />}
 
-        <NotesTable
-          notes={notes}
-          count={count}
-          page={page}
-          onPageChange={setPage}
-        />
-      </div>
+      {canReadFeedback && (
+        <div className="items-center space-y-4  rounded-2xl  shadow-md bg-white dark:bg-dark-gray-2">
+          <SearchBanner onSearch={handleSearch} />
+
+          <NotesTable
+            notes={notes}
+            count={count}
+            page={page}
+            onPageChange={setPage}
+          />
+        </div>
+      )}
     </section>
   );
 }

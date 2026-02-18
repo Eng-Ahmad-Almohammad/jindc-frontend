@@ -35,7 +35,7 @@ export async function apiPatch<ResType, ReqType>({
       body: refinedBody,
     });
 
-    if (!response?.status || response?.status === 401) {
+    if (response?.status === 401) {
       const tokens = await refreshAccessToken(props);
 
       if (tokens) {

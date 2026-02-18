@@ -1,15 +1,118 @@
 "use client";
 
-import { useI18n } from "@workspace/i18n";
-import React from "react";
+import { isAuthorized } from "@/auth";
+import { TrendingKPIsListings } from "@/components";
+import { useAuthStore, useTrendingKPIsStore } from "@/stores";
+import { Button } from "@heroui/react";
+import { Filter, useFilters } from "@js-empire/emperor-ui";
+import { UserRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
+import { localize, useI18n } from "@workspace/i18n";
+import { Topic, WorkflowFilterStatus } from "@workspace/types";
+import { UnauthorizedAlert } from "@workspace/ui";
+import { Plus } from "lucide-react";
+import { usePathname } from "next/navigation";
+import React, { useMemo } from "react";
 
-export function TopicTrendingKpisTab() {
-  const { locale } = useI18n();
-  const { trendingKpisEmpty } = locale.user.topics;
+export function TopicTrendingKpisTab({ topic }: { topic?: Topic | null }) {
+  const { locale, lang } = useI18n();
+  const { push } = useCustomRouter();
+  const { permissionsMatrix } = useAuthStore();
+  const {
+    setHref,
+    appendToTrendingKpiDraft,
+    setIsPlacementsLocked,
+    clearTrendingKpiDraft,
+  } = useTrendingKPIsStore();
+
+  const pathname = usePathname();
+  const { filters } = useFilters<{ workflow_status?: WorkflowFilterStatus }>();
+  const { addNewKPI } = locale.user.kpis;
+  const { workflowStatus } = locale.common.global;
+
+  const workflowStatusOptions = [
+    { key: "published", label: workflowStatus.published },
+    { key: "draft", label: workflowStatus.draft },
+    { key: "submitted", label: workflowStatus.submitted },
+    { key: "under_review", label: workflowStatus.underReview },
+    { key: "rejected", label: workflowStatus.rejected },
+  ];
+
+  const { canReadTrendingKPI, canWriteTrendingKPI } = useMemo(
+    () => ({
+      canReadTrendingKPI: isAuthorized({
+        permissions: [
+          "kpi.kpiwithtrends.read_kpiwithtrends",
+          "content.contentnode.read_contentnode",
+        ],
+        permissionsMatrix,
+        operation: "and",
+      }),
+      canWriteTrendingKPI: isAuthorized({
+        permissions: ["kpi.kpiwithtrends.write_kpiwithtrends"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
+  const handleAddNewKPI = () => {
+    clearTrendingKpiDraft();
+
+    const hrefToNavigate = pathname?.slice(3);
+
+    appendToTrendingKpiDraft({
+      place: "main",
+      placements: [
+        {
+          id: topic?.id || "",
+          name: localize({ key: "name", lang, object: topic }) || "",
+        },
+      ],
+    });
+    setIsPlacementsLocked(true);
+    setHref(hrefToNavigate);
+    push({ href: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_1 });
+  };
+
+  if (!canReadTrendingKPI && !canWriteTrendingKPI) {
+    return <UnauthorizedAlert />;
+  }
 
   return (
-    <div className="flex flex-col gap-4 p-5">
-      <p className="text-center text-default-500">{trendingKpisEmpty}</p>
-    </div>
+    <section className="flex flex-col gap-4">
+      <div className="flex items-end gap-2 justify-end">
+        <Filter
+          paramKey="workflow_status"
+          type="select"
+          options={workflowStatusOptions}
+          className="w-fit"
+          selectProps={{
+            size: "sm",
+            label: workflowStatus.label,
+            defaultSelectedKeys: filters?.workflow_status
+              ? [filters?.workflow_status]
+              : undefined,
+          }}
+        />
+
+        {canWriteTrendingKPI && (
+          <Button
+            size="sm"
+            startContent={<Plus />}
+            color="primary"
+            onPress={handleAddNewKPI}
+          >
+            {addNewKPI?.addTrendingKPI}
+          </Button>
+        )}
+      </div>
+
+      <TrendingKPIsListings
+        topic_id={topic?.id || ""}
+        place="main"
+        workflow_status={filters?.workflow_status}
+      />
+    </section>
   );
 }
