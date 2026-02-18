@@ -46,7 +46,6 @@ export function CalendarToolbar({
   onFiltersChange,
   ariaYearLabel,
   ariaMonthLabel,
-  readOnly = false,
 }: CalendarToolbarProps) {
   const monthOptions = useMemo(
     () =>
@@ -101,13 +100,13 @@ export function CalendarToolbar({
       onBeforeViewChange?.(dateToUse);
       onDateChange?.(dateToUse);
       
-      // Map timeGridWeek to dayGridWeek when readOnly is true
-      const actualView = readOnly && view === "timeGridWeek" ? "dayGridWeek" : view;
+      // Always use dayGridWeek for week view (no time column)
+      const actualView = view === "timeGridWeek" ? "dayGridWeek" : view;
       api.changeView(actualView);
       api.gotoDate(dateToUse);
       onViewChange?.(view);
     },
-    [calendarApi, currentDate, onBeforeViewChange, onDateChange, onViewChange, readOnly],
+    [calendarApi, currentDate, onBeforeViewChange, onDateChange, onViewChange],
   );
 
   const handleMonthChange = useCallback(

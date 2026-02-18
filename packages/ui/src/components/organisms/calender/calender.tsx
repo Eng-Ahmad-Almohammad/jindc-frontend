@@ -86,6 +86,8 @@ export function CalendarComponent({
     updateEventMutation,
     queryClient,
   });
+
+  const { setSelectedDate, setEventsList } = useCalendarContext();
   const dayEventsContainer = useDayEventsPanelEffect(selectedDate);
 
   const calendarApi = useCallback(
@@ -138,7 +140,10 @@ export function CalendarComponent({
       month: date.getMonth(),
       year: date.getFullYear(),
     };
-  }, []);
+    // Clear selected date and events list when view changes
+    setSelectedDate("");
+    setEventsList([]);
+  }, [setSelectedDate, setEventsList]);
 
   const handleDatesSet = useCallback(
     (arg: { start: Date; end: Date; view: { type: string } }) => {
@@ -192,7 +197,12 @@ export function CalendarComponent({
               todayLabel={calender.actions.today}
               weekLabel={calender.views.week}
               monthLabel={calender.views.month}
-              onDateChange={setCurrentDate}
+              onDateChange={(date: Date) => {
+                setCurrentDate(date);
+                // Clear selected date and events list when navigating
+                setSelectedDate("");
+                setEventsList([]);
+              }}
               onViewChange={setCurrentView}
               onBeforeViewChange={onBeforeViewChange}
               baseBackendApi={baseBackendApi}

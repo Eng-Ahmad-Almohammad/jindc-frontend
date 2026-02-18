@@ -39,7 +39,6 @@ export function EventCardRow({
 
   return (
     <div
-      role="button"
       tabIndex={0}
       onKeyDown={(k) => k.key === "Enter" && onSelect()}
       className={`flex items-center justify-between gap-4 w-full p-4  bg-white transition-colors cursor-pointer ${lang === "ar" ? "text-right" : "text-left"}`}
