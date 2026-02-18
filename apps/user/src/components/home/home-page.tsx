@@ -12,8 +12,8 @@ import {
   LayoutTemplate,
   LucideIcon,
   MapPin,
-  Shield,
   Pen,
+  Shield,
   UserCircle,
 } from "lucide-react";
 import React, { useMemo } from "react";
@@ -29,8 +29,8 @@ type RouteKey =
   | "noteManagement"
   | "users"
   | "roles"
-  | "platforms";
-  | "applications"
+  | "platforms"
+  | "applications";
 
 interface RouteConfig {
   key: RouteKey;
