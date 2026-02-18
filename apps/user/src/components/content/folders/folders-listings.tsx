@@ -34,11 +34,11 @@ export function FoldersListings({
         </>
       )}
 
-      {data?.data?.length === 0 && (
+      {data?.data?.results?.length === 0 && (
         <p className="col-span-full text-center text-gray-500">{noFolders}</p>
       )}
 
-      {data?.data?.map((folder) => (
+      {data?.data?.results?.map((folder) => (
         <ContentCard
           key={folder?.id}
           resource={folder}

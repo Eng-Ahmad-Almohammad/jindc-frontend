@@ -3,7 +3,7 @@
 import { RightToAccessInformationForm } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
 import { Accordion, AccordionItem, Spinner } from "@heroui/react";
-import { useGetRightToAccessInformation } from "@workspace/hooks";
+import { useGetRightToAccessInformation } from "@/hooks";
 import { useI18n } from "@workspace/i18n";
 import React from "react";
 

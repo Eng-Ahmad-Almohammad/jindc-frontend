@@ -87,12 +87,9 @@ export function HelpCenterModal({
             nameAr="name_ar"
             nameEn="name_en"
             label={helpCenterName}
-            variant="bordered"
             inputType="input"
             isRequiredAr
             isRequiredEn
-            isDisabled={action === "create" ? isCreating : isUpdating}
-            defaultExpandedKeys={["lang"]}
           />
 
           <MultilingualInput
@@ -100,11 +97,9 @@ export function HelpCenterModal({
             nameAr="description_ar"
             nameEn="description_en"
             label={helpCenterDescription}
-            variant="bordered"
             inputType="textarea"
             isRequiredAr
             isRequiredEn
-            defaultExpandedKeys={["lang"]}
             textareaProps={{
               minRows: 10,
               maxRows: 10,

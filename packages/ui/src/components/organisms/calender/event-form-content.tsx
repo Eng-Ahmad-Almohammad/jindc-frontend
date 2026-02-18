@@ -6,7 +6,7 @@ import { localize, useI18n } from "@workspace/i18n";
 import { EventSchema } from "@workspace/schemas";
 import { CalendarEvent, Topic } from "@workspace/types";
 import {
-  ColorPicker,
+  CustomColorPicker,
   CustomDropdown,
   MultilingualInput,
   RecurrenceCard,
@@ -132,10 +132,10 @@ export function EventFormContent({
           inputType="input"
           isRequiredAr
           isRequiredEn
-          withAccordion={false}
           containerClassName="grid grid-cols-2 gap-3"
         />
-        <ColorPicker
+        <CustomColorPicker
+          inputType="free"
           control={control}
           name="event_color"
           label={modal.eventColor}
@@ -181,7 +181,6 @@ export function EventFormContent({
           inputType="input"
           isRequiredAr
           isRequiredEn
-          withAccordion={false}
           containerClassName="grid grid-cols-2 gap-3  "
         />
         <h3 className="font-bold border-b border-gray-5 pb-2">
@@ -196,7 +195,6 @@ export function EventFormContent({
           inputType="textarea"
           isRequiredAr
           isRequiredEn
-          withAccordion={false}
         />
         <h3 className="my-2 flex items-center border-b border-gray-5 pb-2 gap-2 font-bold">
           {modal.recurrence.title}

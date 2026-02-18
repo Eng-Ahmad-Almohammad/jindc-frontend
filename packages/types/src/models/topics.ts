@@ -1,3 +1,5 @@
+import { WorkflowStatus } from "@workspace/types";
+
 import { Section } from "./sections";
 
 export type Topic = {
@@ -18,6 +20,7 @@ export type Topic = {
   children_hierarchy?: Section[];
   sections?: Section[];
   metadata?: TopicMetadata;
+  status?: WorkflowStatus;
 };
 
 export type TopicMetadata = {

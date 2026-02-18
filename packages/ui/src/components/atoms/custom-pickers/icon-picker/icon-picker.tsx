@@ -50,13 +50,13 @@ export function IconPicker({
           : null;
 
         return (
-          <div className="h-fit gap-3 flex flex-col">
+          <div className={cn("h-fit gap-3 flex flex-col", className)}>
             <p className="font-bold">{label}</p>
 
             <Button
               color="primary"
               variant="ghost"
-              className={cn("w-fit", classNames?.trigger, className)}
+              className={cn("w-fit", classNames?.trigger)}
               onPress={onOpen}
               startContent={
                 LucideIcon ? (

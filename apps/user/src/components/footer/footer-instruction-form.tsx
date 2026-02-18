@@ -63,7 +63,6 @@ export function FooterInstructionForm({
               }[instruction?.service]
             : ""
         }
-        variant="bordered"
         inputType="textarea"
         defaultValueAr={instruction?.text_ar}
         defaultValueEn={instruction?.text_en}
@@ -77,7 +76,6 @@ export function FooterInstructionForm({
           minLength: 2,
           maxLength: 5000,
         }}
-        isDisabled={isUpdating}
         endContent={
           <Button
             type="submit"

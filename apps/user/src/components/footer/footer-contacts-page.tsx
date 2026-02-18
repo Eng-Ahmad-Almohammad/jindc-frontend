@@ -3,7 +3,7 @@
 import { FooterSocialMediaLink, SocialMediaLinkModal } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
 import { Button, Spinner, useDisclosure } from "@heroui/react";
-import { useGetSocialMediaLinks } from "@workspace/hooks";
+import { useGetSocialMediaLinks } from "@/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Plus } from "lucide-react";
 import React from "react";

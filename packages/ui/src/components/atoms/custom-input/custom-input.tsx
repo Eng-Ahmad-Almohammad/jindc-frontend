@@ -41,11 +41,10 @@ export function CustomInput<T extends FieldValues>({
       name={name}
       render={({ field, fieldState }) => {
         return (
-          <div className="flex flex-col gap-1">
+          <div className={cn("flex flex-col gap-1", className)}>
             <Input
               {...field}
               {...props}
-              className={cn(className)}
               labelPlacement="outside-top"
               variant="faded"
               radius="sm"

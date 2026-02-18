@@ -1,6 +1,6 @@
+import { apiGetPaginated } from "@/api";
 import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
-import { apiGetPaginated } from "@/api";
 import { CustomPaginatedResponse } from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
@@ -16,11 +16,11 @@ export function useGetSectionFolders({
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedResponse<Folder>>({
-    queryKey: ["GetFolders"],
+    queryKey: ["GetFolders", sectionId, topicId],
     queryFn: async () => {
       const sections = await apiGetPaginated<Folder>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.GET_SECTION_FOLDERS,
+        endpoint: BackendEndpoints.GET_SECTION_FOLDERS_ADMIN,
         lang,
         params: {
           limit: paginationLimit?.sections,

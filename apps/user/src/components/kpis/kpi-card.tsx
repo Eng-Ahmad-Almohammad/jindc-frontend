@@ -1,8 +1,6 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
 import {
-  Button,
   Card,
   CardBody,
   CardFooter,
@@ -10,16 +8,14 @@ import {
   CardProps,
   Chip,
   Tooltip,
-  addToast,
 } from "@heroui/react";
-import { useQueryClient } from "@tanstack/react-query";
-import { useRefreshKPIValue } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { KPI } from "@workspace/types";
 import { cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
-import { RefreshCcw, TrendingDown, TrendingUp } from "lucide-react";
+import { TrendingDown, TrendingUp } from "lucide-react";
 import React, { useMemo } from "react";
+import { KpiCardFooter } from "./kpi-card-footer";
 
 export function KPICard({
   kpi,
@@ -29,12 +25,7 @@ export function KPICard({
   className?: string;
   kpi: KPI;
 } & CardProps) {
-  const { lang, locale } = useI18n();
-  const queryClient = useQueryClient();
-  const { mutateAsync: refreshKPIValue, isPending: isRefreshing } =
-    useRefreshKPIValue();
-
-  const { buttons } = locale.common.global;
+  const { lang } = useI18n();
 
   const { name, description, unit } = useMemo(() => {
     const name = localize({
@@ -86,31 +77,6 @@ export function KPICard({
   }, [kpi]);
 
   const LucideIcon = getLucideIconComponent(kpi?.icon || "") || null;
-
-  const handleRefreshKPIValue = async () => {
-    const response = await refreshKPIValue({
-      kpiId: kpi?.id || "",
-      BASE_BACKEND_API: BASE_BACKEND_API,
-    });
-
-    if (response?.success) {
-      addToast({
-        title: response?.message,
-        color: "success",
-      });
-
-      setTimeout(async () => {
-        await queryClient.invalidateQueries({
-          queryKey: ["GetKPIs"],
-        });
-      }, 300);
-    } else {
-      addToast({
-        title: response?.message,
-        color: "danger",
-      });
-    }
-  };
 
   return (
     <Card shadow="sm" className={cn("", className)} {...props}>
@@ -196,17 +162,7 @@ export function KPICard({
       </CardBody>
 
       <CardFooter className="flex items-center justify-end gap-2">
-        <Tooltip content={buttons?.refresh}>
-          <Button
-            isIconOnly
-            size="sm"
-            variant="flat"
-            color="warning"
-            startContent={!isRefreshing && <RefreshCcw className="size-4" />}
-            onPress={handleRefreshKPIValue}
-            isLoading={isRefreshing}
-          />
-        </Tooltip>
+        <KpiCardFooter kpi={kpi} />
       </CardFooter>
     </Card>
   );

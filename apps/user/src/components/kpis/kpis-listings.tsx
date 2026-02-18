@@ -1,11 +1,14 @@
 "use client";
 
-import { KPICard } from "@/components";
-import { useGetKPIs } from "@/hooks";
-import { Skeleton } from "@heroui/react";
+import { KPICard, UpdateKpiModal } from "@/components";
+import { useDeleteKPI, useGetKPIs } from "@/hooks";
+import { useKPIsStore } from "@/stores";
+import { Skeleton, addToast } from "@heroui/react";
+import { useQueryClient } from "@tanstack/react-query";
 import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { PaginationComponent } from "@workspace/ui";
+import { WorkflowStatus } from "@workspace/types";
+import { ConfirmationModal, PaginationComponent } from "@workspace/ui";
 import React, { useState } from "react";
 
 export function KPIsListings({
@@ -13,25 +16,55 @@ export function KPIsListings({
   entityId,
   isDetailsKpi = false,
   place = "main",
+  workflow_status,
 }: {
   pageSize?: number;
   entityId?: string;
   isDetailsKpi?: boolean;
   place?: "main" | "gov" | "topic" | "section";
+  workflow_status?: WorkflowStatus;
 }) {
   const { locale } = useI18n();
   const [page, setPage] = useState(1);
+  const queryClient = useQueryClient();
+
+  const { selectedKpi, isDeleteModalOpen, setIsDeleteModalOpen } =
+    useKPIsStore();
+
   const { isPending, isRefetching, data } = useGetKPIs({
     page,
     pageSize,
     entityId,
     isDetailsKpi,
     place,
+    workflow_status,
   });
 
+  const { mutateAsync: deleteKPI, isPending: isDeleting } = useDeleteKPI();
+
   const { empty } = locale.common.global;
+  const { deleteKPI: deleteKPILocale } = locale.user.kpis;
 
   const isEmpty = data?.data?.results?.length === 0;
+
+  const handleDelete = async () => {
+    const response = await deleteKPI({ kpiId: selectedKpi?.id || "" });
+
+    addToast({
+      title: response?.message,
+      color: response?.success ? "success" : "danger",
+    });
+
+    if (response?.success) {
+      setIsDeleteModalOpen(false);
+
+      setTimeout(async () => {
+        await queryClient.invalidateQueries({
+          queryKey: ["GetKPIs"],
+        });
+      }, 500);
+    }
+  };
 
   return (
     <menu className="grid gap-4 p-5 md:grid-cols-3 lg:grid-cols-4">
@@ -57,6 +90,24 @@ export function KPIsListings({
         pageSize={paginationLimit?.kpis}
         setPage={setPage}
       />
+
+      <ConfirmationModal
+        title={deleteKPILocale.title}
+        content={deleteKPILocale.content}
+        isOpen={isDeleteModalOpen}
+        onOpenChange={setIsDeleteModalOpen}
+        confirmBtn={{
+          isLoading: isDeleting,
+          onPress: handleDelete,
+        }}
+        declineBtn={{
+          isDisabled: isDeleting,
+          disabled: isDeleting,
+          onPress: () => setIsDeleteModalOpen(false),
+        }}
+      />
+
+      <UpdateKpiModal />
     </menu>
   );
 }

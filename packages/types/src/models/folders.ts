@@ -1,4 +1,4 @@
-import { Dataset, Section } from "@workspace/types";
+import { Dataset, Section, WorkflowStatus } from "@workspace/types";
 
 export type Folder = {
   id: string;
@@ -13,6 +13,7 @@ export type Folder = {
   parent?: Section;
   title_en?: string;
   title_ar?: string;
+  status?: WorkflowStatus;
 };
 
 export type FolderMetadata = {

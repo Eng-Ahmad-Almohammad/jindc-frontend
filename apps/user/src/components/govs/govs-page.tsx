@@ -4,7 +4,7 @@ import { RouterCardItem, RouterCards } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
 import { Spinner } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
-import { useGetGovernorates } from "@workspace/hooks";
+import { useGetGovernorates } from "@/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent, HeroCard } from "@workspace/ui";
 import { MapPin } from "lucide-react";

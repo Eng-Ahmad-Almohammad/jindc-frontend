@@ -165,4 +165,12 @@ export const globalAr = {
     invalidPositiveInteger: "الرقم المدخل يجب أن يكون رقم صحيح موجب",
     invalidUrl: "الرابط غير صالح",
   },
+  workflowStatus: {
+    published: "منشور",
+    draft: "مسودة",
+    submitted: "مقدم",
+    underReview: "قيد المراجعة",
+    rejected: "مرفوض",
+    label: "الحالة",
+  },
 };

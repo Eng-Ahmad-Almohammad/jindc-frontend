@@ -143,13 +143,10 @@ export function PolicyModal({
             nameAr="title_ar"
             nameEn="title_en"
             label={policyTitle}
-            variant="bordered"
             inputType="input"
             isRequiredAr
             isRequiredEn
             withCounter
-            isDisabled={action === "create" ? isCreating : isUpdating}
-            defaultExpandedKeys={["lang"]}
           />
 
           <MultilingualInput
@@ -157,12 +154,10 @@ export function PolicyModal({
             nameAr="description_ar"
             nameEn="description_en"
             label={policyDescription}
-            variant="bordered"
             inputType="textarea"
             isRequiredAr
             isRequiredEn
             withCounter
-            defaultExpandedKeys={["lang"]}
             textareaProps={{
               minRows: 10,
               maxRows: 10,

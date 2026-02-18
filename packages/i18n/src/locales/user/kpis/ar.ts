@@ -39,4 +39,14 @@ export const kpisAr = {
     placements: "الاماكن",
     unit: "الوحدة",
   },
+  deleteKPI: {
+    title: "حذف المؤشر الرئيسي",
+    content: "هل أنت متأكد أنك تريد حذف هذا المؤشر الرئيسي؟",
+  },
+  updateKPI: {
+    title: "تعديل المؤشر الرئيسي",
+    enterDescription: "أدخل الوصف",
+    enterPreviousValue: "القيمة السابقة",
+    selectIconColor: "لون الأيقونة",
+  },
 };

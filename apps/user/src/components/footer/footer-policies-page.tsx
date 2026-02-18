@@ -5,7 +5,7 @@ import { BASE_BACKEND_API } from "@/constants";
 import { Button, Spinner } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
-import { useGetPolicies } from "@workspace/hooks";
+import { useGetPolicies } from "@/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Policy } from "@workspace/types";
 import { PaginationComponent } from "@workspace/ui";

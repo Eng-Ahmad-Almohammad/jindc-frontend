@@ -1,0 +1,91 @@
+"use client";
+
+import { BASE_BACKEND_API } from "@/constants";
+import { useKPIsStore } from "@/stores";
+import { Button, Tooltip, addToast } from "@heroui/react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRefreshKPIValue } from "@/hooks";
+import { useI18n } from "@workspace/i18n";
+import { KPI } from "@workspace/types";
+import { Edit2, RefreshCcw, Trash2 } from "lucide-react";
+import React from "react";
+
+export function KpiCardFooter({ kpi }: { kpi: KPI }) {
+  const { locale } = useI18n();
+  const queryClient = useQueryClient();
+  const { setSelectedKpi, setIsUpdateModalOpen, setIsDeleteModalOpen } =
+    useKPIsStore();
+
+  const { mutateAsync: refreshKPIValue, isPending: isRefreshing } =
+    useRefreshKPIValue();
+
+  const { buttons } = locale.common.global;
+
+  const handleRefresh = async () => {
+    const response = await refreshKPIValue({
+      kpiId: kpi?.id || "",
+      BASE_BACKEND_API: BASE_BACKEND_API,
+    });
+
+    if (response?.success) {
+      addToast({
+        title: response?.message,
+        color: "success",
+      });
+      setTimeout(async () => {
+        await queryClient.invalidateQueries({
+          queryKey: ["GetKPIs"],
+        });
+      }, 300);
+    } else {
+      addToast({
+        title: response?.message,
+        color: "danger",
+      });
+    }
+  };
+
+  return (
+    <div className="flex items-center justify-end gap-2">
+      <Tooltip content={buttons?.refresh}>
+        <Button
+          isIconOnly
+          size="sm"
+          variant="flat"
+          color="warning"
+          startContent={!isRefreshing && <RefreshCcw className="size-4" />}
+          onPress={handleRefresh}
+          isLoading={isRefreshing}
+        />
+      </Tooltip>
+
+      <Tooltip content={buttons?.edit}>
+        <Button
+          isIconOnly
+          size="sm"
+          variant="flat"
+          color="primary"
+          startContent={<Edit2 className="size-4" />}
+          onPress={() => {
+            setSelectedKpi(kpi);
+            setIsUpdateModalOpen(true);
+          }}
+        />
+      </Tooltip>
+
+      <Tooltip content={buttons?.delete}>
+        <Button
+          isIconOnly
+          size="sm"
+          variant="flat"
+          color="danger"
+          startContent={<Trash2 className="size-4" />}
+          onPress={() => {
+            setSelectedKpi(kpi);
+            setIsDeleteModalOpen(true);
+          }}
+        />
+      </Tooltip>
+    </div>
+  );
+}
