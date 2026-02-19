@@ -66,9 +66,7 @@ export function RoleDetailsPage() {
     );
   }
 
-  if (!canReadRoles) {
-    return <UnauthorizedAlert />;
-  }
+  if (!canReadRoles) return <UnauthorizedAlert />;
 
   return (
     <div className="flex flex-col gap-4">

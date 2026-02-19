@@ -13,9 +13,11 @@ import React from "react";
 export function ContentCardActions({
   resource,
   resourceType,
+  parent,
 }: {
   resource: Topic | Folder | Section;
   resourceType: "topic" | "section" | "folder";
+  parent?: string;
 }) {
   const { locale } = useI18n();
   const deleteDisclosure = useDisclosure();
@@ -157,6 +159,7 @@ export function ContentCardActions({
       <ContentModal
         resource={resource}
         resourceType={resourceType}
+        parent={parent}
         isOpen={editDisclosure?.isOpen}
         onOpenChange={editDisclosure?.onOpenChange}
         onClose={editDisclosure?.onClose}

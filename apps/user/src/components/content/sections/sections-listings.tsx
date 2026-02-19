@@ -8,16 +8,17 @@ import { Skeleton } from "@heroui/react";
 import { UserRoutes, paginationLimit } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
+import { Topic } from "@workspace/types";
 import { ContentCard, UnauthorizedAlert } from "@workspace/ui";
 import React, { useMemo } from "react";
 
-export function SectionsListings({ topicId }: { topicId: string }) {
+export function SectionsListings({ topic }: { topic?: Topic | null }) {
   const { locale } = useI18n();
   const { push } = useCustomRouter();
   const { permissionsMatrix } = useAuthStore();
 
   const { data, isPending, isRefetching } = useGetTopicSections({
-    topicId,
+    topicId: topic?.id as string,
   });
 
   const { noSections } = locale.user.topics;
@@ -59,7 +60,11 @@ export function SectionsListings({ topicId }: { topicId: string }) {
           resourceType="section"
           actions={
             canWriteSection && (
-              <ContentCardActions resource={section} resourceType="section" />
+              <ContentCardActions
+                resource={section}
+                resourceType="section"
+                parent={topic?.id as string}
+              />
             )
           }
           isPressable
@@ -68,7 +73,7 @@ export function SectionsListings({ topicId }: { topicId: string }) {
             push({
               href: UserRoutes.SECTION_DETAILS_PAGE.replace(
                 "TOPIC_ID",
-                topicId,
+                topic?.id as string,
               ).replace("SECTION_ID", section?.id || ""),
             })
           }

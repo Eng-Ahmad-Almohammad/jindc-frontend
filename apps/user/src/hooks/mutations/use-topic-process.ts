@@ -20,92 +20,49 @@ export function useTopicProcess() {
       resourceMetadataId,
       resourceType,
       processType,
+      parent,
     }: {
       data: Partial<ContentSchema>;
       resourceId?: string;
       resourceMetadataId?: string;
       resourceType: "topic" | "section" | "folder";
       processType: "create" | "update" | "delete";
+      parent?: string;
     }) => {
       const endpointMapping = {
         topic: {
-          create: {
-            public: BackendEndpoints.CREATE_TOPIC,
-            admin: BackendEndpoints.CREATE_TOPIC_ADMIN,
-          },
-          update: {
-            public: BackendEndpoints.UPDATE_TOPIC,
-            admin: BackendEndpoints.UPDATE_TOPIC_ADMIN,
-          },
-          delete: {
-            public: BackendEndpoints.DELETE_TOPIC,
-            admin: BackendEndpoints.DELETE_TOPIC_ADMIN,
-          },
+          create: BackendEndpoints.CREATE_TOPIC_ADMIN,
+          update: BackendEndpoints.UPDATE_TOPIC_ADMIN,
+          delete: BackendEndpoints.DELETE_TOPIC_ADMIN,
         },
         section: {
-          create: {
-            public: BackendEndpoints.CREATE_SECTION,
-            admin: BackendEndpoints.CREATE_SECTION_ADMIN,
-          },
-          update: {
-            public: BackendEndpoints.UPDATE_SECTION,
-            admin: BackendEndpoints.UPDATE_SECTION_ADMIN,
-          },
-          delete: {
-            public: BackendEndpoints.DELETE_SECTION,
-            admin: BackendEndpoints.DELETE_SECTION_ADMIN,
-          },
+          create: BackendEndpoints.CREATE_SECTION_ADMIN,
+          update: BackendEndpoints.UPDATE_SECTION_ADMIN,
+          delete: BackendEndpoints.DELETE_SECTION_ADMIN,
         },
         folder: {
-          create: {
-            public: BackendEndpoints.CREATE_FOLDER,
-            admin: BackendEndpoints.CREATE_FOLDER_ADMIN,
-          },
-          update: {
-            public: BackendEndpoints.UPDATE_FOLDER,
-            admin: BackendEndpoints.UPDATE_FOLDER_ADMIN,
-          },
-          delete: {
-            public: BackendEndpoints.DELETE_FOLDER,
-            admin: BackendEndpoints.DELETE_FOLDER_ADMIN,
-          },
+          create: BackendEndpoints.CREATE_FOLDER_ADMIN,
+          update: BackendEndpoints.UPDATE_FOLDER_ADMIN,
+          delete: BackendEndpoints.DELETE_FOLDER_ADMIN,
         },
       };
 
       const endpointMetadataMapping = {
         topic: {
-          create: {
-            public: BackendEndpoints.CREATE_TOPIC_METADATA,
-            admin: BackendEndpoints.CREATE_TOPIC_METADATA_ADMIN,
-          },
-          update: {
-            public: BackendEndpoints.UPDATE_TOPIC_METADATA,
-            admin: BackendEndpoints.UPDATE_TOPIC_METADATA_ADMIN,
-          },
+          create: BackendEndpoints.CREATE_TOPIC_METADATA_ADMIN,
+          update: BackendEndpoints.UPDATE_TOPIC_METADATA_ADMIN,
         },
         section: {
-          create: {
-            public: BackendEndpoints.CREATE_SECTION_METADATA,
-            admin: BackendEndpoints.CREATE_SECTION_METADATA_ADMIN,
-          },
-          update: {
-            public: BackendEndpoints.UPDATE_SECTION_METADATA,
-            admin: BackendEndpoints.UPDATE_SECTION_METADATA_ADMIN,
-          },
+          create: BackendEndpoints.CREATE_SECTION_METADATA_ADMIN,
+          update: BackendEndpoints.UPDATE_SECTION_METADATA_ADMIN,
         },
         folder: {
-          create: {
-            public: BackendEndpoints.CREATE_FOLDER_METADATA,
-            admin: BackendEndpoints.CREATE_FOLDER_METADATA_ADMIN,
-          },
-          update: {
-            public: BackendEndpoints.UPDATE_FOLDER_METADATA,
-            admin: BackendEndpoints.UPDATE_FOLDER_METADATA_ADMIN,
-          },
+          create: BackendEndpoints.CREATE_FOLDER_METADATA_ADMIN,
+          update: BackendEndpoints.UPDATE_FOLDER_METADATA_ADMIN,
         },
       };
 
-      const endpoint = endpointMapping[resourceType][processType]["admin"];
+      const endpoint = endpointMapping[resourceType][processType];
 
       const endpointMetadata = endpointMetadataMapping[resourceType];
 
@@ -129,12 +86,15 @@ export function useTopicProcess() {
       } else {
         const response = await (processType === "update" ? apiPatch : apiPost)<
           Topic,
-          Partial<ContentSchema>
+          Partial<ContentSchema & { parent?: string }>
         >({
           baseUrl: BASE_BACKEND_API,
           endpoint,
           lang,
-          body: data,
+          body: {
+            ...data,
+            parent,
+          },
           endpointReplacements,
         });
 
@@ -154,9 +114,7 @@ export function useTopicProcess() {
           >({
             baseUrl: BASE_BACKEND_API,
             endpoint:
-              endpointMetadata[resourceMetadataId ? "update" : "create"][
-                "admin"
-              ],
+              endpointMetadata[resourceMetadataId ? "update" : "create"],
             lang,
             body: data.metadata,
             endpointReplacements: {

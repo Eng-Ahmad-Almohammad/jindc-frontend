@@ -18,10 +18,11 @@ export function CreateDashboardHero() {
     clearDashboardDraft,
     dashboardDraft,
     setIsSafeToNavigate,
+    href,
   } = useDashboardStore();
   const { mutateAsync: createDashboard } = useCreateDashboard();
 
-  const { addNewDashboard, hero } = locale.user.dashboards;
+  const { addNewDashboard } = locale.user.dashboards;
   const { home } = locale.common.global.breadcrumbs;
   const { buttons } = locale.common.global;
 
@@ -36,7 +37,7 @@ export function CreateDashboardHero() {
 
       setTimeout(() => {
         clearDashboardDraft();
-        push({ href: UserRoutes.DASHBOARDS_UNPUBLISHED_PAGE });
+        push({ href: href || UserRoutes.HOME_PAGE });
       }, 1000);
     } else {
       addToast({
@@ -48,7 +49,6 @@ export function CreateDashboardHero() {
 
   const crumbs = [
     { route: UserRoutes.HOME_PAGE, title: home },
-    { route: UserRoutes.DASHBOARDS_UNPUBLISHED_PAGE, title: hero?.dashboards },
     {
       route: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_1,
       title: addNewDashboard.addNewDashboard,
@@ -87,7 +87,7 @@ export function CreateDashboardHero() {
     setIsSafeToNavigate,
     steps: [
       {
-        previousRoute: UserRoutes.DASHBOARDS_UNPUBLISHED_PAGE,
+        previousRoute: UserRoutes.HOME_PAGE,
         route: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_1,
         nextRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_2,
       },
@@ -157,9 +157,12 @@ export function CreateDashboardHero() {
               color="danger"
               className="ms-auto"
               onPress={() => {
+                const hrefToNavigate = href || UserRoutes.HOME_PAGE;
+
                 clearDashboardDraft();
                 setIsSafeToNavigate(false);
-                push({ href: UserRoutes.DASHBOARDS_UNPUBLISHED_PAGE });
+
+                push({ href: hrefToNavigate });
               }}
             >
               <p>{buttons?.cancel}</p>

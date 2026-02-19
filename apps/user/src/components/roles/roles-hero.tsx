@@ -70,41 +70,21 @@ export function RolesHero({
           </div>
         }
       >
-        <h1 className="text-xl font-bold text-brand-steel">
-          {roleDetails.title}
-        </h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-xl font-bold text-brand-steel">{role?.name}</h1>
 
-        <div className="grid gap-4 mt-4 sm:grid-cols-2">
-          <div className="flex flex-col gap-2">
-            <span className="text-sm font-medium text-default-500">
-              {roleDetails.name}:
-            </span>
-            {role?.name ?? ""}
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="text-sm font-medium text-default-500">
-              {roleDetails.description}:
-            </span>
-            {role?.description ?? "—"}
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="text-sm font-medium text-default-500">
-              {roleDetails.status}:
-            </span>
-
-            <Chip
-              color={role?.is_active ? "success" : "default"}
-              variant="flat"
-              size="sm"
-            >
-              {role?.is_active
-                ? rolesSettings.roleCard.active
-                : rolesSettings.roleCard.inactive}
-            </Chip>
-          </div>
+          <Chip
+            color={role?.is_active ? "success" : "default"}
+            variant="flat"
+            size="sm"
+          >
+            {role?.is_active
+              ? rolesSettings.roleCard.active
+              : rolesSettings.roleCard.inactive}
+          </Chip>
         </div>
+
+        <p>{role?.description ?? "—"}</p>
       </HeroCard>
     </Fragment>
   );

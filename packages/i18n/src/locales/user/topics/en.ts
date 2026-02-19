@@ -45,4 +45,22 @@ export const topicsEn = {
     published: "Published",
     unpublished: "Unpublished",
   },
+  disabledReasons: {
+    cannotCreateDatasetUnpublishedFolder:
+      "You can't create a dataset for an unpublished folder",
+    cannotCreateKpiUnpublishedTopic:
+      "You can't create a KPI for an unpublished topic",
+    cannotCreateKpiUnpublishedSection:
+      "You can't create a KPI for an unpublished section",
+    cannotCreateTrendingKpiUnpublishedTopic:
+      "You can't create a trending KPI for an unpublished topic",
+    cannotCreateTrendingKpiUnpublishedSection:
+      "You can't create a trending KPI for an unpublished section",
+    cannotCreateDashboardUnpublishedSection:
+      "You can't create a dashboard for an unpublished section",
+    cannotCreateSectionUnpublishedTopic:
+      "You can't create a section for an unpublished topic",
+    cannotCreateFolderUnpublishedSection:
+      "You can't create a folder for an unpublished section",
+  },
 };

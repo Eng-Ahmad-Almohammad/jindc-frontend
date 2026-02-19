@@ -3,11 +3,7 @@
 import { addToast } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
-import {
-  ConfirmationModal,
-  useCalendarContext,
-  useDeleteEvent,
-} from "@workspace/ui";
+import { ConfirmationModal, useCalendarContext } from "@workspace/ui";
 import React from "react";
 
 export function DeleteEventComponent() {
@@ -15,22 +11,19 @@ export function DeleteEventComponent() {
   const {
     deletionIsOpen,
     deletionEventId,
-    baseBackendApi,
     setDeletionIsOpen,
     setDeletionEventId,
+    deleteEvent,
   } = useCalendarContext();
+  
   const queryClient = useQueryClient();
-
-  const { mutateAsync: handleDelete, isPending: isDeleting } = useDeleteEvent({
-    BASE_BACKEND_API: baseBackendApi,
-  });
 
   const { setAllEvents, setEventsList, setSelectedEvent } =
     useCalendarContext();
   const { deleteConfirm } = locale.common.calender;
 
   const handleDeleteEvent = async () => {
-    const response = await handleDelete({
+    const response = await deleteEvent?.mutateAsync({
       id: deletionEventId || "",
     });
 
@@ -61,7 +54,7 @@ export function DeleteEventComponent() {
       onOpenChange={setDeletionIsOpen}
       confirmBtn={{
         onPress: handleDeleteEvent,
-        isLoading: isDeleting,
+        isLoading: deleteEvent?.isPending,
       }}
       declineBtn={{
         onPress: () => {

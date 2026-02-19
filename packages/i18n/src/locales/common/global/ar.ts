@@ -175,5 +175,8 @@ export const globalAr = {
     underReview: "قيد المراجعة",
     rejected: "مرفوض",
     label: "الحالة",
+    active: "نشط",
+    completed: "منتهي",
+    cancelled: "ملغي",
   },
 };

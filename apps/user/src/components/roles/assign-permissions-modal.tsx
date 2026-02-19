@@ -1,6 +1,7 @@
 "use client";
 
 import { useAssignPermissionsToRole, useGetPermissionsTree } from "@/hooks";
+import { getModelGroups } from "@/utils";
 import {
   Button,
   Card,
@@ -16,7 +17,6 @@ import {
 } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { localize, useI18n } from "@workspace/i18n";
-import { Permission, PermissionTree } from "@workspace/types";
 import React, { useEffect, useMemo, useState } from "react";
 
 type AssignPermissionsModalProps = {
@@ -26,32 +26,6 @@ type AssignPermissionsModalProps = {
   currentPermissionIds: string[];
   onSuccess?: () => void;
 };
-
-type ModelGroup = {
-  app: string;
-  model: string;
-  permissions: Permission[];
-};
-
-function getModelGroups(tree: PermissionTree | null | undefined): ModelGroup[] {
-  if (!tree) return [];
-  const groups: ModelGroup[] = [];
-  for (const app of Object.keys(tree)) {
-    const models = tree[app];
-    if (!models || typeof models !== "object") continue;
-    for (const model of Object.keys(models)) {
-      const actions = models[model];
-      if (!actions || typeof actions !== "object") continue;
-      const permissions = Object.values(actions).filter(
-        (p): p is Permission => p != null && typeof p === "object" && "id" in p,
-      );
-      if (permissions.length > 0) {
-        groups.push({ app, model, permissions });
-      }
-    }
-  }
-  return groups;
-}
 
 export function AssignPermissionsModal({
   isOpen,
@@ -133,9 +107,14 @@ export function AssignPermissionsModal({
           {modelGroups?.map(({ app, model, permissions }) => (
             <Card key={`${app}-${model}`} shadow="sm">
               <CardHeader className="flex flex-col gap-1 justify-start items-start w-fit">
-                <h3 className="text-lg font-semibold capitalize text-start">
-                  {model}
+                <h3 className="font-semibold capitalize text-start">
+                  {localize({
+                    key: "group_name",
+                    lang,
+                    object: permissions?.[0],
+                  })}
                 </h3>
+
                 <p className="text-sm text-default-500 text-start">{app}</p>
               </CardHeader>
 

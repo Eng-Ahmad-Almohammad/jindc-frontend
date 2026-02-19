@@ -92,14 +92,14 @@ export function CalendarToolbar({
     (view: "dayGridMonth" | "timeGridWeek") => {
       const api = calendarApi?.();
       if (!api) return;
-      
+
       // When switching to week view, use today's date instead of currentDate
       // This ensures we show the week containing today, not the month start
       const dateToUse = view === "timeGridWeek" ? new Date() : currentDate;
-      
+
       onBeforeViewChange?.(dateToUse);
       onDateChange?.(dateToUse);
-      
+
       // Always use dayGridWeek for week view (no time column)
       const actualView = view === "timeGridWeek" ? "dayGridWeek" : view;
       api.changeView(actualView);
@@ -150,7 +150,7 @@ export function CalendarToolbar({
           onPress={handlePrev}
           color="primary"
           isIconOnly
-          className={`${lang === "ar" ? "!rounded-r-lg" : "!rounded-l-lg"}`}
+          className={`${lang === "ar" ? "rounded-r-lg!" : "rounded-l-lg!"}`}
           startContent={
             <ChevronRight
               className={`${lang === "en" ? "rotate-180" : ""} size-4`}
@@ -162,7 +162,7 @@ export function CalendarToolbar({
           type="button"
           onPress={handleToday}
           color="primary"
-          className="border-x-1 border-gray-200"
+          className="border-x border-gray-200"
         >
           {todayLabel}
         </Button>
@@ -171,7 +171,7 @@ export function CalendarToolbar({
           onPress={handleNext}
           isIconOnly
           color="primary"
-          className={`${lang === "ar" ? "!rounded-l-lg" : "!rounded-r-lg"}`}
+          className={`${lang === "ar" ? "rounded-l-lg!" : "rounded-r-lg!"}`}
           startContent={
             <ChevronLeft
               className={`${lang === "en" ? "rotate-180" : ""} size-4`}

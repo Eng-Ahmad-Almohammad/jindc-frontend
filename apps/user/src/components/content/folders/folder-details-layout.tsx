@@ -7,7 +7,12 @@ import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Folder } from "@workspace/types";
-import { ContentNodeChip, HeroCard } from "@workspace/ui";
+import {
+  ContentNodeChip,
+  FeatureBlockedMessage,
+  HeroCard,
+  WorkflowStatusChip,
+} from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { Plus } from "lucide-react";
 import { useParams, usePathname } from "next/navigation";
@@ -24,9 +29,11 @@ export function FolderDetailsLayout({
   const { folderId } = useParams();
   const { push } = useCustomRouter();
   const { addNewDataset } = locale.user.datasets;
+  const { disabledReasons } = locale.user.topics;
   const pathname = usePathname();
   const { setHref, setIsNodeLocked, appendToDatasetDraft } = useDatasetStore();
   const { permissionsMatrix } = useAuthStore();
+  const isFolderUnpublished = !folder?.status || folder?.status !== "completed";
 
   const { canWriteDataset } = useMemo(
     () => ({
@@ -68,22 +75,31 @@ export function FolderDetailsLayout({
         <div className="flex items-center gap-2">
           {LucideIcon && <LucideIcon className="size-5" />}
           <h1 className="text-start text-lg font-bold">{folderName}</h1>
+
           <ContentNodeChip type="folder" />
+          <WorkflowStatusChip status={folder?.status} />
         </div>
 
         <p className="text-start opacity-60">{folderDescription}</p>
       </HeroCard>
 
-      {canWriteDataset && (
+      {!isFolderUnpublished && canWriteDataset && (
         <Button
           size="sm"
           color="primary"
-          startContent={<Plus />}
+          startContent={<Plus className="size-4" />}
           className="ms-auto"
           onPress={handleAddNewDataset}
         >
           {addNewDataset.addNewDataset}
         </Button>
+      )}
+
+      {isFolderUnpublished && (
+        <FeatureBlockedMessage
+          feature={disabledReasons.cannotCreateDatasetUnpublishedFolder}
+          onlyProvidedMessage
+        />
       )}
 
       {children}

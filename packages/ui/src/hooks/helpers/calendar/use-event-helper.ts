@@ -1,7 +1,6 @@
 "use client";
 
 import { addToast } from "@heroui/react";
-import type { CustomResponse } from "@workspace/api";
 import { localize, useI18n } from "@workspace/i18n";
 import {
   CalendarEvent,
@@ -17,10 +16,6 @@ const GET_EVENTS_QUERY_KEY = ["GetEvents"];
 
 type UseEventHelperParams = {
   initialEvents: CalendarEvent[];
-  updateEventMutation?: (params: {
-    id: string;
-    data: Partial<CreateEventPayload>;
-  }) => Promise<CustomResponse<CalendarEvent>>;
   queryClient?: QueryClient;
 };
 
@@ -30,7 +25,6 @@ type UseEventHelperParams = {
  */
 export function useEventHelper({
   initialEvents,
-  updateEventMutation,
   queryClient,
 }: UseEventHelperParams) {
   const { lang, locale } = useI18n();
@@ -53,6 +47,7 @@ export function useEventHelper({
     setEventsList,
     setSelectedDate,
     setSelectedEvent,
+    updateEvent,
   } = useCalendarContext();
 
   const normalizeDate = useCallback((date: string | Date): string => {
@@ -102,7 +97,7 @@ export function useEventHelper({
 
   const handleUpdateEvent = useCallback(
     async (id: string, payload: Partial<CreateEventPayload>) => {
-      if (!updateEventMutation) {
+      if (!updateEvent) {
         return { success: false, message: undefined };
       }
 
@@ -132,7 +127,7 @@ export function useEventHelper({
         }),
       );
 
-      const response = await updateEventMutation({ id, data: payload });
+      const response = await updateEvent?.mutateAsync({ id, data: payload });
       const labels = toastLabelsRef.current;
       addToast({
         title:
@@ -170,7 +165,7 @@ export function useEventHelper({
       };
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [updateEventMutation, queryClient],
+    [updateEvent, queryClient],
   );
 
   const handleDateClick = useCallback(

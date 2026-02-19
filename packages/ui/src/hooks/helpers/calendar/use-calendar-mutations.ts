@@ -2,14 +2,12 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import type { CreateEventPayload } from "@workspace/types";
-import { useUpdateEvent } from "@workspace/ui";
+import { useCalendarContext } from "@workspace/ui";
 import { useCallback, useMemo } from "react";
 
-export function useCalendarMutations({
-  baseBackendApi,
-}: {
-  baseBackendApi: string;
-}) {
+export function useCalendarMutations() {
+  const { updateEvent } = useCalendarContext();
+
   const queryClientInstance = useQueryClient();
   const queryClient = useMemo(
     () => ({
@@ -21,24 +19,20 @@ export function useCalendarMutations({
     [queryClientInstance],
   );
 
-  const { mutateAsync: updateEventMutation } = useUpdateEvent({
-    BASE_BACKEND_API: baseBackendApi,
-  });
-
   const handleUpdateEvent = useCallback(
     async (id: string, payload: Partial<CreateEventPayload>) => {
-      const response = await updateEventMutation({ id, data: payload });
+      const response = await updateEvent?.mutateAsync({ id, data: payload });
       return {
         success: response?.success ?? false,
         message: response?.message,
       };
     },
-    [updateEventMutation],
+    [updateEvent],
   );
 
   return {
     queryClient,
-    updateEventMutation,
+    updateEvent,
     handleUpdateEvent,
   };
 }

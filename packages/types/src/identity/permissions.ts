@@ -3,6 +3,8 @@ export interface Permission {
   code?: PermissionCode;
   description_en?: string;
   description_ar?: string;
+  group_name_ar?: string;
+  group_name_en?: string;
   app?: string;
   model?: string;
   action?: string;
@@ -27,11 +29,11 @@ export type PermissionCode =
   | "cms.feedback.read_feedback"
   | "cms.feedback.write_feedback"
   | "identity.user_role.write_user_role"
-  | "identity.role.read_role"
-  | "identity.permission.read_permission"
-  | "identity.role_permission.write_role_permission"
-  | "identity.role.write_role"
   | "identity.user.read_user"
+  | "identity.role.read_role"
+  | "identity.role.write_role"
+  | "identity.role_permission.write_role_permission"
+  | "identity.permission.read_permission"
   | "content.contentnode.read_contentnode"
   | "content.contentnode.write_contentnode"
   | "kpi.kpi.read_kpi"

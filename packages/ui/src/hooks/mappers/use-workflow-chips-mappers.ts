@@ -20,19 +20,19 @@ export function useWorkflowChipsMappers({ status }: WorkflowStatusChipProps): {
   if (status === "active")
     return {
       color: "primary",
-      content: workflowStatus?.published,
+      content: workflowStatus?.active,
     };
 
   if (status === "completed")
     return {
       color: "success",
-      content: workflowStatus?.underReview,
+      content: workflowStatus?.completed,
     };
 
   if (status === "cancelled")
     return {
       color: "danger",
-      content: workflowStatus?.rejected,
+      content: workflowStatus?.cancelled,
     };
 
   if (status === "draft")

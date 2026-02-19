@@ -27,6 +27,7 @@ export const govsEn = {
       numberOfPopulation: "Number of Population at End of Year",
       growthRate: "Growth Rate of Population (%)",
       save: "Save",
+      editGovClock: "Edit Gov Clock",
     },
   },
 };

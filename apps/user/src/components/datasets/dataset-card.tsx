@@ -68,11 +68,11 @@ export function DatasetCard({
       color: response?.success ? "success" : "danger",
     });
 
-    push({
-      href: dataset?.is_published
-        ? UserRoutes.DATASETS_UNPUBLISHED_PAGE
-        : UserRoutes.DATASETS_PUBLISHED_PAGE,
-    });
+    // push({
+    //   href: dataset?.is_published
+    //     ? UserRoutes.DATASETS_UNPUBLISHED_PAGE
+    //     : UserRoutes.DATASETS_PUBLISHED_PAGE,
+    // });
   };
 
   const handleEdit = () => {

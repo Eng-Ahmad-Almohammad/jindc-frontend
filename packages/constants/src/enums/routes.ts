@@ -32,8 +32,6 @@ export enum UserRoutes {
   PLATFORMS_PAGE = "/platforms",
 
   // dashboards
-  DASHBOARDS_UNPUBLISHED_PAGE = "/dashboards",
-  DASHBOARDS_PUBLISHED_PAGE = "/dashboards/published",
   DASHBOARDS_CREATE_PAGE_STEP_1 = "/dashboards/create",
   DASHBOARDS_CREATE_PAGE_STEP_2 = "/dashboards/create/place",
   DASHBOARDS_CREATE_PAGE_STEP_3 = "/dashboards/create/info",
@@ -67,8 +65,6 @@ export enum UserRoutes {
   LINEAR_DASHBOARDS_PAGE = "/linear",
 
   // datasets
-  DATASETS_UNPUBLISHED_PAGE = "/datasets",
-  DATASETS_PUBLISHED_PAGE = "/datasets/published",
   DATASETS_CREATE_PAGE_STEP_1 = "/datasets/create",
   DATASETS_CREATE_PAGE_STEP_2 = "/datasets/create/columns",
   DATASETS_CREATE_PAGE_STEP_3 = "/datasets/create/folder",

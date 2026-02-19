@@ -76,9 +76,7 @@ export function UsersListings() {
     setSelectedUserIds(new Set());
   };
 
-  if (!canReadUsers) {
-    return <UnauthorizedAlert />;
-  }
+  if (!canReadUsers) return <UnauthorizedAlert />;
 
   return (
     <div className="flex flex-col gap-4 relative">

@@ -7,6 +7,9 @@ import React, { useMemo, useState } from "react";
 export function CalendarProvider({
   children,
   baseBackendApi,
+  createEvent,
+  updateEvent,
+  deleteEvent,
 }: CalendarProviderProps) {
   const [deletionIsOpen, setDeletionIsOpen] = useState(false);
   const [deletionEventId, setDeletionEventId] = useState<string | null>(null);
@@ -39,6 +42,9 @@ export function CalendarProvider({
       setSelectedDate,
       allEvents,
       setAllEvents,
+      createEvent,
+      updateEvent,
+      deleteEvent,
     }),
     [
       deletionIsOpen,
@@ -58,6 +64,9 @@ export function CalendarProvider({
       setSelectedDate,
       allEvents,
       setAllEvents,
+      createEvent,
+      updateEvent,
+      deleteEvent,
     ],
   );
 

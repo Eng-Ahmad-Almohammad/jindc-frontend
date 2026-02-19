@@ -2,13 +2,14 @@
 
 import { isAuthorized } from "@/auth";
 import { DashboardCard } from "@/components";
+import { useSectionContext } from "@/components";
 import { useGetDashboards } from "@/hooks";
 import { useAuthStore, useDashboardStore } from "@/stores";
 import { Button, Skeleton } from "@heroui/react";
 import { UserRoutes, paginationLimit } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { UnauthorizedAlert } from "@workspace/ui";
+import { FeatureBlockedMessage, UnauthorizedAlert } from "@workspace/ui";
 import { Plus } from "lucide-react";
 import { usePathname } from "next/navigation";
 import React, { useMemo } from "react";
@@ -45,8 +46,12 @@ export function SectionDashboardsTab({ sectionId }: { sectionId: string }) {
     [permissionsMatrix],
   );
 
+  const section = useSectionContext();
   const { empty } = locale.common.global;
   const { addNewDashboard } = locale.user.dashboards;
+  const { disabledReasons } = locale.user.topics;
+  const isSectionUnpublished =
+    !section?.status || section?.status !== "completed";
 
   const handleAddNewDashboard = () => {
     clearDashboardDraft();
@@ -64,7 +69,7 @@ export function SectionDashboardsTab({ sectionId }: { sectionId: string }) {
 
   return (
     <section className="flex flex-col gap-4">
-      {canWriteDashboard && (
+      {!isSectionUnpublished && canWriteDashboard && (
         <Button
           size="sm"
           startContent={<Plus />}
@@ -74,6 +79,13 @@ export function SectionDashboardsTab({ sectionId }: { sectionId: string }) {
         >
           {addNewDashboard.addNewDashboard}
         </Button>
+      )}
+
+      {isSectionUnpublished && (
+        <FeatureBlockedMessage
+          feature={disabledReasons.cannotCreateDashboardUnpublishedSection}
+          onlyProvidedMessage
+        />
       )}
 
       <menu className="grid gap-4 p-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">

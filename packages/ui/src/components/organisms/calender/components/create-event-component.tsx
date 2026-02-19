@@ -14,11 +14,7 @@ import { useGetTopics } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { EventSchema, eventSchema } from "@workspace/schemas";
 import { CalendarEvent, CreateEventPayload } from "@workspace/types";
-import {
-  EventFormContent,
-  useCalendarContext,
-  useCreateEvent,
-} from "@workspace/ui";
+import { EventFormContent, useCalendarContext } from "@workspace/ui";
 import { normalizeDate } from "@workspace/utils";
 import { UploadCloud } from "lucide-react";
 import React from "react";
@@ -35,12 +31,9 @@ export function CreateEventComponent() {
     setAllEvents,
     setEventsList,
     selectedDate,
+    createEvent,
   } = useCalendarContext();
   const queryClient = useQueryClient();
-
-  const { mutateAsync: createEvent, isPending: isCreating } = useCreateEvent({
-    BASE_BACKEND_API: baseBackendApi,
-  });
 
   const { modal } = locale.common.calender;
 
@@ -110,12 +103,16 @@ export function CreateEventComponent() {
     const eventDate = new Date(selectedDateForAdd);
     const event_date = eventDate.toISOString();
 
-    const response = await createEvent({
+    console.log(createEvent?.mutateAsync);
+
+    const response = await createEvent?.mutateAsync({
       event_date,
       ...data,
       event_color: data.event_color ?? "#10b981",
       image: imageFile,
     } as CreateEventPayload);
+
+    console.log(response);
 
     addToast({
       title: response?.message,
@@ -170,7 +167,7 @@ export function CreateEventComponent() {
 
           <ModalBody className="max-h-[75vh] overflow-y-scroll">
             <EventFormContent
-              isLoading={isCreating}
+              isLoading={createEvent?.isPending}
               selectedDate={selectedDateForAdd}
               control={control}
               setValue={setValue}

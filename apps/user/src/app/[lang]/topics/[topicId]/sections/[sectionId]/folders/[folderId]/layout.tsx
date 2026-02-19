@@ -1,6 +1,6 @@
+import { apiGet } from "@/api";
 import { FolderDetailsLayout } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
-import { apiGet } from "@/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { Folder, LayoutCustomProps } from "@workspace/types";
 import React from "react";
@@ -18,7 +18,7 @@ export default async function Layout({
   const folder = await apiGet<Folder | null>({
     baseUrl: BASE_BACKEND_API,
     lang,
-    endpoint: BackendEndpoints.GET_FOLDER_DETAILS,
+    endpoint: BackendEndpoints.GET_FOLDER_DETAILS_ADMIN,
     endpointReplacements: {
       TOPIC_ID: topicId,
       SECTION_ID: sectionId,
