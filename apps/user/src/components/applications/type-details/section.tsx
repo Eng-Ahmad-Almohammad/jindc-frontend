@@ -11,7 +11,6 @@ export function Section({ details }: { details: ReviewPoolItem }) {
   const { sectionDetails } = locale.user.applications;
   const content = (details?.content_object_detail ??
     null) as ContentDetail | null;
-  console.log(content);
   const LucideIcon = getLucideIconComponent(
     content?.metadata?.icon ?? undefined,
   );

@@ -1,17 +1,16 @@
 "use client";
-import { Dashboard, Dataset,Folder, KPIs, KPIsTrends, MainTopic, Section } from "@/components";
+import {
+  Dashboard,
+  Dataset,
+  Folder,
+  KPIs,
+  KPIsTrends,
+  MainTopic,
+  Section,
+} from "@/components";
 import { ReviewPoolItem } from "@workspace/types";
-import { ClipboardCheck,  } from "lucide-react";
+import { ClipboardCheck } from "lucide-react";
 import React from "react";
-
-
-
-
-
-
-
-
-
 
 export function TypeDetailsCard({ details }: { details: ReviewPoolItem }) {
   const type = details?.content_type_display;

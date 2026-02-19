@@ -24,8 +24,7 @@ export function useGetLogs({
   object_id: string;
 }) {
   const { lang } = useI18n();
-  console.log("content_type", content_type);
-  console.log("object_id", object_id);
+
   return useQuery<CustomResponse<WorkflowAuditLogResponse>>({
     queryKey: ["GetAuditLog", content_type, object_id],
     queryFn: async () => {

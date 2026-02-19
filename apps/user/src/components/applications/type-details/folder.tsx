@@ -1,7 +1,7 @@
 import { DetailsCard } from "@/components";
 import { useI18n } from "@workspace/i18n";
 import { ContentDetail, ReviewPoolItem } from "@workspace/types";
-import {  Info } from "lucide-react";
+import { Info } from "lucide-react";
 import { Languages, Link } from "lucide-react";
 import React from "react";
 
@@ -10,7 +10,6 @@ export function Folder({ details }: { details: ReviewPoolItem }) {
   const { folderDetails } = locale.user.applications;
   const content = (details?.content_object_detail ??
     null) as ContentDetail | null;
-  console.log("content", content);
   const folderDetailsCard = [
     {
       icon: <Languages className="size-4 shrink-0" />,

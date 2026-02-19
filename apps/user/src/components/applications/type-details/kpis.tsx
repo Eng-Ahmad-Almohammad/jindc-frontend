@@ -32,7 +32,6 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
   const currentValue = content?.current_value;
   const previousValue = content?.previous_value;
   const LucideIcon = getLucideIconComponent(content?.icon ?? undefined);
-  console.log("content", content);
   const currentValueCard = [
     {
       icon: <Percent className="size-4 shrink-0" />,

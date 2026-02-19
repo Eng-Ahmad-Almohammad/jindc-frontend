@@ -14,7 +14,6 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
 
   const content = (details?.content_object_detail ??
     null) as DashboardType | null;
-  console.log("content", content);
 
   const dashboardCards = [
     {

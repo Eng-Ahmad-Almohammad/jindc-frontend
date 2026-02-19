@@ -58,7 +58,6 @@ export function Logs({
     content_type: normalizedContentType,
     object_id,
   });
-  console.log("data", data);
 
   const auditLogs = data?.data?.audit_logs ?? [];
   const hasLogs = auditLogs.length > 0;

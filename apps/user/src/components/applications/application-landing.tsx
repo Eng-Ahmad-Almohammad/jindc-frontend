@@ -104,8 +104,6 @@ export function ApplicationLanding() {
     variant: "assigned",
     content_type,
   });
-  console.log("reviewPoolData", reviewPoolData);
-  
 
   const submittedCount =
     reviewPoolData?.count ?? reviewPoolData?.data?.results?.length ?? 0;
