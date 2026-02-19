@@ -1,5 +1,6 @@
 "use client";
 import { ApplicationView } from "@/components";
+import { getContentTypeObject } from "@/hooks/helpers";
 import { Button, Card, CardBody, CardFooter, Skeleton } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { ReviewPoolItem } from "@workspace/types";
@@ -16,7 +17,7 @@ const TYPE_ICON_CLASS =
   "size-5 h-10 w-10 p-2 flex items-center justify-center rounded-xl text-white shrink-0";
 
 function getTypeIcon(item: ReviewPoolItem) {
-  switch (item.content_type) {
+  switch (item.content_type_display) {
     case "kpi":
     case "kpiwithtrends":
       return <ChartLine className={`${TYPE_ICON_CLASS} bg-primary`} />;
@@ -77,8 +78,8 @@ export function ApplicationsList({
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
                   {getTypeIcon(item)}
-                  <div className="flex flex-col gap-1">
-                    <span className="font-bold text-base text-foreground">
+                  <div className="flex item-start flex-col gap-1">
+                    <span className="font-bold text-start text-base text-foreground">
                       {localize({
                         key: "name",
                         lang,
@@ -86,7 +87,13 @@ export function ApplicationsList({
                       })}
                     </span>
                     <span className="text-xs w-fit px-2 p-1 rounded-full text-start bg-orange-1-50 text-orange-1 font-medium">
-                      {item.content_type_display}
+                      {localize({
+                        key: "name",
+                        lang,
+                        object: getContentTypeObject(
+                          item.content_type_display ?? "",
+                        ),
+                      })}
                     </span>
                   </div>
                 </div>

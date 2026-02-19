@@ -5,9 +5,11 @@ import type { ContentDetail, DetailsWithContent } from "@workspace/types";
 import { getLucideIconComponent } from "@workspace/utils";
 import {
   Calendar,
+  FileText,
   Info,
   PaintbrushVertical,
   Percent,
+  Pin,
   Tag,
   Target,
 } from "lucide-react";
@@ -30,7 +32,7 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
   const currentValue = content?.current_value;
   const previousValue = content?.previous_value;
   const LucideIcon = getLucideIconComponent(content?.icon ?? undefined);
-
+  console.log("content", content);
   const currentValueCard = [
     {
       icon: <Percent className="size-4 shrink-0" />,
@@ -46,7 +48,10 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
       icon: <Target className="size-4 shrink-0" />,
       title: indicatorDetails.icon,
       content: LucideIcon ? (
-        <LucideIcon className="size-8" />
+        <LucideIcon
+          className="size-8 shrink-0"
+          style={{ color: content?.icon_color ?? undefined }}
+        />
       ) : (
         <span className="text-default-500">—</span>
       ),
@@ -68,6 +73,7 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
         />
       ),
     },
+
     {
       icon: <PaintbrushVertical className="size-4 shrink-0" />,
       title: indicatorDetails.negativeColor,
@@ -86,16 +92,34 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
       content: localize({ object: content, key: "unit", lang: lang }) ?? "—",
     },
     {
-      icon: <PaintbrushVertical className="size-4 shrink-0" />,
-      title: indicatorDetails.iconColor,
+      icon: <Pin className="size-4 shrink-0" />,
+      title: indicatorDetails.placements,
       content: (
-        <div
-          className=" h-10 w-10  rounded-md "
-          style={{
-            backgroundColor: content?.icon_color ?? undefined,
-          }}
-        />
+        <div>
+          <div className="text-xl ">
+            {content?.placements?.[0]?.entity_type}
+          </div>
+          <div>
+            {localize({
+              object: content?.placements?.[0]?.entity_info,
+              key: "name",
+              lang,
+            }) ?? "—"}
+          </div>
+        </div>
       ),
+    },
+    {
+      icon: <FileText className="size-4 shrink-0" />,
+      title: indicatorDetails.description_en,
+      content: content?.description_en,
+      isSpanned: true,
+    },
+    {
+      icon: <FileText className="size-4 shrink-0" />,
+      title: indicatorDetails.description_ar,
+      content: content?.description_ar,
+      isSpanned: true,
     },
   ];
   return (
@@ -105,9 +129,16 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
         {indicatorDetails.title}
       </h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {currentValueCard.map((card) => (
-          <DetailsCard key={card.title} {...card} />
-        ))}
+        {currentValueCard.map((card) => {
+          const { isSpanned, ...cardProps } = card;
+          return isSpanned ? (
+            <div key={cardProps.title} className="sm:col-span-2">
+              <DetailsCard {...cardProps} />
+            </div>
+          ) : (
+            <DetailsCard key={cardProps.title} {...cardProps} />
+          );
+        })}
       </div>
     </div>
   );

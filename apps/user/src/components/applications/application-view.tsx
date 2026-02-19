@@ -117,7 +117,12 @@ export function ApplicationView({
                 <ModalBody className="px-3">
                   <ViewHeader icon={icon} contentDetail={contentDetail} />
                   <TypeDetailsCard details={mainDetails as ReviewPoolDetail} />
-                  <Logs />
+                  <Logs
+                    content_type_display={
+                      mainDetails?.content_type_display ?? ""
+                    }
+                    object_id={mainDetails?.object_id ?? ""}
+                  />
                   {isAssigned && (
                     <CustomTextarea
                       label={notes}

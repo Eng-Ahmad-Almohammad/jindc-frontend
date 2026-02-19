@@ -1,8 +1,17 @@
 "use client";
-import { KPIs, KPIsTrends, MainTopic, Section } from "@/components";
+import { Dashboard, Dataset,Folder, KPIs, KPIsTrends, MainTopic, Section } from "@/components";
 import { ReviewPoolItem } from "@workspace/types";
-import { ClipboardCheck } from "lucide-react";
+import { ClipboardCheck,  } from "lucide-react";
 import React from "react";
+
+
+
+
+
+
+
+
+
 
 export function TypeDetailsCard({ details }: { details: ReviewPoolItem }) {
   const type = details?.content_type_display;
@@ -12,22 +21,40 @@ export function TypeDetailsCard({ details }: { details: ReviewPoolItem }) {
         <KPIs details={details} />
       </div>
     );
-  } else if (type === "contentnode") {
+  } else if (type === "topic") {
     return (
       <div>
         <MainTopic topic={details} />
       </div>
     );
-  } else if (type === "kpiWithTrends") {
+  } else if (type === "kpiwithtrends") {
     return (
       <div>
-        <KPIsTrends />
+        <KPIsTrends details={details} />
       </div>
     );
-  } else if (type === "Section") {
+  } else if (type === "section") {
     return (
       <div>
-        <Section />
+        <Section details={details} />
+      </div>
+    );
+  } else if (type === "folder") {
+    return (
+      <div>
+        <Folder details={details} />
+      </div>
+    );
+  } else if (type === "dashboard") {
+    return (
+      <div>
+        <Dashboard details={details} />
+      </div>
+    );
+  } else if (type === "dataset") {
+    return (
+      <div>
+        <Dataset details={details} />
       </div>
     );
   }

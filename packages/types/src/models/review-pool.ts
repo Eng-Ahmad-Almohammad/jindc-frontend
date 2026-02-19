@@ -1,3 +1,4 @@
+import { SectionMetadata } from "./sections";
 import { TopicMetadata } from "./topics";
 
 export interface ReviewPoolItem {
@@ -36,7 +37,30 @@ export interface ReviewPoolAvailableAction {
   created_at?: string;
   updated_at?: string;
 }
-
+export type ReviewPoolPlacement = {
+  created_at?: string;
+  id?: string;
+  place_id?: string;
+  place_type?: "main" | "gov" | "topic";
+  place_info?: {
+    id?: string;
+    type?: "mainpage" | "govpage";
+  };
+  topic_info?: {
+    id?: string;
+    name_en?: string;
+    name_ar?: string;
+    type: "topic";
+  };
+  entity_id?: string;
+  entity_info?: {
+    code?: string;
+    id?: string;
+    name_en?: string;
+    name_ar?: string;
+  };
+  entity_type?: string;
+};
 export interface ReviewPoolDetail {
   id: string;
   workflow?: string;
@@ -92,11 +116,20 @@ export type ContentDetail = {
   refresh_period?: string | null;
   positive_change_color?: string | null;
   negative_change_color?: string | null;
+  description_en?: string | null;
+  description_ar?: string | null;
   unit?: string | null;
   icon_color?: string | null;
   name_en?: string | null;
   name_ar?: string | null;
   topic_metadata?: TopicMetadata;
+  placements?: ReviewPoolPlacement[];
+  metadata?: SectionMetadata;
+  parent?: {
+    id?: string;
+    name_en?: string;
+    name_ar?: string;
+  };
 };
 
 export type DetailsWithContent = ReviewPoolItem & {

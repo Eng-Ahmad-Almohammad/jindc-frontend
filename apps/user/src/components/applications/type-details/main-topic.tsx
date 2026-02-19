@@ -3,7 +3,7 @@ import { DetailsCard } from "@/components";
 import { useI18n } from "@workspace/i18n";
 import { ContentDetail, DetailsWithContent } from "@workspace/types";
 import { getLucideIconComponent } from "@workspace/utils";
-import { Info, Tag } from "lucide-react";
+import { FileText, Info, Tag } from "lucide-react";
 import React from "react";
 
 export function MainTopic({ topic }: { topic: DetailsWithContent }) {
@@ -34,6 +34,19 @@ export function MainTopic({ topic }: { topic: DetailsWithContent }) {
       ) : (
         <span className="text-default-500">—</span>
       ),
+      isSpanned: true,
+    },
+    {
+      icon: <FileText className="size-4 shrink-0" />,
+      title: topicDetails.description_ar,
+      content: content?.description_ar,
+      isSpanned: true,
+    },
+    {
+      icon: <FileText className="size-4 shrink-0" />,
+      title: topicDetails.description_en,
+      content: content?.description_en,
+      isSpanned: true,
     },
   ];
   return (
@@ -43,9 +56,16 @@ export function MainTopic({ topic }: { topic: DetailsWithContent }) {
         {topicDetails.title}
       </h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {detailsContent.map((content) => (
-          <DetailsCard key={content.title ?? ""} {...content} />
-        ))}
+        {detailsContent.map((content) => {
+          const { isSpanned, ...cardProps } = content;
+          return isSpanned ? (
+            <div key={cardProps.title ?? ""} className="sm:col-span-2">
+              <DetailsCard {...cardProps} />
+            </div>
+          ) : (
+            <DetailsCard key={cardProps.title ?? ""} {...cardProps} />
+          );
+        })}
       </div>
     </div>
   );

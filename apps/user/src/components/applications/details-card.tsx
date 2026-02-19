@@ -18,7 +18,7 @@ export function DetailsCard({
           {icon}
           <span className="text-sm font-medium">{title}</span>
         </div>
-        <p className="text-2xl font-medium text-start">{content}</p>
+        <p className="text-xl font-medium text-start">{content}</p>
       </CardBody>
     </Card>
   );

@@ -29,3 +29,4 @@ export * from "./use-get-events";
 export * from "./use-get-platforms";
 export * from "./use-get-pool";
 export * from "./use-get-pool-details";
+export * from "./use-get-logs";

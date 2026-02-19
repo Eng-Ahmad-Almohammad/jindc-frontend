@@ -253,4 +253,5 @@ export enum BackendEndpoints {
   GET_ASSIGNED_DETAILS = "/workflow/assigned/INSTANCE_ID/",
   UNCLAIM_ASSIGNED = "/workflow/assigned/INSTANCE_ID/unclaim/",
   POST_ASSIGNED_ACTION = "/workflow/assigned/INSTANCE_ID/action/",
+  GET_AUDIT_LOG = "/workflow/audit-log/CONTENT_TYPE/OBJECT_ID/",
 }
