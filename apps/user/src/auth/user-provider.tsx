@@ -23,7 +23,6 @@ export function UserProvider({ children }: UserProviderProps) {
       if (!userId) return;
 
       const { user, permissionsMatrix } = await getUserPermissionsAction({
-        userId,
         lang,
       });
 

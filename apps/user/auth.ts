@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable no-unsafe-optional-chaining */
 import { setCookieAction } from "@/actions";
 import { apiGet } from "@/api";
 import { BASE_BACKEND_API } from "@/constants";
@@ -57,19 +59,18 @@ export const { handlers, signOut, auth } = NextAuth({
         // check if the user exist
         const userResponse = await apiGet<AuthUser>({
           baseUrl: BASE_BACKEND_API,
-          endpoint: BackendEndpoints.GET_USER_DETAILS?.replace(
-            "USER_ID",
-            user?.user_id,
-          ),
+          endpoint: BackendEndpoints.GET_CURRENT_USER_PROFILE,
           lang: LangKey.ARABIC,
         });
 
         // if the user exists, continue to sign-in
         if (userResponse?.data) {
+          const { roles, effective_permissions, ...rest } = userResponse?.data;
+
           return {
             ...token,
             ...user,
-            ...userResponse?.data,
+            ...rest,
           };
         }
       }
@@ -78,7 +79,26 @@ export const { handlers, signOut, auth } = NextAuth({
     },
     // called after the jwt function is finished
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    session: ({ session, token }: { session: any; token: any }) => {
+    session: async ({ session, token }: { session: any; token: any }) => {
+      const userResponse = await apiGet<AuthUser>({
+        baseUrl: BASE_BACKEND_API,
+        endpoint: BackendEndpoints.GET_CURRENT_USER_PROFILE,
+        lang: LangKey.ENGLISH,
+      });
+
+      if (userResponse?.data) {
+        const { roles, effective_permissions, ...rest } = userResponse?.data;
+
+        return {
+          ...session,
+          user: {
+            ...session.user,
+            ...token,
+            ...rest,
+          },
+        };
+      }
+
       return {
         ...session,
         user: {

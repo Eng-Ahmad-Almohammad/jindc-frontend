@@ -1,25 +1,30 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { useUpdateInstructions } from "@/hooks";
 import { FooterInstructionSchema, footerInstructionSchema } from "@/schemas";
+import { useAuthStore } from "@/stores";
 import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { Instruction } from "@workspace/types";
-import { MultilingualInput } from "@workspace/ui";
-import React from "react";
+import { FeatureBlockedMessage, MultilingualInput } from "@workspace/ui";
+import React, { useMemo } from "react";
 import { useForm } from "react-hook-form";
 
 type FooterInstructionFormProps = {
   instruction?: Instruction | null;
+  feature?: string;
 };
 
 export function FooterInstructionForm({
   instruction,
+  feature,
 }: FooterInstructionFormProps) {
   const { locale } = useI18n();
   const queryClient = useQueryClient();
+  const { permissionsMatrix } = useAuthStore();
 
   const { mutateAsync: updateInstruction, isPending: isUpdating } =
     useUpdateInstructions();
@@ -30,6 +35,15 @@ export function FooterInstructionForm({
   });
 
   const { buttons } = locale.common.global;
+
+  const canWriteServiceInstruction = useMemo(
+    () =>
+      isAuthorized({
+        permissions: ["cms.serviceinstruction.write_serviceinstruction"],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
 
   const onSubmit = async (data: FooterInstructionSchema) => {
     const response = await updateInstruction({
@@ -48,6 +62,10 @@ export function FooterInstructionForm({
       });
     }, 1000);
   };
+
+  if (!canWriteServiceInstruction) {
+    return <FeatureBlockedMessage feature={feature || ""} />;
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>

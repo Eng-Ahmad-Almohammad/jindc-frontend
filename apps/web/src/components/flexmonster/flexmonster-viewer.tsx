@@ -1,8 +1,8 @@
 "use client";
 
 import { BASE_BACKEND_API } from "@/constants";
+import { useGetFlexmonsterDataset } from "@/hooks";
 import { Skeleton } from "@heroui/react";
-import { useGetFlexmonsterDataset } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { useTheme } from "next-themes";
 import dynamic from "next/dynamic";

@@ -5,10 +5,11 @@ import {
   useGetGovernorate,
   useGovernoratePopulationCalculation,
 } from "@/hooks";
+import { useGetGovernorates } from "@/hooks";
 import { useMapStore } from "@/stores";
 import { Button, Card, Spinner } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
-import { useCustomRouter, useGetGovernorates } from "@workspace/hooks";
+import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { NumericClock, cn } from "@workspace/ui";
 import { ArrowRightIcon, XIcon } from "lucide-react";

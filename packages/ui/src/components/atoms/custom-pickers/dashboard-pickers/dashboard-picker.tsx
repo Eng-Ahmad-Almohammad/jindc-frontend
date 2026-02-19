@@ -1,7 +1,6 @@
 "use client";
 
 import { Card, CardBody, Spinner } from "@heroui/react";
-import { useGetAvailableDashboards } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { DashboardPickerProps, cn } from "@workspace/ui";
 import React from "react";
@@ -11,15 +10,13 @@ export function DashboardPicker<T extends FieldValues>({
   control,
   name,
   label,
-  BASE_BACKEND_API,
   className = "",
   onChange,
   defaultValue,
+  isPending,
+  data,
 }: DashboardPickerProps<T>) {
   const { locale } = useI18n();
-  const { data, isPending } = useGetAvailableDashboards({
-    BASE_BACKEND_API,
-  });
 
   const { empty } = locale.common.global;
 

@@ -101,15 +101,19 @@ export function ClockLanding() {
     }
   }, [clockKingdomData, reset]);
 
-  const { canEditGlobalClock } = useMemo(
+  const { canEditGlobalClock, canReadGlobalClock } = useMemo(
     () => ({
       canEditGlobalClock: isAuthorized({
         permissions: [
           "config.populationglobalvariables.write_populationglobalvariables",
+        ],
+        permissionsMatrix,
+      }),
+      canReadGlobalClock: isAuthorized({
+        permissions: [
           "config.populationglobalvariables.read_populationglobalvariables",
         ],
         permissionsMatrix,
-        operation: "or",
       }),
     }),
     [permissionsMatrix],
@@ -180,7 +184,7 @@ export function ClockLanding() {
     }
   };
 
-  if (!canEditGlobalClock) {
+  if (!canReadGlobalClock || !canEditGlobalClock) {
     return <UnauthorizedAlert />;
   }
 
@@ -206,11 +210,13 @@ export function ClockLanding() {
             />
           ))}
 
-          <div className="col-span-full flex justify-end">
-            <Button className="my-5" type="submit" color="primary">
-              {save}
-            </Button>
-          </div>
+          {canEditGlobalClock && (
+            <div className="col-span-full flex justify-end">
+              <Button className="my-5" type="submit" color="primary">
+                {save}
+              </Button>
+            </div>
+          )}
         </form>
       </section>
     </div>

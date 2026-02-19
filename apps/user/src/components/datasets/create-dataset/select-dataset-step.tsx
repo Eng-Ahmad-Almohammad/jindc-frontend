@@ -1,22 +1,28 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
+import { useGetAvailableDatasets } from "@/hooks";
 import { CreateDatasetSchema, createDatasetSchema } from "@/schemas";
 import { useDatasetStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
 import { DatasetPicker } from "@workspace/ui";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export function SelectDatasetStep() {
   const { locale } = useI18n();
+  const [page, setPage] = useState(1);
+
   const {
     appendToDatasetDraft,
     datasetDraft,
     setIsSafeToNavigate,
     removeFromDatasetDraft,
   } = useDatasetStore();
+
+  const { data, isPending } = useGetAvailableDatasets({
+    page,
+  });
 
   const { control, watch, setValue } = useForm<CreateDatasetSchema>({
     mode: "all",
@@ -43,9 +49,12 @@ export function SelectDatasetStep() {
       control={control}
       name="superset_id"
       className="mt-5"
-      BASE_BACKEND_API={BASE_BACKEND_API}
       label={addNewDataset.selectDataset}
       defaultValue={datasetDraft?.superset_id}
+      isPending={isPending}
+      data={data}
+      page={page}
+      setPage={setPage}
       onChange={({ value, superset_table_name }) => {
         if (value) {
           appendToDatasetDraft({

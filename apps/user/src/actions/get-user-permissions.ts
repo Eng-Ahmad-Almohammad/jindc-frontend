@@ -1,15 +1,13 @@
 "use server";
 
-import { BASE_BACKEND_API } from "@/constants";
 import { apiGet } from "@/api";
+import { BASE_BACKEND_API } from "@/constants";
 import { BackendEndpoints } from "@workspace/constants";
 import { AuthUser, PermissionsMatrix } from "@workspace/types";
 
 export async function getUserPermissionsAction({
-  userId,
   lang,
 }: {
-  userId: string;
   lang: string;
 }): Promise<{
   user: AuthUser | null;
@@ -18,10 +16,7 @@ export async function getUserPermissionsAction({
   const user = await apiGet<AuthUser>({
     baseUrl: BASE_BACKEND_API,
     lang,
-    endpoint: BackendEndpoints.GET_USER_DETAILS,
-    endpointReplacements: {
-      USER_ID: userId,
-    },
+    endpoint: BackendEndpoints.GET_CURRENT_USER_PROFILE,
   });
 
   if (!user?.data?.id)

@@ -75,7 +75,7 @@ export function RoleCard({
       color: "primary",
       icon: <Eye className="size-4" />,
       onPress: handlePress,
-      isVisible: canViewRoles,
+      isVisible: canViewRoles || canWriteRoles,
     },
     {
       label: buttons?.edit,

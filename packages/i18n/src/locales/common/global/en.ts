@@ -17,6 +17,7 @@ export const globalEn = {
     dashboards: "No dashboards available",
     folders: "No folders available",
     kpis: "No KPIs available",
+    trendingKpis: "No KPIs with charts available",
     placements: "No placements available",
     sections: "No sub-topics available",
     topics: "No main topics yet. Add your first topic to get started.",
@@ -94,6 +95,7 @@ export const globalEn = {
     resetZoom: "Reset Zoom",
     add: "Add",
     reset: "Reset",
+    submit: "Submit",
   },
   numbers: {
     billion: "Billion",
@@ -129,6 +131,7 @@ export const globalEn = {
     description:
       "You don't have permission to view this page. If you believe this is an error, please contact your administrator.",
     backHome: "Back to home",
+    featureBlocked: "You don't have access to this feature: {feature}",
   },
   underProcess: {
     title: "This page is under development",

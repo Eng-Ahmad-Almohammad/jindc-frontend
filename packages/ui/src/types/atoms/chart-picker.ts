@@ -1,3 +1,5 @@
+import { CustomPaginatedSupersetResponse } from "@workspace/api";
+import { AvailableChart } from "@workspace/types";
 import { Control, FieldValues, Path } from "react-hook-form";
 
 export type BigNumberPickerProps<T extends FieldValues = FieldValues> = {
@@ -5,7 +7,8 @@ export type BigNumberPickerProps<T extends FieldValues = FieldValues> = {
   name: Path<T>;
   label: string;
   className?: string;
-  BASE_BACKEND_API: string;
   onChange?: (value: T[Path<T>] | null) => void;
   defaultValue?: T[Path<T>];
+  isPending?: boolean;
+  data?: CustomPaginatedSupersetResponse<AvailableChart>;
 };

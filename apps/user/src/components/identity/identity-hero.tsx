@@ -1,7 +1,5 @@
 "use client";
 
-import { IdentityTabsNavigator } from "@/components";
-import { Divider } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent } from "@workspace/ui";
@@ -49,16 +47,12 @@ export function IdentityHero() {
   ];
 
   return (
-    <section className="flex flex-col gap-2">
-      <BreadcrumbsComponent
-        crumbs={
-          pathname.includes(UserRoutes.USERS_SETTINGS_PAGE)
-            ? userCrumbs
-            : roleCrumbs
-        }
-      />
-      <Divider />
-      <IdentityTabsNavigator />
-    </section>
+    <BreadcrumbsComponent
+      crumbs={
+        pathname.includes(UserRoutes.USERS_SETTINGS_PAGE)
+          ? userCrumbs
+          : roleCrumbs
+      }
+    />
   );
 }

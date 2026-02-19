@@ -1,17 +1,33 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { RightToAccessInformationForm } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
-import { Accordion, AccordionItem, Spinner } from "@heroui/react";
 import { useGetRightToAccessInformation } from "@/hooks";
+import { useAuthStore } from "@/stores";
+import { Accordion, AccordionItem, Spinner } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
-import React from "react";
+import { FeatureBlockedMessage } from "@workspace/ui";
+import React, { useMemo } from "react";
+
+const RIGHT_TO_ACCESS_INFORMATION_WRITE_PERMISSION =
+  "cms.righttoaccessinformation.write_righttoaccessinformation";
 
 export function FooterLinks() {
   const { locale } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
 
   const { rightToAccessInformation } = locale.user.footer;
   const { buttons } = locale.common.global;
+
+  const canWriteRightToAccessInformation = useMemo(
+    () =>
+      isAuthorized({
+        permissions: [RIGHT_TO_ACCESS_INFORMATION_WRITE_PERMISSION],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
 
   const { data, isPending } = useGetRightToAccessInformation({
     BASE_BACKEND_API: BASE_BACKEND_API,
@@ -25,6 +41,10 @@ export function FooterLinks() {
         <Spinner color="primary" size="lg" />
       </div>
     );
+  }
+
+  if (!canWriteRightToAccessInformation) {
+    return <FeatureBlockedMessage feature={rightToAccessInformation} />;
   }
 
   return (

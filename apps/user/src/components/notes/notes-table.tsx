@@ -39,11 +39,13 @@ export function NotesTable({
     const totalPages = Math.ceil(count / recordsPerPage);
     return { recordsPerPage, totalPages };
   }, [count]);
+
   const { mutateAsync: createReply, isPending } = useReplyFeedback();
   const queryClient = useQueryClient();
 
   const { id, category, sender, note, date, status, email } =
     locale.user.noteManagement.tableHeader;
+
   const { replySuccess, replyError } = locale.user.noteManagement.errorMessages;
   const tableHeader = [id, category, sender, note, email, date, status];
 

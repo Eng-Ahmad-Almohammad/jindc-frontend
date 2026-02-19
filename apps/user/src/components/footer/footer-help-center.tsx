@@ -1,37 +1,46 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { FooterHelpCenterCard, HelpCenterModal } from "@/components";
-import { BASE_BACKEND_API } from "@/constants";
 import { useDeleteHelpCenter } from "@/hooks";
+import { useGetHelpCenter } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import { Button, Spinner, addToast } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useGetHelpCenter } from "@/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { HelpCenterCard } from "@workspace/types";
-import { ConfirmationModal } from "@workspace/ui";
+import { ConfirmationModal, UnauthorizedAlert } from "@workspace/ui";
 import { Plus } from "lucide-react";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 
 export function FooterHelpCenter() {
   const { locale, lang } = useI18n();
   const addModalDisclosure = useDisclosure();
   const queryClient = useQueryClient();
   const deleteDisclosure = useDisclosure();
+  const { permissionsMatrix } = useAuthStore();
   const [selectedCard, setSelectedCard] = useState<HelpCenterCard | null>(null);
 
   const { mutateAsync: deleteHelpCenter, isPending: isDeleting } =
     useDeleteHelpCenter();
 
-  const { data: helpCenterResponse, isPending } = useGetHelpCenter({
-    BASE_BACKEND_API: BASE_BACKEND_API,
-  });
+  const { data: helpCenterResponse, isPending } = useGetHelpCenter();
 
   const { addHelpCenter, emptyHelpCenter } = locale.user.footer;
   const { deleteHelpCenter: deleteHelpCenterLabel } = locale.user.footer;
 
   const cards = helpCenterResponse?.data || [];
   const isEmpty = !isPending && cards.length === 0;
+
+  const canWriteHelpCenter = useMemo(
+    () =>
+      isAuthorized({
+        permissions: ["cms.helpcenter.write_helpcenter"],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
 
   const handleDelete = async () => {
     const response = await deleteHelpCenter({
@@ -56,6 +65,10 @@ export function FooterHelpCenter() {
 
   if (isPending)
     return <Spinner color="primary" size="lg" className="mx-auto my-20" />;
+
+  if (!canWriteHelpCenter) {
+    return <UnauthorizedAlert />;
+  }
 
   return (
     <section className="flex flex-col gap-7 px-5">

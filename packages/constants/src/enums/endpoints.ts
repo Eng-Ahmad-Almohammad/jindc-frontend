@@ -9,6 +9,7 @@ export enum BackendEndpoints {
   // auth user management
   GET_USERS = "/auth/users/",
   GET_USER_DETAILS = "/auth/users/USER_ID/",
+  GET_CURRENT_USER_PROFILE = "/auth/profile/",
   UPDATE_USER_ROLES = "/auth/users/USER_ID/roles/",
   GET_ROLES = "/auth/roles/",
   GET_ROLE_DETAILS = "/auth/roles/ROLE_ID/",
@@ -131,9 +132,14 @@ export enum BackendEndpoints {
   CREATE_KPI = "/kpis/admin/",
   GET_AVAILABLE_CHARTS = "/superset/chart/",
   GET_AVAILABLE_PLACEMENTS = "/kpis/admin/available-placements/",
+  GET_AVAILABLE_PLACEMENTS_TRENDING_KPIS = "/kpis/with-trends/admin/available-placements/",
   REFRESH_KPI_VALUE = "/kpis/admin/KPI_ID/refresh/",
   DELETE_KPI = "/kpis/admin/KPI_ID/",
   UPDATE_KPI = "/kpis/admin/KPI_ID/",
+  GET_TRENDING_KPIS = "/kpis/with-trends/admin/",
+  CREATE_TRENDING_KPI = "/kpis/with-trends/admin/",
+  DELETE_TRENDING_KPI = "/kpis/with-trends/admin/TRENDING_KPI_ID/",
+  UPDATE_TRENDING_KPI = "/kpis/with-trends/admin/TRENDING_KPI_ID/",
 
   // dashboards
   GET_DASHBOARDS = "/superset/dashboards/",
@@ -225,4 +231,11 @@ export enum BackendEndpoints {
   CREATE_EVENT = "/calendar/events/admin/",
   UPDATE_EVENT = "/calendar/events/admin/EVENT_ID/",
   DELETE_EVENT = "/calendar/events/admin/EVENT_ID/",
+
+  // workflow
+  SUBMIT_TOPIC_TO_WORKFLOW = "/content/admin/topics/TOPIC_ID/submit-to-workflow/",
+  SUBMIT_SECTION_TO_WORKFLOW = "/content/admin/sections/SECTION_ID/submit-to-workflow/",
+  SUBMIT_FOLDER_TO_WORKFLOW = "/content/admin/folders/FOLDER_ID/submit-to-workflow/",
+  SUBMIT_KPI_TO_WORKFLOW = "/kpis/admin/KPI_ID/submit-to-workflow/",
+  SUBMIT_TRENDING_KPI_TO_WORKFLOW = "/kpis/with-trends/admin/TRENDING_KPI_ID/submit-to-workflow/",
 }

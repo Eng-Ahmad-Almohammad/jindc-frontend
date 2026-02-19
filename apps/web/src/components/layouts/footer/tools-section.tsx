@@ -1,9 +1,8 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
+import { useGetInstructions } from "@/hooks";
 import { Skeleton } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
-import { useGetInstructions } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { MultilingualLink } from "@workspace/ui";
 import React, { useMemo } from "react";
@@ -28,10 +27,7 @@ export function ToolsSection() {
   } = locale.web.footer;
 
   const { data: instructions, isPending: isInstructionsPending } =
-    useGetInstructions({
-      BASE_BACKEND_API: BASE_BACKEND_API,
-      isPublic: true,
-    });
+    useGetInstructions();
 
   const tools = useMemo(() => {
     const array: Tool[] = [];

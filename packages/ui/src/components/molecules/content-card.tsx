@@ -2,7 +2,12 @@
 
 import { Card, CardBody, CardFooter, CardHeader } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
-import { ContentCardProps, TopicChip, cn } from "@workspace/ui";
+import {
+  ContentCardProps,
+  ContentNodeChip,
+  WorkflowStatusChip,
+  cn,
+} from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import React, { useMemo } from "react";
 
@@ -41,7 +46,8 @@ export function ContentCard({
           {title || name}
         </h3>
 
-        <TopicChip type={resourceType} className="col-span-2" />
+        <ContentNodeChip type={resourceType} className="col-span-2" />
+        <WorkflowStatusChip status={resource?.status} className="col-span-2" />
       </CardHeader>
 
       <CardBody>

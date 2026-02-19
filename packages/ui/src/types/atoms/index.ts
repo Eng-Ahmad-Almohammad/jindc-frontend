@@ -1,4 +1,4 @@
-export * from "./topic-chip";
+export * from "./content-node-chip";
 export * from "./breadcrumbs";
 export * from "./icon-picker";
 export * from "./dataset-picker";
@@ -7,3 +7,4 @@ export * from "./placement-picker";
 export * from "./dashboard-picker";
 export * from "./portal";
 export * from "./pagination";
+export * from "./workflow-status-chip";

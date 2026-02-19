@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
+import { useGetDatasetDetails } from "@/hooks";
 import { CreateDatasetSchema, createDatasetSchema } from "@/schemas";
 import { useDatasetStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -19,6 +19,10 @@ export function SelectColumnsStep() {
     datasetDraft,
     setIsSafeToNavigate,
   } = useDatasetStore();
+
+  const { data, isPending } = useGetDatasetDetails({
+    datasetId: datasetDraft?.superset_id || "",
+  });
 
   const { control, watch, setValue } = useForm<CreateDatasetSchema>({
     mode: "all",
@@ -57,9 +61,9 @@ export function SelectColumnsStep() {
       control={control}
       name="selected_columns"
       className="mt-5"
-      BASE_BACKEND_API={BASE_BACKEND_API}
       label={addNewDataset.selectColumns}
-      datasetId={datasetDraft?.superset_id || ""}
+      isPending={isPending}
+      data={data}
     />
   );
 }

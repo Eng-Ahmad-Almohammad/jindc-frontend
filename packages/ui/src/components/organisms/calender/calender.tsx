@@ -66,7 +66,6 @@ export function CalendarComponent({
       recurrence: filters.recurrence as RecurrenceValue | undefined,
     },
     BASE_BACKEND_API: baseBackendApi,
-    isPublic: false,
   });
 
   const events = eventsResponse?.data ?? [];

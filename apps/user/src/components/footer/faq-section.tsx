@@ -1,6 +1,10 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
+import { FaqModal, FooterFaq } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
+import { useGetFaqs } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import {
   Accordion,
   AccordionItem,
@@ -8,17 +12,24 @@ import {
   Spinner,
   useDisclosure,
 } from "@heroui/react";
-import { useGetFaqs } from "@/hooks";
 import { useI18n } from "@workspace/i18n";
+import { FeatureBlockedMessage } from "@workspace/ui";
 import { Plus } from "lucide-react";
-import React from "react";
-
-import { FaqModal } from "./faq-modal";
-import { FooterFaq } from "./footer-faq";
+import React, { useMemo } from "react";
 
 export function FaqSection() {
   const { locale } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
   const addModalDisclosure = useDisclosure();
+
+  const canWriteFaq = useMemo(
+    () =>
+      isAuthorized({
+        permissions: ["cms.faq.write_faq"],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
 
   const { data: faqsResponse, isPending } = useGetFaqs({
     BASE_BACKEND_API: BASE_BACKEND_API,
@@ -28,6 +39,10 @@ export function FaqSection() {
 
   const faqs = faqsResponse?.data || [];
   const isEmpty = !isPending && faqs.length === 0;
+
+  if (!canWriteFaq) {
+    return <FeatureBlockedMessage feature={faq} />;
+  }
 
   return (
     <Accordion variant="bordered">

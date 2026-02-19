@@ -1,6 +1,6 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
+import { useGetAvailableCharts } from "@/hooks";
 import { CreateKPISchema, createKPISchema } from "@/schemas";
 import { useKPIsStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,6 +17,10 @@ export function SelectBigNumberStep() {
     setIsSafeToNavigate,
     removeFromKpiDraft,
   } = useKPIsStore();
+
+  const { data, isPending } = useGetAvailableCharts({
+    chart_type: "big_number",
+  });
 
   const { control, watch, setValue } = useForm<CreateKPISchema>({
     mode: "all",
@@ -40,10 +44,11 @@ export function SelectBigNumberStep() {
 
   return (
     <BigNumberPicker<CreateKPISchema>
+      isPending={isPending}
+      data={data}
       control={control}
       name="superset_chart_id"
       className="mt-5"
-      BASE_BACKEND_API={BASE_BACKEND_API}
       label={addNewKPI.selectBigNumber}
       defaultValue={kpiDraft?.superset_chart_id}
       onChange={(value) => {

@@ -1,9 +1,12 @@
 "use client";
+
+import { isAuthorized } from "@/auth";
+import { useAuthStore } from "@/stores";
 import { Button } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import { Note } from "@workspace/types";
-import { CustomTextarea } from "@workspace/ui";
-import React from "react";
+import { CustomTextarea, FeatureBlockedMessage } from "@workspace/ui";
+import React, { useMemo } from "react";
 import { useForm } from "react-hook-form";
 
 export function ExpendCell({
@@ -18,6 +21,16 @@ export function ExpendCell({
   isLoading: boolean;
 }) {
   const { locale } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
+
+  const canWriteFeedback = useMemo(
+    () =>
+      isAuthorized({
+        permissions: ["cms.feedback.write_feedback"],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
 
   const { control, watch } = useForm<{ reply: string }>({
     defaultValues: {
@@ -26,7 +39,7 @@ export function ExpendCell({
   });
 
   const replyValue = watch("reply");
-  const { sendNote } = locale.user.noteManagement;
+  const { sendNote, title } = locale.user.noteManagement;
 
   return (
     <div
@@ -38,35 +51,39 @@ export function ExpendCell({
         <p className="text-sm leading-relaxed">{note.feedback}</p>
       </div>
 
-      <div className="space-y-2 flex flex-col items-end">
-        <CustomTextarea
-          control={control}
-          size="lg"
-          classNames={{
-            inputWrapper: `${note.status !== "open" ? "bg-gray-100 dark:bg-[#18181b]" : "bg-white dark:bg-[#18181b]"}`,
-          }}
-          minRows={10}
-          label={sendNote.reply}
-          readOnly={note.status !== "open"}
-          name="reply"
-          maxLength={5000}
-          description={`${replyValue?.length}/5000`}
-        />
+      {!canWriteFeedback && <FeatureBlockedMessage feature={title} />}
 
-        {note.status === "open" && (
-          <Button
-            color="primary"
-            size="sm"
-            isDisabled={!replyValue?.trim() || isLoading}
-            isLoading={isLoading}
-            onPress={() => {
-              handleSubmitReply(String(note.id), replyValue || "");
+      {canWriteFeedback && (
+        <div className="space-y-2 flex flex-col items-end">
+          <CustomTextarea
+            control={control}
+            size="lg"
+            classNames={{
+              inputWrapper: `${note.status !== "open" ? "bg-gray-100 dark:bg-[#18181b]" : "bg-white dark:bg-[#18181b]"}`,
             }}
-          >
-            {sendNote.sendReply}
-          </Button>
-        )}
-      </div>
+            minRows={10}
+            label={sendNote.reply}
+            readOnly={note.status !== "open"}
+            name="reply"
+            maxLength={5000}
+            description={`${replyValue?.length}/5000`}
+          />
+
+          {note.status === "open" && (
+            <Button
+              color="primary"
+              size="sm"
+              isDisabled={!replyValue?.trim() || isLoading}
+              isLoading={isLoading}
+              onPress={() => {
+                handleSubmitReply(String(note.id), replyValue || "");
+              }}
+            >
+              {sendNote.sendReply}
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

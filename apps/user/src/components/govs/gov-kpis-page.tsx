@@ -1,13 +1,15 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { KPIsListings } from "@/components";
-import { useKPIsStore } from "@/stores";
+import { useAuthStore, useKPIsStore } from "@/stores";
 import { Button } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
+import { UnauthorizedAlert } from "@workspace/ui";
 import { Plus } from "lucide-react";
-import React from "react";
+import React, { useMemo } from "react";
 
 export function GovKpisPage({
   govId,
@@ -23,6 +25,26 @@ export function GovKpisPage({
 
   const { indicators } = locale.user.govs;
 
+  const { permissionsMatrix } = useAuthStore();
+
+  const { canReadKpi, canWriteKpi } = useMemo(
+    () => ({
+      canReadKpi: isAuthorized({
+        permissions: ["kpi.kpi.read_kpi"],
+        permissionsMatrix,
+      }),
+      canWriteKpi: isAuthorized({
+        permissions: ["kpi.kpi.write_kpi"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
+
+  if (!canReadKpi) {
+    return <UnauthorizedAlert />;
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <header className="flex items-center justify-between">
@@ -30,29 +52,31 @@ export function GovKpisPage({
           {isDetailsKpi ? indicators?.detailsTitle : indicators?.title}
         </h2>
 
-        <Button
-          color="primary"
-          size="sm"
-          startContent={<Plus className="size-4" />}
-          onPress={() => {
-            clearKpiDraft();
-            setIsPlacementsLocked(true);
-            appendToKpiDraft({
-              placements: [
-                {
-                  place: "gov",
-                  id: govId,
-                },
-              ],
-            });
+        {canWriteKpi && (
+          <Button
+            color="primary"
+            size="sm"
+            startContent={<Plus className="size-4" />}
+            onPress={() => {
+              clearKpiDraft();
+              setIsPlacementsLocked(true);
+              appendToKpiDraft({
+                placements: [
+                  {
+                    place: "gov",
+                    id: govId,
+                  },
+                ],
+              });
 
-            push({
-              href: UserRoutes.KPI_CREATE_PAGE_STEP_1,
-            });
-          }}
-        >
-          {indicators?.addIndicator}
-        </Button>
+              push({
+                href: UserRoutes.KPI_CREATE_PAGE_STEP_1,
+              });
+            }}
+          >
+            {indicators?.addIndicator}
+          </Button>
+        )}
       </header>
 
       <KPIsListings entityId={govId} isDetailsKpi={isDetailsKpi} place="gov" />

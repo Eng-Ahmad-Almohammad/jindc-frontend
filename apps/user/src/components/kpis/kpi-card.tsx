@@ -1,5 +1,8 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
+import { KpiCardFooter } from "@/components";
+import { useAuthStore } from "@/stores";
 import {
   Card,
   CardBody,
@@ -15,7 +18,6 @@ import { cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import React, { useMemo } from "react";
-import { KpiCardFooter } from "./kpi-card-footer";
 
 export function KPICard({
   kpi,
@@ -26,6 +28,7 @@ export function KPICard({
   kpi: KPI;
 } & CardProps) {
   const { lang } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
 
   const { name, description, unit } = useMemo(() => {
     const name = localize({
@@ -77,6 +80,16 @@ export function KPICard({
   }, [kpi]);
 
   const LucideIcon = getLucideIconComponent(kpi?.icon || "") || null;
+
+  const { canWriteKPI } = useMemo(
+    () => ({
+      canWriteKPI: isAuthorized({
+        permissions: ["kpi.kpi.write_kpi"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
 
   return (
     <Card shadow="sm" className={cn("", className)} {...props}>
@@ -162,7 +175,7 @@ export function KPICard({
       </CardBody>
 
       <CardFooter className="flex items-center justify-end gap-2">
-        <KpiCardFooter kpi={kpi} />
+        {canWriteKPI && <KpiCardFooter kpi={kpi} />}
       </CardFooter>
     </Card>
   );

@@ -1,7 +1,6 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
-import { useGetContactUs } from "@workspace/hooks";
+import { useGetContactUs } from "@/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import React, { useMemo } from "react";
 
@@ -11,10 +10,7 @@ export function ContactUsSection() {
   const { contactUs, address, phone, email, workingHours, workingDays } =
     locale.web.footer;
 
-  const { data: contactUsData } = useGetContactUs({
-    BASE_BACKEND_API: BASE_BACKEND_API,
-    isPublic: true,
-  });
+  const { data: contactUsData } = useGetContactUs();
 
   const items = useMemo(() => {
     const item = contactUsData?.data?.[0] || {};

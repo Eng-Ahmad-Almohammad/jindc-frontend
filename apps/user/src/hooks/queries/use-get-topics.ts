@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CustomPaginatedResponse } from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { Topic, WorkflowStatus } from "@workspace/types";
+import { Topic, WorkflowFilterStatus } from "@workspace/types";
 
 export function useGetTopics({
   BASE_BACKEND_API,
@@ -16,7 +16,7 @@ export function useGetTopics({
   BASE_BACKEND_API: string;
   query?: string;
   withTree?: boolean;
-  workflow_status?: WorkflowStatus;
+  workflow_status?: WorkflowFilterStatus;
 }) {
   const { lang } = useI18n();
   return useQuery<CustomPaginatedResponse<Topic>>({

@@ -1,0 +1,25 @@
+"use client";
+
+import { BASE_BACKEND_API } from "@/constants";
+import { useQuery } from "@tanstack/react-query";
+import { CustomResponse, apiGet } from "@workspace/api";
+import { BackendEndpoints } from "@workspace/constants";
+import { useI18n } from "@workspace/i18n";
+import { RightToAccessInformation } from "@workspace/types";
+
+export function useGetRightToAccessInformation() {
+  const { lang } = useI18n();
+
+  return useQuery<CustomResponse<RightToAccessInformation[]>>({
+    queryKey: ["GetRightToAccessInformation"],
+    queryFn: async () => {
+      const response = await apiGet<RightToAccessInformation[]>({
+        baseUrl: BASE_BACKEND_API,
+        endpoint: BackendEndpoints.GET_PUBLIC_RIGHT_TO_ACCESS_INFORMATION,
+        lang,
+      });
+
+      return response;
+    },
+  });
+}

@@ -1,20 +1,24 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { FooterPolicy, PolicyModal } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
+import { useGetPolicies } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import { Button, Spinner } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
-import { useGetPolicies } from "@/hooks";
 import { useI18n } from "@workspace/i18n";
 import { Policy } from "@workspace/types";
+import { UnauthorizedAlert } from "@workspace/ui";
 import { PaginationComponent } from "@workspace/ui";
 import { Plus } from "lucide-react";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 
 export function FooterPoliciesPage() {
   const { locale } = useI18n();
   const modalDisclosure = useDisclosure();
+  const { permissionsMatrix } = useAuthStore();
   const [page, setPage] = useState(1);
   const [currentPolicy, setCurrentPolicy] = useState<Policy | null>(null);
 
@@ -28,8 +32,21 @@ export function FooterPoliciesPage() {
 
   const isEmpty = policies?.data?.length === 0;
 
+  const canWritePolicyPage = useMemo(
+    () =>
+      isAuthorized({
+        permissions: ["cms.policypage.write_policypage"],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
+
   if (isPending)
     return <Spinner color="primary" size="lg" className="mx-auto my-20" />;
+
+  if (!canWritePolicyPage) {
+    return <UnauthorizedAlert />;
+  }
 
   return (
     <section className="flex flex-col gap-7 px-5">

@@ -4,7 +4,7 @@ import { ContentModal, TopicDetailsTabsNavigator } from "@/components";
 import { useDisclosure } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
-import { HeroCard, TopicChip } from "@workspace/ui";
+import { ContentNodeChip, HeroCard } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { useParams } from "next/navigation";
 import React, { useMemo } from "react";
@@ -38,7 +38,7 @@ export function TopicDetailsLayout({
         <div className="flex items-center gap-2">
           {LucideIcon && <LucideIcon className="size-5" />}
           <h1 className="text-start font-bold text-lg">{topicName}</h1>
-          <TopicChip type="topic" />
+          <ContentNodeChip type="topic" />
         </div>
 
         <p className="text-start opacity-60">{topicDescription}</p>

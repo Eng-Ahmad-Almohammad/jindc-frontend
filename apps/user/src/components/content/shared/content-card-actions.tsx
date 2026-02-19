@@ -1,7 +1,7 @@
 "use client";
 
 import { ContentModal } from "@/components";
-import { usePublishContent, useTopicProcess } from "@/hooks";
+import { useSubmitToWorkflow, useTopicProcess } from "@/hooks";
 import { Button, Tooltip, addToast, useDisclosure } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
@@ -21,8 +21,8 @@ export function ContentCardActions({
   const deleteDisclosure = useDisclosure();
   const editDisclosure = useDisclosure();
   const { mutateAsync, isPending } = useTopicProcess();
-  const { mutateAsync: publishContent, isPending: isPublishing } =
-    usePublishContent();
+  const { mutateAsync: submitToWorkflow, isPending: isSubmitting } =
+    useSubmitToWorkflow();
   const queryClient = useQueryClient();
 
   const { deleteTopic, deleteSection, deleteFolder } = locale.user.topics;
@@ -85,8 +85,8 @@ export function ContentCardActions({
     });
   };
 
-  const handlePublish = async () => {
-    const response = await publishContent({
+  const handleSubmit = async () => {
+    const response = await submitToWorkflow({
       resourceType,
       resourceId: resource?.id || "",
     });
@@ -104,48 +104,55 @@ export function ContentCardActions({
   };
 
   return (
-    <>
-      <Tooltip content={buttons?.publish}>
-        <Button
-          isIconOnly
-          size="sm"
-          variant="flat"
-          color="primary"
-          startContent={<Send className="size-4" />}
-          onClick={(e) => e.stopPropagation()}
-          onPress={handlePublish}
-          isDisabled={isPublishing}
-          isLoading={isPublishing}
-        />
-      </Tooltip>
+    <section className="flex items-center justify-end gap-2">
+      {resource?.status && resource?.status === "draft" && (
+        <Tooltip content={buttons?.submit}>
+          <Button
+            isIconOnly
+            size="sm"
+            variant="flat"
+            color="primary"
+            startContent={!isSubmitting && <Send className="size-4" />}
+            onClick={(e) => e.stopPropagation()}
+            onPress={handleSubmit}
+            isDisabled={isSubmitting}
+            isLoading={isSubmitting}
+          />
+        </Tooltip>
+      )}
 
-      <Tooltip content={buttons?.edit}>
-        <Button
-          isIconOnly
-          size="sm"
-          variant="flat"
-          color="warning"
-          startContent={<Edit2 className="size-4" />}
-          onClick={(e) => {
-            e.stopPropagation();
-          }}
-          onPress={editDisclosure?.onOpen}
-        />
-      </Tooltip>
+      {resource?.status &&
+        ["draft", "completed"].includes(resource?.status) && (
+          <>
+            <Tooltip content={buttons?.edit}>
+              <Button
+                isIconOnly
+                size="sm"
+                variant="flat"
+                color="warning"
+                startContent={<Edit2 className="size-4" />}
+                onClick={(e) => {
+                  e.stopPropagation();
+                }}
+                onPress={editDisclosure?.onOpen}
+              />
+            </Tooltip>
 
-      <Tooltip content={buttons?.delete}>
-        <Button
-          isIconOnly
-          size="sm"
-          variant="flat"
-          color="danger"
-          startContent={<Trash2 className="size-4" />}
-          onClick={(e) => {
-            e.stopPropagation();
-          }}
-          onPress={deleteDisclosure?.onOpen}
-        />
-      </Tooltip>
+            <Tooltip content={buttons?.delete}>
+              <Button
+                isIconOnly
+                size="sm"
+                variant="flat"
+                color="danger"
+                startContent={<Trash2 className="size-4" />}
+                onClick={(e) => {
+                  e.stopPropagation();
+                }}
+                onPress={deleteDisclosure?.onOpen}
+              />
+            </Tooltip>
+          </>
+        )}
 
       <ContentModal
         resource={resource}
@@ -170,6 +177,6 @@ export function ContentCardActions({
           disabled: isPending,
         }}
       />
-    </>
+    </section>
   );
 }

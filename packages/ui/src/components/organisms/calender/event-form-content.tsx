@@ -123,6 +123,7 @@ export function EventFormContent({
         <h3 className="font-bold border-b border-gray-5 pb-2">
           {modal.eventTitle}
         </h3>
+
         <MultilingualInput
           withTitle={false}
           control={control}
@@ -134,7 +135,8 @@ export function EventFormContent({
           isRequiredEn
           containerClassName="grid grid-cols-2 gap-3"
         />
-        <CustomColorPicker
+
+        <CustomColorPicker<EventSchema>
           inputType="free"
           control={control}
           name="event_color"
@@ -143,9 +145,11 @@ export function EventFormContent({
           defaultValue="#10b981"
           onChange={(value: string) => setValue("event_color", value)}
         />
+
         <h3 className="font-bold border-b border-gray-5 pb-2">
           {modal.eventCategory}
         </h3>
+
         <div className="flex gap-2 justify-start">
           <CustomDropdown
             control={control}
@@ -161,6 +165,7 @@ export function EventFormContent({
             })}
             onValueChange={() => setValue("section", null)}
           />
+
           <CustomDropdown
             control={control}
             name="section"
@@ -169,9 +174,11 @@ export function EventFormContent({
             emptyContent={modal.noItems}
           />
         </div>
+
         <h3 className="font-bold border-b border-gray-5 pb-2">
           {modal.eventLocation}
         </h3>
+
         <MultilingualInput
           withTitle={false}
           control={control}

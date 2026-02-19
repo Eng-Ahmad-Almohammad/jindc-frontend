@@ -1,12 +1,8 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
+import { useGetPolicies, useGetRightToAccessInformation } from "@/hooks";
 import { Skeleton } from "@heroui/react";
 import { WebRoutes, paginationLimit } from "@workspace/constants";
-import {
-  useGetPolicies,
-  useGetRightToAccessInformation,
-} from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { MultilingualLink } from "@workspace/ui";
 import React, { useMemo } from "react";
@@ -24,19 +20,14 @@ export function PoliciesSection() {
   const { rightToInformation } = locale.web.footer;
 
   const { data: policiesData, isPending: isPoliciesPending } = useGetPolicies({
-    BASE_BACKEND_API: BASE_BACKEND_API,
     page: 1,
     pageSize: paginationLimit?.policies,
-    isPublic: true,
   });
 
   const {
     data: rightToAccessInformationData,
     isPending: isRightToAccessInformationPending,
-  } = useGetRightToAccessInformation({
-    BASE_BACKEND_API: BASE_BACKEND_API,
-    isPublic: true,
-  });
+  } = useGetRightToAccessInformation();
 
   const policiesItems = useMemo(() => {
     const array: Tool[] = [];
