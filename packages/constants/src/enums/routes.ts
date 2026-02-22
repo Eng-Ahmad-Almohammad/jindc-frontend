@@ -89,4 +89,7 @@ export enum UserRoutes {
   USER_DETAILS_PAGE = "/users/USER_ID",
   ROLES_SETTINGS_PAGE = "/roles",
   ROLE_DETAILS_PAGE = "/roles/ROLE_ID",
+
+  // applications
+  APPLICATIONS_PAGE = "/applications",
 }
