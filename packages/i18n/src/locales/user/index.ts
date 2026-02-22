@@ -1,4 +1,5 @@
 "use client";
+import { applicationsAr, applicationsEn } from "./applications";
 import { authAr, authEn } from "./auth";
 import {
   calendarManagementAr,
@@ -37,6 +38,7 @@ export const userAr = {
   platformManagement: platformManagementAr,
   usersSettings: usersSettingsAr,
   calendarManagement: calendarManagementAr,
+  applications: applicationsAr,
 };
 
 export const userEn = {
@@ -55,4 +57,5 @@ export const userEn = {
   platformManagement: platformManagementEn,
   usersSettings: usersSettingsEn,
   calendarManagement: calendarManagementEn,
+  applications: applicationsEn,
 };

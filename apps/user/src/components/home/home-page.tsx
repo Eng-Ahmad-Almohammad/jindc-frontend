@@ -12,6 +12,7 @@ import {
   LayoutTemplate,
   LucideIcon,
   MapPin,
+  Pen,
   Shield,
   UserCircle,
 } from "lucide-react";
@@ -28,7 +29,8 @@ type RouteKey =
   | "noteManagement"
   | "users"
   | "roles"
-  | "platforms";
+  | "platforms"
+  | "applications";
 
 interface RouteConfig {
   key: RouteKey;
@@ -86,6 +88,11 @@ export function HomePage() {
         key: "roles",
         route: UserRoutes.ROLES_SETTINGS_PAGE,
         icon: Shield,
+      },
+      {
+        key: "applications",
+        route: UserRoutes.APPLICATIONS_PAGE,
+        icon: Pen,
       },
     ];
 

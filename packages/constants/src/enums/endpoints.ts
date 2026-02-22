@@ -76,6 +76,7 @@ export enum BackendEndpoints {
   // sections (public)
   GET_TOPIC_SECTIONS = "/content/sections/",
   GET_SECTIONS_TRENDS = "/superset/dashboards/topic-sections/",
+  // sections
   GET_SECTION_DASHBOARDS = "/superset/dashboards/",
   GET_SECTION_DETAILS = "/content/sections/SECTION_ID/",
   UPDATE_SECTION = "/content/sections/SECTION_ID/",
@@ -245,4 +246,12 @@ export enum BackendEndpoints {
   SUBMIT_FOLDER_TO_WORKFLOW = "/content/admin/folders/FOLDER_ID/submit-to-workflow/",
   SUBMIT_KPI_TO_WORKFLOW = "/kpis/admin/KPI_ID/submit-to-workflow/",
   SUBMIT_TRENDING_KPI_TO_WORKFLOW = "/kpis/with-trends/admin/TRENDING_KPI_ID/submit-to-workflow/",
+  GET_REVIEW_POOL = "/workflow/review-pool/",
+  GET_REVIEW_POOL_DETAILS = "/workflow/review-pool/INSTANCE_ID/",
+  CLAIM_APPLICATIONS = "/workflow/review-pool/INSTANCE_ID/claim/",
+  GET_ASSIGNED = "/workflow/assigned/",
+  GET_ASSIGNED_DETAILS = "/workflow/assigned/INSTANCE_ID/",
+  UNCLAIM_APPLICATIONS = "/workflow/assigned/INSTANCE_ID/unclaim/",
+  POST_APPLICATIONS_ACTION = "/workflow/assigned/INSTANCE_ID/action/",
+  GET_AUDIT_LOG = "/workflow/audit-log/CONTENT_TYPE/OBJECT_ID/",
 }

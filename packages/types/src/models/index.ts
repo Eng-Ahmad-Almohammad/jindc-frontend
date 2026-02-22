@@ -24,3 +24,5 @@ export * from "./select-option";
 export * from "./notes";
 export * from "./platforms";
 export * from "./event";
+export * from "./review-pool";
+export * from "./workflow-audit-log";

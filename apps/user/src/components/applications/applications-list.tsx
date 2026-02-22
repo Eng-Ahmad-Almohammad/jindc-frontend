@@ -1,0 +1,97 @@
+"use client";
+import { ApplicationView } from "@/components";
+import { getContentTypeObject } from "@/hooks/helpers";
+import {
+  getPoolItemTypeIcon,
+  reviewPoolItemToNameObject,
+} from "@/utils";
+import { Button, Card, CardBody, CardFooter, Skeleton } from "@heroui/react";
+import { localize, useI18n } from "@workspace/i18n";
+import { ReviewPoolItem } from "@workspace/types";
+import { Eye } from "lucide-react";
+import React, { useState } from "react";
+
+export function ApplicationsList({
+  poolItems,
+  variant,
+  isPending = false,
+}: {
+  poolItems: ReviewPoolItem[];
+  variant: "review-pool" | "assigned";
+  isPending?: boolean;
+}) {
+  const { locale, lang } = useI18n();
+  const { applicationView } = locale.user.applications;
+
+  const [selectedItem, setSelectedItem] = useState<ReviewPoolItem | null>(null);
+
+  if (isPending) {
+    return (
+      <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {Array.from({ length: 6 })?.map((_, i) => (
+          <Skeleton key={i} className="min-h-40 rounded-2xl" />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {poolItems?.map((item) => (
+          <Card
+            key={item.id}
+            className="rounded-2xl shadow-sm border border-default-200"
+          >
+            <CardBody className="flex flex-col gap-4">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  {getPoolItemTypeIcon(item)}
+                  <div className="flex item-start flex-col gap-1">
+                    <span className="font-bold text-start text-base text-foreground">
+                      {localize({
+                        key: "name",
+                        lang,
+                        object: reviewPoolItemToNameObject(item),
+                      })}
+                    </span>
+                    <span className="text-xs w-fit px-2 p-1 rounded-full text-start bg-orange-1-50 text-orange-1 font-medium">
+                      {localize({
+                        key: "name",
+                        lang,
+                        object: getContentTypeObject(
+                          item.content_type_display ?? "",
+                        ),
+                      })}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </CardBody>
+
+            <CardFooter className="flex items-center justify-end border-t border-default-100 pt-3">
+              <Button
+                size="sm"
+                radius="md"
+                color="primary"
+                variant="solid"
+                startContent={<Eye className="h-4 w-4" />}
+                onPress={() => setSelectedItem(item)}
+              >
+                {applicationView}
+              </Button>
+            </CardFooter>
+          </Card>
+        ))}
+      </div>
+      {selectedItem && (
+        <ApplicationView
+          icon={getPoolItemTypeIcon(selectedItem)}
+          id={selectedItem.id}
+          variant={variant}
+          onClose={() => setSelectedItem(null)}
+        />
+      )}
+    </div>
+  );
+}
