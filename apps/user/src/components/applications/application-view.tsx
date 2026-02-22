@@ -1,7 +1,7 @@
 "use client";
 import { ActionFooter, Logs, TypeDetailsCard, ViewHeader } from "@/components";
 import type { PoolDetailsVariant } from "@/hooks";
-import { useClaim, useGetPoolDetails, useTakeAction } from "@/hooks";
+import { useClaimApplication, useGetPoolDetails, useApplicationsAction } from "@/hooks";
 import { applicationNotesSchema } from "@/schemas";
 import {
   Modal,
@@ -37,8 +37,8 @@ export function ApplicationView({
     id,
     variant: detailsVariant,
   });
-  const { mutateAsync: claimOrUnclaim, isPending: isClaimPending } = useClaim();
-  const { mutateAsync: takeAction } = useTakeAction();
+  const { mutateAsync: claimOrUnclaim, isPending: isClaimPending } = useClaimApplication();
+  const { mutateAsync: takeAction } = useApplicationsAction();
   const mainDetails = poolDetails?.data ?? null;
   const contentDetail = poolDetails?.data?.content_object_detail ?? null;
   const isAssigned = poolDetails?.data?.assignment_status === "assigned";

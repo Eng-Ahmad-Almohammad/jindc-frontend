@@ -1,0 +1,57 @@
+import type { ReviewPoolItem } from "@workspace/types";
+import {
+  BookOpen,
+  ChartLine,
+  Folder,
+  LayoutDashboard,
+} from "lucide-react";
+import React from "react";
+
+const TAB_ICON_CLASS = "h-4 w-4";
+
+const TYPE_ICON_CLASS =
+  "size-5 h-10 w-10 p-2 flex items-center justify-center rounded-xl text-white shrink-0";
+
+export function getApplicationTypeIcon(typeValue: string): React.ReactElement {
+  switch (typeValue) {
+    case "kpis":
+      return <ChartLine className={TAB_ICON_CLASS} />;
+    case "dashboards":
+      return <LayoutDashboard className={TAB_ICON_CLASS} />;
+    case "topics":
+      return <BookOpen className={TAB_ICON_CLASS} />;
+    case "sections":
+      return <Folder className={TAB_ICON_CLASS} />;
+    default:
+      return <ChartLine className={TAB_ICON_CLASS} />;
+  }
+}
+
+export function getPoolItemTypeIcon(item: ReviewPoolItem): React.ReactElement {
+  switch (item.content_type_display) {
+    case "kpi":
+    case "kpiwithtrends":
+      return <ChartLine className={`${TYPE_ICON_CLASS} bg-primary`} />;
+    case "dashboard":
+    case "dataset":
+      return <LayoutDashboard className={`${TYPE_ICON_CLASS} bg-orange-1`} />;
+    case "topic":
+      return <BookOpen className={`${TYPE_ICON_CLASS} bg-gray-1`} />;
+    case "section":
+    case "folder":
+      return <Folder className={`${TYPE_ICON_CLASS} bg-green-1`} />;
+    default:
+      return <ChartLine className={`${TYPE_ICON_CLASS} bg-green-3`} />;
+  }
+}
+
+/** Object shape for localize name (content_name_* → name_*). */
+export function reviewPoolItemToNameObject(item: ReviewPoolItem): {
+  name_en: string;
+  name_ar: string;
+} {
+  return {
+    name_en: item.content_name_en ?? "",
+    name_ar: item.content_name_ar ?? "",
+  };
+}

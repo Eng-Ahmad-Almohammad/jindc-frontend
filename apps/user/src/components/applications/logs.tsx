@@ -1,46 +1,16 @@
 "use client";
 
 import { useGetLogs } from "@/hooks";
+import {
+  getAuditLogActionLabel,
+  getAuditLogDotClassName,
+} from "@/utils";
 import { Button, Skeleton } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import type { WorkflowAuditLogContentType } from "@workspace/types";
-import type { WorkflowAuditLogEntry } from "@workspace/types";
 import { format } from "date-fns";
 import { RefreshCw, User } from "lucide-react";
 import React from "react";
-
-const AUDIT_LOG_DOT_COLORS: Record<string, string> = {
-  workflow_started: "bg-success",
-  assigned: "bg-secondary",
-  released: "bg-default-400",
-  step_completed: "bg-secondary",
-  step_started: "bg-primary",
-  step_failed: "bg-danger",
-  note_added: "bg-warning",
-  return_to_submitter: "bg-warning",
-};
-
-function getDotClassName(actionType: string): string {
-  return AUDIT_LOG_DOT_COLORS[actionType] ?? "bg-default-400";
-}
-
-function getActionLabel(
-  entry: WorkflowAuditLogEntry,
-  labels: Record<string, string>,
-  lang: "en" | "ar",
-): string {
-  if (
-    entry.action_type === "step_completed" &&
-    (entry.action_name_ar ?? entry.action_name_en)
-  ) {
-    return lang === "ar"
-      ? (entry.action_name_ar ?? entry.action_name_en ?? "")
-      : (entry.action_name_en ?? entry.action_name_ar ?? "");
-  }
-  return (
-    labels[entry.action_type] ?? entry.action_type_display ?? entry.action_type
-  );
-}
 
 export function Logs({
   content_type_display,
@@ -97,14 +67,14 @@ export function Logs({
             className="absolute top-0 bottom-0 w-px bg-default-200 end-[11px] rtl:end-auto rtl:start-[11px]"
             aria-hidden
           />
-          {auditLogs.map((entry) => (
+          {auditLogs?.map((entry) => (
             <div
               key={entry.id}
               className="relative flex gap-4 py-4 ps-0 pe-8 rtl:pe-0 rtl:ps-8"
             >
               {/* Dot on timeline */}
               <div
-                className={`absolute top-6 size-[22px] shrink-0 rounded-full border-2 border-background ${getDotClassName(entry.action_type)} end-0 rtl:end-auto rtl:start-0`}
+                className={`absolute top-6 size-[22px] shrink-0 rounded-full border-2 border-background ${getAuditLogDotClassName(entry.action_type)} end-0 rtl:end-auto rtl:start-0`}
                 aria-hidden
               />
               {/* Card content */}
@@ -114,7 +84,7 @@ export function Logs({
                     {format(new Date(entry.timestamp), "HH:mm yyyy-MM-dd")}
                   </span>
                   <span className="order-2 font-semibold text-foreground rtl:order-1">
-                    {getActionLabel(entry, auditLogActions, lang)}
+                    {getAuditLogActionLabel(entry, auditLogActions, lang)}
                   </span>
                 </div>
                 {entry.notes?.trim() ? (

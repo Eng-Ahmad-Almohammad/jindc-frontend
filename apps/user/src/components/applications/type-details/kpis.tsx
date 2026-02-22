@@ -128,7 +128,7 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
         {indicatorDetails.title}
       </h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {currentValueCard.map((card) => {
+        {currentValueCard?.map((card) => {
           const { isSpanned, ...cardProps } = card;
           return isSpanned ? (
             <div key={cardProps.title} className="sm:col-span-2">

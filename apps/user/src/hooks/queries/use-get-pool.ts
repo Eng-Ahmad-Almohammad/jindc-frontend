@@ -28,16 +28,15 @@ export type UseGetPoolParams = {
   submitted_by?: string;
 };
 
-export function useGetPool(params: UseGetPoolParams = {}) {
+export function useGetPool({
+  variant = "review-pool",
+  limit = paginationLimit.reviewPool,
+  offset = 0,
+  content_type,
+  search,
+  submitted_by,
+}: UseGetPoolParams = {}) {
   const { lang } = useI18n();
-  const {
-    variant = "review-pool",
-    limit = paginationLimit.reviewPool,
-    offset = 0,
-    content_type,
-    search,
-    submitted_by,
-  } = params;
 
   return useQuery<CustomPaginatedResponse<ReviewPoolItem>>({
     queryKey: [

@@ -61,7 +61,7 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
         {dashboardDetails.title}
       </h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {dashboardCards.map((card) => {
+        {dashboardCards?.map((card) => {
           const { isSpanned, ...cardProps } = card;
           return isSpanned ? (
             <div key={cardProps.title} className="sm:col-span-2">

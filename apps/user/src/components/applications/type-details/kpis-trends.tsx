@@ -112,7 +112,7 @@ export function KPIsTrends({ details }: { details: DetailsWithContent }) {
         {kpisTrendsDetails.title}
       </h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {detailsCardValue.map((card) => {
+        {detailsCardValue?.map((card) => {
           const { isSpanned, ...cardProps } = card;
           return isSpanned ? (
             <div key={cardProps.title} className="sm:col-span-2">

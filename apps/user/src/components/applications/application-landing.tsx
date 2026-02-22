@@ -1,66 +1,21 @@
 "use client";
 import { ApplicationsList } from "@/components";
+import { SELECTED_TYPE_TO_CONTENT_TYPE } from "@/constants";
+import {
+  ApplicationsStatus,
+  VALID_TABS,
+  VALID_TYPES,
+  type ApplicationTypeKey,
+} from "@/enums/applications";
 import { useGetPool } from "@/hooks";
+import { getApplicationTypeIcon } from "@/utils";
 import { Select, SelectItem, Tab, Tabs } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useSearchParamsHandler } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent } from "@workspace/ui";
-import {
-  BookOpen,
-  Bookmark,
-  ChartLine,
-  Folder,
-  Inbox,
-  LayoutDashboard,
-} from "lucide-react";
+import { Bookmark, Inbox } from "lucide-react";
 import React, { useMemo } from "react";
-
-enum ApplicationsStatus {
-  AllApplications = "allApplications",
-  Picked = "picked",
-}
-
-const TAB_ICON_CLASS = "h-4 w-4";
-
-function getTabIcon(typeValue: string) {
-  switch (typeValue) {
-    case "kpis":
-      return <ChartLine className={TAB_ICON_CLASS} />;
-    case "dashboards":
-      return <LayoutDashboard className={TAB_ICON_CLASS} />;
-    case "topics":
-      return <BookOpen className={TAB_ICON_CLASS} />;
-    case "sections":
-      return <Folder className={TAB_ICON_CLASS} />;
-    default:
-      return <ChartLine className={TAB_ICON_CLASS} />;
-  }
-}
-
-/** Map UI type filter value to API content_type (for useGetPool). */
-const selectedTypeToContentType: Record<
-  string,
-  "kpi" | "dashboard" | "topic" | "section" | undefined
-> = {
-  all: undefined,
-  kpis: "kpi",
-  dashboards: "dashboard",
-  topics: "topic",
-  sections: "section",
-};
-
-const VALID_TABS: ApplicationsStatus[] = [
-  ApplicationsStatus.AllApplications,
-  ApplicationsStatus.Picked,
-];
-const VALID_TYPES = [
-  "all",
-  "kpis",
-  "dashboards",
-  "topics",
-  "sections",
-] as const;
 
 export function ApplicationLanding() {
   const { locale } = useI18n();
@@ -75,7 +30,7 @@ export function ApplicationLanding() {
     ? (tabParam as ApplicationsStatus)
     : ApplicationsStatus.AllApplications;
   const selectedType: string =
-    typeParam && VALID_TYPES.includes(typeParam as (typeof VALID_TYPES)[number])
+    typeParam && VALID_TYPES.includes(typeParam as ApplicationTypeKey)
       ? typeParam
       : "all";
 
@@ -94,7 +49,7 @@ export function ApplicationLanding() {
 
   const variant =
     selectedTab === ApplicationsStatus.Picked ? "assigned" : "review-pool";
-  const content_type = selectedTypeToContentType[selectedType];
+  const content_type = SELECTED_TYPE_TO_CONTENT_TYPE[selectedType];
 
   const { data: reviewPoolData, isPending: isReviewPoolPending } = useGetPool({
     variant: "review-pool",
@@ -196,14 +151,14 @@ export function ApplicationLanding() {
             const key = [...keys][0];
             if (key != null) setSelectedType(String(key));
           }}
-          startContent={getTabIcon(selectedType)}
+          startContent={getApplicationTypeIcon(selectedType)}
           label={applicationType}
           labelPlacement="outside"
         >
-          {applicationTypesFilter.map((type) => (
+          {applicationTypesFilter?.map((type) => (
             <SelectItem
               key={type.value}
-              startContent={getTabIcon(type.value)}
+              startContent={getApplicationTypeIcon(type.value)}
               textValue={type.lable}
             >
               {type.lable}

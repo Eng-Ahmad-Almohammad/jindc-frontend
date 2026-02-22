@@ -40,7 +40,7 @@ export function Folder({ details }: { details: ReviewPoolItem }) {
         {folderDetails.title}
       </h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {folderDetailsCard.map((card) => {
+        {folderDetailsCard?.map((card) => {
           return <DetailsCard key={card.title} {...card} />;
         })}
       </div>

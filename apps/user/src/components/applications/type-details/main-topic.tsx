@@ -56,7 +56,7 @@ export function MainTopic({ topic }: { topic: DetailsWithContent }) {
         {topicDetails.title}
       </h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {detailsContent.map((content) => {
+        {detailsContent?.map((content) => {
           const { isSpanned, ...cardProps } = content;
           return isSpanned ? (
             <div key={cardProps.title ?? ""} className="sm:col-span-2">

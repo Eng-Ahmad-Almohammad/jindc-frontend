@@ -78,7 +78,7 @@ export function Dataset({ details }: { details: ReviewPoolItem }) {
           <span className="text-xs text-default-500">—</span>
         ) : (
           <ul className="flex flex-wrap gap-2">
-            {columns.map((column) => (
+            {columns?.map((column) => (
               <li key={column.name}>
                 <Chip size="sm" variant="flat" color="primary">
                   {column.name} — {column.label}
@@ -113,7 +113,7 @@ export function Dataset({ details }: { details: ReviewPoolItem }) {
         {datasetDetails.title}
       </h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {datasetCards.map((card) => {
+        {datasetCards?.map((card) => {
           return <DetailsCard key={card.title} {...card} />;
         })}
       </div>

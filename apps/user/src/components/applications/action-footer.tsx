@@ -1,6 +1,6 @@
 "use client";
 
-import { useTakeAction } from "@/hooks";
+import { useApplicationsAction } from "@/hooks";
 import { Button, ModalFooter, Skeleton } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import type { ReviewPoolAvailableAction } from "@workspace/types";
@@ -36,7 +36,7 @@ export function ActionFooter({
   const { applicationActions, pickApplication, unpickApplication } =
     locale.user.applications;
   const { mutateAsync: takeAction, isPending: isActionPending } =
-    useTakeAction();
+    useApplicationsAction();
 
   const handleAction = async (actionId: string) => {
     try {
@@ -79,7 +79,7 @@ export function ActionFooter({
           )}
           {isAssigned && (
             <>
-              {actions.map((action) => (
+              {actions?.map((action) => (
                 <Button
                   key={action.id}
                   color="primary"

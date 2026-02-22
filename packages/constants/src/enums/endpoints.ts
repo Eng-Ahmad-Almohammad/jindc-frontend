@@ -248,10 +248,10 @@ export enum BackendEndpoints {
   SUBMIT_TRENDING_KPI_TO_WORKFLOW = "/kpis/with-trends/admin/TRENDING_KPI_ID/submit-to-workflow/",
   GET_REVIEW_POOL = "/workflow/review-pool/",
   GET_REVIEW_POOL_DETAILS = "/workflow/review-pool/INSTANCE_ID/",
-  CLAIM_REVIEW_POOL = "/workflow/review-pool/INSTANCE_ID/claim/",
+  CLAIM_APPLICATIONS = "/workflow/review-pool/INSTANCE_ID/claim/",
   GET_ASSIGNED = "/workflow/assigned/",
   GET_ASSIGNED_DETAILS = "/workflow/assigned/INSTANCE_ID/",
-  UNCLAIM_ASSIGNED = "/workflow/assigned/INSTANCE_ID/unclaim/",
-  POST_ASSIGNED_ACTION = "/workflow/assigned/INSTANCE_ID/action/",
+  UNCLAIM_APPLICATIONS = "/workflow/assigned/INSTANCE_ID/unclaim/",
+  POST_APPLICATIONS_ACTION = "/workflow/assigned/INSTANCE_ID/action/",
   GET_AUDIT_LOG = "/workflow/audit-log/CONTENT_TYPE/OBJECT_ID/",
 }

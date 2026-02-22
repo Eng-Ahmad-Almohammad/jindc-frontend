@@ -1,46 +1,15 @@
 "use client";
 import { ApplicationView } from "@/components";
 import { getContentTypeObject } from "@/hooks/helpers";
+import {
+  getPoolItemTypeIcon,
+  reviewPoolItemToNameObject,
+} from "@/utils";
 import { Button, Card, CardBody, CardFooter, Skeleton } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { ReviewPoolItem } from "@workspace/types";
-import {
-  BookOpen,
-  ChartLine,
-  Eye,
-  Folder,
-  LayoutDashboard,
-} from "lucide-react";
+import { Eye } from "lucide-react";
 import React, { useState } from "react";
-
-const TYPE_ICON_CLASS =
-  "size-5 h-10 w-10 p-2 flex items-center justify-center rounded-xl text-white shrink-0";
-
-function getTypeIcon(item: ReviewPoolItem) {
-  switch (item.content_type_display) {
-    case "kpi":
-    case "kpiwithtrends":
-      return <ChartLine className={`${TYPE_ICON_CLASS} bg-primary`} />;
-    case "dashboard":
-    case "dataset":
-      return <LayoutDashboard className={`${TYPE_ICON_CLASS} bg-orange-1`} />;
-    case "topic":
-      return <BookOpen className={`${TYPE_ICON_CLASS} bg-gray-1`} />;
-    case "section":
-    case "folder":
-      return <Folder className={`${TYPE_ICON_CLASS} bg-green-1`} />;
-    default:
-      return <ChartLine className={`${TYPE_ICON_CLASS} bg-green-3`} />;
-  }
-}
-
-/** Object shape for localize name (content_name_* → name_*). */
-function toNameObject(item: ReviewPoolItem) {
-  return {
-    name_en: item.content_name_en ?? "",
-    name_ar: item.content_name_ar ?? "",
-  };
-}
 
 export function ApplicationsList({
   poolItems,
@@ -59,7 +28,7 @@ export function ApplicationsList({
   if (isPending) {
     return (
       <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {Array.from({ length: 6 }).map((_, i) => (
+        {Array.from({ length: 6 })?.map((_, i) => (
           <Skeleton key={i} className="min-h-40 rounded-2xl" />
         ))}
       </div>
@@ -69,7 +38,7 @@ export function ApplicationsList({
   return (
     <div>
       <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {poolItems.map((item) => (
+        {poolItems?.map((item) => (
           <Card
             key={item.id}
             className="rounded-2xl shadow-sm border border-default-200"
@@ -77,13 +46,13 @@ export function ApplicationsList({
             <CardBody className="flex flex-col gap-4">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  {getTypeIcon(item)}
+                  {getPoolItemTypeIcon(item)}
                   <div className="flex item-start flex-col gap-1">
                     <span className="font-bold text-start text-base text-foreground">
                       {localize({
                         key: "name",
                         lang,
-                        object: toNameObject(item),
+                        object: reviewPoolItemToNameObject(item),
                       })}
                     </span>
                     <span className="text-xs w-fit px-2 p-1 rounded-full text-start bg-orange-1-50 text-orange-1 font-medium">
@@ -117,7 +86,7 @@ export function ApplicationsList({
       </div>
       {selectedItem && (
         <ApplicationView
-          icon={getTypeIcon(selectedItem)}
+          icon={getPoolItemTypeIcon(selectedItem)}
           id={selectedItem.id}
           variant={variant}
           onClose={() => setSelectedItem(null)}

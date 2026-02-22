@@ -7,18 +7,18 @@ import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { ReviewPoolAssignmentResponse } from "@workspace/types";
 
-export type TakeActionBody = {
+export type ApplicationsActionBody = {
   action_id: string;
   notes?: string;
 };
 
-export type UseTakeActionParams = {
+export type UseApplicationsActionParams = {
   instanceId: string;
   action_id: string;
   notes?: string;
 };
 
-export function useTakeAction() {
+export function useApplicationsAction() {
   const { lang } = useI18n();
   const queryClient = useQueryClient();
 
@@ -27,16 +27,16 @@ export function useTakeAction() {
       instanceId,
       action_id,
       notes,
-    }: UseTakeActionParams) => {
-      const body: TakeActionBody = { action_id };
+    }: UseApplicationsActionParams) => {
+      const body: ApplicationsActionBody = { action_id };
       if (notes !== undefined && notes !== "") body.notes = notes;
 
       const response = await apiPost<
         ReviewPoolAssignmentResponse,
-        TakeActionBody
+        ApplicationsActionBody
       >({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.POST_ASSIGNED_ACTION,
+        endpoint: BackendEndpoints.POST_APPLICATIONS_ACTION,
         lang,
         endpointReplacements: { INSTANCE_ID: instanceId },
         body,

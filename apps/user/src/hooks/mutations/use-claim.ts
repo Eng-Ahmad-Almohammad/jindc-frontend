@@ -9,25 +9,25 @@ import { ReviewPoolAssignmentResponse } from "@workspace/types";
 
 /** Response data from POST claim and POST unclaim */
 
-export type ClaimAction = "claim" | "unclaim";
+export type ClaimApplicationAction = "claim" | "unclaim";
 
-export type UseClaimParams = {
+export type UseClaimApplicationParams = {
   instanceId: string;
-  action: ClaimAction;
+  action: ClaimApplicationAction;
 };
 
-export function useClaim() {
+export function useClaimApplication() {
   const { lang } = useI18n();
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ instanceId, action }: UseClaimParams) => {
+    mutationFn: async ({ instanceId, action }: UseClaimApplicationParams) => {
       const response = await apiPost<ReviewPoolAssignmentResponse, null>({
         baseUrl: BASE_BACKEND_API,
         endpoint:
           action === "unclaim"
-            ? BackendEndpoints.UNCLAIM_ASSIGNED
-            : BackendEndpoints.CLAIM_REVIEW_POOL,
+            ? BackendEndpoints.UNCLAIM_APPLICATIONS
+            : BackendEndpoints.CLAIM_APPLICATIONS,
         lang,
         endpointReplacements: { INSTANCE_ID: instanceId },
         body: undefined,
