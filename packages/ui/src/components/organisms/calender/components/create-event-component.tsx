@@ -103,16 +103,12 @@ export function CreateEventComponent() {
     const eventDate = new Date(selectedDateForAdd);
     const event_date = eventDate.toISOString();
 
-    console.log(createEvent?.mutateAsync);
-
     const response = await createEvent?.mutateAsync({
       event_date,
       ...data,
       event_color: data.event_color ?? "#10b981",
       image: imageFile,
     } as CreateEventPayload);
-
-    console.log(response);
 
     addToast({
       title: response?.message,
