@@ -2,12 +2,15 @@
 
 import { isAuthorized } from "@/auth";
 import { KPIsListings } from "@/components";
+import { useSectionContext } from "@/components";
 import { useAuthStore, useKPIsStore } from "@/stores";
 import { Button } from "@heroui/react";
+import { useFilters } from "@js-empire/emperor-ui";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { UnauthorizedAlert } from "@workspace/ui";
+import { WorkflowFilterStatus } from "@workspace/types";
+import { FeatureBlockedMessage, UnauthorizedAlert } from "@workspace/ui";
 import { usePathname } from "next/navigation";
 import React, { useMemo } from "react";
 
@@ -17,8 +20,13 @@ export function SectionKpisTab({ sectionId }: { sectionId: string }) {
   const { appendToKpiDraft, setIsPlacementsLocked, setHref } = useKPIsStore();
   const pathname = usePathname();
   const { permissionsMatrix } = useAuthStore();
+  const section = useSectionContext();
+  const { filters } = useFilters<{ workflow_status?: WorkflowFilterStatus }>();
 
   const { addNewKPI } = locale.user.kpis;
+  const { disabledReasons } = locale.user.topics;
+  const isSectionUnpublished =
+    !section?.status || section?.status !== "completed";
 
   const { canReadKPI, canWriteKPI } = useMemo(
     () => ({
@@ -56,7 +64,7 @@ export function SectionKpisTab({ sectionId }: { sectionId: string }) {
 
   return (
     <section className="flex flex-col gap-4">
-      {canWriteKPI && (
+      {!isSectionUnpublished && canWriteKPI && (
         <Button
           size="sm"
           className="ms-auto"
@@ -67,7 +75,18 @@ export function SectionKpisTab({ sectionId }: { sectionId: string }) {
         </Button>
       )}
 
-      <KPIsListings entityId={sectionId} place="section" />
+      {isSectionUnpublished && (
+        <FeatureBlockedMessage
+          feature={disabledReasons.cannotCreateKpiUnpublishedSection}
+          onlyProvidedMessage
+        />
+      )}
+
+      <KPIsListings
+        entityId={sectionId}
+        place="section"
+        workflow_status={filters?.workflow_status}
+      />
     </section>
   );
 }

@@ -1,5 +1,29 @@
-import { CalendarEvent } from "@workspace/types";
+import { CustomResponse } from "@workspace/api";
+import { CalendarEvent, CreateEventPayload } from "@workspace/types";
 import { Dispatch, SetStateAction } from "react";
+
+export type CreateEvent = {
+  mutateAsync: (
+    data: CreateEventPayload,
+  ) => Promise<CustomResponse<CalendarEvent>>;
+  isPending: boolean;
+};
+
+export type UpdateEvent = {
+  mutateAsync: ({
+    id,
+    data,
+  }: {
+    id: string;
+    data: Partial<CreateEventPayload>;
+  }) => Promise<CustomResponse<CalendarEvent>>;
+  isPending: boolean;
+};
+
+export type DeleteEvent = {
+  mutateAsync: ({ id }: { id: string }) => Promise<CustomResponse<null>>;
+  isPending: boolean;
+};
 
 export type CalendarContextValue = {
   deletionIsOpen: boolean;
@@ -19,9 +43,15 @@ export type CalendarContextValue = {
   setSelectedDate: Dispatch<SetStateAction<string>>;
   allEvents: CalendarEvent[];
   setAllEvents: Dispatch<SetStateAction<CalendarEvent[]>>;
+  createEvent?: CreateEvent;
+  updateEvent?: UpdateEvent;
+  deleteEvent?: DeleteEvent;
 };
 
 export type CalendarProviderProps = {
   children: React.ReactNode;
   baseBackendApi: string;
+  createEvent?: CreateEvent;
+  updateEvent?: UpdateEvent;
+  deleteEvent?: DeleteEvent;
 };

@@ -37,10 +37,12 @@ const defaultFormValues: ContentSchema = {
 export function ContentModal({
   resourceType,
   resource,
+  parent,
   ...props
 }: Omit<ModalProps, "children" | "resource"> & {
   resource?: Topic | Folder | Section;
   resourceType: "topic" | "section" | "folder";
+  parent?: string;
 }) {
   const { locale, lang } = useI18n();
   const { mutateAsync, isPending } = useTopicProcess();
@@ -94,6 +96,7 @@ export function ContentModal({
     const response = await mutateAsync({
       data,
       resourceId: resource?.id || undefined,
+      parent,
       resourceType,
       processType: resource?.id ? "update" : "create",
       resourceMetadataId: resource?.topic_metadata?.id || undefined,

@@ -16,6 +16,7 @@ export function SectionDetails({ section }: { section?: Section | null }) {
   const { locale, lang } = useI18n();
   const { topicId, sectionId } = useParams();
   const createFolderDisclosure = useDisclosure();
+
   const { data, isPending, isRefetching } = useGetSectionFolders({
     topicId: topicId as string,
     sectionId: sectionId as string,
@@ -80,7 +81,11 @@ export function SectionDetails({ section }: { section?: Section | null }) {
             resource={folder}
             resourceType="folder"
             actions={
-              <ContentCardActions resource={folder} resourceType="folder" />
+              <ContentCardActions
+                resource={folder}
+                resourceType="folder"
+                parent={section?.id as string}
+              />
             }
             className="min-h-32"
           />
@@ -92,6 +97,7 @@ export function SectionDetails({ section }: { section?: Section | null }) {
         onOpenChange={createFolderDisclosure?.onOpenChange}
         onClose={createFolderDisclosure?.onClose}
         resourceType="folder"
+        parent={section?.id as string}
       />
     </div>
   );

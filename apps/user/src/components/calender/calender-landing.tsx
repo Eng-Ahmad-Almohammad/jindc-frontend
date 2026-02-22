@@ -2,6 +2,7 @@
 
 import { isAuthorized } from "@/auth";
 import { BASE_BACKEND_API } from "@/constants";
+import { useCreateEvent, useDeleteEvent, useUpdateEvent } from "@/hooks";
 import { useAuthStore } from "@/stores";
 import { UserRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
@@ -18,6 +19,10 @@ export function CalendarLanding() {
   const { locale } = useI18n();
   const { breadcrumbs } = locale.common.global;
   const { permissionsMatrix } = useAuthStore();
+
+  const { mutateAsync: createEvent, isPending: isCreating } = useCreateEvent();
+  const { mutateAsync: updateEvent, isPending: isUpdating } = useUpdateEvent();
+  const { mutateAsync: deleteEvent, isPending: isDeleting } = useDeleteEvent();
 
   const crumbs: Breadcrumb[] = [
     {
@@ -45,7 +50,12 @@ export function CalendarLanding() {
       <BreadcrumbsComponent crumbs={crumbs} />
 
       {canEditCalendar ? (
-        <CalendarProvider baseBackendApi={BASE_BACKEND_API}>
+        <CalendarProvider
+          baseBackendApi={BASE_BACKEND_API}
+          createEvent={{ isPending: isCreating, mutateAsync: createEvent }}
+          updateEvent={{ isPending: isUpdating, mutateAsync: updateEvent }}
+          deleteEvent={{ isPending: isDeleting, mutateAsync: deleteEvent }}
+        >
           <CalendarComponent />
         </CalendarProvider>
       ) : (

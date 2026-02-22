@@ -10,6 +10,7 @@ export interface FeatureBlockedMessageProps {
   /** Localized name or description of the feature the user cannot access */
   feature: string;
   className?: string;
+  onlyProvidedMessage?: boolean;
 }
 
 /**
@@ -19,17 +20,20 @@ export interface FeatureBlockedMessageProps {
 export function FeatureBlockedMessage({
   feature,
   className,
+  onlyProvidedMessage = false,
 }: FeatureBlockedMessageProps) {
   const pathname = usePathname();
   const lang = useMemo(() => pathname.split("/")[1] as Lang, [pathname]);
   const locale = useMemo(() => getLocales(lang), [lang]);
   const message = useMemo(
     () =>
-      locale.common.global.unauthorized.featureBlocked.replace(
-        "{feature}",
-        feature,
-      ),
-    [locale, feature],
+      onlyProvidedMessage
+        ? feature
+        : locale.common.global.unauthorized.featureBlocked.replace(
+            "{feature}",
+            feature,
+          ),
+    [locale, onlyProvidedMessage, feature],
   );
 
   return (

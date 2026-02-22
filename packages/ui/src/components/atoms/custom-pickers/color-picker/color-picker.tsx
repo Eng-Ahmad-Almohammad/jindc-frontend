@@ -35,23 +35,11 @@ export function CustomColorPicker<T extends FieldValues>({
         field: { onChange: onChangeField, value: fieldValue },
         fieldState: { invalid, error },
       }) => {
-        const normalizedValue =
-          typeof fieldValue === "string" ? fieldValue : "";
-
         return (
           <ColorPicker
             inputType={inputType}
-            value={normalizedValue}
-            selectedKeys={
-              inputType === "preset" && normalizedValue
-                ? [normalizedValue]
-                : undefined
-            }
-            onSelectionChange={(value) => {
-              onChangeField([...value][0] as string);
-              onChange?.([...value][0] as string);
-            }}
-            onValueChange={(value) => {
+            value={fieldValue}
+            onChange={(value) => {
               onChangeField(value);
               onChange?.(value);
             }}

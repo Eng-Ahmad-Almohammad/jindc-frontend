@@ -2,12 +2,15 @@
 
 import { isAuthorized } from "@/auth";
 import { TrendingKPIsListings } from "@/components";
+import { useSectionContext } from "@/components";
 import { useAuthStore, useTrendingKPIsStore } from "@/stores";
 import { Button } from "@heroui/react";
+import { useFilters } from "@js-empire/emperor-ui";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { UnauthorizedAlert } from "@workspace/ui";
+import { WorkflowFilterStatus } from "@workspace/types";
+import { FeatureBlockedMessage, UnauthorizedAlert } from "@workspace/ui";
 import { usePathname } from "next/navigation";
 import React, { useMemo } from "react";
 
@@ -16,11 +19,16 @@ export function SectionTrendingKpisTab({ sectionId }: { sectionId: string }) {
   const { push } = useCustomRouter();
   const { permissionsMatrix } = useAuthStore();
   const pathname = usePathname();
+  const { filters } = useFilters<{ workflow_status?: WorkflowFilterStatus }>();
 
   const { appendToTrendingKpiDraft, setIsPlacementsLocked, setHref } =
     useTrendingKPIsStore();
 
+  const section = useSectionContext();
   const { addNewKPI } = locale.user.kpis;
+  const { disabledReasons } = locale.user.topics;
+  const isSectionUnpublished =
+    !section?.status || section?.status !== "completed";
 
   const { canReadTrendingKPI, canWriteTrendingKPI } = useMemo(
     () => ({
@@ -57,7 +65,7 @@ export function SectionTrendingKpisTab({ sectionId }: { sectionId: string }) {
 
   return (
     <section className="flex flex-col gap-4">
-      {canWriteTrendingKPI && (
+      {!isSectionUnpublished && canWriteTrendingKPI && (
         <Button
           size="sm"
           color="primary"
@@ -68,7 +76,18 @@ export function SectionTrendingKpisTab({ sectionId }: { sectionId: string }) {
         </Button>
       )}
 
-      <TrendingKPIsListings topic_id={sectionId} place="section" />
+      {isSectionUnpublished && (
+        <FeatureBlockedMessage
+          feature={disabledReasons.cannotCreateTrendingKpiUnpublishedSection}
+          onlyProvidedMessage
+        />
+      )}
+
+      <TrendingKPIsListings
+        topic_id={sectionId}
+        place="section"
+        workflow_status={filters?.workflow_status}
+      />
     </section>
   );
 }

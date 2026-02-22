@@ -175,5 +175,8 @@ export const globalEn = {
     underReview: "Under Review",
     rejected: "Rejected",
     label: "Status",
+    active: "Active",
+    completed: "Completed",
+    cancelled: "Cancelled",
   },
 };

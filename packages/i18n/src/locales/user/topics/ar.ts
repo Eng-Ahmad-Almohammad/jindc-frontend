@@ -45,4 +45,20 @@ export const topicsAr = {
     published: "منشور",
     unpublished: "غير منشور",
   },
+  disabledReasons: {
+    cannotCreateDatasetUnpublishedFolder:
+      "لا يمكنك إنشاء جدول إحصائي لمجلد غير منشور",
+    cannotCreateKpiUnpublishedTopic:
+      "لا يمكنك إنشاء مؤشر أداء لموضوع غير منشور",
+    cannotCreateKpiUnpublishedSection:
+      "لا يمكنك إنشاء مؤشر أداء لقسم غير منشور",
+    cannotCreateTrendingKpiUnpublishedTopic:
+      "لا يمكنك إنشاء مؤشر أداء مع الرسومات البيانية لموضوع غير منشور",
+    cannotCreateTrendingKpiUnpublishedSection:
+      "لا يمكنك إنشاء مؤشر أداء مع الرسومات البيانية لقسم غير منشور",
+    cannotCreateDashboardUnpublishedSection:
+      "لا يمكنك إنشاء لوحة بيانات لقسم غير منشور",
+    cannotCreateSectionUnpublishedTopic: "لا يمكنك إنشاء قسم لموضوع غير منشور",
+    cannotCreateFolderUnpublishedSection: "لا يمكنك إنشاء مجلد لقسم غير منشور",
+  },
 };

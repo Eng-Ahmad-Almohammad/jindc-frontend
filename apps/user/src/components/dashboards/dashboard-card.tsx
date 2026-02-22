@@ -78,11 +78,11 @@ export function DashboardCard({
       color: response?.success ? "success" : "danger",
     });
 
-    push({
-      href: dashboard?.is_published
-        ? UserRoutes.DASHBOARDS_UNPUBLISHED_PAGE
-        : UserRoutes.DASHBOARDS_PUBLISHED_PAGE,
-    });
+    // push({
+    //   href: dashboard?.is_published
+    //     ? UserRoutes.DASHBOARDS_UNPUBLISHED_PAGE
+    //     : UserRoutes.DASHBOARDS_PUBLISHED_PAGE,
+    // });
   };
 
   const handleEdit = () => {

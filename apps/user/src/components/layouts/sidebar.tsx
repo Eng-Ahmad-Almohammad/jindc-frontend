@@ -16,10 +16,8 @@ import {
   ClosedCaption,
   FileText,
   Hash,
-  LayoutDashboard,
   Menu,
   Settings2,
-  Table,
 } from "lucide-react";
 import React, { Fragment, ReactNode } from "react";
 
@@ -27,16 +25,8 @@ export function Sidebar() {
   const { isOpen, onOpen, onOpenChange, onClose } = useDisclosure();
   const { isRtl, lang, locale } = useI18n();
 
-  const {
-    charts,
-    clock,
-    dashboards,
-    kpis,
-    tables,
-    topics,
-    footer,
-    noteManagement,
-  } = locale.user.header;
+  const { charts, clock, kpis, topics, footer, noteManagement } =
+    locale.user.header;
 
   const iconsClassName = "size-5";
 
@@ -46,19 +36,9 @@ export function Sidebar() {
     icon: ReactNode;
   }[] = [
     {
-      label: dashboards,
-      href: UserRoutes.DASHBOARDS_UNPUBLISHED_PAGE,
-      icon: <LayoutDashboard className={iconsClassName} />,
-    },
-    {
       label: topics,
       href: UserRoutes.TOPICS_PAGE,
       icon: <ClosedCaption className={iconsClassName} />,
-    },
-    {
-      label: tables,
-      href: UserRoutes.DATASETS_UNPUBLISHED_PAGE,
-      icon: <Table className={iconsClassName} />,
     },
     {
       label: kpis,

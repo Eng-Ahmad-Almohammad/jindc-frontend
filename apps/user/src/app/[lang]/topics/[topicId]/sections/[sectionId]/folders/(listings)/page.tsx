@@ -1,11 +1,28 @@
-import { FoldersListings } from "@/components";
-import { PageCustomProps } from "@workspace/types";
+import { apiGet } from "@/api";
+import { AddFolderComponent, FoldersListings } from "@/components";
+import { BASE_BACKEND_API } from "@/constants";
+import { BackendEndpoints } from "@workspace/constants";
+import { PageCustomProps, Section } from "@workspace/types";
 import React from "react";
 
 export default async function Page({
   params,
 }: PageCustomProps<{ topicId: string; sectionId: string }>) {
-  const { topicId, sectionId } = await params;
+  const { topicId, sectionId, lang } = await params;
 
-  return <FoldersListings topicId={topicId} sectionId={sectionId} />;
+  const section = await apiGet<Section>({
+    baseUrl: BASE_BACKEND_API,
+    endpoint: BackendEndpoints.GET_SECTION_BY_ID_ADMIN,
+    lang,
+    endpointReplacements: {
+      SECTION_ID: sectionId,
+    },
+  });
+
+  return (
+    <section>
+      <AddFolderComponent section={section?.data} />
+      <FoldersListings topicId={topicId} sectionId={sectionId} />
+    </section>
+  );
 }

@@ -8,7 +8,6 @@ export interface DatasetStoreState {
   appendToDatasetDraft: (data: Partial<CreateDatasetSchema>) => void;
   removeFromDatasetDraft: (id: string) => void;
   clearDatasetDraft: () => void;
-  abortDatasetCreation: () => void;
   setDatasetDraft: (data: Partial<CreateDatasetSchema>) => void;
   href?: string;
   setHref: (href?: string) => void;
@@ -58,21 +57,15 @@ const getInitialState = (set: {
     set((state) => ({
       ...state,
       datasetDraft: {},
+      isNodeLocked: false,
+      href: undefined,
+      isSafeToNavigate: false,
     }));
   },
   setDatasetDraft: (datasetDraft) => {
     set((state) => ({
       ...state,
       datasetDraft,
-    }));
-  },
-  abortDatasetCreation: () => {
-    set((state) => ({
-      ...state,
-      datasetDraft: {},
-      isNodeLocked: false,
-      href: undefined,
-      isSafeToNavigate: false,
     }));
   },
   isSafeToNavigate: false,

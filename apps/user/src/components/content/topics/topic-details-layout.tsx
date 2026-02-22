@@ -1,10 +1,14 @@
 "use client";
 
-import { ContentModal, TopicDetailsTabsNavigator } from "@/components";
+import {
+  ContentModal,
+  TopicDetailsTabsNavigator,
+  TopicProvider,
+} from "@/components";
 import { useDisclosure } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
-import { ContentNodeChip, HeroCard } from "@workspace/ui";
+import { ContentNodeChip, HeroCard, WorkflowStatusChip } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { useParams } from "next/navigation";
 import React, { useMemo } from "react";
@@ -30,30 +34,37 @@ export function TopicDetailsLayout({
     };
   }, [topic, lang]);
 
-  if (sectionId) return children;
+  if (sectionId) {
+    return <TopicProvider topic={topic}>{children}</TopicProvider>;
+  }
 
   return (
-    <div className="flex flex-col gap-4 p-5">
-      <HeroCard>
-        <div className="flex items-center gap-2">
-          {LucideIcon && <LucideIcon className="size-5" />}
-          <h1 className="text-start font-bold text-lg">{topicName}</h1>
-          <ContentNodeChip type="topic" />
-        </div>
+    <TopicProvider topic={topic}>
+      <div className="flex flex-col gap-4 p-5">
+        <HeroCard>
+          <div className="flex items-center gap-2">
+            {LucideIcon && <LucideIcon className="size-5" />}
+            <h1 className="text-start font-bold text-lg">{topicName}</h1>
 
-        <p className="text-start opacity-60">{topicDescription}</p>
-      </HeroCard>
+            <ContentNodeChip type="topic" />
+            <WorkflowStatusChip status={topic?.status} />
+          </div>
 
-      <TopicDetailsTabsNavigator />
+          <p className="text-start opacity-60">{topicDescription}</p>
+        </HeroCard>
 
-      {children}
+        <TopicDetailsTabsNavigator />
 
-      <ContentModal
-        isOpen={createSectionDisclosure?.isOpen}
-        onOpenChange={createSectionDisclosure?.onOpenChange}
-        onClose={createSectionDisclosure?.onClose}
-        resourceType="section"
-      />
-    </div>
+        {children}
+
+        <ContentModal
+          isOpen={createSectionDisclosure?.isOpen}
+          onOpenChange={createSectionDisclosure?.onOpenChange}
+          onClose={createSectionDisclosure?.onClose}
+          resourceType="section"
+          parent={topic?.id as string}
+        />
+      </div>
+    </TopicProvider>
   );
 }

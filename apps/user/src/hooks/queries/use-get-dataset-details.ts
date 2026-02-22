@@ -14,10 +14,10 @@ export function useGetDatasetDetails({ datasetId }: { datasetId?: string }) {
     queryFn: async () => {
       const details = await apiGet<DatasetDetails>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.GET_DATASET_DETAILS?.replace(
-          "DATASET_ID",
-          datasetId || "",
-        ),
+        endpoint: BackendEndpoints.GET_DATASET_DETAILS_ADMIN,
+        endpointReplacements: {
+          DATASET_ID: datasetId || "",
+        },
         lang,
       });
 

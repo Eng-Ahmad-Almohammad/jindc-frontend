@@ -15,23 +15,22 @@ export function CreateDatasetHero() {
   const { push } = useCustomRouter();
   const {
     isSafeToNavigate,
-    abortDatasetCreation,
     datasetDraft,
     setIsSafeToNavigate,
     href,
     isNodeLocked,
+    clearDatasetDraft,
   } = useDatasetStore();
   const { lang } = useI18n();
   const { mutateAsync: createDataset } = useCreateDataset();
 
-  const { addNewDataset, hero } = locale.user.datasets;
+  const { addNewDataset } = locale.user.datasets;
   const { buttons } = locale.common.global;
 
   const { home } = locale.common.global.breadcrumbs;
 
   const crumbs = [
     { route: UserRoutes.HOME_PAGE, title: home },
-    { route: UserRoutes.DATASETS_UNPUBLISHED_PAGE, title: hero?.title },
     {
       route: UserRoutes.DATASETS_CREATE_PAGE_STEP_1,
       title: addNewDataset.addNewDataset,
@@ -48,9 +47,9 @@ export function CreateDatasetHero() {
       });
 
       setTimeout(() => {
-        const hrefToNavigate = href || UserRoutes.DATASETS_UNPUBLISHED_PAGE;
+        const hrefToNavigate = href || UserRoutes.HOME_PAGE;
 
-        abortDatasetCreation();
+        clearDatasetDraft();
         push({ href: hrefToNavigate });
       }, 1000);
     } else {
@@ -116,7 +115,7 @@ export function CreateDatasetHero() {
     steps: isNodeLocked
       ? [
           {
-            previousRoute: UserRoutes.DATASETS_UNPUBLISHED_PAGE,
+            previousRoute: UserRoutes.HOME_PAGE,
             route: UserRoutes.DATASETS_CREATE_PAGE_STEP_1,
             nextRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
           },
@@ -133,7 +132,7 @@ export function CreateDatasetHero() {
         ]
       : [
           {
-            previousRoute: UserRoutes.DATASETS_UNPUBLISHED_PAGE,
+            previousRoute: UserRoutes.HOME_PAGE,
             route: UserRoutes.DATASETS_CREATE_PAGE_STEP_1,
             nextRoute: UserRoutes.DATASETS_CREATE_PAGE_STEP_2,
           },
@@ -210,10 +209,9 @@ export function CreateDatasetHero() {
               color="danger"
               className="ms-auto"
               onPress={() => {
-                const hrefToNavigate =
-                  href || UserRoutes.DATASETS_UNPUBLISHED_PAGE;
+                const hrefToNavigate = href || UserRoutes.HOME_PAGE;
 
-                abortDatasetCreation();
+                clearDatasetDraft();
                 push({ href: hrefToNavigate });
               }}
             >

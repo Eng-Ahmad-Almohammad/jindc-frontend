@@ -20,7 +20,7 @@ export function useGetAvailableDatasets({
     queryFn: async () => {
       const datasets = await apiGetPaginated<AvailableDataset>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.GET_AVAILABLE_DATASETS,
+        endpoint: BackendEndpoints.GET_AVAILABLE_DATASETS_ADMIN,
         lang,
         params: {
           page_size: pageSize,

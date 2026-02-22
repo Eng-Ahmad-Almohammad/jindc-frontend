@@ -49,9 +49,7 @@ export function CalendarComponent({
     onDatesSet,
   } = useCalendarDateRange();
 
-  const { queryClient, updateEventMutation } = useCalendarMutations({
-    baseBackendApi,
-  });
+  const { queryClient } = useCalendarMutations();
 
   const fromDate = dateRange.start.toISOString();
   const toDate = dateRange.end.toISOString();
@@ -82,7 +80,6 @@ export function CalendarComponent({
     formatEventDateTime,
   } = useEventHelper({
     initialEvents: events,
-    updateEventMutation,
     queryClient,
   });
 
@@ -134,15 +131,18 @@ export function CalendarComponent({
     [readOnly, openModalRef, calender.aria.addEvent],
   );
 
-  const onBeforeViewChange = useCallback((date: Date) => {
-    expectedInitialRef.current = {
-      month: date.getMonth(),
-      year: date.getFullYear(),
-    };
-    // Clear selected date and events list when view changes
-    setSelectedDate("");
-    setEventsList([]);
-  }, [setSelectedDate, setEventsList]);
+  const onBeforeViewChange = useCallback(
+    (date: Date) => {
+      expectedInitialRef.current = {
+        month: date.getMonth(),
+        year: date.getFullYear(),
+      };
+      // Clear selected date and events list when view changes
+      setSelectedDate("");
+      setEventsList([]);
+    },
+    [setSelectedDate, setEventsList],
+  );
 
   const handleDatesSet = useCallback(
     (arg: { start: Date; end: Date; view: { type: string } }) => {

@@ -30,6 +30,11 @@ export enum BackendEndpoints {
   UPDATE_DATASET = "/superset/datasets/DATASET_ID/",
   GET_DATASET = "/superset/datasets/DATASET_ID/",
 
+  // datasets (admin)
+  GET_AVAILABLE_DATASETS_ADMIN = "/superset/admin/datasets/available/",
+  GET_DATASET_DETAILS_ADMIN = "/superset/admin/datasets/available/DATASET_ID/",
+  CREATE_DATASET_ADMIN = "/superset/admin/datasets/",
+
   // content
   GET_CONTENT = "/search/",
   GET_TOPICS_TREE = "/content/tree/",
@@ -58,6 +63,7 @@ export enum BackendEndpoints {
   // topics (admin)
   GET_TOPIC_DETAILS_ADMIN = "/content/admin/topics/TOPIC_ID/",
   GET_TOPICS_ADMIN = "/content/admin/topics/",
+  GET_TOPIC_BY_ID_ADMIN = "/content/admin/topics/TOPIC_ID/",
   CREATE_TOPIC_ADMIN = "/content/admin/topics/",
   UPDATE_TOPIC_ADMIN = "/content/admin/topics/TOPIC_ID/",
   DELETE_TOPIC_ADMIN = "/content/admin/topics/TOPIC_ID/",
@@ -84,6 +90,7 @@ export enum BackendEndpoints {
   // sections (admin)
   GET_TOPIC_SECTIONS_ADMIN = "/content/admin/sections/",
   GET_SECTION_DETAILS_ADMIN = "/content/admin/sections/SECTION_ID/",
+  GET_SECTION_BY_ID_ADMIN = "/content/admin/sections/SECTION_ID/",
   UPDATE_SECTION_ADMIN = "/content/admin/sections/SECTION_ID/",
   CREATE_SECTION_ADMIN = "/content/admin/sections/",
   DELETE_SECTION_ADMIN = "/content/admin/sections/SECTION_ID/",

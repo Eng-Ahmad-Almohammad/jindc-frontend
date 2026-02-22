@@ -27,6 +27,7 @@ export const govsAr = {
       numberOfPopulation: "عدد السكان في نهاية السنة",
       growthRate: "معدل نمو السكان (%)",
       save: "حفظ",
+      editGovClock: "تعديل ساعة السكان للمحافظة",
     },
   },
 };

@@ -64,7 +64,13 @@ export function FoldersListings({
           resource={folder}
           resourceType="folder"
           actions={
-            <ContentCardActions resource={folder} resourceType="folder" />
+            canWriteFolder && (
+              <ContentCardActions
+                resource={folder}
+                resourceType="folder"
+                parent={sectionId}
+              />
+            )
           }
           isPressable
           className="min-h-32"

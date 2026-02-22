@@ -16,7 +16,7 @@ export function WorkflowStatusChip({
   if (!status) return null;
 
   return (
-    <Chip color={color} size="sm" variant="flat" {...props}>
+    <Chip color={color} size="sm" variant="bordered" {...props}>
       {content}
     </Chip>
   );

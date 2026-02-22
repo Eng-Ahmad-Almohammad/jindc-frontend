@@ -74,6 +74,7 @@ export function TopicsListings() {
                 size: "sm",
                 className: "max-w-[180px] ms-auto",
                 label: workflowStatus.label,
+                placeholder: workflowStatus.label,
               }}
             />
 
@@ -115,7 +116,9 @@ export function TopicsListings() {
               resource={topic}
               resourceType="topic"
               actions={
-                <ContentCardActions resource={topic} resourceType="topic" />
+                canWriteTopic && (
+                  <ContentCardActions resource={topic} resourceType="topic" />
+                )
               }
               isPressable
               className="min-h-32"

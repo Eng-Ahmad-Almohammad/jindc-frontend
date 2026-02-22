@@ -21,6 +21,9 @@ const nextConfig = {
   experimental: {
     optimizeCss: true,
     globalNotFound: true,
+    serverActions: {
+      bodySizeLimit: "20mb",
+    },
   },
   async redirects() {
     return [

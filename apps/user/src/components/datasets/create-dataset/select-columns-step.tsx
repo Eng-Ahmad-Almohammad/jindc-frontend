@@ -13,6 +13,7 @@ import { useForm } from "react-hook-form";
 export function SelectColumnsStep() {
   const { locale } = useI18n();
   const hasFetchedStore = useRef(false);
+
   const {
     appendToDatasetDraft,
     removeFromDatasetDraft,
