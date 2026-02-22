@@ -30,7 +30,7 @@ export function CreateKPIHero() {
 
   const crumbs = [
     { route: UserRoutes.HOME_PAGE, title: home },
-    { route: UserRoutes.KPIS_PAGE, title: hero?.title },
+    { route: UserRoutes.TOPICS_PAGE, title: hero?.title },
     { route: UserRoutes.KPI_CREATE_PAGE_STEP_1, title: addNewKPI.title },
   ];
 
@@ -44,7 +44,7 @@ export function CreateKPIHero() {
       });
 
       setTimeout(() => {
-        const hrefToNavigate = href ?? UserRoutes.KPIS_PAGE;
+        const hrefToNavigate = href ?? UserRoutes.TOPICS_PAGE;
         abortKpiCreation();
         push({ href: hrefToNavigate });
       }, 1000);
@@ -62,7 +62,7 @@ export function CreateKPIHero() {
     steps: isPlacementsLocked
       ? [
           {
-            previousRoute: UserRoutes.KPIS_PAGE,
+            previousRoute: UserRoutes.HOME_PAGE,
             route: UserRoutes.KPI_CREATE_PAGE_STEP_1,
             nextRoute: UserRoutes.KPI_CREATE_PAGE_STEP_2,
           },
@@ -74,7 +74,7 @@ export function CreateKPIHero() {
         ]
       : [
           {
-            previousRoute: UserRoutes.KPIS_PAGE,
+            previousRoute: UserRoutes.HOME_PAGE,
             route: UserRoutes.KPI_CREATE_PAGE_STEP_1,
             nextRoute: UserRoutes.KPI_CREATE_PAGE_STEP_2,
           },
@@ -146,7 +146,7 @@ export function CreateKPIHero() {
               color="danger"
               className="ms-auto"
               onPress={() => {
-                const hrefToNavigate = href || UserRoutes.KPIS_PAGE;
+                const hrefToNavigate = href || UserRoutes.HOME_PAGE;
 
                 abortKpiCreation();
 

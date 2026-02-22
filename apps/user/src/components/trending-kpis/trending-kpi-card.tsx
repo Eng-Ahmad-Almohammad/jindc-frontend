@@ -106,6 +106,8 @@ export function TrendingKpiCard({
             );
           })}
         </menu>
+
+        <WorkflowStatusChip status={kpi?.status} className="w-fit" />
       </CardBody>
 
       <CardFooter className="flex items-center justify-end gap-2">

@@ -12,7 +12,6 @@ import { useI18n } from "@workspace/i18n";
 import { MultilingualLink, cn } from "@workspace/ui";
 import {
   ChartNoAxesCombined,
-  ChartPie,
   ClosedCaption,
   FileText,
   Hash,
@@ -25,8 +24,7 @@ export function Sidebar() {
   const { isOpen, onOpen, onOpenChange, onClose } = useDisclosure();
   const { isRtl, lang, locale } = useI18n();
 
-  const { charts, clock, kpis, topics, footer, noteManagement } =
-    locale.user.header;
+  const { charts, clock, topics, footer, noteManagement } = locale.user.header;
 
   const iconsClassName = "size-5";
 
@@ -39,11 +37,6 @@ export function Sidebar() {
       label: topics,
       href: UserRoutes.TOPICS_PAGE,
       icon: <ClosedCaption className={iconsClassName} />,
-    },
-    {
-      label: kpis,
-      href: UserRoutes.KPIS_PAGE,
-      icon: <ChartPie className={iconsClassName} />,
     },
     {
       label: charts,

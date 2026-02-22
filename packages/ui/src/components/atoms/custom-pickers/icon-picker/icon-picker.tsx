@@ -56,6 +56,7 @@ export function IconPicker({
             <Button
               color="primary"
               variant="ghost"
+              size="sm"
               className={cn("w-fit", classNames?.trigger)}
               onPress={onOpen}
               startContent={

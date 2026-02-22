@@ -1,6 +1,6 @@
-import { KingdomKpisPage } from "@/components";
+import { KingdomKpisTab } from "@/components";
 import React from "react";
 
 export default function Page() {
-  return <KingdomKpisPage />;
+  return <KingdomKpisTab />;
 }

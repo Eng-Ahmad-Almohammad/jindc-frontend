@@ -23,7 +23,6 @@ export function FoldersListings({
   const { permissionsMatrix } = useAuthStore();
 
   const { data, isPending, isRefetching } = useGetSectionFolders({
-    topicId,
     sectionId,
   });
   const { noFolders } = locale.user.topics;

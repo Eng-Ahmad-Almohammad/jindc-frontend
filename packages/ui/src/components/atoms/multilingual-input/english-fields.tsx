@@ -52,19 +52,20 @@ export function EnglishFields({
       control={control}
       name={nameEn}
       render={({
-        field: { onChange: fieldOnChange, ...field },
+        field: { onChange: fieldOnChange, value, ...field },
         fieldState: { invalid },
       }) =>
         inputType === "input" ? (
           <Input
             type="text"
             isInvalid={invalid}
+            value={value || ""}
             onValueChange={(value) => {
               handleEnglishInputChange(value, fieldOnChange);
               onChangeEn?.(value);
             }}
             dir="ltr"
-            description={getCounterDescription(field?.value as string)}
+            description={getCounterDescription(value || "")}
             {...field}
             {...enSharedProps}
           />
@@ -72,12 +73,13 @@ export function EnglishFields({
           <Textarea
             isInvalid={invalid}
             isClearable={false}
+            value={value || ""}
             onValueChange={(value) => {
               handleEnglishInputChange(value, fieldOnChange);
               onChangeEn?.(value);
             }}
             dir="ltr"
-            description={getCounterDescription(field?.value as string)}
+            description={getCounterDescription(value || "")}
             {...field}
             {...enSharedProps}
           />

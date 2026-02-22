@@ -55,6 +55,9 @@ export function SelectBigNumberStep() {
         if (value) {
           appendToKpiDraft({
             superset_chart_id: value as string,
+            superset_chart_name:
+              data?.data?.results?.find((chart) => chart.id === value)
+                ?.slice_name || "",
           });
           setIsSafeToNavigate(true);
         } else {

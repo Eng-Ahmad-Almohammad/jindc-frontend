@@ -19,7 +19,12 @@ import {
   RecurrenceValue,
 } from "@workspace/types";
 import React, { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import {
+  Control,
+  UseFormSetValue,
+  UseFormWatch,
+  useForm,
+} from "react-hook-form";
 
 import { EventFormContent } from "./event-form-content";
 
@@ -46,14 +51,13 @@ export function EditEventModal({
   const { locale } = useI18n();
   const { modal, toasts } = locale.common.calender;
 
-  const { control, handleSubmit, setValue, watch, reset } =
-    useForm<EventSchema>({
-      mode: "all",
-      resolver: zodResolver(eventSchema({ locale })),
-      defaultValues: {
-        recurrence: "no_repeat",
-      },
-    });
+  const { control, handleSubmit, setValue, watch, reset } = useForm({
+    mode: "all",
+    resolver: zodResolver(eventSchema({ locale })),
+    defaultValues: {
+      recurrence: "no_repeat",
+    },
+  });
 
   const { data: topics } = useGetTopics({
     BASE_BACKEND_API: baseBackendApi,
@@ -183,9 +187,9 @@ export function EditEventModal({
           <ModalBody className="max-h-[75vh] overflow-y-scroll">
             <EventFormContent
               event={event}
-              control={control}
-              setValue={setValue}
-              watch={watch}
+              control={control as Control<EventSchema>}
+              setValue={setValue as UseFormSetValue<EventSchema>}
+              watch={watch as UseFormWatch<EventSchema>}
               handleSubmit={handleSubmit}
               topicOptions={topicOptions}
               uploaderProps={uploaderProps}

@@ -184,7 +184,7 @@ export function ClockLanding() {
     }
   };
 
-  if (!canReadGlobalClock || !canEditGlobalClock) {
+  if (!canReadGlobalClock && !canEditGlobalClock) {
     return <UnauthorizedAlert />;
   }
 

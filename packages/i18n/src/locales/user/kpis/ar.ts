@@ -14,7 +14,7 @@ export const kpisAr = {
     selectedPlacements: "الاماكن المختارة",
     enterKPIName: "أدخل اسم المؤشر",
     selectIcon: "اختر الأيقونة",
-    selectPositiveChangeColor: "اختر اللون للتغير الموجب",
+    selectPositiveChangeColor: "اختر اللون للتغير الايجابي",
     selectPositiveChangeColorDefault:
       "سيتم استخدام هذا اللون عندما يكون الفرق بين القيمة الحالية والقيمة السابقة موجب",
     selectNegativeChangeColor: "اختر اللون للتغير السلبي",
@@ -33,7 +33,8 @@ export const kpisAr = {
     selectedUnit: "الوحدة المختارة",
     selectedIcon: "الأيقونة المختارة",
     selectedPeriod: "فترة التحديث المختارة",
-    selectedPositiveChangeColor: "اللون المختار للتغير الموجب",
+    selectedPeriodicDuration: "المدة الدورية",
+    selectedPositiveChangeColor: "اللون المختار للتغير الايجابي",
     selectedNegativeChangeColor: "اللون المختار للتغير السلبي",
     selectedRefreshPeriod: "فترة التحديث المختارة",
     selectedXAxisLabel: "اسم محور X المختار",
@@ -49,6 +50,8 @@ export const kpisAr = {
     },
     currentCount: "العدد الحالي",
     maxAllowedCount: "العدد المسموح به",
+    kingdomPage: "صفحة المملكة",
+    selectIconColor: "اختر لون الأيقونة",
   },
   kpiCard: {
     period: "فترة التحديث",

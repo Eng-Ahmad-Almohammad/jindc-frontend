@@ -6,17 +6,11 @@ import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Folder } from "@workspace/types";
 
-export function useGetSectionFolders({
-  sectionId,
-  topicId,
-}: {
-  sectionId: string;
-  topicId: string;
-}) {
+export function useGetSectionFolders({ sectionId }: { sectionId: string }) {
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedResponse<Folder>>({
-    queryKey: ["GetFolders", sectionId, topicId],
+    queryKey: ["GetFolders", sectionId],
     queryFn: async () => {
       const sections = await apiGetPaginated<Folder>({
         baseUrl: BASE_BACKEND_API,
@@ -25,10 +19,7 @@ export function useGetSectionFolders({
         params: {
           limit: paginationLimit?.sections,
           offset: 0,
-        },
-        endpointReplacements: {
-          SECTION_ID: sectionId,
-          TOPIC_ID: topicId,
+          ...(sectionId && { parent_id: sectionId }),
         },
       });
 

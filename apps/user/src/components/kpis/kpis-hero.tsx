@@ -23,7 +23,7 @@ export function KPIsHero() {
 
   const crumbs = [
     { route: UserRoutes.HOME_PAGE, title: home },
-    { route: UserRoutes.KPIS_PAGE, title: hero?.title },
+    { route: UserRoutes.TOPICS_PAGE, title: hero?.title },
   ];
 
   useEffect(() => {

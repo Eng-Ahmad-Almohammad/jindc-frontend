@@ -91,7 +91,7 @@ export const applicationsAr = {
     trendsUnit: "وحدة الرسم البياني",
     TitleOfX: "عنوان المحور السيني",
     TitleOfY: "عنوان المحور الصادي",
-    positiveChangeColor: "لون التغير الموجب",
+    positiveChangeColor: "لون التغير الايجابي",
     negativeChangeColor: "لون التغير السلبي",
     placement: "مكان العرض",
     previewChart: "معاينة مصغرة الرسم البياني",

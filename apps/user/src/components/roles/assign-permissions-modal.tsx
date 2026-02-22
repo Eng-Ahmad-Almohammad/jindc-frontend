@@ -114,8 +114,6 @@ export function AssignPermissionsModal({
                     object: permissions?.[0],
                   })}
                 </h3>
-
-                <p className="text-sm text-default-500 text-start">{app}</p>
               </CardHeader>
 
               <CardBody className="pt-0 flex flex-col gap-2">

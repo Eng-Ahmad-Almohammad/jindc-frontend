@@ -59,7 +59,7 @@ export function CreateTrendingKpiHero() {
 
     if (response.success) {
       setTimeout(() => {
-        const hrefToNavigate = href ?? UserRoutes.KPIS_PAGE;
+        const hrefToNavigate = href ?? UserRoutes.HOME_PAGE;
         abortTrendingKpiCreation();
 
         push({ href: hrefToNavigate });
@@ -73,7 +73,7 @@ export function CreateTrendingKpiHero() {
     steps: isPlacementsLocked
       ? [
           {
-            previousRoute: href || UserRoutes.KPIS_PAGE,
+            previousRoute: href || UserRoutes.TOPICS_PAGE,
             route: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_1,
             nextRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_3,
           },
@@ -90,7 +90,7 @@ export function CreateTrendingKpiHero() {
         ]
       : [
           {
-            previousRoute: href || UserRoutes.KPIS_PAGE,
+            previousRoute: href || UserRoutes.TOPICS_PAGE,
             route: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_1,
             nextRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_2,
           },
@@ -165,7 +165,7 @@ export function CreateTrendingKpiHero() {
             color="danger"
             className="ms-auto"
             onPress={() => {
-              const hrefToNavigate = href || UserRoutes.KPIS_PAGE;
+              const hrefToNavigate = href || UserRoutes.TOPICS_PAGE;
               abortTrendingKpiCreation();
               push({ href: hrefToNavigate });
             }}

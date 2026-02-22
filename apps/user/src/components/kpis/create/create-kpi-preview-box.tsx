@@ -2,13 +2,13 @@
 
 import { useKPIsStore } from "@/stores";
 import { Chip } from "@heroui/react";
-import { useI18n } from "@workspace/i18n";
+import { localize, useI18n } from "@workspace/i18n";
 import { PreviewBox } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import React, { useMemo } from "react";
 
 export function CreateKPIPreviewBox() {
-  const { locale } = useI18n();
+  const { locale, lang } = useI18n();
   const { kpiDraft } = useKPIsStore();
 
   const { addNewKPI } = locale.user.kpis;
@@ -19,7 +19,10 @@ export function CreateKPIPreviewBox() {
     () => [
       {
         title: addNewKPI.selectedBigNumber,
-        content: kpiDraft?.superset_chart_id,
+        content:
+          kpiDraft?.superset_chart_id && kpiDraft?.superset_chart_name
+            ? `${kpiDraft?.superset_chart_name} (${kpiDraft?.superset_chart_id})`
+            : null,
       },
       {
         title: addNewKPI.selectedName,
@@ -50,10 +53,26 @@ export function CreateKPIPreviewBox() {
         ) : null,
       },
       {
+        title: addNewKPI.selectedPeriodicDuration,
+        content: (() => {
+          const duration = kpiDraft?.periodic_duration;
+          if (!duration || !kpiDraft?.refresh_period) return null;
+          if (kpiDraft.refresh_period === "quarter") {
+            const quarterKey = `quarter${duration}` as keyof typeof locale.common.forms.select.quarter;
+            const label = locale.common.forms.select.quarter[quarterKey];
+            return label ? <p>{label}</p> : <p>{duration}</p>;
+          }
+          return <p>{duration}</p>;
+        })(),
+      },
+      {
         title: addNewKPI.selectedIcon,
         content:
           kpiDraft?.icon && LucideIcon ? (
-            <LucideIcon className="size-4" />
+            <LucideIcon
+              className="size-4"
+              style={{ color: kpiDraft?.icon_color }}
+            />
           ) : null,
       },
       {
@@ -90,7 +109,7 @@ export function CreateKPIPreviewBox() {
                   variant="bordered"
                   size="sm"
                 >
-                  {`${placement.place}: ${placement.id}`}
+                  {`${localize({ key: "name", lang, object: placement })} (${placement.place})`}
                 </Chip>
               ))}
             </menu>
@@ -102,7 +121,7 @@ export function CreateKPIPreviewBox() {
   );
 
   return (
-    <menu className="flex gap-x-6 gap-y-2 p-5 flex-wrap">
+    <menu className="w-full grid md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 p-5">
       {previewBoxes.map((box) => (
         <PreviewBox key={box.title} title={box.title} content={box?.content} />
       ))}
