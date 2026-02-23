@@ -1,7 +1,7 @@
 "use client";
 
 import { isAuthorized } from "@/auth";
-import { KPIsListings } from "@/components";
+import { KPIsListings, useGovernorateContext } from "@/components";
 import { useAuthStore, useKPIsStore } from "@/stores";
 import { Button } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
@@ -9,22 +9,26 @@ import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { UnauthorizedAlert } from "@workspace/ui";
 import { Plus } from "lucide-react";
+import { usePathname } from "next/navigation";
 import React, { useMemo } from "react";
 
 export function GovKpisPage({
-  govId,
   isDetailsKpi = false,
 }: {
-  govId: string;
   isDetailsKpi?: boolean;
 }) {
   const { locale } = useI18n();
   const { push } = useCustomRouter();
-  const { appendToKpiDraft, setIsPlacementsLocked, clearKpiDraft } =
-    useKPIsStore();
-
+  const {
+    appendToKpiDraft,
+    setIsPlacementsLocked,
+    clearKpiDraft,
+    setHref,
+    setIsKingdomDetailedKpi,
+  } = useKPIsStore();
+  const pathname = usePathname();
   const { indicators } = locale.user.govs;
-
+  const governorate = useGovernorateContext();
   const { permissionsMatrix } = useAuthStore();
 
   const { canReadKpi, canWriteKpi } = useMemo(
@@ -59,12 +63,20 @@ export function GovKpisPage({
             startContent={<Plus className="size-4" />}
             onPress={() => {
               clearKpiDraft();
+
+              const hrefToNavigate = pathname?.slice(3);
               setIsPlacementsLocked(true);
+              setHref(hrefToNavigate);
+
+              if (isDetailsKpi) setIsKingdomDetailedKpi(true);
+
               appendToKpiDraft({
                 placements: [
                   {
                     place: "gov",
-                    id: govId,
+                    id: governorate?.id,
+                    name_ar: governorate?.name_ar,
+                    name_en: governorate?.name_en,
                   },
                 ],
               });
@@ -79,7 +91,11 @@ export function GovKpisPage({
         )}
       </header>
 
-      <KPIsListings entityId={govId} isDetailsKpi={isDetailsKpi} place="gov" />
+      <KPIsListings
+        entityId={governorate?.id}
+        isDetailsKpi={isDetailsKpi}
+        place="gov"
+      />
     </div>
   );
 }

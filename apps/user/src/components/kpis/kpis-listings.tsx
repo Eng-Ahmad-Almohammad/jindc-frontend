@@ -51,7 +51,9 @@ export function KPIsListings({
   const { empty } = locale.common.global;
   const { deleteKPI: deleteKPILocale } = locale.user.kpis;
 
-  const isEmpty = data?.data?.results?.length === 0;
+  const isEmpty = isDetailsKpi
+    ? data?.data?.length === 0
+    : data?.data?.results?.length === 0;
 
   const { canReadKPI, canWriteKPI } = useMemo(
     () => ({
@@ -104,7 +106,9 @@ export function KPIsListings({
 
       {!isPending &&
         !isEmpty &&
-        data?.data?.results?.map((kpi) => <KPICard key={kpi?.id} kpi={kpi} />)}
+        (isDetailsKpi ? data?.data : data?.data?.results)?.map((kpi) => (
+          <KPICard key={kpi?.id} kpi={kpi} />
+        ))}
 
       <PaginationComponent
         totalRecords={data?.data?.count || 0}

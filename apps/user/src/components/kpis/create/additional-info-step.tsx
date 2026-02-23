@@ -4,16 +4,23 @@ import { CreateKPISchema, createKPISchema } from "@/schemas";
 import { useKPIsStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
-import {
-  CustomColorPicker,
-  CustomSelect,
-  IconPicker,
-  MultilingualInput,
-  PeriodicDurationSelect,
-} from "@workspace/ui";
+import { CustomColorPicker, CustomSelect, IconPicker, MultilingualInput, PeriodicDurationSelect } from "@workspace/ui";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDebounce } from "use-debounce";
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 const FirstColorPreset = "#10b981";
 const SecondColorPreset = "#f44336";
@@ -28,6 +35,7 @@ export function AdditionalInfoStep() {
     setIsSafeToNavigate,
     removeFromKpiDraft,
     isHydrated,
+    isKingdomDetailedKpi,
   } = useKPIsStore();
 
   const { control, reset, watch, setValue } = useForm({
@@ -95,20 +103,22 @@ export function AdditionalInfoStep() {
   }, [isHydrated, kpiDraft]);
 
   useEffect(() => {
-    if (
-      kpiDraft?.name_en &&
-      kpiDraft?.name_ar &&
-      kpiDraft?.unit_en &&
-      kpiDraft?.unit_ar &&
-      kpiDraft?.icon &&
-      kpiDraft?.refresh_period &&
-      kpiDraft?.positive_change_color &&
-      kpiDraft?.negative_change_color
-    ) {
-      setIsSafeToNavigate(true);
-    } else {
-      setIsSafeToNavigate(false);
-    }
+    const isSafeToNavigate = isKingdomDetailedKpi
+      ? !!kpiDraft?.name_en &&
+        !!kpiDraft?.name_ar &&
+        !!kpiDraft?.unit_en &&
+        !!kpiDraft?.unit_ar
+      : !!kpiDraft?.name_en &&
+        !!kpiDraft?.name_ar &&
+        !!kpiDraft?.unit_en &&
+        !!kpiDraft?.unit_ar &&
+        !!kpiDraft?.icon &&
+        !!kpiDraft?.refresh_period &&
+        !!kpiDraft?.positive_change_color &&
+        !!kpiDraft?.negative_change_color;
+
+    setIsSafeToNavigate(isSafeToNavigate);
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kpiDraft]);
 
@@ -162,69 +172,77 @@ export function AdditionalInfoStep() {
         className="md:col-span-2"
       />
 
-      <CustomColorPicker
-        control={control}
-        name="positive_change_color"
-        label={addNewKPI.selectPositiveChangeColor}
-        inputType="preset"
-        presets={presets}
-        disabledKeys={[negativeChangeColor]}
-        onChange={(value) =>
-          handleChange({ name: "positive_change_color", value })
-        }
-      />
+      {!isKingdomDetailedKpi && (
+        <>
+          <CustomColorPicker
+            control={control}
+            name="positive_change_color"
+            label={addNewKPI.selectPositiveChangeColor}
+            inputType="preset"
+            presets={presets}
+            disabledKeys={[negativeChangeColor]}
+            onChange={(value) =>
+              handleChange({ name: "positive_change_color", value })
+            }
+          />
 
-      <CustomColorPicker
-        control={control}
-        name="negative_change_color"
-        label={addNewKPI.selectNegativeChangeColor}
-        inputType="preset"
-        presets={presets}
-        disabledKeys={[positiveChangeColor]}
-        onChange={(value) =>
-          handleChange({ name: "negative_change_color", value })
-        }
-      />
+          <CustomColorPicker
+            control={control}
+            name="negative_change_color"
+            label={addNewKPI.selectNegativeChangeColor}
+            inputType="preset"
+            presets={presets}
+            disabledKeys={[positiveChangeColor]}
+            onChange={(value) =>
+              handleChange({ name: "negative_change_color", value })
+            }
+          />
 
-      <CustomSelect
-        control={control}
-        name="refresh_period"
-        variant="bordered"
-        labelPlacement="outside-top"
-        label={addNewKPI.selectRefreshPeriod}
-        onChange={(value) => handleChange({ name: "refresh_period", value })}
-        options={[
-          { id: "year", label: refreshPeriod.year },
-          {
-            id: "quarter",
-            label: refreshPeriod.quarter,
-          },
-        ]}
-      />
+          <CustomSelect
+            control={control}
+            name="refresh_period"
+            variant="bordered"
+            labelPlacement="outside-top"
+            label={addNewKPI.selectRefreshPeriod}
+            onChange={(value) =>
+              handleChange({ name: "refresh_period", value })
+            }
+            options={[
+              { id: "year", label: refreshPeriod.year },
+              {
+                id: "quarter",
+                label: refreshPeriod.quarter,
+              },
+            ]}
+          />
 
-      <PeriodicDurationSelect
-        control={control}
-        name="periodic_duration"
-        refreshPeriod={refreshPeriodValue}
-        onChange={(value) => handleChange({ name: "periodic_duration", value })}
-        variant="bordered"
-        labelPlacement="outside-top"
-      />
+          <PeriodicDurationSelect
+            control={control}
+            name="periodic_duration"
+            refreshPeriod={refreshPeriodValue}
+            onChange={(value) =>
+              handleChange({ name: "periodic_duration", value })
+            }
+            variant="bordered"
+            labelPlacement="outside-top"
+          />
 
-      <CustomColorPicker
-        control={control}
-        name="icon_color"
-        label={addNewKPI.selectIconColor}
-        onChange={(value) => handleChange({ name: "icon_color", value })}
-      />
+          <CustomColorPicker
+            control={control}
+            name="icon_color"
+            label={addNewKPI.selectIconColor}
+            onChange={(value) => handleChange({ name: "icon_color", value })}
+          />
 
-      <IconPicker
-        control={control}
-        name="icon"
-        className="mx-auto"
-        label={addNewKPI.selectIcon}
-        onChange={(value) => handleChange({ name: "icon", value })}
-      />
+          <IconPicker
+            control={control}
+            name="icon"
+            className="mx-auto"
+            label={addNewKPI.selectIcon}
+            onChange={(value) => handleChange({ name: "icon", value })}
+          />
+        </>
+      )}
     </form>
   );
 }

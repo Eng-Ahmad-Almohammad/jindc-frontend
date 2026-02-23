@@ -136,6 +136,7 @@ export enum BackendEndpoints {
 
   // kpis
   GET_KPIS = "/kpis/admin/",
+  GET_KPIS_GOVERNORATE_DETAILED = "/kpis/admin/governorate/admin/",
   GET_KPIS_PUBLIC = "/kpis/",
   CREATE_KPI = "/kpis/admin/",
   GET_AVAILABLE_CHARTS = "/superset/chart/",

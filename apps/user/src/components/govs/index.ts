@@ -1,3 +1,4 @@
+export * from "./gov-details-layout";
 export * from "./gov-kpis-page";
 export * from "./gov-tabs-navigator";
 export * from "./gov-trends-page";

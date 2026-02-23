@@ -20,7 +20,7 @@ export function CreateKPIHero() {
     setIsSafeToNavigate,
     href,
     isPlacementsLocked,
-    abortKpiCreation,
+    clearKpiDraft,
   } = useKPIsStore();
   const { mutateAsync: createKPI } = useCreateKPI();
 
@@ -45,7 +45,7 @@ export function CreateKPIHero() {
 
       setTimeout(() => {
         const hrefToNavigate = href ?? UserRoutes.TOPICS_PAGE;
-        abortKpiCreation();
+        clearKpiDraft();
         push({ href: hrefToNavigate });
       }, 1000);
     } else {
@@ -148,7 +148,7 @@ export function CreateKPIHero() {
               onPress={() => {
                 const hrefToNavigate = href || UserRoutes.HOME_PAGE;
 
-                abortKpiCreation();
+                clearKpiDraft();
 
                 push({ href: hrefToNavigate });
               }}

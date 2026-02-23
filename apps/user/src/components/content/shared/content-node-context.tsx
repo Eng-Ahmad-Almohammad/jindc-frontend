@@ -1,11 +1,15 @@
 "use client";
 
-import { Section, Topic } from "@workspace/types";
+import { Governorate, Section, Topic } from "@workspace/types";
 import React, { createContext, useContext } from "react";
 
 const SectionContext = createContext<Section | null | undefined>(undefined);
 
 const TopicContext = createContext<Topic | null | undefined>(undefined);
+
+const GovernorateContext = createContext<Governorate | null | undefined>(
+  undefined,
+);
 
 export function SectionProvider({
   section,
@@ -41,4 +45,22 @@ export function useSectionContext() {
 
 export function useTopicContext() {
   return useContext(TopicContext);
+}
+
+export function GovernorateProvider({
+  governorate,
+  children,
+}: {
+  governorate?: Governorate | null;
+  children: React.ReactNode;
+}) {
+  return (
+    <GovernorateContext.Provider value={governorate ?? null}>
+      {children}
+    </GovernorateContext.Provider>
+  );
+}
+
+export function useGovernorateContext() {
+  return useContext(GovernorateContext);
 }

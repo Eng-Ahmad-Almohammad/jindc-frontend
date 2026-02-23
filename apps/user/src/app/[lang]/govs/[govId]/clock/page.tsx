@@ -1,23 +1,6 @@
 import { GovClockForm } from "@/components/govs";
-import { BASE_BACKEND_API } from "@/constants";
-import { apiGet } from "@/api";
-import { BackendEndpoints } from "@workspace/constants";
-import { Governorate, PageCustomProps } from "@workspace/types";
 import React from "react";
 
-export default async function Page({
-  params,
-}: PageCustomProps<{ govId: string }>) {
-  const { govId, lang } = await params;
-
-  const governorate = await apiGet<Governorate>({
-    baseUrl: BASE_BACKEND_API,
-    endpoint: BackendEndpoints.GET_GOVERNORATE_BY_ID,
-    lang,
-    endpointReplacements: {
-      GOV_ID: govId,
-    },
-  });
-
-  return <GovClockForm govId={govId} governorate={governorate?.data} />;
+export default async function Page() {
+  return <GovClockForm />;
 }
