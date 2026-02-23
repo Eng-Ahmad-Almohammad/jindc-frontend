@@ -16,6 +16,6 @@ export const homeAr = {
     users: "إعدادات المستخدمين",
     roles: "إعدادات الأدوار",
     platforms: "المنصات",
-    applications: "التطبيقات",
+    applications: "الطلبات",
   },
 };

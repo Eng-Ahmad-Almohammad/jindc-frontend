@@ -9,10 +9,10 @@ import {
   Crown,
   ExternalLink,
   FileText,
+  Inbox,
   LayoutTemplate,
   LucideIcon,
   MapPin,
-  Pen,
   Shield,
   UserCircle,
 } from "lucide-react";
@@ -92,7 +92,7 @@ export function HomePage() {
       {
         key: "applications",
         route: UserRoutes.APPLICATIONS_PAGE,
-        icon: Pen,
+        icon: Inbox,
       },
     ];
 

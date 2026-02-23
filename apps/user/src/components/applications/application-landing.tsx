@@ -2,10 +2,10 @@
 import { ApplicationsList } from "@/components";
 import { SELECTED_TYPE_TO_CONTENT_TYPE } from "@/constants";
 import {
+  type ApplicationTypeKey,
   ApplicationsStatus,
   VALID_TABS,
   VALID_TYPES,
-  type ApplicationTypeKey,
 } from "@/enums/applications";
 import { useGetPool } from "@/hooks";
 import { getApplicationTypeIcon } from "@/utils";
@@ -103,7 +103,7 @@ export function ApplicationLanding() {
   ];
 
   return (
-    <div>
+    <div className="p-10">
       <BreadcrumbsComponent crumbs={crumbs} />
       <div className="flex  flex-wrap items-center my-3 p-3 rounded-2xl justify-between gap-2">
         <Tabs

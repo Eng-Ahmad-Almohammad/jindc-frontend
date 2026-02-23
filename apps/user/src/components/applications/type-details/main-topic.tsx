@@ -6,6 +6,17 @@ import { getLucideIconComponent } from "@workspace/utils";
 import { FileText, Info, Tag } from "lucide-react";
 import React from "react";
 
+
+
+
+
+
+
+
+
+
+
+
 export function MainTopic({ topic }: { topic: DetailsWithContent }) {
   const { locale } = useI18n();
   const { topicDetails } = locale.user.applications;
@@ -28,7 +39,7 @@ export function MainTopic({ topic }: { topic: DetailsWithContent }) {
     },
     {
       icon: <Tag className="size-4 shrink-0" />,
-      title: content?.topic_metadata?.icon ?? "—",
+      title: topicDetails.icon ?? "—",
       content: LucideIcon ? (
         <LucideIcon className="size-8" />
       ) : (

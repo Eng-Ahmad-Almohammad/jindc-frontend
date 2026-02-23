@@ -1,4 +1,5 @@
 "use client";
+import { getContentTypeObject } from "@/hooks/helpers";
 import { localize, useI18n } from "@workspace/i18n";
 import { formatDate } from "date-fns";
 import { Calendar } from "lucide-react";
@@ -10,22 +11,31 @@ type ContentDetail = Record<string, unknown> | null;
 export function ViewHeader({
   icon,
   contentDetail,
+  content_type_display,
 }: {
   icon: React.ReactNode;
   contentDetail: ContentDetail;
+  /** Content type for localized label (e.g. kpi, dataset). */
+  content_type_display?: string;
 }) {
   const { locale, lang } = useI18n();
   const { applicant } = locale.user.applications;
+
   const detail = contentDetail as {
     name_en?: string;
     name_ar?: string;
-
     created_at?: string;
     created_by?: { full_name?: string };
   } | null;
-  const nameObject = detail
-    ? { name_en: detail.name_en ?? "", name_ar: detail.name_ar ?? "" }
-    : { name_en: "", name_ar: "" };
+
+  const typeLabelObject = getContentTypeObject(
+    content_type_display ?? (contentDetail?.type as string) ?? "",
+  );
+  const typeLabel = localize({
+    key: "name",
+    lang,
+    object: typeLabelObject,
+  });
 
   return (
     <div className="flex flex-wrap items-center border-b border-default-200 pb-6 justify-between gap-6">
@@ -35,7 +45,7 @@ export function ViewHeader({
         </div>
         <div className="flex min-w-0 flex-col gap-1 justify-center">
           <h2 className="text-2xl font-bold text-foreground">
-            {localize({ key: "name", lang, object: nameObject })}
+            {typeLabel || (contentDetail?.type as string)}
           </h2>
         </div>
       </div>

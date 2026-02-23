@@ -22,7 +22,10 @@ export const applicationsEn = {
   applicationView: "View",
   applixationViewDetails: "View Details",
   applicant: "Applicant",
+  noDataSubmitted: "No applications.",
+  noDataPicked: "No picked applications.",
   logs: "Action Sequence",
+  logsEmpty: "No actions yet.",
   auditLogActions: {
     workflow_started: "Submit Application",
     step_started: "Step Started",
