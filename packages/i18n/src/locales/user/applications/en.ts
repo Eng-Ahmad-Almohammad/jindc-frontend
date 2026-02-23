@@ -18,6 +18,7 @@ export const applicationsEn = {
     sections: "Sections",
     folders: "Folders",
     datasets: "Datasets",
+    kpiwithtrends: "KPIs with Trends",
   },
   applicationView: "View",
   applixationViewDetails: "View Details",

@@ -48,7 +48,7 @@ export function ApplicationsList({
   return (
     <div>
       <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {poolItems.map((item) => (
+        {poolItems?.map((item) => (
           <Card
             key={item.id}
             className="rounded-2xl shadow-sm border border-default-200"

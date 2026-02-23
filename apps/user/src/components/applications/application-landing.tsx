@@ -81,12 +81,13 @@ export function ApplicationLanding() {
   const applicationTypesFilter = useMemo(
     () => [
       { lable: applicationTypes.all, value: "all" },
-      { lable: applicationTypes.kpis, value: "kpis" },
-      { lable: applicationTypes.dashboards, value: "dashboards" },
-      { lable: applicationTypes.topics, value: "topics" },
-      { lable: applicationTypes.sections, value: "sections" },
-      { lable: applicationTypes.folders, value: "folders" },
-      { lable: applicationTypes.datasets, value: "datasets" },
+      { lable: applicationTypes.kpis, value: "kpi" },
+      { lable: applicationTypes.dashboards, value: "dashboard" },
+      { lable: applicationTypes.topics, value: "topic" },
+      { lable: applicationTypes.sections, value: "section" },
+      { lable: applicationTypes.folders, value: "folder" },
+      { lable: applicationTypes.datasets, value: "dataset" },
+      { lable: applicationTypes.kpiwithtrends, value: "kpiwithtrend" },
     ],
     [applicationTypes],
   );

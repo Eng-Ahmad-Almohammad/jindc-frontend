@@ -41,7 +41,6 @@ export function ApplicationView({
     id,
     variant: detailsVariant,
   });
-  console.log("poolDetails", poolDetails);
   const { mutateAsync: claimOrUnclaim, isPending: isClaimPending } =
     useClaimApplication();
   const { mutateAsync: takeAction } = useApplicationsAction();

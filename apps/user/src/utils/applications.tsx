@@ -2,8 +2,11 @@ import type { ReviewPoolItem } from "@workspace/types";
 import {
   BookOpen,
   ChartLine,
+  Database,
+  FileChartPie,
   Folder,
   LayoutDashboard,
+  Pin,
 } from "lucide-react";
 import React from "react";
 
@@ -14,16 +17,22 @@ const TYPE_ICON_CLASS =
 
 export function getApplicationTypeIcon(typeValue: string): React.ReactElement {
   switch (typeValue) {
-    case "kpis":
+    case "kpi":
       return <ChartLine className={TAB_ICON_CLASS} />;
-    case "dashboards":
+    case "dashboard":
       return <LayoutDashboard className={TAB_ICON_CLASS} />;
-    case "topics":
+    case "topic":
       return <BookOpen className={TAB_ICON_CLASS} />;
-    case "sections":
+    case "section":
       return <Folder className={TAB_ICON_CLASS} />;
+    case "dataset":
+      return <Database className={TAB_ICON_CLASS} />;
+    case "folder":
+      return <Folder className={TAB_ICON_CLASS} />;
+    case "kpiwithtrend":
+      return <FileChartPie className={TAB_ICON_CLASS} />;
     default:
-      return <ChartLine className={TAB_ICON_CLASS} />;
+      return <Pin className={TAB_ICON_CLASS} />;
   }
 }
 
@@ -40,6 +49,7 @@ export function getPoolItemTypeIcon(item: ReviewPoolItem): React.ReactElement {
     case "section":
     case "folder":
       return <Folder className={`${TYPE_ICON_CLASS} bg-green-1`} />;
+
     default:
       return <ChartLine className={`${TYPE_ICON_CLASS} bg-green-3`} />;
   }

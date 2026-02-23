@@ -1,8 +1,8 @@
 "use client";
 
+import { apiGetPaginated } from "@/api";
 import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
-import {  apiGetPaginated } from "@/api";
 import { CustomPaginatedResponse } from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
@@ -10,7 +10,7 @@ import { ReviewPoolItem } from "@workspace/types";
 
 export type ReviewPoolContentType =
   | "kpi"
-  | "kpiwithtrends"
+  | "kpiwithtrend"
   | "dataset"
   | "dashboard"
   | "topic"
