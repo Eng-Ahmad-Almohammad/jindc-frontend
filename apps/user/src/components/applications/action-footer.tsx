@@ -79,7 +79,8 @@ export function ActionFooter({
                   key={action.id}
                   color="primary"
                   variant="solid"
-                  isLoading={isActionPending}
+                  isLoading={isActionPending || isUnclaimPending}
+                  isDisabled={isUnclaimPending}
                   onPress={
                     submitForm
                       ? () => submitForm(action.id)
