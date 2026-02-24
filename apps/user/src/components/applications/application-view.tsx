@@ -1,7 +1,11 @@
 "use client";
 import { ActionFooter, Logs, TypeDetailsCard, ViewHeader } from "@/components";
 import type { PoolDetailsVariant } from "@/hooks";
-import { useClaimApplication, useGetPoolDetails, useApplicationsAction } from "@/hooks";
+import {
+  useApplicationsAction,
+  useClaimApplication,
+  useGetPoolDetails,
+} from "@/hooks";
 import { applicationNotesSchema } from "@/schemas";
 import {
   Modal,
@@ -37,7 +41,8 @@ export function ApplicationView({
     id,
     variant: detailsVariant,
   });
-  const { mutateAsync: claimOrUnclaim, isPending: isClaimPending } = useClaimApplication();
+  const { mutateAsync: claimOrUnclaim, isPending: isClaimPending } =
+    useClaimApplication();
   const { mutateAsync: takeAction } = useApplicationsAction();
   const mainDetails = poolDetails?.data ?? null;
   const contentDetail = poolDetails?.data?.content_object_detail ?? null;
@@ -115,7 +120,13 @@ export function ApplicationView({
                 </ModalBody>
               ) : (
                 <ModalBody className="px-3">
-                  <ViewHeader icon={icon} contentDetail={contentDetail} />
+                  <ViewHeader
+                    icon={icon}
+                    contentDetail={contentDetail}
+                    content_type_display={
+                      mainDetails?.content_type_display ?? ""
+                    }
+                  />
                   <TypeDetailsCard details={mainDetails as ReviewPoolDetail} />
                   <Logs
                     content_type_display={

@@ -4,7 +4,7 @@ import { useApplicationsAction } from "@/hooks";
 import { Button, ModalFooter, Skeleton } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import type { ReviewPoolAvailableAction } from "@workspace/types";
-import { Bookmark, ClipboardCheck } from "lucide-react";
+import { Bookmark } from "lucide-react";
 import React from "react";
 
 export function ActionFooter({
@@ -33,8 +33,8 @@ export function ActionFooter({
   submitForm?: (actionId: string) => void;
 }) {
   const { locale, lang } = useI18n();
-  const { applicationActions, pickApplication, unpickApplication } =
-    locale.user.applications;
+  const { pickApplication, unpickApplication } = locale.user.applications;
+
   const { mutateAsync: takeAction, isPending: isActionPending } =
     useApplicationsAction();
 
@@ -61,11 +61,6 @@ export function ActionFooter({
         </>
       ) : (
         <>
-          <h1 className="text-xl py-3 flex items-center gap-2">
-            <ClipboardCheck className="size-6" fill="white" />{" "}
-            {applicationActions}
-          </h1>
-
           {!isAssigned && (
             <Button
               isLoading={isClaimPending}
@@ -84,7 +79,8 @@ export function ActionFooter({
                   key={action.id}
                   color="primary"
                   variant="solid"
-                  isLoading={isActionPending}
+                  isLoading={isActionPending || isUnclaimPending}
+                  isDisabled={isUnclaimPending}
                   onPress={
                     submitForm
                       ? () => submitForm(action.id)

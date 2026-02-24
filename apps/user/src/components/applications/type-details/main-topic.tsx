@@ -18,17 +18,17 @@ export function MainTopic({ topic }: { topic: DetailsWithContent }) {
   const detailsContent = [
     {
       icon: <Info className="size-4 shrink-0" />,
-      title: topicDetails.name_en,
-      content: content?.name_en ?? "—",
-    },
-    {
-      icon: <Info className="size-4 shrink-0" />,
       title: topicDetails.name_ar,
       content: content?.name_ar ?? "—",
     },
     {
+      icon: <Info className="size-4 shrink-0" />,
+      title: topicDetails.name_en,
+      content: content?.name_en ?? "—",
+    },
+    {
       icon: <Tag className="size-4 shrink-0" />,
-      title: content?.topic_metadata?.icon ?? "—",
+      title: topicDetails.icon ?? "—",
       content: LucideIcon ? (
         <LucideIcon className="size-8" />
       ) : (

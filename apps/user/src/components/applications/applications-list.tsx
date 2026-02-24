@@ -21,7 +21,9 @@ export function ApplicationsList({
   isPending?: boolean;
 }) {
   const { locale, lang } = useI18n();
-  const { applicationView } = locale.user.applications;
+  const { applicationView, noDataSubmitted, noDataPicked } =
+    locale.user.applications;
+  const noDataMessage = variant === "assigned" ? noDataPicked : noDataSubmitted;
 
   const [selectedItem, setSelectedItem] = useState<ReviewPoolItem | null>(null);
 
@@ -31,6 +33,14 @@ export function ApplicationsList({
         {Array.from({ length: 6 })?.map((_, i) => (
           <Skeleton key={i} className="min-h-40 rounded-2xl" />
         ))}
+      </div>
+    );
+  }
+
+  if (!poolItems?.length) {
+    return (
+      <div className="mt-4 flex min-h-[40vh] items-center justify-center">
+        <p className="text-sm text-default-500">{noDataMessage}</p>
       </div>
     );
   }
