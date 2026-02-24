@@ -22,7 +22,7 @@ export function SelectColumnsStep() {
   } = useDatasetStore();
 
   const { data, isPending } = useGetDatasetDetails({
-    datasetId: datasetDraft?.superset_id || "",
+    datasetId: datasetDraft?.superset_dataset_id || "",
   });
 
   const { control, watch, setValue } = useForm({

@@ -1,12 +1,13 @@
 "use client";
 
+import { DatasetPreviewBox } from "@/components";
 import { useCreateDataset } from "@/hooks";
 import { useDatasetStore } from "@/stores";
-import { Button, Chip, addToast } from "@heroui/react";
+import { Button, addToast } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter, useStepsHelper } from "@workspace/hooks";
-import { localize, useI18n } from "@workspace/i18n";
-import { BreadcrumbsComponent, HeroCard, PreviewBox } from "@workspace/ui";
+import { useI18n } from "@workspace/i18n";
+import { BreadcrumbsComponent, HeroCard } from "@workspace/ui";
 import { ArrowLeft, ArrowRight, XIcon } from "lucide-react";
 import React, { Fragment } from "react";
 
@@ -21,8 +22,9 @@ export function CreateDatasetHero() {
     isNodeLocked,
     clearDatasetDraft,
   } = useDatasetStore();
-  const { lang } = useI18n();
-  const { mutateAsync: createDataset } = useCreateDataset();
+
+  const { mutateAsync: createDataset, isPending: isCreatingDataset } =
+    useCreateDataset();
 
   const { addNewDataset } = locale.user.datasets;
   const { buttons } = locale.common.global;
@@ -59,55 +61,6 @@ export function CreateDatasetHero() {
       });
     }
   };
-
-  const previewBoxes = [
-    {
-      title: addNewDataset.selectedDataset,
-      content:
-        datasetDraft?.superset_id &&
-        (datasetDraft?.superset_table_name || datasetDraft?.superset_id),
-    },
-    {
-      title: addNewDataset.selectedFolder,
-      content:
-        (datasetDraft?.node &&
-          localize({ key: "node_name", lang, object: datasetDraft })) ||
-        datasetDraft?.node,
-    },
-    {
-      title: addNewDataset.enteredDatasetName,
-      content:
-        datasetDraft?.name_en && datasetDraft?.name_ar ? (
-          <div className="flex flex-wrap gap-3">
-            <p>{datasetDraft?.name_en}</p>
-            <span>{"-"}</span>
-            <p>{datasetDraft?.name_ar}</p>
-          </div>
-        ) : null,
-    },
-    {
-      title: addNewDataset.selectedColumns,
-      content:
-        datasetDraft?.selected_columns?.length &&
-        datasetDraft?.selected_columns?.length > 0 ? (
-          <div className="flex flex-wrap gap-2">
-            {datasetDraft?.selected_columns?.map((column) => (
-              <Chip
-                key={column?.name}
-                className="flex items-center gap-2"
-                color="primary"
-                size="sm"
-                variant="bordered"
-              >
-                <span className="font-bold">{column?.name}</span>
-                <span>{":"}</span>
-                <span>{column?.label}</span>
-              </Chip>
-            ))}
-          </div>
-        ) : null,
-    },
-  ];
 
   const { prev, next, isFirstStep, isLastStep } = useStepsHelper({
     isSafeToNavigate,
@@ -187,6 +140,7 @@ export function CreateDatasetHero() {
               isDisabled={!isSafeToNavigate}
               disabled={!isSafeToNavigate}
               color="primary"
+              isLoading={isCreatingDataset}
               onPress={() => {
                 setIsSafeToNavigate(false);
                 next();
@@ -224,15 +178,7 @@ export function CreateDatasetHero() {
           {addNewDataset.addNewDataset}
         </h1>
 
-        <menu className="flex flex-col gap-x-6 gap-y-2 p-5">
-          {previewBoxes.map((box) => (
-            <PreviewBox
-              key={box.title}
-              title={box.title}
-              content={box.content}
-            />
-          ))}
-        </menu>
+        <DatasetPreviewBox />
       </HeroCard>
     </Fragment>
   );

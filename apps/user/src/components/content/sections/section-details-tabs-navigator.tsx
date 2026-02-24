@@ -19,7 +19,14 @@ export function SectionDetailsTabsNavigator() {
   const tabsConfig = useMemo(
     () => [
       {
-        route: UserRoutes.SECTION_DETAILS_PAGE.replace(
+        route: UserRoutes.SECTION_FOLDERS_PAGE.replace(
+          "TOPIC_ID",
+          topicId as string,
+        ).replace("SECTION_ID", sectionId as string),
+        title: folders,
+      },
+      {
+        route: UserRoutes.SECTION_KPIS_PAGE.replace(
           "TOPIC_ID",
           topicId as string,
         ).replace("SECTION_ID", sectionId as string),
@@ -38,13 +45,6 @@ export function SectionDetailsTabsNavigator() {
           topicId as string,
         ).replace("SECTION_ID", sectionId as string),
         title: locale.user.dashboards.hero.title,
-      },
-      {
-        route: UserRoutes.SECTION_FOLDERS_PAGE.replace(
-          "TOPIC_ID",
-          topicId as string,
-        ).replace("SECTION_ID", sectionId as string),
-        title: folders,
       },
     ],
     [topicId, sectionId, tabs, folders, locale.user.dashboards.hero.title],
@@ -65,15 +65,15 @@ export function SectionDetailsTabsNavigator() {
       "TOPIC_ID",
       topicId as string,
     ).replace("SECTION_ID", sectionId as string);
-    const kpisPath = UserRoutes.SECTION_DETAILS_PAGE.replace(
+    const kpisPath = UserRoutes.SECTION_KPIS_PAGE.replace(
       "TOPIC_ID",
       topicId as string,
     ).replace("SECTION_ID", sectionId as string);
 
     if (trendingPath === path) return trendingPath;
     if (dashboardsPath === path) return dashboardsPath;
-    if (foldersPath === path) return foldersPath;
-    return kpisPath;
+    if (kpisPath === path) return kpisPath;
+    return foldersPath;
   }, [pathname, topicId, sectionId]);
 
   const handleSelectionChange = (key: Key) => {
@@ -95,4 +95,3 @@ export function SectionDetailsTabsNavigator() {
     </Tabs>
   );
 }
-

@@ -9,7 +9,7 @@ export const formsAr = {
       year: "سنة",
       quarter: "ربع سنة",
     },
-    periodicDuration: "المدة الدورية",
+    periodicDuration: "الدورة الحالية",
     quarter: {
       quarter1: "الربع الأول",
       quarter2: "الربع الثاني",

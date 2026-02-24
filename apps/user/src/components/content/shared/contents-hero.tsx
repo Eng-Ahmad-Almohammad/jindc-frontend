@@ -21,7 +21,7 @@ export function ContentsHero() {
 
     if (topicId && typeof topicId === "string") {
       items.push({
-        route: UserRoutes.TOPIC_KPIS_PAGE.replace("TOPIC_ID", topicId),
+        route: UserRoutes.TOPIC_SECTIONS_PAGE.replace("TOPIC_ID", topicId),
         title: mainTopic,
       });
     }
@@ -33,7 +33,7 @@ export function ContentsHero() {
       typeof topicId === "string"
     ) {
       items.push({
-        route: UserRoutes.SECTION_DETAILS_PAGE.replace(
+        route: UserRoutes.SECTION_FOLDERS_PAGE.replace(
           "TOPIC_ID",
           topicId,
         )?.replace("SECTION_ID", sectionId),

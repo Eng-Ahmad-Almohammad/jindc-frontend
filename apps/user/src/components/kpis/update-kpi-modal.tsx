@@ -23,6 +23,7 @@ import {
   CustomSelect,
   IconPicker,
   MultilingualInput,
+  PeriodicDurationSelect,
 } from "@workspace/ui";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -50,12 +51,9 @@ export function UpdateKpiModal() {
   const { control, handleSubmit, reset, watch } = useForm({
     mode: "all",
     resolver: zodResolver(updateKPISchema({ locale })),
-    defaultValues: {
-      description_en: "",
-      description_ar: "",
-    },
   });
 
+  const refreshPeriodValue = watch("refresh_period");
   const positiveChangeColor = watch("positive_change_color");
   const negativeChangeColor = watch("negative_change_color");
 
@@ -63,9 +61,8 @@ export function UpdateKpiModal() {
     if (!selectedKpi || !isUpdateModalOpen) return;
     reset({
       ...selectedKpi,
-      description_en: selectedKpi?.description_en ?? "",
-      description_ar: selectedKpi?.description_ar ?? "",
       placements: [],
+      previous_value: "",
     });
   }, [selectedKpi, isUpdateModalOpen, reset]);
 
@@ -141,27 +138,12 @@ export function UpdateKpiModal() {
             className="md:col-span-3"
           />
 
-          <MultilingualInput
-            inputType="textarea"
-            className="md:col-span-full"
-            control={control}
-            nameAr="description_ar"
-            nameEn="description_en"
-            label={updateKPILocale.enterDescription}
-          />
-
-          <IconPicker
-            control={control}
-            name="icon"
-            label={addNewKPI.selectIcon}
-            className="md:col-span-2"
-          />
-
           <CustomInput
             control={control}
             name="previous_value"
             label={updateKPILocale.enterPreviousValue}
             className="md:col-span-2"
+            isRequired={false}
           />
 
           <CustomSelect
@@ -170,18 +152,23 @@ export function UpdateKpiModal() {
             variant="bordered"
             labelPlacement="outside-top"
             label={addNewKPI.selectRefreshPeriod}
+            className="md:col-span-2"
             options={[
               { id: "year", label: refreshPeriod.year },
-              { id: "quarter", label: refreshPeriod.quarter },
+              {
+                id: "quarter",
+                label: refreshPeriod.quarter,
+              },
             ]}
-            className="md:col-span-2"
           />
 
-          <CustomColorPicker
+          <PeriodicDurationSelect
             control={control}
-            name="icon_color"
-            label={updateKPILocale.selectIconColor}
             className="md:col-span-2"
+            name="periodic_duration"
+            refreshPeriod={refreshPeriodValue}
+            variant="bordered"
+            labelPlacement="outside-top"
           />
 
           <CustomColorPicker
@@ -192,7 +179,8 @@ export function UpdateKpiModal() {
             inputType="preset"
             presets={presets}
             disabledKeys={[negativeChangeColor]}
-            className="md:col-span-2"
+            isReadOnly={false}
+            className="md:col-span-3"
           />
 
           <CustomColorPicker
@@ -203,6 +191,20 @@ export function UpdateKpiModal() {
             inputType="preset"
             presets={presets}
             disabledKeys={[positiveChangeColor]}
+            isReadOnly={false}
+            className="md:col-span-3"
+          />
+
+          <IconPicker
+            control={control}
+            name="icon"
+            label={addNewKPI.selectIcon}
+          />
+
+          <CustomColorPicker
+            control={control}
+            name="icon_color"
+            label={updateKPILocale.selectIconColor}
             className="md:col-span-2"
           />
         </ModalBody>

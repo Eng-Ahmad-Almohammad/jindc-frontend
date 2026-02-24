@@ -35,6 +35,12 @@ export function CustomColorPicker<T extends FieldValues>({
         field: { onChange: onChangeField, value: fieldValue },
         fieldState: { invalid, error },
       }) => {
+        const { presets: basePresets = [], ...restProps } = props;
+        const presetsWithValue =
+          inputType === "preset" && fieldValue
+            ? Array.from(new Set([...basePresets, fieldValue]))
+            : basePresets;
+
         return (
           <ColorPicker
             inputType={inputType}
@@ -43,6 +49,7 @@ export function CustomColorPicker<T extends FieldValues>({
               onChangeField(value);
               onChange?.(value);
             }}
+            presets={presetsWithValue}
             className={cn(className)}
             classNames={{
               ...classNames,
@@ -50,7 +57,7 @@ export function CustomColorPicker<T extends FieldValues>({
             endContent={null}
             isInvalid={invalid}
             errorMessage={error?.message}
-            {...props}
+            {...restProps}
           />
         );
       }}

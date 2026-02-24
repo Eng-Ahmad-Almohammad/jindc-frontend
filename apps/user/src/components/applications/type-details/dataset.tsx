@@ -10,20 +10,13 @@ import React from "react";
 export function Dataset({ details }: { details: ReviewPoolItem }) {
   const { locale, lang } = useI18n();
   const { datasetDetails } = locale.user.applications;
-  const content = (details?.content_object_detail ?? null) as
-    | (DatasetType & {
-        superset_id?: string | number;
-      })
-    | null;
+  const content = (details?.content_object_detail ??
+    null) as DatasetType | null;
 
   const columns = content?.selected_columns ?? [];
 
   const datasetId =
-    (
-      content?.superset_id ??
-      content?.superset_dataset_id ??
-      details.object_id
-    )?.toString() ?? "";
+    (content?.superset_dataset_id ?? details.object_id)?.toString() ?? "";
 
   const handleViewTable = () => {
     if (!datasetId) return;

@@ -4,20 +4,34 @@ import { isAuthorized } from "@/auth";
 import { DatasetCard } from "@/components";
 import { useGetDatasets } from "@/hooks";
 import { useAuthStore } from "@/stores";
-import { Skeleton } from "@heroui/react";
+import { Spinner } from "@heroui/react";
+import { useFilters } from "@js-empire/emperor-ui";
 import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { UnauthorizedAlert } from "@workspace/ui";
-import React, { useMemo } from "react";
+import { WorkflowFilterStatus } from "@workspace/types";
+import { PaginationComponent, UnauthorizedAlert } from "@workspace/ui";
+import React, { useMemo, useState } from "react";
 
 interface DatasetsListingsProps {
   type: "published" | "unpublished" | "all";
+  parent_id?: string;
 }
 
-export function DatasetsListings({ type }: DatasetsListingsProps) {
+export function DatasetsListings({ type, parent_id }: DatasetsListingsProps) {
   const { locale } = useI18n();
   const { permissionsMatrix } = useAuthStore();
-  const { isPending, isRefetching, data } = useGetDatasets({ type });
+  const [page, setPage] = useState(1);
+  const { filters } = useFilters<{
+    workflow_status?: WorkflowFilterStatus;
+  }>();
+
+  const { isPending, data } = useGetDatasets({
+    type,
+    page,
+    pageSize: paginationLimit?.datasets,
+    parent_id,
+    ...filters,
+  });
 
   const { canReadDataset, canWriteDataset } = useMemo(
     () => ({
@@ -33,27 +47,35 @@ export function DatasetsListings({ type }: DatasetsListingsProps) {
     [permissionsMatrix],
   );
 
+  const { empty } = locale.common.global;
+  const isEmpty = data?.data?.results?.length === 0;
+
   if (!canReadDataset && !canWriteDataset) return <UnauthorizedAlert />;
 
-  const { empty } = locale.common.global;
-
   return (
-    <menu className="grid gap-4 p-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-      {(isPending || isRefetching) && (
-        <>
-          {Array.from({ length: paginationLimit.datasets }).map((_, index) => (
-            <Skeleton key={index} className="min-h-32 rounded-lg" />
+    <div className="flex flex-col gap-4 items-center">
+      {isPending && (
+        <Spinner color="primary" size="lg" className="m-auto my-20" />
+      )}
+
+      {!isPending && isEmpty && (
+        <p className="mx-auto my-10">{empty?.datasets}</p>
+      )}
+
+      <menu className="grid gap-4 p-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {!isPending &&
+          !isEmpty &&
+          data?.data?.results?.map((dataset) => (
+            <DatasetCard key={dataset?.id} dataset={dataset} />
           ))}
-        </>
-      )}
+      </menu>
 
-      {data?.data?.results?.length === 0 && (
-        <p className="col-span-full mx-auto my-10">{empty?.datasets}</p>
-      )}
-
-      {data?.data?.results?.map((dataset) => (
-        <DatasetCard key={dataset?.id} dataset={dataset} />
-      ))}
-    </menu>
+      <PaginationComponent
+        totalRecords={data?.data?.count || 0}
+        page={page}
+        pageSize={paginationLimit?.datasets}
+        setPage={setPage}
+      />
+    </div>
   );
 }

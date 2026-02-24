@@ -29,16 +29,16 @@ export function SelectDatasetStep() {
     resolver: zodResolver(createDatasetSchema({ locale })),
   });
 
-  const supersetId = watch("superset_id");
+  const supersetId = watch("superset_dataset_id");
 
   const { addNewDataset } = locale.user.datasets;
 
   useEffect(() => {
-    if (datasetDraft?.superset_id && !supersetId) {
+    if (datasetDraft?.superset_dataset_id && !supersetId) {
       appendToDatasetDraft({
-        superset_id: datasetDraft.superset_id,
+        superset_dataset_id: datasetDraft.superset_dataset_id,
       });
-      setValue("superset_id", datasetDraft.superset_id);
+      setValue("superset_dataset_id", datasetDraft.superset_dataset_id);
       setIsSafeToNavigate(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -47,10 +47,10 @@ export function SelectDatasetStep() {
   return (
     <DatasetPicker
       control={control}
-      name="superset_id"
+      name="superset_dataset_id"
       className="mt-5"
       label={addNewDataset.selectDataset}
-      defaultValue={datasetDraft?.superset_id}
+      defaultValue={datasetDraft?.superset_dataset_id}
       isPending={isPending}
       data={data}
       page={page}
@@ -58,7 +58,7 @@ export function SelectDatasetStep() {
       onChange={({ value, superset_table_name }) => {
         if (value) {
           appendToDatasetDraft({
-            superset_id: value as string,
+            superset_dataset_id: value as string,
             superset_table_name,
           });
 
@@ -68,7 +68,7 @@ export function SelectDatasetStep() {
 
           setIsSafeToNavigate(true);
         } else {
-          removeFromDatasetDraft("superset_id");
+          removeFromDatasetDraft("superset_dataset_id");
           setIsSafeToNavigate(false);
         }
       }}

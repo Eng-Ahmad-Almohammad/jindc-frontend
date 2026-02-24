@@ -35,7 +35,18 @@ export function CreateKPIHero() {
   ];
 
   const handleCreateKPI = async () => {
-    const response = await createKPI({ data: kpiDraft });
+    const response = await createKPI({
+      data: {
+        ...kpiDraft,
+        ...(kpiDraft?.refresh_period === "year"
+          ? {
+              curerent_year: kpiDraft?.periodic_duration,
+            }
+          : {
+              curerent_quarter: kpiDraft?.periodic_duration,
+            }),
+      },
+    });
 
     if (response.success) {
       addToast({
@@ -45,6 +56,7 @@ export function CreateKPIHero() {
 
       setTimeout(() => {
         const hrefToNavigate = href ?? UserRoutes.TOPICS_PAGE;
+
         clearKpiDraft();
         push({ href: hrefToNavigate });
       }, 1000);

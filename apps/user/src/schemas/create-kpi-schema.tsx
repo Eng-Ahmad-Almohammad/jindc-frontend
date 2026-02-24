@@ -20,16 +20,6 @@ export const createKPISchema = ({ locale }: { locale: Locale }) =>
     icon_color: colorSchema({
       locale,
     }),
-    description_en: textFieldSchema({
-      locale,
-      maxLength: 255,
-      isOptional: true,
-    }).optional(),
-    description_ar: textFieldSchema({
-      locale,
-      maxLength: 255,
-      isOptional: true,
-    }).optional(),
     refresh_period: z.enum(["year", "quarter"]).optional(),
     periodic_duration: z.string().optional(),
     positive_change_color: colorSchema({
@@ -52,6 +42,7 @@ export const createKPISchema = ({ locale }: { locale: Locale }) =>
       locale,
       minLength: 1,
       maxLength: 255,
+      isOptional: true,
     }).optional(),
     placements: z.array(
       z.object({

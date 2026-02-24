@@ -52,6 +52,7 @@ export const kpisEn = {
     maxAllowedCount: "Max Allowed",
     kingdomPage: "Kingdom Page",
     selectIconColor: "Select Icon Color",
+    enterPreviousValue: "Previous Value",
   },
   kpiCard: {
     period: "Refresh Period",

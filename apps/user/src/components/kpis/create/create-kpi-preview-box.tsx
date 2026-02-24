@@ -123,8 +123,12 @@ export function CreateKPIPreviewBox() {
 
   return (
     <menu className="w-full grid md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 p-5">
-      {previewBoxes?.map((box) => (
-        <PreviewBox key={box.title} title={box.title} content={box?.content} />
+      {previewBoxes?.map((box, index) => (
+        <PreviewBox
+          key={box.title + index}
+          title={box.title}
+          content={box?.content}
+        />
       ))}
     </menu>
   );

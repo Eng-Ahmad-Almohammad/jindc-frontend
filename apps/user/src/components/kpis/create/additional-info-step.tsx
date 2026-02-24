@@ -4,23 +4,18 @@ import { CreateKPISchema, createKPISchema } from "@/schemas";
 import { useKPIsStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
-import { CustomColorPicker, CustomSelect, IconPicker, MultilingualInput, PeriodicDurationSelect } from "@workspace/ui";
+import {
+  CustomColorPicker,
+  CustomInput,
+  CustomSelect,
+  IconPicker,
+  MultilingualInput,
+  PeriodicDurationSelect,
+  cn,
+} from "@workspace/ui";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDebounce } from "use-debounce";
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 const FirstColorPreset = "#10b981";
 const SecondColorPreset = "#f44336";
@@ -174,28 +169,11 @@ export function AdditionalInfoStep() {
 
       {!isKingdomDetailedKpi && (
         <>
-          <CustomColorPicker
+          <CustomInput
             control={control}
-            name="positive_change_color"
-            label={addNewKPI.selectPositiveChangeColor}
-            inputType="preset"
-            presets={presets}
-            disabledKeys={[negativeChangeColor]}
-            onChange={(value) =>
-              handleChange({ name: "positive_change_color", value })
-            }
-          />
-
-          <CustomColorPicker
-            control={control}
-            name="negative_change_color"
-            label={addNewKPI.selectNegativeChangeColor}
-            inputType="preset"
-            presets={presets}
-            disabledKeys={[positiveChangeColor]}
-            onChange={(value) =>
-              handleChange({ name: "negative_change_color", value })
-            }
+            name="previous_value"
+            label={addNewKPI.enterPreviousValue}
+            className="md:col-span-2"
           />
 
           <CustomSelect
@@ -203,6 +181,9 @@ export function AdditionalInfoStep() {
             name="refresh_period"
             variant="bordered"
             labelPlacement="outside-top"
+            className={cn(
+              refreshPeriodValue ? "md:col-span-1" : "md:col-span-2",
+            )}
             label={addNewKPI.selectRefreshPeriod}
             onChange={(value) =>
               handleChange({ name: "refresh_period", value })
@@ -229,6 +210,30 @@ export function AdditionalInfoStep() {
 
           <CustomColorPicker
             control={control}
+            name="positive_change_color"
+            label={addNewKPI.selectPositiveChangeColor}
+            inputType="preset"
+            presets={presets}
+            disabledKeys={[negativeChangeColor]}
+            onChange={(value) =>
+              handleChange({ name: "positive_change_color", value })
+            }
+          />
+
+          <CustomColorPicker
+            control={control}
+            name="negative_change_color"
+            label={addNewKPI.selectNegativeChangeColor}
+            inputType="preset"
+            presets={presets}
+            disabledKeys={[positiveChangeColor]}
+            onChange={(value) =>
+              handleChange({ name: "negative_change_color", value })
+            }
+          />
+
+          <CustomColorPicker
+            control={control}
             name="icon_color"
             label={addNewKPI.selectIconColor}
             onChange={(value) => handleChange({ name: "icon_color", value })}
@@ -237,7 +242,6 @@ export function AdditionalInfoStep() {
           <IconPicker
             control={control}
             name="icon"
-            className="mx-auto"
             label={addNewKPI.selectIcon}
             onChange={(value) => handleChange({ name: "icon", value })}
           />

@@ -14,7 +14,7 @@ export function useDeleteDataset() {
     mutationFn: async ({ datasetId }: { datasetId: string }) => {
       const response = await apiDelete<CustomResponse<null>>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.DELETE_DATASET,
+        endpoint: BackendEndpoints.DELETE_DATASET_ADMIN,
         lang,
         endpointReplacements: {
           DATASET_ID: datasetId,

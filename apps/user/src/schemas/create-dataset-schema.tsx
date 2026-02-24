@@ -10,7 +10,7 @@ const columnSchema = () =>
 
 export const createDatasetSchema = ({ locale }: { locale: Locale }) =>
   z.object({
-    superset_id: z.string().min(1),
+    superset_dataset_id: z.string().min(1),
     superset_table_name: z.string().optional(),
     selected_columns: z.array(columnSchema()),
     node: z.string().min(1),
