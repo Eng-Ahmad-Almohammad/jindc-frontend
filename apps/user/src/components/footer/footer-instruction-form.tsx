@@ -11,7 +11,7 @@ import { useI18n } from "@workspace/i18n";
 import { Instruction } from "@workspace/types";
 import { FeatureBlockedMessage, MultilingualInput } from "@workspace/ui";
 import React, { useMemo } from "react";
-import { useForm } from "react-hook-form";
+import { Control, useForm } from "react-hook-form";
 
 type FooterInstructionFormProps = {
   instruction?: Instruction | null;
@@ -29,7 +29,7 @@ export function FooterInstructionForm({
   const { mutateAsync: updateInstruction, isPending: isUpdating } =
     useUpdateInstructions();
 
-  const { control, handleSubmit } = useForm<FooterInstructionSchema>({
+  const { control, handleSubmit } = useForm({
     resolver: zodResolver(footerInstructionSchema({ locale })),
     defaultValues: instruction || undefined,
   });
@@ -70,7 +70,7 @@ export function FooterInstructionForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <MultilingualInput
-        control={control}
+        control={control as Control<FooterInstructionSchema>}
         nameAr="text_ar"
         nameEn="text_en"
         label={

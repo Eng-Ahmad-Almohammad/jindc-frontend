@@ -1,6 +1,6 @@
 "use client";
 
-import { CreateDatasetSchema, createDatasetSchema } from "@/schemas";
+import { createDatasetSchema } from "@/schemas";
 import { useDatasetStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
@@ -17,7 +17,7 @@ export function SelectNameStep() {
     removeFromDatasetDraft,
   } = useDatasetStore();
 
-  const { control, watch } = useForm<CreateDatasetSchema>({
+  const { control, watch } = useForm({
     mode: "all",
     resolver: zodResolver(createDatasetSchema({ locale })),
   });

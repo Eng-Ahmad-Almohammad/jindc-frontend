@@ -1,7 +1,7 @@
 "use client";
 
 import { useGetAvailableKpiPlacements } from "@/hooks";
-import { CreateKPISchema, createKPISchema } from "@/schemas";
+import { createKPISchema } from "@/schemas";
 import { useKPIsStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
@@ -20,7 +20,7 @@ export function SelectPlaceStep() {
 
   const { data, isPending } = useGetAvailableKpiPlacements({});
 
-  const { control } = useForm<CreateKPISchema>({
+  const { control } = useForm({
     mode: "all",
     resolver: zodResolver(createKPISchema({ locale })),
     defaultValues: {
@@ -38,7 +38,7 @@ export function SelectPlaceStep() {
   }, [kpiDraft]);
 
   return (
-    <PlacementPicker<CreateKPISchema>
+    <PlacementPicker
       control={control}
       name="placements"
       label={addNewKPI.selectPlacements}

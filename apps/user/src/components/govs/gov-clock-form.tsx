@@ -16,8 +16,7 @@ import {
 import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
-export function GovClockForm({
-}) {
+export function GovClockForm() {
   const { locale } = useI18n();
   const { permissionsMatrix } = useAuthStore();
   const governorate = useGovernorateContext();

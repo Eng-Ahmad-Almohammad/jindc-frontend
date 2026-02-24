@@ -1,7 +1,7 @@
 "use client";
 
 import { useGetAvailableKpiPlacements } from "@/hooks";
-import { CreateTrendingKPISchema, createTrendingKPISchema } from "@/schemas";
+import { createTrendingKPISchema } from "@/schemas";
 import { useTrendingKPIsStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
@@ -22,7 +22,7 @@ export function SelectTrendingKpiPlaceStep() {
 
   const { data, isPending } = useGetAvailableKpiPlacements({});
 
-  const { control } = useForm<CreateTrendingKPISchema>({
+  const { control } = useForm({
     mode: "all",
     resolver: zodResolver(createTrendingKPISchema({ locale })),
     defaultValues: {

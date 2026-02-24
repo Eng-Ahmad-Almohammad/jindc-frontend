@@ -1,7 +1,7 @@
 "use client";
 
 import { useGetAvailableCharts } from "@/hooks";
-import { CreateKPISchema, createKPISchema } from "@/schemas";
+import { createKPISchema } from "@/schemas";
 import { useKPIsStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
@@ -22,7 +22,7 @@ export function SelectBigNumberStep() {
     chart_type: "big_number",
   });
 
-  const { control, watch, setValue } = useForm<CreateKPISchema>({
+  const { control, watch, setValue } = useForm({
     mode: "all",
     resolver: zodResolver(createKPISchema({ locale })),
   });
@@ -43,7 +43,7 @@ export function SelectBigNumberStep() {
   }, [supersetChartId]);
 
   return (
-    <BigNumberPicker<CreateKPISchema>
+    <BigNumberPicker
       isPending={isPending}
       data={data}
       control={control}

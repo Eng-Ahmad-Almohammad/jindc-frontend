@@ -1,25 +1,9 @@
 "use client";
 
 import { useI18n } from "@workspace/i18n";
+import { CustomSelect, getYearOptions } from "@workspace/ui";
 import React, { useMemo } from "react";
 import { Control, useWatch } from "react-hook-form";
-import { CustomSelect } from "../custom-select";
-
-const YEAR_RANGE_OFFSET = 5;
-const CURRENT_YEAR = new Date().getFullYear();
-
-/**
- * Builds year options centered on the given year (center ± 5).
- */
-function getYearOptions(centerYear: number): { id: string; label: string }[] {
-  const start = centerYear - YEAR_RANGE_OFFSET;
-  const end = centerYear + YEAR_RANGE_OFFSET;
-  const options: { id: string; label: string }[] = [];
-  for (let y = start; y <= end; y++) {
-    options.push({ id: String(y), label: String(y) });
-  }
-  return options;
-}
 
 export type PeriodicDurationSelectProps = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -61,8 +45,10 @@ export function PeriodicDurationSelect({
     if (refreshPeriod === "year") {
       const centerYear = value
         ? Number.parseInt(String(value), 10)
-        : CURRENT_YEAR;
-      const year = Number.isFinite(centerYear) ? centerYear : CURRENT_YEAR;
+        : new Date().getFullYear();
+      const year = Number.isFinite(centerYear)
+        ? centerYear
+        : new Date().getFullYear();
       return getYearOptions(year);
     }
     return [];

@@ -42,7 +42,7 @@ export function useHelpCenterHelper({
 
   const { files, setFiles, handleClearFile } = uploaderProps;
 
-  const { control, handleSubmit, reset } = useForm<FooterHelpCenterSchema>({
+  const { control, handleSubmit, reset } = useForm({
     resolver: zodResolver(footerHelpCenterSchema({ locale })),
     defaultValues: {
       name_ar: "",

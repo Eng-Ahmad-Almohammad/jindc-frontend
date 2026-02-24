@@ -58,7 +58,8 @@ export function CreateKPIPreviewBox() {
           const duration = kpiDraft?.periodic_duration;
           if (!duration || !kpiDraft?.refresh_period) return null;
           if (kpiDraft.refresh_period === "quarter") {
-            const quarterKey = `quarter${duration}` as keyof typeof locale.common.forms.select.quarter;
+            const quarterKey =
+              `quarter${duration}` as keyof typeof locale.common.forms.select.quarter;
             const label = locale.common.forms.select.quarter[quarterKey];
             return label ? <p>{label}</p> : <p>{duration}</p>;
           }
@@ -122,7 +123,7 @@ export function CreateKPIPreviewBox() {
 
   return (
     <menu className="w-full grid md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 p-5">
-      {previewBoxes.map((box) => (
+      {previewBoxes?.map((box) => (
         <PreviewBox key={box.title} title={box.title} content={box?.content} />
       ))}
     </menu>

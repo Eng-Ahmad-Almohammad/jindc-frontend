@@ -18,6 +18,7 @@ import {
   CreateEventPayload,
   RecurrenceValue,
 } from "@workspace/types";
+import { EventFormContent } from "@workspace/ui";
 import React, { useEffect } from "react";
 import {
   Control,
@@ -25,8 +26,6 @@ import {
   UseFormWatch,
   useForm,
 } from "react-hook-form";
-
-import { EventFormContent } from "./event-form-content";
 
 interface EditEventModalProps extends Omit<ModalProps, "children"> {
   baseBackendApi: string;

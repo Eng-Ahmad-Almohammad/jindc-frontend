@@ -31,7 +31,7 @@ export function EditModal({
 
   const { mutateAsync: updatePlatform } = useUpdatePlatform();
 
-  const { control, handleSubmit, reset } = useForm<PlatformSchema>({
+  const { control, handleSubmit, reset } = useForm({
     mode: "all",
     resolver: zodResolver(platformSchema({ locale })),
   });

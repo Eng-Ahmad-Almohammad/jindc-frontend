@@ -1,7 +1,7 @@
 "use client";
 
 import { useGetAvailableDatasets } from "@/hooks";
-import { CreateDatasetSchema, createDatasetSchema } from "@/schemas";
+import { createDatasetSchema } from "@/schemas";
 import { useDatasetStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
@@ -24,7 +24,7 @@ export function SelectDatasetStep() {
     page,
   });
 
-  const { control, watch, setValue } = useForm<CreateDatasetSchema>({
+  const { control, watch, setValue } = useForm({
     mode: "all",
     resolver: zodResolver(createDatasetSchema({ locale })),
   });
@@ -45,7 +45,7 @@ export function SelectDatasetStep() {
   }, [supersetId]);
 
   return (
-    <DatasetPicker<CreateDatasetSchema>
+    <DatasetPicker
       control={control}
       name="superset_id"
       className="mt-5"
