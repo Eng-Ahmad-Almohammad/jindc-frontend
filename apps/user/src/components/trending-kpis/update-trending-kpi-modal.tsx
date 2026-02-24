@@ -46,12 +46,10 @@ export function UpdateTrendingKpiModal() {
   const { mutateAsync: updateTrendingKPIRequest, isPending: isUpdating } =
     useUpdateTrendingKPI();
 
-  const { control, handleSubmit, reset } = useForm<UpdateTrendingKPIFormSchema>(
-    {
-      mode: "all",
-      resolver: zodResolver(updateTrendingKPISchema({ locale })),
-    },
-  );
+  const { control, handleSubmit, reset } = useForm({
+    mode: "all",
+    resolver: zodResolver(updateTrendingKPISchema({ locale })),
+  });
 
   useEffect(() => {
     if (!selectedTrendingKpi || !isUpdateModalOpen) return;
@@ -182,21 +180,21 @@ export function UpdateTrendingKpiModal() {
             className="md:col-span-3"
           />
 
-          <CustomColorPicker<UpdateTrendingKPIFormSchema>
+          <CustomColorPicker
             control={control}
             name="positive_change_color"
             label={addNewKPI.selectPositiveChangeColor}
             className="md:col-span-2"
           />
 
-          <CustomColorPicker<UpdateTrendingKPIFormSchema>
+          <CustomColorPicker
             control={control}
             name="negative_change_color"
             label={addNewKPI.selectNegativeChangeColor}
             className="md:col-span-2"
           />
 
-          <CustomColorPicker<UpdateTrendingKPIFormSchema>
+          <CustomColorPicker
             control={control}
             name="cached_trend_color"
             label={addNewKPITexts.selectCachedTrendColor}

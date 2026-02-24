@@ -124,7 +124,7 @@ export function TopicsListings() {
               className="min-h-32"
               onPress={() =>
                 push({
-                  href: UserRoutes.TOPIC_KPIS_PAGE.replace(
+                  href: UserRoutes.TOPIC_SECTIONS_PAGE.replace(
                     "TOPIC_ID",
                     topic?.id || "",
                   ),

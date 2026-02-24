@@ -117,49 +117,32 @@ export const textFieldSchema = ({
   maxLength?: number;
   minLength?: number;
   isOptional?: boolean;
-}) =>
-  z
-    .string({
-      message: isOptional
-        ? undefined
-        : locale.common.global.validation.required,
+}) => {
+  const baseSchema = isOptional
+    ? z.union([z.string(), z.undefined()]).transform((v) => (v ?? "").trim())
+    : z
+        .string({
+          message: locale.common.global.validation.required,
+        })
+        .trim();
+
+  return baseSchema
+    .refine((value) => isOptional || value.length > 0, {
+      message: locale.common.global.validation.required,
     })
-    .trim()
-    .refine(
-      (value) => {
-        if (!value && isOptional) return true;
-        return true;
-      },
-      {
-        message: locale.common.global.validation.required,
-      },
-    )
-    .refine(
-      (value) => {
-        if (!value && isOptional) return true;
-        if (value.length < minLength) return false;
-        return true;
-      },
-      {
-        message: locale.common.global.validation.minLength?.replace(
-          "NUMBER",
-          minLength.toString(),
-        ),
-      },
-    )
-    .refine(
-      (value) => {
-        if (!value && isOptional) return true;
-        if (value.length > maxLength) return false;
-        return true;
-      },
-      {
-        message: locale.common.global.validation.maxLength?.replace(
-          "NUMBER",
-          maxLength.toString(),
-        ),
-      },
-    );
+    .refine((value) => value.length === 0 || value.length >= minLength, {
+      message: locale.common.global.validation.minLength?.replace(
+        "NUMBER",
+        minLength.toString(),
+      ),
+    })
+    .refine((value) => value.length === 0 || value.length <= maxLength, {
+      message: locale.common.global.validation.maxLength?.replace(
+        "NUMBER",
+        maxLength.toString(),
+      ),
+    });
+};
 
 export const phoneNumberSchema = ({ locale }: { locale: Locale }) =>
   z

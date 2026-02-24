@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useTopicProcess } from "@/hooks";
@@ -52,9 +53,7 @@ export function ContentModal({
   const { addNewTopic, addNewSubTopic, addNewFolder, addNewTopicForm } =
     locale.user.topics;
 
-  const { control, handleSubmit, reset, setValue } = useForm<
-    ContentSchema | FolderSchema
-  >({
+  const { control, handleSubmit, reset, setValue } = useForm({
     mode: "all",
     resolver: zodResolver(
       resourceType === "folder"
@@ -67,8 +66,9 @@ export function ContentModal({
   useEffect(() => {
     if (resource) {
       Object.entries(resource).forEach(([key, value]) => {
-        if (key === "topic_metadata") setValue("metadata.icon", value?.icon);
-        else setValue(key as keyof ContentSchema & FolderSchema, value);
+        if (key === "topic_metadata")
+          setValue("metadata.icon" as any, value?.icon);
+        else setValue(key as any, value);
       });
     } else {
       reset(defaultFormValues);

@@ -20,7 +20,7 @@ export default async function Page({
   });
 
   return (
-    <section>
+    <section className="flex flex-col gap-4">
       <AddFolderComponent section={section?.data} />
       <FoldersListings topicId={topicId} sectionId={sectionId} />
     </section>

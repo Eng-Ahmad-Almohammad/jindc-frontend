@@ -18,7 +18,8 @@ import { EventFormContent, useCalendarContext } from "@workspace/ui";
 import { normalizeDate } from "@workspace/utils";
 import { UploadCloud } from "lucide-react";
 import React from "react";
-import { useForm } from "react-hook-form";
+import { Control, UseFormWatch, useForm } from "react-hook-form";
+import { UseFormSetValue } from "react-hook-form";
 
 export function CreateEventComponent() {
   const { locale } = useI18n();
@@ -39,15 +40,14 @@ export function CreateEventComponent() {
 
   const { uploader } = locale.common.calender;
 
-  const { control, handleSubmit, setValue, watch, reset } =
-    useForm<EventSchema>({
-      mode: "all",
-      resolver: zodResolver(eventSchema({ locale })),
-      defaultValues: {
-        recurrence: "no_repeat",
-        event_color: "#10b981",
-      },
-    });
+  const { control, handleSubmit, setValue, watch, reset } = useForm({
+    mode: "all",
+    resolver: zodResolver(eventSchema({ locale })),
+    defaultValues: {
+      recurrence: "no_repeat",
+      event_color: "#10b981",
+    },
+  });
 
   const { data: topics } = useGetTopics({
     BASE_BACKEND_API: baseBackendApi,
@@ -165,9 +165,9 @@ export function CreateEventComponent() {
             <EventFormContent
               isLoading={createEvent?.isPending}
               selectedDate={selectedDateForAdd}
-              control={control}
-              setValue={setValue}
-              watch={watch}
+              control={control as Control<EventSchema>}
+              setValue={setValue as UseFormSetValue<EventSchema>}
+              watch={watch as UseFormWatch<EventSchema>}
               handleSubmit={handleSubmit}
               topicOptions={topicOptions}
               uploaderProps={uploaderProps}

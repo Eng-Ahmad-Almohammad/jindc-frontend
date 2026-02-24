@@ -4,7 +4,7 @@ import {
   useGetAvailableCharts,
   useGetAvailableTrendingKpiPlacements,
 } from "@/hooks";
-import { CreateTrendingKPISchema, createTrendingKPISchema } from "@/schemas";
+import { createTrendingKPISchema } from "@/schemas";
 import { useTrendingKPIsStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
@@ -31,7 +31,7 @@ export function SelectSupersetChartStep() {
       place_type: trendingKpiDraft?.place,
     });
 
-  const { control, watch } = useForm<CreateTrendingKPISchema>({
+  const { control, watch } = useForm({
     mode: "all",
     resolver: zodResolver(createTrendingKPISchema({ locale })),
     defaultValues: {
@@ -63,7 +63,7 @@ export function SelectSupersetChartStep() {
 
   return (
     <section className="w-full flex flex-col gap-5">
-      <BigNumberPicker<CreateTrendingKPISchema>
+      <BigNumberPicker
         isPending={isPending}
         data={data}
         control={control}
@@ -86,7 +86,7 @@ export function SelectSupersetChartStep() {
       />
 
       {trendingKpiDraft?.place === "topic" && (
-        <PlacementPicker<CreateTrendingKPISchema>
+        <PlacementPicker
           control={control}
           name="section_placements"
           label={addNewKPI.selectSectionPlacements}

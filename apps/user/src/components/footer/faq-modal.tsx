@@ -17,7 +17,7 @@ import { useI18n } from "@workspace/i18n";
 import { Faq } from "@workspace/types";
 import { MultilingualInput } from "@workspace/ui";
 import React from "react";
-import { useForm } from "react-hook-form";
+import { Control, useForm } from "react-hook-form";
 
 type FaqModalProps = {
   isOpen: boolean;
@@ -40,9 +40,9 @@ export function FaqModal({
   const { mutateAsync: createFaq, isPending: isCreating } = useCreateFaq();
   const { mutateAsync: updateFaq, isPending: isUpdating } = useUpdateFaq();
 
-  const { control, handleSubmit, reset } = useForm<FaqFooterSchema>({
+  const { control, handleSubmit, reset } = useForm({
     resolver: zodResolver(faqFooterSchema({ locale })),
-    defaultValues: faq,
+    defaultValues: faq as FaqFooterSchema,
   });
 
   const { buttons } = locale.common.global;
@@ -133,7 +133,7 @@ export function FaqModal({
 
         <ModalBody className="w-full max-h-[60vh] overflow-y-scroll">
           <MultilingualInput
-            control={control}
+            control={control as Control<FaqFooterSchema>}
             nameAr="question_ar"
             nameEn="question_en"
             label={question}
@@ -148,7 +148,7 @@ export function FaqModal({
           />
 
           <MultilingualInput
-            control={control}
+            control={control as Control<FaqFooterSchema>}
             nameAr="answer_ar"
             nameEn="answer_en"
             label={answer}

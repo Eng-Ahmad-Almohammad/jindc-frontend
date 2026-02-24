@@ -7,6 +7,7 @@ export * from "./breadcrumbs";
 export * from "./content-node-chip";
 export * from "./custom-pickers";
 export * from "./custom-select";
+export * from "./periodic-duration-select";
 export * from "./custom-input";
 export * from "./web-title";
 export * from "./portal";

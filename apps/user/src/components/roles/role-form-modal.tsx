@@ -40,7 +40,7 @@ export function RoleFormModal({
   const { roleFormModal } = locale.user.usersSettings.rolesSettings;
   const { buttons } = locale.common.global;
 
-  const { control, handleSubmit, reset } = useForm<RoleFormSchema>({
+  const { control, handleSubmit, reset } = useForm({
     resolver: zodResolver(roleFormSchema({ locale })),
     defaultValues: {
       name: "",
@@ -126,14 +126,14 @@ export function RoleFormModal({
         </ModalHeader>
 
         <ModalBody className="flex flex-col gap-4">
-          <CustomInput<RoleFormSchema>
+          <CustomInput
             control={control}
             name="name"
             label={roleFormModal.name}
             isDisabled={isSubmitting}
           />
 
-          <CustomTextarea<RoleFormSchema>
+          <CustomTextarea
             control={control}
             name="description"
             label={roleFormModal.description}
@@ -142,7 +142,7 @@ export function RoleFormModal({
             isRequired
           />
 
-          <CustomCheckbox<RoleFormSchema>
+          <CustomCheckbox
             control={control}
             name="one_user_only"
             isDisabled={isSubmitting}

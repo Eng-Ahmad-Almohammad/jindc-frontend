@@ -14,7 +14,7 @@ import {
 } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { KPI } from "@workspace/types";
-import { cn } from "@workspace/ui";
+import { WorkflowStatusChip, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import React, { useMemo } from "react";
@@ -27,7 +27,7 @@ export function KPICard({
   className?: string;
   kpi: KPI;
 } & CardProps) {
-  const { lang } = useI18n();
+  const { lang, locale } = useI18n();
   const { permissionsMatrix } = useAuthStore();
 
   const { name, description, unit } = useMemo(() => {
@@ -95,7 +95,14 @@ export function KPICard({
     <Card shadow="sm" className={cn("", className)} {...props}>
       <CardHeader className="w-full flex items-center gap-2 flex-wrap">
         <div className="flex items-center gap-2 min-w-0">
-          {LucideIcon && <LucideIcon className="size-5 m-auto shrink-0" />}
+          {LucideIcon && (
+            <LucideIcon
+              className="size-5 m-auto shrink-0"
+              style={{
+                color: kpi?.icon_color,
+              }}
+            />
+          )}
 
           <Tooltip content={name}>
             <h3
@@ -144,21 +151,27 @@ export function KPICard({
         </p>
 
         <menu className="w-full max-w-full flex items-center justify-start gap-2 overflow-hidden">
-          {kpi?.placements?.map((placement) => {
-            const placementName = localize({
-              object: placement?.entity_info,
-              lang: lang,
-              key: "name",
-            });
+          {kpi?.placements?.map(({ id, entity_info }) => {
+            let placementName: string | null = null;
+
+            if (entity_info?.type === "mainpage") {
+              placementName = locale.user.kpis.addNewKPI.kingdomPage;
+            } else
+              placementName =
+                localize({
+                  object: entity_info,
+                  lang: lang,
+                  key: "name",
+                }) || null;
 
             if (!placementName) return null;
 
             return (
-              <Tooltip key={placement?.id} content={placementName}>
+              <Tooltip key={id} content={placementName}>
                 <Chip
                   size="sm"
-                  variant="bordered"
-                  color="primary"
+                  variant="flat"
+                  color="success"
                   className="max-w-[200px] min-w-0"
                   classNames={{
                     content:
@@ -172,6 +185,8 @@ export function KPICard({
             );
           })}
         </menu>
+
+        <WorkflowStatusChip status={kpi?.status} className="w-fit" />
       </CardBody>
 
       <CardFooter className="flex items-center justify-end gap-2">

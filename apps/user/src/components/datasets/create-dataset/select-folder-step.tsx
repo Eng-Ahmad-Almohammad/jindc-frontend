@@ -1,7 +1,7 @@
 "use client";
 
 import { useGetContent } from "@/hooks";
-import { CreateDatasetSchema, createDatasetSchema } from "@/schemas";
+import { createDatasetSchema } from "@/schemas";
 import { useDatasetStore } from "@/stores";
 import { Input } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -33,7 +33,7 @@ export function SelectFolderStep() {
     type: ["folder"],
   });
 
-  const { control, watch, setValue } = useForm<CreateDatasetSchema>({
+  const { control, watch, setValue } = useForm({
     mode: "all",
     resolver: zodResolver(createDatasetSchema({ locale })),
   });

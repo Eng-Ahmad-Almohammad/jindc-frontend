@@ -19,9 +19,7 @@ export function useGetTopicSections({ topicId }: { topicId: string }) {
         params: {
           limit: paginationLimit?.topics,
           offset: 0,
-        },
-        endpointReplacements: {
-          TOPIC_ID: topicId,
+          ...(topicId && { parent_id: topicId }),
         },
       });
 

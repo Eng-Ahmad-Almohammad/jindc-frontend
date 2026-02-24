@@ -50,6 +50,8 @@ export function SectionKpisTab({ sectionId }: { sectionId: string }) {
         {
           place: "section",
           id: sectionId as string,
+          name_ar: section?.name_ar,
+          name_en: section?.name_en,
         },
       ],
     });

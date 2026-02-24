@@ -71,7 +71,7 @@ export function SectionsListings({ topic }: { topic?: Topic | null }) {
           className="min-h-32"
           onPress={() =>
             push({
-              href: UserRoutes.SECTION_DETAILS_PAGE.replace(
+              href: UserRoutes.SECTION_FOLDERS_PAGE.replace(
                 "TOPIC_ID",
                 topic?.id as string,
               ).replace("SECTION_ID", section?.id || ""),

@@ -14,11 +14,10 @@ import React, { useMemo } from "react";
 
 export function SectionDetails({ section }: { section?: Section | null }) {
   const { locale, lang } = useI18n();
-  const { topicId, sectionId } = useParams();
+  const { sectionId } = useParams();
   const createFolderDisclosure = useDisclosure();
 
   const { data, isPending, isRefetching } = useGetSectionFolders({
-    topicId: topicId as string,
     sectionId: sectionId as string,
   });
 

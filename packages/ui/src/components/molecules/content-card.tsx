@@ -33,7 +33,12 @@ export function ContentCard({
     getLucideIconComponent(resource?.topic_metadata?.icon || "") || null;
 
   return (
-    <Card shadow="none" className={cn("min-h-32", className)} {...props}>
+    <Card
+      as="div"
+      shadow="none"
+      className={cn("min-h-32", className)}
+      {...props}
+    >
       <CardHeader className="w-full grid grid-cols-[24px_auto] gap-2">
         {LucideIcon && <LucideIcon className="size-5 m-auto" />}
 

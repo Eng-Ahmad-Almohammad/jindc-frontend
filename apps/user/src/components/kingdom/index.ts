@@ -1,3 +1,3 @@
 export * from "./kingdom-tabs-navigator";
 export * from "./kingdom-hero";
-export * from "./kingdom-kpis-page";
+export * from "./kingdom-kpis-tab";

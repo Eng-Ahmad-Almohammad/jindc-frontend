@@ -43,7 +43,7 @@ export function PolicyModal({
   const { mutateAsync: updatePolicy, isPending: isUpdating } =
     useUpdatePolicy();
 
-  const { control, handleSubmit, reset } = useForm<FooterPolicySchema>({
+  const { control, handleSubmit, reset } = useForm({
     resolver: zodResolver(footerPolicySchema({ locale })),
     defaultValues: EMPTY_POLICY_FORM,
   });

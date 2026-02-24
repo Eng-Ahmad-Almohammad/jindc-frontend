@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { useGetAvailableCharts, useUpdateKPI } from "@/hooks";
+import { useUpdateKPI } from "@/hooks";
 import { UpdateKPIFormSchema, updateKPISchema } from "@/schemas";
 import { useKPIsStore } from "@/stores";
 import {
@@ -17,15 +18,19 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import {
-  BigNumberPicker,
   CustomColorPicker,
   CustomInput,
   CustomSelect,
   IconPicker,
   MultilingualInput,
+  PeriodicDurationSelect,
 } from "@workspace/ui";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
+
+const FirstColorPreset = "#10b981";
+const SecondColorPreset = "#f44336";
+const presets = [FirstColorPreset, SecondColorPreset];
 
 export function UpdateKpiModal() {
   const { locale } = useI18n();
@@ -43,24 +48,30 @@ export function UpdateKpiModal() {
 
   const { mutateAsync: updateKPI, isPending: isUpdating } = useUpdateKPI();
 
-  const { control, handleSubmit, reset } = useForm<UpdateKPIFormSchema>({
+  const { control, handleSubmit, reset, watch } = useForm({
     mode: "all",
     resolver: zodResolver(updateKPISchema({ locale })),
   });
 
-  const { data, isPending } = useGetAvailableCharts({
-    chart_type: "big_number",
-  });
+  const refreshPeriodValue = watch("refresh_period");
+  const positiveChangeColor = watch("positive_change_color");
+  const negativeChangeColor = watch("negative_change_color");
 
   useEffect(() => {
     if (!selectedKpi || !isUpdateModalOpen) return;
-    reset({ ...selectedKpi });
+    reset({
+      ...selectedKpi,
+      placements: [],
+      previous_value: "",
+    });
   }, [selectedKpi, isUpdateModalOpen, reset]);
 
   const onSubmit = async (data: UpdateKPIFormSchema) => {
+    const { placements, ...rest } = data;
+
     const response = await updateKPI({
       kpiId: selectedKpi?.id ?? "",
-      data,
+      data: rest,
     });
 
     addToast({
@@ -104,7 +115,7 @@ export function UpdateKpiModal() {
 
         <Divider />
 
-        <ModalBody className="grid md:grid-cols-6 gap-x-4 gap-y-6">
+        <ModalBody className="grid md:grid-cols-6 gap-x-4 gap-y-6 items-end">
           <MultilingualInput
             inputType="input"
             control={control}
@@ -127,27 +138,12 @@ export function UpdateKpiModal() {
             className="md:col-span-3"
           />
 
-          <MultilingualInput
-            inputType="textarea"
-            className="md:col-span-full"
-            control={control}
-            nameAr="description_ar"
-            nameEn="description_en"
-            label={updateKPILocale.enterDescription}
-          />
-
-          <IconPicker
-            control={control}
-            name="icon"
-            label={addNewKPI.selectIcon}
-            className="md:col-span-2"
-          />
-
           <CustomInput
             control={control}
             name="previous_value"
             label={updateKPILocale.enterPreviousValue}
             className="md:col-span-2"
+            isRequired={false}
           />
 
           <CustomSelect
@@ -156,43 +152,60 @@ export function UpdateKpiModal() {
             variant="bordered"
             labelPlacement="outside-top"
             label={addNewKPI.selectRefreshPeriod}
+            className="md:col-span-2"
             options={[
               { id: "year", label: refreshPeriod.year },
-              { id: "quarter", label: refreshPeriod.quarter },
+              {
+                id: "quarter",
+                label: refreshPeriod.quarter,
+              },
             ]}
-            className="md:col-span-2"
           />
 
-          <CustomColorPicker<UpdateKPIFormSchema>
+          <PeriodicDurationSelect
             control={control}
-            name="icon_color"
-            label={updateKPILocale.selectIconColor}
             className="md:col-span-2"
+            name="periodic_duration"
+            refreshPeriod={refreshPeriodValue}
+            variant="bordered"
+            labelPlacement="outside-top"
           />
 
-          <CustomColorPicker<UpdateKPIFormSchema>
+          <CustomColorPicker
             control={control}
             name="positive_change_color"
             label={addNewKPI.selectPositiveChangeColor}
             description={addNewKPI.selectPositiveChangeColorDefault}
-            className="md:col-span-2"
+            inputType="preset"
+            presets={presets}
+            disabledKeys={[negativeChangeColor]}
+            isReadOnly={false}
+            className="md:col-span-3"
           />
 
-          <CustomColorPicker<UpdateKPIFormSchema>
+          <CustomColorPicker
             control={control}
             name="negative_change_color"
             label={addNewKPI.selectNegativeChangeColor}
             description={addNewKPI.selectNegativeChangeColorDefault}
-            className="md:col-span-2"
+            inputType="preset"
+            presets={presets}
+            disabledKeys={[positiveChangeColor]}
+            isReadOnly={false}
+            className="md:col-span-3"
           />
 
-          <BigNumberPicker<UpdateKPIFormSchema>
+          <IconPicker
             control={control}
-            name="superset_chart_id"
-            label={addNewKPI.selectBigNumber}
-            className="md:col-span-full mb-10"
-            isPending={isPending}
-            data={data}
+            name="icon"
+            label={addNewKPI.selectIcon}
+          />
+
+          <CustomColorPicker
+            control={control}
+            name="icon_color"
+            label={updateKPILocale.selectIconColor}
+            className="md:col-span-2"
           />
         </ModalBody>
 
@@ -205,6 +218,7 @@ export function UpdateKpiModal() {
           >
             {buttons?.save}
           </Button>
+
           <Button
             type="button"
             size="sm"

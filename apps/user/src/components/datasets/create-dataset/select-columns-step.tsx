@@ -2,7 +2,7 @@
 "use client";
 
 import { useGetDatasetDetails } from "@/hooks";
-import { CreateDatasetSchema, createDatasetSchema } from "@/schemas";
+import { createDatasetSchema } from "@/schemas";
 import { useDatasetStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
@@ -22,10 +22,10 @@ export function SelectColumnsStep() {
   } = useDatasetStore();
 
   const { data, isPending } = useGetDatasetDetails({
-    datasetId: datasetDraft?.superset_id || "",
+    datasetId: datasetDraft?.superset_dataset_id || "",
   });
 
-  const { control, watch, setValue } = useForm<CreateDatasetSchema>({
+  const { control, watch, setValue } = useForm({
     mode: "all",
     resolver: zodResolver(createDatasetSchema({ locale })),
   });
@@ -58,7 +58,7 @@ export function SelectColumnsStep() {
   }, [hasFetchedStore.current, datasetDraft?.selected_columns]);
 
   return (
-    <DatasetColumnsPicker<CreateDatasetSchema>
+    <DatasetColumnsPicker
       control={control}
       name="selected_columns"
       className="mt-5"

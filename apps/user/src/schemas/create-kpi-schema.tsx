@@ -14,19 +14,14 @@ export const createKPISchema = ({ locale }: { locale: Locale }) =>
       minLength: 1,
       maxLength: 255,
     }),
-    superset_chart_id: z.string().min(1),
+    superset_chart_id: z.string().optional(),
+    superset_chart_name: z.string().optional(),
     icon: z.string().min(1),
-    description_en: textFieldSchema({
+    icon_color: colorSchema({
       locale,
-      minLength: 1,
-      maxLength: 255,
-    }).optional(),
-    description_ar: textFieldSchema({
-      locale,
-      minLength: 1,
-      maxLength: 255,
-    }).optional(),
+    }),
     refresh_period: z.enum(["year", "quarter"]).optional(),
+    periodic_duration: z.string().optional(),
     positive_change_color: colorSchema({
       locale,
     }),
@@ -47,11 +42,14 @@ export const createKPISchema = ({ locale }: { locale: Locale }) =>
       locale,
       minLength: 1,
       maxLength: 255,
+      isOptional: true,
     }).optional(),
     placements: z.array(
       z.object({
         id: z.string().optional(),
         place: z.enum(["main", "gov", "topic", "section"]),
+        name_ar: z.string().optional(),
+        name_en: z.string().optional(),
       }),
     ),
   });

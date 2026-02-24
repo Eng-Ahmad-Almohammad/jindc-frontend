@@ -33,6 +33,7 @@ export const kpisEn = {
     selectedUnit: "Selected Unit",
     selectedIcon: "Selected Icon",
     selectedPeriod: "Selected Refresh Period",
+    selectedPeriodicDuration: "Periodic Duration",
     selectedPositiveChangeColor: "Selected Color for Positive Change",
     selectedNegativeChangeColor: "Selected Color for Negative Change",
     selectedRefreshPeriod: "Selected Refresh Period",
@@ -49,6 +50,9 @@ export const kpisEn = {
     },
     currentCount: "Current Count",
     maxAllowedCount: "Max Allowed",
+    kingdomPage: "Kingdom Page",
+    selectIconColor: "Select Icon Color",
+    enterPreviousValue: "Previous Value",
   },
   kpiCard: {
     period: "Refresh Period",

@@ -51,18 +51,19 @@ export function ArabicFields({
       control={control}
       name={nameAr}
       render={({
-        field: { onChange: fieldOnChange, ...field },
+        field: { onChange: fieldOnChange, value, ...field },
         fieldState: { invalid },
       }) =>
         inputType === "input" ? (
           <Input
             type="text"
             isInvalid={invalid}
+            value={value || ""}
             onValueChange={(value) => {
               handleArabicInputChange(value, fieldOnChange);
               onChangeAr?.(value);
             }}
-            description={getCounterDescription(field?.value as string)}
+            description={getCounterDescription(value || "")}
             {...field}
             {...arSharedProps}
           />
@@ -70,11 +71,12 @@ export function ArabicFields({
           <Textarea
             isInvalid={invalid}
             isClearable={false}
+            value={value || ""}
             onValueChange={(value) => {
               handleArabicInputChange(value, fieldOnChange);
               onChangeAr?.(value);
             }}
-            description={getCounterDescription(field?.value as string)}
+            description={getCounterDescription(value || "")}
             {...field}
             {...arSharedProps}
           />

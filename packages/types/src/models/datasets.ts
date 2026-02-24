@@ -19,7 +19,7 @@ export type AvailableDataset = {
 };
 
 export type DatasetDetails = {
-  superset_id: number;
+  superset_dataset_id: number;
   columns: string[];
 };
 

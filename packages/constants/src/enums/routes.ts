@@ -37,7 +37,6 @@ export enum UserRoutes {
   DASHBOARDS_CREATE_PAGE_STEP_3 = "/dashboards/create/info",
 
   // kpis
-  KPIS_PAGE = "/kpis",
   KPI_CREATE_PAGE_STEP_1 = "/kpis/create",
   KPI_CREATE_PAGE_STEP_2 = "/kpis/create/info",
   KPI_CREATE_PAGE_STEP_3 = "/kpis/create/placement",
@@ -52,14 +51,16 @@ export enum UserRoutes {
 
   // contents
   TOPICS_PAGE = "/topics",
-  TOPIC_KPIS_PAGE = "/topics/TOPIC_ID",
+  TOPIC_SECTIONS_PAGE = "/topics/TOPIC_ID/",
+  TOPIC_KPIS_PAGE = "/topics/TOPIC_ID/kpis",
   TOPIC_TRENDING_KPIS_PAGE = "/topics/TOPIC_ID/trending",
-  TOPIC_SECTIONS_PAGE = "/topics/TOPIC_ID/sections",
-  SECTION_DETAILS_PAGE = "/topics/TOPIC_ID/sections/SECTION_ID",
-  SECTION_TRENDING_KPIS_PAGE = "/topics/TOPIC_ID/sections/SECTION_ID/trending",
-  SECTION_DASHBOARDS_PAGE = "/topics/TOPIC_ID/sections/SECTION_ID/dashboards",
-  SECTION_FOLDERS_PAGE = "/topics/TOPIC_ID/sections/SECTION_ID/folders",
-  FOLDER_DETAILS_PAGE = "/topics/TOPIC_ID/sections/SECTION_ID/folders/FOLDER_ID",
+
+  SECTION_FOLDERS_PAGE = "/topics/TOPIC_ID/SECTION_ID/",
+  SECTION_KPIS_PAGE = "/topics/TOPIC_ID/SECTION_ID/kpis",
+  SECTION_TRENDING_KPIS_PAGE = "/topics/TOPIC_ID/SECTION_ID/trending",
+  SECTION_DASHBOARDS_PAGE = "/topics/TOPIC_ID/SECTION_ID/dashboards",
+
+  FOLDER_DETAILS_PAGE = "/topics/TOPIC_ID/SECTION_ID/FOLDER_ID",
 
   // charts
   LINEAR_DASHBOARDS_PAGE = "/linear",

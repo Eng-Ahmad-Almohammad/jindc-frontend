@@ -19,6 +19,13 @@ export function TopicDetailsTabsNavigator() {
   const tabs = useMemo(
     () => [
       {
+        route: UserRoutes.TOPIC_SECTIONS_PAGE.replace(
+          "TOPIC_ID",
+          topicId as string,
+        ),
+        title: subTopics,
+      },
+      {
         route: UserRoutes.TOPIC_KPIS_PAGE.replace(
           "TOPIC_ID",
           topicId as string,
@@ -31,13 +38,6 @@ export function TopicDetailsTabsNavigator() {
           topicId as string,
         ),
         title: tabTitles?.trendingKpis,
-      },
-      {
-        route: UserRoutes.TOPIC_SECTIONS_PAGE.replace(
-          "TOPIC_ID",
-          topicId as string,
-        ),
-        title: subTopics,
       },
     ],
     [topicId, tabTitles, subTopics],
@@ -61,9 +61,9 @@ export function TopicDetailsTabsNavigator() {
 
     if (trendingKpisPath === path) {
       return trendingKpisPath;
-    } else if (sectionsPath === path) {
-      return sectionsPath;
-    } else return kpisPath;
+    } else if (kpisPath === path) {
+      return kpisPath;
+    } else return sectionsPath;
   }, [pathname, topicId]);
 
   const handleSelectionChange = (key: Key) => {

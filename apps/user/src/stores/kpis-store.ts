@@ -9,7 +9,6 @@ export interface KPIsStoreState {
   appendToKpiDraft: (data: Partial<CreateKPISchema>) => void;
   removeFromKpiDraft: (id: string) => void;
   clearKpiDraft: () => void;
-  abortKpiCreation: () => void;
   setKpiDraft: (data: Partial<CreateKPISchema>) => void;
   isSafeToNavigate: boolean;
   setIsSafeToNavigate: (value: boolean) => void;
@@ -25,6 +24,8 @@ export interface KPIsStoreState {
   setIsUpdateModalOpen: (isUpdateModalOpen: boolean) => void;
   isDeleteModalOpen: boolean;
   setIsDeleteModalOpen: (isDeleteModalOpen: boolean) => void;
+  isKingdomDetailedKpi: boolean;
+  setIsKingdomDetailedKpi: (isKingdomDetailedKpi: boolean) => void;
 }
 
 const getInitialState = (set: {
@@ -47,6 +48,10 @@ const getInitialState = (set: {
     set((state) => ({
       ...state,
       kpiDraft: {},
+      isPlacementsLocked: false,
+      href: undefined,
+      isSafeToNavigate: false,
+      isKingdomDetailedKpi: false,
     }));
   },
   setKpiDraft: (kpiDraft) => {
@@ -55,14 +60,9 @@ const getInitialState = (set: {
       kpiDraft,
     }));
   },
-  abortKpiCreation: () => {
-    set((state) => ({
-      ...state,
-      kpiDraft: {},
-      isPlacementsLocked: false,
-      href: undefined,
-      isSafeToNavigate: false,
-    }));
+  isKingdomDetailedKpi: false,
+  setIsKingdomDetailedKpi: (isKingdomDetailedKpi) => {
+    set((state) => ({ ...state, isKingdomDetailedKpi }));
   },
   isSafeToNavigate: false,
   setIsSafeToNavigate: (isSafeToNavigate) => {

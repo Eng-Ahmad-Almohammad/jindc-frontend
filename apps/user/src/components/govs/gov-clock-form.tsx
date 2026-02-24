@@ -1,13 +1,13 @@
 "use client";
 
 import { isAuthorized } from "@/auth";
+import { useGovernorateContext } from "@/components";
 import { useUpdateGovernorate } from "@/hooks";
 import { GovernorateClockSchema, governorateClockSchema } from "@/schemas";
 import { useAuthStore } from "@/stores";
 import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
-import { Governorate } from "@workspace/types";
 import {
   CustomInput,
   FeatureBlockedMessage,
@@ -16,15 +16,10 @@ import {
 import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
-export function GovClockForm({
-  govId,
-  governorate,
-}: {
-  govId: string;
-  governorate?: Governorate | null;
-}) {
+export function GovClockForm() {
   const { locale } = useI18n();
   const { permissionsMatrix } = useAuthStore();
+  const governorate = useGovernorateContext();
   const { mutateAsync: updateGovernorate, isPending } = useUpdateGovernorate();
 
   const { canRead, canWrite } = useMemo(
@@ -78,7 +73,7 @@ export function GovClockForm({
 
   const onSubmit = async (data: GovernorateClockSchema) => {
     const response = await updateGovernorate({
-      govId,
+      govId: governorate?.id ?? "",
       data,
     });
 

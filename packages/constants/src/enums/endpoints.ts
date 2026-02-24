@@ -31,9 +31,12 @@ export enum BackendEndpoints {
   GET_DATASET = "/superset/datasets/DATASET_ID/",
 
   // datasets (admin)
+  GET_DATASETS_ADMIN = "/superset/admin/datasets/",
   GET_AVAILABLE_DATASETS_ADMIN = "/superset/admin/datasets/available/",
   GET_DATASET_DETAILS_ADMIN = "/superset/admin/datasets/available/DATASET_ID/",
   CREATE_DATASET_ADMIN = "/superset/admin/datasets/",
+  DELETE_DATASET_ADMIN = "/superset/admin/datasets/DATASET_ID/",
+  UPDATE_DATASET_ADMIN = "/superset/admin/datasets/DATASET_ID/",
 
   // content
   GET_CONTENT = "/search/",
@@ -136,6 +139,7 @@ export enum BackendEndpoints {
 
   // kpis
   GET_KPIS = "/kpis/admin/",
+  GET_KPIS_GOVERNORATE_DETAILED = "/kpis/admin/governorate/admin/",
   GET_KPIS_PUBLIC = "/kpis/",
   CREATE_KPI = "/kpis/admin/",
   GET_AVAILABLE_CHARTS = "/superset/chart/",

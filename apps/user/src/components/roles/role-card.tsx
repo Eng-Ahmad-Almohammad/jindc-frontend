@@ -130,14 +130,6 @@ export function RoleCard({
         </CardHeader>
 
         <CardBody className="flex gap-2 flex-wrap items-center flex-row">
-          <Chip
-            color={role.is_active ? "success" : "default"}
-            variant="flat"
-            size="sm"
-          >
-            {role.is_active ? roleCard.active : roleCard.inactive}
-          </Chip>
-
           {role?.one_user_only && (
             <Chip variant="flat" color="warning" size="sm">
               {roleCard.oneUserOnly}

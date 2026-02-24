@@ -19,7 +19,7 @@ export function TrendingKpiNameDescriptionStep() {
     isHydrated,
   } = useTrendingKPIsStore();
 
-  const { control, reset } = useForm<CreateTrendingKPISchema>({
+  const { control, reset } = useForm({
     mode: "all",
     resolver: zodResolver(createTrendingKPISchema({ locale })),
   });

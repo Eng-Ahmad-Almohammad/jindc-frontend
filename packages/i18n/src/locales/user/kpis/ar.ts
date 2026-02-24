@@ -33,6 +33,7 @@ export const kpisAr = {
     selectedUnit: "الوحدة المختارة",
     selectedIcon: "الأيقونة المختارة",
     selectedPeriod: "فترة التحديث المختارة",
+    selectedPeriodicDuration: "الدورة الحالية",
     selectedPositiveChangeColor: "اللون المختار للتغير الايجابي",
     selectedNegativeChangeColor: "اللون المختار للتغير السلبي",
     selectedRefreshPeriod: "فترة التحديث المختارة",
@@ -41,6 +42,7 @@ export const kpisAr = {
     selectedCachedTrendColor: "لون الاتجاه المخزن المختار",
     selectedCacheRefreshInterval: "مدة التحديث المخزن المؤقت (بالساعات)",
     selectedMaxCachedTrendPoints: "الحد الأقصى لنقاط الاتجاه المخزنة",
+    enterPreviousValue: "القيمة السابقة",
     placements: {
       main: "الصفحة الرئيسية",
       governorates: "صفحة المحافظات",
@@ -49,6 +51,8 @@ export const kpisAr = {
     },
     currentCount: "العدد الحالي",
     maxAllowedCount: "العدد المسموح به",
+    kingdomPage: "صفحة المملكة",
+    selectIconColor: "اختر لون الأيقونة",
   },
   kpiCard: {
     period: "فترة التحديث",

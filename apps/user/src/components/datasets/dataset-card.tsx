@@ -36,9 +36,11 @@ export function DatasetCard({
   const { onOpen, onOpenChange, isOpen, onClose } = useDisclosure();
   const { clearDatasetDraft, setDatasetDraft } = useDatasetStore();
   const { push } = useCustomRouter();
+  const queryClient = useQueryClient();
+
   const { mutateAsync: deleteDatasetAction, isPending: isDeleting } =
     useDeleteDataset();
-  const queryClient = useQueryClient();
+
   const { mutateAsync: updateDataset, isPending: isUpdating } =
     useUpdateDataset();
 
@@ -79,7 +81,7 @@ export function DatasetCard({
     clearDatasetDraft();
     setDatasetDraft({
       ...dataset,
-      superset_id: dataset.superset_dataset_id,
+      superset_dataset_id: dataset.superset_dataset_id,
     });
 
     setTimeout(() => {
