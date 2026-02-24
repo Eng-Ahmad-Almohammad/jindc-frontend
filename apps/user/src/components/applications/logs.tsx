@@ -1,15 +1,12 @@
 "use client";
 
 import { useGetLogs } from "@/hooks";
-import {
-  getAuditLogActionLabel,
-  getAuditLogDotClassName,
-} from "@/utils";
-import { Button, Skeleton } from "@heroui/react";
+import { getAuditLogActionLabel, getAuditLogDotClassName } from "@/utils";
+import { Skeleton } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import type { WorkflowAuditLogContentType } from "@workspace/types";
 import { format } from "date-fns";
-import { RefreshCw, User } from "lucide-react";
+import { User } from "lucide-react";
 import React from "react";
 
 export function Logs({
@@ -20,15 +17,14 @@ export function Logs({
   object_id: string;
 }) {
   const { locale, lang } = useI18n();
-  const { logs: title, auditLogActions } = locale.user.applications;
+  const { logs: title, logsEmpty, auditLogActions } = locale.user.applications;
   const normalizedContentType = String(
     content_type_display ?? "",
   ).toLowerCase() as WorkflowAuditLogContentType;
-  const { data, isPending, isRefetching, refetch } = useGetLogs({
+  const { data, isPending } = useGetLogs({
     content_type: normalizedContentType,
     object_id,
   });
-
   const auditLogs = data?.data?.audit_logs ?? [];
   const hasLogs = auditLogs.length > 0;
 
@@ -38,19 +34,8 @@ export function Logs({
 
   return (
     <div className="border-t border-default-200 pt-6">
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4">
         <h3 className="text-lg font-bold text-foreground">{title}</h3>
-        <Button
-          isIconOnly
-          size="sm"
-          variant="light"
-          aria-label="Refresh logs"
-          isDisabled={isPending}
-          isLoading={isRefetching}
-          onPress={() => refetch()}
-        >
-          <RefreshCw className="size-4" aria-hidden />
-        </Button>
       </div>
 
       {isPending ? (
@@ -59,7 +44,7 @@ export function Logs({
           <Skeleton className="h-24 w-full rounded-xl" />
         </div>
       ) : !hasLogs ? (
-        <p className="text-sm text-default-500">No actions yet.</p>
+        <p className="text-sm text-default-500">{logsEmpty}</p>
       ) : (
         <div className="relative flex flex-col gap-0">
           {/* Vertical line (right side in RTL) */}

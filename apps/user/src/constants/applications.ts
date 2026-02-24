@@ -9,8 +9,11 @@ export const SELECTED_TYPE_TO_CONTENT_TYPE: Record<
   ReviewPoolContentType | undefined
 > = {
   all: undefined,
-  kpis: "kpi",
-  dashboards: "dashboard",
-  topics: "topic",
-  sections: "section",
+  kpi: "kpi",
+  dashboard: "dashboard",
+  topic: "topic",
+  section: "section",
+  folder: "folder",
+  dataset: "dataset",
+  kpiwithtrend: "kpiwithtrend",
 };

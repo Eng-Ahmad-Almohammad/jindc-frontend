@@ -10,10 +10,13 @@ export const VALID_TABS: ApplicationsStatus[] = [
 
 export const VALID_TYPES = [
   "all",
-  "kpis",
-  "dashboards",
-  "topics",
-  "sections",
+  "kpi",
+  "dashboard",
+  "topic",
+  "section",
+  "folder",
+  "dataset",
+  "kpiwithtrend",
 ] as const;
 
 export type ApplicationTypeKey = (typeof VALID_TYPES)[number];
