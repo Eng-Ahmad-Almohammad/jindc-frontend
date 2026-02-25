@@ -11,7 +11,7 @@ export const landingPageAr = {
   mainTopics: "المواضيع الرئيسية",
   statisticalTopics: "المواضيع الإحصائية",
   tabs: {
-    main: "الاحصاءات",
+    main: "احصاءات",
     modeling: "نمذجة",
     platforms: "منصات",
     selectiveIndicators: "منتجات",
@@ -84,7 +84,7 @@ export const landingPageAr = {
     StatisticalDataRequestServices: "خدمة طلب بيانات احصائية",
   },
   modelingContent: {
-    foodChain: "نماذج السلسة التغذوية",
+    foodChain: "نماذج السلة التغذوية",
     populationCensus: "نماذج التعدادات السكانية",
     nationalAccounts: "نماذج الحسابات القومية",
     timeSeries: "نماذج السلاسل الزمنية",
