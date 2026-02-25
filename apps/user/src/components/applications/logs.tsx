@@ -21,13 +21,18 @@ export function Logs({
   const normalizedContentType = String(
     content_type_display ?? "",
   ).toLowerCase() as WorkflowAuditLogContentType;
+  const contentTypeForApi: WorkflowAuditLogContentType =
+    normalizedContentType === "topic" ||
+    normalizedContentType === "folder" ||
+    normalizedContentType === "section"
+      ? "contentnode"
+      : normalizedContentType;
   const { data, isPending } = useGetLogs({
-    content_type: normalizedContentType,
+    content_type: contentTypeForApi,
     object_id,
   });
   const auditLogs = data?.data?.audit_logs ?? [];
   const hasLogs = auditLogs.length > 0;
-
   if (!content_type_display || !object_id) {
     return null;
   }

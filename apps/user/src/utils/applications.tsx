@@ -1,4 +1,4 @@
-import type { ReviewPoolItem } from "@workspace/types";
+import type { ReviewPoolItem, ReviewPoolPlacement } from "@workspace/types";
 import {
   BookOpen,
   ChartLine,
@@ -52,6 +52,40 @@ export function getPoolItemTypeIcon(item: ReviewPoolItem): React.ReactElement {
 
     default:
       return <ChartLine className={`${TYPE_ICON_CLASS} bg-green-3`} />;
+  }
+}
+
+export function getPlacementDisplayLabel({
+  placement,
+  labels,
+}: {
+  placement?: ReviewPoolPlacement;
+  labels: {
+    mainPage: string;
+    governorate: string;
+    mainTopic: string;
+    section?: string;
+  };
+}): string {
+  const rawType =
+    placement?.place_info?.type ??
+    placement?.place_type ??
+    placement?.entity_type;
+
+  switch (rawType) {
+    case "mainpage":
+    case "main":
+      return labels.mainPage;
+    case "govpage":
+    case "gov":
+    case "governorate":
+      return labels.governorate;
+    case "topic":
+      return labels.mainTopic;
+    case "section":
+      return labels.section ?? "section";
+    default:
+      return rawType ?? "—";
   }
 }
 

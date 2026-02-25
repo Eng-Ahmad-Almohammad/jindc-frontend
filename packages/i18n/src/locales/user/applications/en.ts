@@ -102,6 +102,12 @@ export const applicationsEn = {
     description_en: "Description in English",
     description_ar: "Description in Arabic",
   },
+  kpisTrendsPlacementTypes: {
+    mainPage: "Main Page",
+    governorate: "Governorate",
+    mainTopic: "Main Topic",
+    section: "Section",
+  },
   sectionDetails: {
     title: "Section Details",
     name_en: "Name in English",

@@ -3,5 +3,7 @@ import * as z from "zod";
 
 export const applicationNotesSchema = ({ locale }: { locale: Locale }) =>
   z.object({
-    notes: z.string(locale.user.applications.errorMessages.required),
+    notes: z
+      .string(locale.user.applications.errorMessages.required)
+      .min(1, locale.user.applications.errorMessages.required),
   });

@@ -1,5 +1,6 @@
 "use client";
 import { DetailsCard } from "@/components";
+import { getPlacementDisplayLabel } from "@/utils";
 import { localize, useI18n } from "@workspace/i18n";
 import type { ContentDetail, DetailsWithContent } from "@workspace/types";
 import { getLucideIconComponent } from "@workspace/utils";
@@ -26,7 +27,8 @@ function formatPercent(value: number | string | null | undefined): string {
 
 export function KPIs({ details }: { details: DetailsWithContent }) {
   const { locale, lang } = useI18n();
-  const { indicatorDetails } = locale.user.applications;
+  const { indicatorDetails, kpisTrendsPlacementTypes } =
+    locale.user.applications;
   const content = (details?.content_object_detail ??
     null) as ContentDetail | null;
   const currentValue = content?.current_value;
@@ -96,7 +98,10 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
       content: (
         <div>
           <div className="text-xl ">
-            {content?.placements?.[0]?.entity_type}
+            {getPlacementDisplayLabel({
+              placement: content?.placements?.[0],
+              labels: kpisTrendsPlacementTypes,
+            })}
           </div>
           <div>
             {localize({

@@ -1,4 +1,5 @@
 import { DetailsCard } from "@/components";
+import { getPlacementDisplayLabel } from "@/utils";
 import { localize, useI18n } from "@workspace/i18n";
 import { ContentDetail, DetailsWithContent } from "@workspace/types";
 import { getLucideIconComponent } from "@workspace/utils";
@@ -16,7 +17,8 @@ import React from "react";
 
 export function KPIsTrends({ details }: { details: DetailsWithContent }) {
   const { locale, lang } = useI18n();
-  const { kpisTrendsDetails } = locale.user.applications;
+  const { kpisTrendsDetails, kpisTrendsPlacementTypes } =
+    locale.user.applications;
   const content = (details?.content_object_detail ??
     null) as ContentDetail | null;
   const LucideIcon = getLucideIconComponent(content?.icon ?? undefined);
@@ -88,7 +90,12 @@ export function KPIsTrends({ details }: { details: DetailsWithContent }) {
               lang,
             }) ?? "—"}
           </div>
-          <div>{content?.placements?.[0]?.place_info?.type}</div>
+          <div>
+            {getPlacementDisplayLabel({
+              placement: content?.placements?.[0],
+              labels: kpisTrendsPlacementTypes,
+            })}
+          </div>
         </div>
       ),
     },
