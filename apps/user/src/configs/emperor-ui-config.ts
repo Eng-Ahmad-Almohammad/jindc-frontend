@@ -15,5 +15,27 @@ export const getEmperorUIConfig = ({
     isMultiLingual: true,
     lang,
     dir: lang === "ar" ? "rtl" : "ltr",
+    locales: {
+      ar: {
+        atoms: {
+          uploader: {
+            errorUploadedTypes:
+              "الملفات المرفوعة غير مدعومة. الأنواع المسموحة ",
+            maxSizeExceededError: "حجم الملف يزيد عن الحد المسموح به 5MB",
+            selectionTypes: "JPG, PNG، حجم الملف لا يزيد عن 5MB",
+          },
+        },
+      },
+      en: {
+        atoms: {
+          uploader: {
+            errorUploadedTypes:
+              "Uploaded files are not supported. Allowed types: ",
+            maxSizeExceededError: "File size exceeds the allowed limit",
+            selectionTypes: "JPG, PNG, file size no more than 5MB",
+          },
+        },
+      },
+    },
   },
 });

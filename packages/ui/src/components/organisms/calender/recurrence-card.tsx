@@ -46,15 +46,17 @@ export function RecurrenceCard({ setValue, watch }: RecurrenceCardProps) {
               "border transition-all duration-200",
               isSelected
                 ? "border-green-1 bg-success-100"
-                : "border-gray-200 bg-white",
+                : "border-gray-200 bg-white dark:bg-dark-gray-2",
             )}
           >
             <CardBody className="flex flex-col items-center justify-center gap-1 p-4">
-              <span className="flex size-10 items-center justify-center rounded-full border border-gray-200 bg-white">
+              <span className="flex size-10 items-center justify-center rounded-full border border-gray-200 bg-white dark:bg-gray-800">
                 {RECURRENCE_ICONS[value]}
               </span>
               <p className="text-center text-sm font-medium">{title}</p>
-              <p className="text-center text-xs text-gray-600">{subtitle}</p>
+              <p className="text-center text-xs  dark:text-primary">
+                {subtitle}
+              </p>
             </CardBody>
           </Card>
         );

@@ -55,6 +55,8 @@ export const calenderEn = {
     },
     image: "Image",
     currentImage: "Current Image",
+    downloadImage: "Download image",
+    deleteImage: "Delete image",
     buttons: {
       add: "Add",
       edit: "Edit",

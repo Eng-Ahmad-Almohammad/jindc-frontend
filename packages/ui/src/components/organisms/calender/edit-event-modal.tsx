@@ -19,7 +19,7 @@ import {
   RecurrenceValue,
 } from "@workspace/types";
 import { EventFormContent } from "@workspace/ui";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Control,
   UseFormSetValue,
@@ -64,12 +64,16 @@ export function EditEventModal({
   });
   const topicOptions = topics?.data ?? [];
 
+  const [removeImage, setRemoveImage] = useState(false);
+
   const uploaderProps = useUploader({
     labelId: "event-media-file-edit",
     fileTypes: ["image"],
     isRequired: false,
-    isMulti: false,
+    isMulti: true,
     maxCount: 1,
+    // 5 MB in kilobytes (library expects KB)
+    maxFileSize: 1024 * 5,
   });
 
   // Populate form when event changes
@@ -106,6 +110,7 @@ export function EditEventModal({
 
   const handleClose = () => {
     reset();
+    setRemoveImage(false);
     uploaderProps.setFiles([]);
     onOpenChange(false);
   };
@@ -143,13 +148,17 @@ export function EditEventModal({
     if (imageFile) {
       payload.image = imageFile;
     }
+    // Signal to remove existing image when user clicked "Delete image"
+    if (removeImage) {
+      (payload as Record<string, unknown>).delete_image = true;
+    }
 
     if (onUpdateEvent) {
       try {
         const response = await onUpdateEvent(event.id, payload);
         if (response?.success) {
-          // handleUpdateEvent already shows toast and invalidates queries
           reset();
+          setRemoveImage(false);
           uploaderProps.setFiles([]);
           onOpenChange(false);
         }
@@ -197,6 +206,12 @@ export function EditEventModal({
               isEditMode={true}
               submitLabel={modal.buttons.edit}
               cancelLabel={modal.buttons.cancel}
+              onDeleteImage={() => setRemoveImage(true)}
+              getImageDownloadUrl={(img) =>
+                img.startsWith("http")
+                  ? img
+                  : `${baseBackendApi.replace(/\/$/, "")}/${img.replace(/^\//, "")}`
+              }
             />
           </ModalBody>
         </form>
