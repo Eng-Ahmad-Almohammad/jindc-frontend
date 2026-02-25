@@ -102,6 +102,12 @@ export const applicationsAr = {
     description_en: "الوصف بالانجليزية",
     description_ar: "الوصف بالعربية",
   },
+  kpisTrendsPlacementTypes: {
+    mainPage: "الصفحة الرئيسية",
+    governorate: "محافظات",
+    mainTopic: "موضوع رئيسي",
+    section: "موضوع فرعي",
+  },
   sectionDetails: {
     title: "تفاصيل الموضوع الفرعي",
     name_ar: "الاسم بالعربية",

@@ -1,5 +1,6 @@
 "use client";
 import { DetailsCard } from "@/components";
+import { getPlacementDisplayLabel } from "@/utils";
 import { localize, useI18n } from "@workspace/i18n";
 import type {
   Dashboard as DashboardType,
@@ -10,7 +11,8 @@ import React from "react";
 
 export function Dashboard({ details }: { details: ReviewPoolItem }) {
   const { locale, lang } = useI18n();
-  const { dashboardDetails } = locale.user.applications;
+  const { dashboardDetails, kpisTrendsPlacementTypes } =
+    locale.user.applications;
 
   const content = (details?.content_object_detail ??
     null) as DashboardType | null;
@@ -43,7 +45,14 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
       title: dashboardDetails.placement,
       content: (
         <div>
-          <div>{content?.entity_info?.type}</div>
+          <div>
+            {getPlacementDisplayLabel({
+              placement: {
+                entity_type: content?.entity_info?.type,
+              },
+              labels: kpisTrendsPlacementTypes,
+            })}
+          </div>
           <div>
             {localize({ object: content?.entity_info, key: "name", lang }) ??
               ""}
