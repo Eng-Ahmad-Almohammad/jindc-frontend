@@ -137,7 +137,7 @@ export function UpdateDatasetModal() {
                   "grid gap-4 md:grid-cols-3 lg:grid-cols-5 w-full",
                 )}
               >
-                {fields.map((field, index) => (
+                {fields?.map((field, index) => (
                   <DatasetColumnCell
                     key={field.id}
                     control={control}

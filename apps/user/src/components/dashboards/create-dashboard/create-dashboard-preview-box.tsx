@@ -64,7 +64,7 @@ export function CreateDashboardPreviewBox() {
 
   return (
     <menu className="flex flex-col gap-x-6 gap-y-2 p-5">
-      {previewBoxes.map((box) => (
+      {previewBoxes?.map((box) => (
         <PreviewBox key={box.title} title={box.title} content={box.content} />
       ))}
     </menu>
