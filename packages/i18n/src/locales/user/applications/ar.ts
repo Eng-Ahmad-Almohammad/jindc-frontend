@@ -123,4 +123,10 @@ export const applicationsAr = {
     createdAt: "تاريخ الإنشاء",
     createdBy: "منشئ المجلد",
   },
+
+  uploader: {
+    errorUploadedTypes: "الملفات المرفوعة غير مدعومة. الأنواع المسموحة ",
+    maxSizeExceededError: "حجم الملف يزيد عن الحد المسموح به 5MB",
+    selectionTypes: "JPG, PNG، حجم الملف لا يزيد عن 5MB",
+  },
 };

@@ -69,7 +69,7 @@ export function EventFormContent({
   const { lang, locale } = useI18n();
   const { modal } = locale.common.calender;
   const selectedTopicId = watch("topic");
-
+  const { uploader } = locale.user.applications;
   const sectionOptions = useMemo(() => {
     if (!selectedTopicId) return [];
     const topic = topicOptions.find(
@@ -220,6 +220,7 @@ export function EventFormContent({
             listingItem: "border-2  border-dashed border-green-1",
             label: "h-[20vh]",
           }}
+          locales={uploader}
         />
         {isEditMode && event?.image && (
           <div className="flex items-center gap-2">
