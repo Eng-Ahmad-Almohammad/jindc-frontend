@@ -21,7 +21,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import {
   CustomColorPicker,
-  CustomInput,
   IconPicker,
   MultilingualInput,
 } from "@workspace/ui";
@@ -102,7 +101,9 @@ export function UpdateTrendingKpiModal() {
         <ModalHeader>
           {updateTrendingKPI?.title || locale.user.kpis.updateKPI.title}
         </ModalHeader>
+
         <Divider />
+
         <ModalBody className="grid md:grid-cols-6 gap-x-4 gap-y-6">
           <MultilingualInput
             inputType="input"
@@ -113,20 +114,10 @@ export function UpdateTrendingKpiModal() {
             isRequiredEn
             label={addNewKPI.enterKPIName}
             className="md:col-span-3"
-          />
-
-          <MultilingualInput
-            inputType="textarea"
-            className="md:col-span-3"
-            control={control}
-            nameAr="description_ar"
-            nameEn="description_en"
-            isRequiredAr
-            isRequiredEn
-            label={
-              updateTrendingKPI?.enterDescription ||
-              locale.user.kpis.updateKPI.enterDescription
-            }
+            inputProps={{
+              maxLength: 100,
+            }}
+            withCounter
           />
 
           <MultilingualInput
@@ -138,13 +129,10 @@ export function UpdateTrendingKpiModal() {
             isRequiredEn
             label={addNewKPITexts.enterSourceName}
             className="md:col-span-3"
-          />
-
-          <IconPicker
-            control={control}
-            name="icon"
-            label={addNewKPI.selectIcon}
-            className="md:col-span-3"
+            inputProps={{
+              maxLength: 100,
+            }}
+            withCounter
           />
 
           <MultilingualInput
@@ -156,7 +144,27 @@ export function UpdateTrendingKpiModal() {
             isRequiredEn
             label={addNewKPI.enterUnitName}
             className="md:col-span-3"
+            inputProps={{
+              maxLength: 100,
+            }}
+            withCounter
           />
+
+          <div className="flex flex-col justify-around py-6 md:col-span-3">
+            <CustomColorPicker
+              control={control}
+              name="positive_change_color"
+              label={addNewKPI.selectPositiveChangeColor}
+              className="md:col-span-2"
+            />
+
+            <CustomColorPicker
+              control={control}
+              name="negative_change_color"
+              label={addNewKPI.selectNegativeChangeColor}
+              className="md:col-span-2"
+            />
+          </div>
 
           <MultilingualInput
             inputType="input"
@@ -167,6 +175,10 @@ export function UpdateTrendingKpiModal() {
             isRequiredEn
             label={addNewKPITexts.enterXAxisLabel}
             className="md:col-span-3"
+            inputProps={{
+              maxLength: 100,
+            }}
+            withCounter
           />
 
           <MultilingualInput
@@ -178,40 +190,35 @@ export function UpdateTrendingKpiModal() {
             isRequiredEn
             label={addNewKPITexts.enterYAxisLabel}
             className="md:col-span-3"
+            inputProps={{
+              maxLength: 100,
+            }}
+            withCounter
           />
 
-          <CustomColorPicker
+          <MultilingualInput
+            inputType="textarea"
+            className="md:col-span-6"
             control={control}
-            name="positive_change_color"
-            label={addNewKPI.selectPositiveChangeColor}
-            className="md:col-span-2"
+            nameAr="description_ar"
+            nameEn="description_en"
+            isRequiredAr
+            isRequiredEn
+            label={
+              updateTrendingKPI?.enterDescription ||
+              locale.user.kpis.updateKPI.enterDescription
+            }
+            textareaProps={{
+              maxLength: 500,
+              minRows: 4,
+            }}
+            withCounter
           />
 
-          <CustomColorPicker
+          <IconPicker
             control={control}
-            name="negative_change_color"
-            label={addNewKPI.selectNegativeChangeColor}
-            className="md:col-span-2"
-          />
-
-          <CustomColorPicker
-            control={control}
-            name="cached_trend_color"
-            label={addNewKPITexts.selectCachedTrendColor}
-            className="md:col-span-2"
-          />
-
-          <CustomInput
-            control={control}
-            name="cache_refresh_interval_hours"
-            label={addNewKPITexts.enterCacheRefreshInterval}
-            className="md:col-span-3"
-          />
-
-          <CustomInput
-            control={control}
-            name="max_cached_trend_points"
-            label={addNewKPITexts.enterMaxCachedTrendPoints}
+            name="icon"
+            label={addNewKPI.selectIcon}
             className="md:col-span-3"
           />
         </ModalBody>
@@ -225,6 +232,7 @@ export function UpdateTrendingKpiModal() {
           >
             {buttons?.save}
           </Button>
+
           <Button
             type="button"
             size="sm"

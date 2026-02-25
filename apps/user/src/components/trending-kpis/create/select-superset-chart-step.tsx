@@ -28,13 +28,15 @@ export function SelectSupersetChartStep() {
 
   const { data: placementsData, isPending: placementsIsPending } =
     useGetAvailableTrendingKpiPlacements({
-      place_type: trendingKpiDraft?.place,
+      place_type:
+        trendingKpiDraft?.place === "gov" ? "topic" : trendingKpiDraft?.place,
     });
 
   const { control, watch } = useForm({
     mode: "all",
     resolver: zodResolver(createTrendingKPISchema({ locale })),
     defaultValues: {
+      topic_placements: [],
       section_placements: [],
     },
   });
@@ -85,25 +87,26 @@ export function SelectSupersetChartStep() {
         }}
       />
 
-      {trendingKpiDraft?.place === "topic" && (
+      {trendingKpiDraft?.place === "gov" && (
         <PlacementPicker
           control={control}
-          name="section_placements"
-          label={addNewKPI.selectSectionPlacements}
+          name="topic_placements"
+          isMultiple={false}
+          label={addNewKPI.selectTopicPlacements}
           isPending={placementsIsPending}
           data={{
             success: placementsData?.success || false,
             data: {
-              sections: placementsData?.data?.topics?.[0]?.sections || [],
+              topics: placementsData?.data?.topics || [],
             },
           }}
           onChange={(value) => {
             if (value && value.length > 0) {
               appendToTrendingKpiDraft({
-                section_placements: value,
+                topic_placements: value,
               });
             } else {
-              removeFromTrendingKpiDraft("section_placements");
+              removeFromTrendingKpiDraft("topic_placements");
             }
           }}
         />

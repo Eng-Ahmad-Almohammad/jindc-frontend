@@ -10,6 +10,7 @@ import React, { useMemo } from "react";
 export function CreateTrendingKpiPreviewBox() {
   const { locale } = useI18n();
   const { trendingKpiDraft } = useTrendingKPIsStore();
+
   const { addNewKPI } = locale.user.kpis;
   const addNewKPITexts = addNewKPI;
   const LucideIcon = getLucideIconComponent(trendingKpiDraft?.icon || "");
@@ -18,11 +19,9 @@ export function CreateTrendingKpiPreviewBox() {
     () => [
       {
         title: addNewKPI.selectedBigNumber,
-        content:
-          trendingKpiDraft?.superset_chart_id &&
-          trendingKpiDraft?.superset_chart_name
-            ? `${trendingKpiDraft?.superset_chart_name} (${trendingKpiDraft?.superset_chart_id})`
-            : null,
+        content: trendingKpiDraft?.superset_chart_id
+          ? `${trendingKpiDraft?.superset_chart_name} (${trendingKpiDraft?.superset_chart_id})`
+          : null,
       },
       {
         title: addNewKPI.selectedName,
@@ -111,33 +110,6 @@ export function CreateTrendingKpiPreviewBox() {
         ) : null,
       },
       {
-        title: addNewKPI.selectedCachedTrendColor,
-        content: trendingKpiDraft?.cached_trend_color ? (
-          <div
-            className="size-4 rounded-full"
-            style={{
-              backgroundColor: trendingKpiDraft?.cached_trend_color,
-            }}
-          />
-        ) : null,
-      },
-      {
-        title: addNewKPI.selectedCacheRefreshInterval,
-        content: trendingKpiDraft?.cache_refresh_interval_hours ? (
-          <div className="flex flex-wrap gap-1">
-            <p>{trendingKpiDraft?.cache_refresh_interval_hours}</p>
-          </div>
-        ) : null,
-      },
-      {
-        title: addNewKPI.selectedMaxCachedTrendPoints,
-        content: trendingKpiDraft?.max_cached_trend_points ? (
-          <div className="flex flex-wrap gap-1">
-            <p>{trendingKpiDraft?.max_cached_trend_points}</p>
-          </div>
-        ) : null,
-      },
-      {
         title: addNewKPI.description,
         content:
           trendingKpiDraft?.description_en &&
@@ -150,12 +122,17 @@ export function CreateTrendingKpiPreviewBox() {
           ) : null,
       },
       {
-        title: addNewKPI.selectedSectionPlacements,
+        title: addNewKPITexts.selectedTopicPlacements,
+        className: "col-span-full",
         content:
-          trendingKpiDraft?.section_placements &&
-          trendingKpiDraft?.section_placements?.length > 0 ? (
-            <menu className="flex gap-1 flex-wrap col-span-full">
-              {trendingKpiDraft?.section_placements?.map((placement) => (
+          trendingKpiDraft?.topic_placements &&
+          (trendingKpiDraft?.topic_placements?.length || 0) > 0 ? (
+            <menu className="flex gap-1 flex-wrap">
+              {(
+                trendingKpiDraft as {
+                  topic_placements?: { id: string; name?: string }[];
+                }
+              )?.topic_placements?.map((placement) => (
                 <Chip
                   key={placement.id}
                   color="primary"
@@ -169,11 +146,32 @@ export function CreateTrendingKpiPreviewBox() {
           ) : null,
       },
       {
+        title: addNewKPI.selectedSectionPlacements,
+        className: "col-span-full",
+        content:
+          trendingKpiDraft?.section_placements &&
+          trendingKpiDraft?.section_placements?.length > 0 ? (
+            <menu className="flex gap-1 flex-wrap">
+              {trendingKpiDraft?.section_placements?.map((placement) => (
+                <Chip
+                  key={placement.id}
+                  color="primary"
+                  variant="bordered"
+                  size="sm"
+                >
+                  {`${placement.name} (${placement?.place || ""})`}
+                </Chip>
+              ))}
+            </menu>
+          ) : null,
+      },
+      {
         title: addNewKPI.selectedPlacements,
+        className: "col-span-full",
         content:
           trendingKpiDraft?.placements?.length &&
           trendingKpiDraft?.placements?.length > 0 ? (
-            <menu className="flex gap-1 flex-wrap col-span-full">
+            <menu className="flex gap-1 flex-wrap">
               {trendingKpiDraft?.placements?.map((placement) => (
                 <Chip
                   key={placement.id}
@@ -181,7 +179,7 @@ export function CreateTrendingKpiPreviewBox() {
                   variant="bordered"
                   size="sm"
                 >
-                  {placement.name}
+                  {`${placement.name} (${trendingKpiDraft?.place || ""})`}
                 </Chip>
               ))}
             </menu>
@@ -197,6 +195,7 @@ export function CreateTrendingKpiPreviewBox() {
       {previewBoxes.map((box, index) => (
         <PreviewBox
           key={box.title || `${index}`}
+          className={box?.className}
           title={box.title}
           content={box?.content}
         />

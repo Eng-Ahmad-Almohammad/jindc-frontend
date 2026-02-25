@@ -18,12 +18,8 @@ export function TopicTrendingKpisTab({ topic }: { topic?: Topic | null }) {
   const { locale, lang } = useI18n();
   const { push } = useCustomRouter();
   const { permissionsMatrix } = useAuthStore();
-  const {
-    setHref,
-    appendToTrendingKpiDraft,
-    setIsPlacementsLocked,
-    clearTrendingKpiDraft,
-  } = useTrendingKPIsStore();
+  const { setHref, appendToTrendingKpiDraft, clearTrendingKpiDraft } =
+    useTrendingKPIsStore();
 
   const pathname = usePathname();
   const { filters } = useFilters<{ workflow_status?: WorkflowFilterStatus }>();
@@ -50,10 +46,9 @@ export function TopicTrendingKpisTab({ topic }: { topic?: Topic | null }) {
   );
 
   const handleAddNewKPI = () => {
-    clearTrendingKpiDraft();
-
     const hrefToNavigate = pathname?.slice(3);
 
+    clearTrendingKpiDraft();
     appendToTrendingKpiDraft({
       place: "main",
       placements: [
@@ -63,7 +58,6 @@ export function TopicTrendingKpisTab({ topic }: { topic?: Topic | null }) {
         },
       ],
     });
-    setIsPlacementsLocked(true);
     setHref(hrefToNavigate);
     push({ href: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_1 });
   };

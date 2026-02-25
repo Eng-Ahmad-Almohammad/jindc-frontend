@@ -1,3 +1,4 @@
+/* eslint-disable no-unsafe-optional-chaining */
 "use client";
 
 import { CreateTrendingKpiPreviewBox } from "@/components";
@@ -20,7 +21,6 @@ export function CreateTrendingKpiHero() {
     trendingKpiDraft,
     setIsSafeToNavigate,
     href,
-    isPlacementsLocked,
     abortTrendingKpiCreation,
   } = useTrendingKPIsStore();
 
@@ -31,24 +31,45 @@ export function CreateTrendingKpiHero() {
   const { buttons } = locale.common.global;
 
   const handleCreateTrendingKPI = async () => {
-    const { section_placements, placements, ...rest } = trendingKpiDraft;
+    const { section_placements, topic_placements, placements, ...rest } =
+      trendingKpiDraft;
 
-    const refinedPlacements =
-      trendingKpiDraft?.place === "main"
-        ? placements?.map((placement) => ({
-            place: trendingKpiDraft?.place,
-            topic_id: placement.id,
-          }))
-        : placements?.map((placement) => ({
-            place: trendingKpiDraft?.place,
-            place_id: placement.id,
-            topic_id: section_placements?.[0]?.id || "",
-          }));
+    const refinedPlacements = [];
+
+    if (trendingKpiDraft?.place === "main")
+      refinedPlacements.push(
+        ...(placements || [])?.map((placement) => ({
+          place: trendingKpiDraft?.place,
+          topic_id: placement.id,
+        })),
+      );
+
+    if (trendingKpiDraft?.place === "gov")
+      refinedPlacements.push(
+        ...(placements || [])?.map((placement) => ({
+          place: trendingKpiDraft?.place,
+          place_id: placement.id,
+          topic_id: topic_placements?.[0]?.id || "",
+        })),
+      );
+
+    if (trendingKpiDraft?.place === "topic")
+      refinedPlacements.push(
+        ...(placements || [])?.map((placement) => ({
+          place: trendingKpiDraft?.place,
+          place_id: placement.id,
+          topic_id: section_placements?.[0]?.id || "",
+        })),
+      );
 
     const response = await createTrendingKPI({
       data: {
         ...rest,
-        placements: refinedPlacements,
+        placements: refinedPlacements as {
+          place_id?: string;
+          topic_id?: string;
+          place?: "main" | "gov" | "topic" | "section";
+        }[],
       },
     });
 
@@ -70,46 +91,18 @@ export function CreateTrendingKpiHero() {
   const { prev, next, isFirstStep, isLastStep } = useStepsHelper({
     isSafeToNavigate,
     setIsSafeToNavigate,
-    steps: isPlacementsLocked
-      ? [
-          {
-            previousRoute: href || UserRoutes.TOPICS_PAGE,
-            route: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_1,
-            nextRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_3,
-          },
-          {
-            previousRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_1,
-            route: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_3,
-            nextRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_4,
-          },
-          {
-            previousRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_3,
-            route: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_4,
-            handleNext: handleCreateTrendingKPI,
-          },
-        ]
-      : [
-          {
-            previousRoute: href || UserRoutes.TOPICS_PAGE,
-            route: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_1,
-            nextRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_2,
-          },
-          {
-            previousRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_1,
-            route: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_2,
-            nextRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_3,
-          },
-          {
-            previousRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_2,
-            route: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_3,
-            nextRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_4,
-          },
-          {
-            previousRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_3,
-            route: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_4,
-            handleNext: handleCreateTrendingKPI,
-          },
-        ],
+    steps: [
+      {
+        previousRoute: href || UserRoutes.TOPICS_PAGE,
+        route: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_1,
+        nextRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_2,
+      },
+      {
+        previousRoute: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_1,
+        route: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_2,
+        handleNext: handleCreateTrendingKPI,
+      },
+    ],
   });
 
   return (

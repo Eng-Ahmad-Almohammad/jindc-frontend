@@ -17,8 +17,8 @@ export function useCreateKPI() {
     }: {
       data: Partial<
         CreateKPISchema & {
-          curerent_year?: string;
-          curerent_quarter?: string;
+          current_year?: string;
+          current_quarter?: string;
         }
       >;
     }) => {
@@ -26,8 +26,8 @@ export function useCreateKPI() {
         CustomResponse<CreateKPISchema>,
         Partial<
           CreateKPISchema & {
-            curerent_year?: string;
-            curerent_quarter?: string;
+            current_year?: string;
+            current_quarter?: string;
           }
         >
       >({

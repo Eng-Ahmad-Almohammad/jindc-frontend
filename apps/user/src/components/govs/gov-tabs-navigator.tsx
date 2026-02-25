@@ -19,7 +19,7 @@ export function GovTabsNavigator() {
   const tabs = useMemo(() => {
     return [
       {
-        route: UserRoutes.GOVERNORATE_DETAILS_PAGE.replace(
+        route: UserRoutes.GOVERNORATE_DETAILED_KPIS_PAGE.replace(
           "GOV_ID",
           govId as string,
         ),

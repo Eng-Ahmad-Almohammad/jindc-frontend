@@ -19,6 +19,7 @@ export function PlacementCard({
   fieldOnChange,
   onChange,
   placementType,
+  isMultiple = true,
 }: PlacementCardProps) {
   const { lang, locale } = useI18n();
 
@@ -28,24 +29,42 @@ export function PlacementCard({
     <Card
       shadow="sm"
       onPress={() => {
+        const currentValues =
+          fieldValue || ([] as { id: string; place: string; name?: string }[]);
+
         const newValue = isSelected
-          ? fieldValue?.filter(
-              (value: { id: string; place: string; name?: string }) =>
-                value?.id !== place?.id,
-            )
-          : [
-              ...fieldValue,
-              {
-                id: place?.id,
-                name:
-                  localize({
-                    lang,
-                    key: "name",
-                    object: place,
-                  }) || "",
-                place: placementTypeMapping[placementType] as PlacementType,
-              },
-            ];
+          ? isMultiple
+            ? currentValues.filter(
+                (value: { id: string; place: string; name?: string }) =>
+                  value?.id !== place?.id,
+              )
+            : []
+          : isMultiple
+            ? [
+                ...currentValues,
+                {
+                  id: place?.id,
+                  name:
+                    localize({
+                      lang,
+                      key: "name",
+                      object: place,
+                    }) || "",
+                  place: placementTypeMapping[placementType] as PlacementType,
+                },
+              ]
+            : [
+                {
+                  id: place?.id,
+                  name:
+                    localize({
+                      lang,
+                      key: "name",
+                      object: place,
+                    }) || "",
+                  place: placementTypeMapping[placementType] as PlacementType,
+                },
+              ];
 
         fieldOnChange(newValue);
 

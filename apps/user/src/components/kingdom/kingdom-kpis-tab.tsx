@@ -19,8 +19,7 @@ export function KingdomKpisTab() {
   const { permissionsMatrix } = useAuthStore();
   const { push } = useCustomRouter();
   const pathname = usePathname();
-  const { setHref, appendToKpiDraft, setIsPlacementsLocked, clearKpiDraft } =
-    useKPIsStore();
+  const { setHref, appendToKpiDraft, clearKpiDraft } = useKPIsStore();
 
   const { filters } = useFilters<{ workflow_status?: WorkflowFilterStatus }>();
 
@@ -53,7 +52,6 @@ export function KingdomKpisTab() {
         },
       ],
     });
-    setIsPlacementsLocked(true);
     setHref(hrefToNavigate);
     push({ href: UserRoutes.KPI_CREATE_PAGE_STEP_1 });
   };

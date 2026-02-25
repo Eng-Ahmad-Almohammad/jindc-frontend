@@ -21,6 +21,7 @@ export type PlacementPickerProps<T extends FieldValues> = {
   defaultValue?: PathValue<T, Path<T>>;
   isPending?: boolean;
   data?: CustomResponse<AvailableKpiPlacement>;
+  isMultiple?: boolean;
 };
 
 export type PlacementCardProps = {
@@ -30,4 +31,5 @@ export type PlacementCardProps = {
   fieldOnChange: (value: Placement[]) => void;
   onChange?: (value: Placement[]) => void;
   placementType: PlacementType;
+  isMultiple?: boolean;
 };

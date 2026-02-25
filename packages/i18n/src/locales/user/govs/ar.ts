@@ -3,10 +3,14 @@ export const govsAr = {
   details: {
     title: "تفاصيل المحافظة",
     sections: {
-      details: "تفاصيل المحافظة",
+      details: "المؤشرات الرئيسية المحددة",
       kpis: "مؤشرات المحافظة",
-      trendCharts: "الرسوم البيانية للمحافظة",
+      trendCharts: "مؤشرات الرسوم البيانية",
       populationClock: "ساعة السكان للمحافظة",
+    },
+    trendCharts: {
+      title: "مؤشرات الرسوم البيانية للمحافظة",
+      addTrendingKpi: "إضافة رسم بياني",
     },
   },
   indicators: {

@@ -24,11 +24,15 @@ export enum UserRoutes {
   CALENDAR_CONFIG_PAGE = "/calendar",
   KINGDOM_KPIS_PAGE = "/kingdom",
   KINGDOM_POPULATION_CLOCK_PAGE = "/kingdom/clock",
+
+  // govs
   GOVERNORATES_PAGE = "/govs",
-  GOVERNORATE_DETAILS_PAGE = "/govs/GOV_ID",
+  GOVERNORATE_DETAILED_KPIS_PAGE = "/govs/GOV_ID",
   GOVERNORATE_KPIS_PAGE = "/govs/GOV_ID/kpis",
   GOVERNORATE_TREND_CHARTS_PAGE = "/govs/GOV_ID/trends",
   GOVERNORATE_POPULATION_CLOCK_PAGE = "/govs/GOV_ID/clock",
+
+  // platforms
   PLATFORMS_PAGE = "/platforms",
 
   // dashboards
@@ -39,11 +43,10 @@ export enum UserRoutes {
   // kpis
   KPI_CREATE_PAGE_STEP_1 = "/kpis/create",
   KPI_CREATE_PAGE_STEP_2 = "/kpis/create/info",
-  KPI_CREATE_PAGE_STEP_3 = "/kpis/create/placement",
+
+  // trending kpis
   TRENDING_KPI_CREATE_PAGE_STEP_1 = "/kpis-with-trends/create",
-  TRENDING_KPI_CREATE_PAGE_STEP_2 = "/kpis-with-trends/create/placement",
-  TRENDING_KPI_CREATE_PAGE_STEP_3 = "/kpis-with-trends/create/info",
-  TRENDING_KPI_CREATE_PAGE_STEP_4 = "/kpis-with-trends/create/name",
+  TRENDING_KPI_CREATE_PAGE_STEP_2 = "/kpis-with-trends/create/info",
 
   // clock
   CLOCK_PAGE = "/clock",

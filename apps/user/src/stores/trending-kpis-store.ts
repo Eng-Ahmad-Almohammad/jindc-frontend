@@ -13,8 +13,6 @@ export interface TrendingKPIsStoreState {
   setTrendingKpiDraft: (data: Partial<CreateTrendingKPISchema>) => void;
   isSafeToNavigate: boolean;
   setIsSafeToNavigate: (value: boolean) => void;
-  isPlacementsLocked: boolean;
-  setIsPlacementsLocked: (value: boolean) => void;
   href?: string;
   setHref: (href?: string) => void;
   isHydrated: boolean;
@@ -63,7 +61,6 @@ const getInitialState = (set: {
     set((state) => ({
       ...state,
       trendingKpiDraft: {},
-      isPlacementsLocked: false,
       href: undefined,
       isSafeToNavigate: false,
     }));
@@ -75,10 +72,6 @@ const getInitialState = (set: {
   isHydrated: false,
   setIsHydrated: (isHydrated) => {
     set((state) => ({ ...state, isHydrated }));
-  },
-  isPlacementsLocked: false,
-  setIsPlacementsLocked: (isPlacementsLocked) => {
-    set((state) => ({ ...state, isPlacementsLocked }));
   },
   href: undefined,
   setHref: (href) => {
@@ -105,7 +98,6 @@ export const useTrendingKPIsStore = create<TrendingKPIsStoreState>()(
     partialize: (state) => ({
       trendingKpiDraft: state.trendingKpiDraft,
       isSafeToNavigate: state.isSafeToNavigate,
-      isPlacementsLocked: state.isPlacementsLocked,
       href: state.href,
       isHydrated: state.isHydrated,
     }),

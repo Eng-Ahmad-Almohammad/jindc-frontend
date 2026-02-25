@@ -20,7 +20,7 @@ export function TopicKpisTab({ topicId }: { topicId: string }) {
   const { push } = useCustomRouter();
   const pathname = usePathname();
   const { permissionsMatrix } = useAuthStore();
-  const { setHref, appendToKpiDraft, setIsPlacementsLocked, clearKpiDraft } =
+  const { setHref, appendToKpiDraft, clearKpiDraft } =
     useKPIsStore();
 
   const { filters } = useFilters<{ workflow_status?: WorkflowFilterStatus }>();
@@ -64,7 +64,6 @@ export function TopicKpisTab({ topicId }: { topicId: string }) {
         },
       ],
     });
-    setIsPlacementsLocked(true);
     setHref(hrefToNavigate);
     push({ href: UserRoutes.KPI_CREATE_PAGE_STEP_1 });
   };

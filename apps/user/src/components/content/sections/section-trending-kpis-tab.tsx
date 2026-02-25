@@ -1,28 +1,27 @@
 "use client";
 
 import { isAuthorized } from "@/auth";
-import { TrendingKPIsListings } from "@/components";
+import { TrendingKPIsListings, useTopicContext } from "@/components";
 import { useSectionContext } from "@/components";
 import { useAuthStore, useTrendingKPIsStore } from "@/stores";
 import { Button } from "@heroui/react";
 import { useFilters } from "@js-empire/emperor-ui";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
-import { useI18n } from "@workspace/i18n";
+import { localize, useI18n } from "@workspace/i18n";
 import { WorkflowFilterStatus } from "@workspace/types";
 import { FeatureBlockedMessage, UnauthorizedAlert } from "@workspace/ui";
 import { usePathname } from "next/navigation";
 import React, { useMemo } from "react";
 
 export function SectionTrendingKpisTab({ sectionId }: { sectionId: string }) {
-  const { locale } = useI18n();
+  const { locale, lang } = useI18n();
   const { push } = useCustomRouter();
   const { permissionsMatrix } = useAuthStore();
   const pathname = usePathname();
   const { filters } = useFilters<{ workflow_status?: WorkflowFilterStatus }>();
 
-  const { appendToTrendingKpiDraft, setIsPlacementsLocked, setHref } =
-    useTrendingKPIsStore();
+  const { appendToTrendingKpiDraft, setHref } = useTrendingKPIsStore();
 
   const section = useSectionContext();
   const { addNewKPI } = locale.user.kpis;
@@ -44,17 +43,27 @@ export function SectionTrendingKpisTab({ sectionId }: { sectionId: string }) {
     [permissionsMatrix],
   );
 
+  const topic = useTopicContext();
+
   const handleAddNewKPI = () => {
     const hrefToNavigate = pathname?.slice(3);
 
     appendToTrendingKpiDraft({
-      placements: [
+      place: "topic",
+      section_placements: [
         {
           id: sectionId,
+          name: localize({ key: "name", lang, object: section }) || "",
+          place: "section",
+        },
+      ],
+      placements: [
+        {
+          id: topic?.id || "",
+          name: localize({ key: "name", lang, object: topic }) || "",
         },
       ],
     });
-    setIsPlacementsLocked(true);
     setHref(hrefToNavigate);
     push({ href: UserRoutes.TRENDING_KPI_CREATE_PAGE_STEP_1 });
   };
@@ -85,7 +94,7 @@ export function SectionTrendingKpisTab({ sectionId }: { sectionId: string }) {
 
       <TrendingKPIsListings
         topic_id={sectionId}
-        place="section"
+        place="topic"
         workflow_status={filters?.workflow_status}
       />
     </section>

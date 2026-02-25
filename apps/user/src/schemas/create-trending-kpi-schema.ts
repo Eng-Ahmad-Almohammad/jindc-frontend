@@ -1,5 +1,5 @@
 import { Locale } from "@workspace/i18n";
-import { colorSchema, numberSchema, textFieldSchema } from "@workspace/schemas";
+import { colorSchema, textFieldSchema } from "@workspace/schemas";
 import * as z from "zod";
 
 export const createTrendingKPISchema = ({ locale }: { locale: Locale }) =>
@@ -8,6 +8,15 @@ export const createTrendingKPISchema = ({ locale }: { locale: Locale }) =>
     superset_chart_id: z.string().min(1),
     superset_chart_name: z.string().optional(),
     section_placements: z
+      .array(
+        z.object({
+          id: z.string().min(1),
+          name: z.string().optional(),
+          place: z.enum(["section"]).optional(),
+        }),
+      )
+      .optional(),
+    topic_placements: z
       .array(
         z.object({
           id: z.string().min(1),
@@ -68,17 +77,6 @@ export const createTrendingKPISchema = ({ locale }: { locale: Locale }) =>
     negative_change_color: colorSchema({
       locale,
     }),
-    cached_trend_color: colorSchema({
-      locale,
-    }),
-    cache_refresh_interval_hours: numberSchema({
-      locale,
-      type: "integer",
-    }).transform((val) => val?.toString()),
-    max_cached_trend_points: numberSchema({
-      locale,
-      type: "integer",
-    }).transform((val) => val?.toString()),
     name_en: textFieldSchema({
       locale,
       minLength: 1,
@@ -93,11 +91,13 @@ export const createTrendingKPISchema = ({ locale }: { locale: Locale }) =>
       locale,
       minLength: 1,
       maxLength: 255,
+      isOptional: true,
     }),
     description_ar: textFieldSchema({
       locale,
       minLength: 1,
       maxLength: 255,
+      isOptional: true,
     }),
   });
 
