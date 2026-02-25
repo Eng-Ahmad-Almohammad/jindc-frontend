@@ -83,7 +83,7 @@ export const landingPageEn = {
     StatisticalDataRequestServices: "Statistical Data Request Service",
   },
   modelingContent: {
-    foodChain: "Food Chain Models",
+    foodChain: "Food Basket Models",
     populationCensus: "Population Census Models",
     nationalAccounts: "National Accounts Models",
     timeSeries: "Time Series Models",
