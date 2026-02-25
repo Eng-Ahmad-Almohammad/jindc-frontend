@@ -152,6 +152,10 @@ export function AdditionalInfoStep() {
         onChangeAr={(value) => handleChange({ name: "name_ar", value })}
         onChangeEn={(value) => handleChange({ name: "name_en", value })}
         className="md:col-span-2"
+        inputProps={{
+          maxLength: 100,
+        }}
+        withCounter
       />
 
       <MultilingualInput
@@ -165,6 +169,10 @@ export function AdditionalInfoStep() {
         onChangeAr={(value) => handleChange({ name: "unit_ar", value })}
         onChangeEn={(value) => handleChange({ name: "unit_en", value })}
         className="md:col-span-2"
+        inputProps={{
+          maxLength: 100,
+        }}
+        withCounter
       />
 
       {!isKingdomDetailedKpi && (

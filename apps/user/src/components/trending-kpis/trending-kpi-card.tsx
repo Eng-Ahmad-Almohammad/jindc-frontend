@@ -65,7 +65,9 @@ export function TrendingKpiCard({
         </div>
 
         {description && (
-          <p className="text-start text-sm text-gray-500">{description}</p>
+          <p className="text-start text-sm text-gray-500 line-clamp-2">
+            {description}
+          </p>
         )}
       </CardHeader>
 
@@ -79,13 +81,24 @@ export function TrendingKpiCard({
 
         <menu className="w-full max-w-full flex items-center justify-start gap-2 overflow-hidden">
           {kpi?.placements?.map((placement) => {
-            const placementName = localize({
+            const topicPlacementName = localize({
               object: placement?.topic_info,
               lang,
               key: "name",
             });
 
-            if (!placementName) return null;
+            const placePlacementName = localize({
+              object: placement?.place_info,
+              lang,
+              key: "name",
+            });
+
+            if (!topicPlacementName && !placePlacementName) return null;
+
+            const placementName =
+              topicPlacementName && placePlacementName
+                ? `${placePlacementName} - ${topicPlacementName}`
+                : placePlacementName || topicPlacementName || "";
 
             return (
               <Tooltip key={placement?.id} content={placementName}>

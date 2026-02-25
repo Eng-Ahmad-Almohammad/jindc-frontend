@@ -20,6 +20,7 @@ export function PlacementPicker<T extends FieldValues>({
   defaultValue,
   isPending,
   data,
+  isMultiple = true,
 }: PlacementPickerProps<T>) {
   const { locale } = useI18n();
 
@@ -92,6 +93,7 @@ export function PlacementPicker<T extends FieldValues>({
                           fieldOnChange={fieldOnChange}
                           onChange={onChange}
                           isSelected={isSelected}
+                          isMultiple={isMultiple}
                         />
                       );
                     })}

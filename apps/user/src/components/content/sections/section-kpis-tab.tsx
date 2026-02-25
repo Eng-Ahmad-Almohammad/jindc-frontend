@@ -17,7 +17,7 @@ import React, { useMemo } from "react";
 export function SectionKpisTab({ sectionId }: { sectionId: string }) {
   const { locale } = useI18n();
   const { push } = useCustomRouter();
-  const { appendToKpiDraft, setIsPlacementsLocked, setHref } = useKPIsStore();
+  const { appendToKpiDraft, setHref } = useKPIsStore();
   const pathname = usePathname();
   const { permissionsMatrix } = useAuthStore();
   const section = useSectionContext();
@@ -55,7 +55,7 @@ export function SectionKpisTab({ sectionId }: { sectionId: string }) {
         },
       ],
     });
-    setIsPlacementsLocked(true);
+
     setHref(hrefToNavigate);
     push({ href: UserRoutes.KPI_CREATE_PAGE_STEP_1 });
   };

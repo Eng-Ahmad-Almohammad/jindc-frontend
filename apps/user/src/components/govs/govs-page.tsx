@@ -2,9 +2,9 @@
 
 import { RouterCardItem, RouterCards } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
+import { useGetGovernorates } from "@/hooks";
 import { Spinner } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
-import { useGetGovernorates } from "@/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent, HeroCard } from "@workspace/ui";
 import { MapPin } from "lucide-react";
@@ -41,7 +41,10 @@ export function GovsPage() {
       .filter((gov) => gov?.id)
       .map((gov) => ({
         key: gov.id!,
-        route: UserRoutes.GOVERNORATE_DETAILS_PAGE.replace("GOV_ID", gov.id!),
+        route: UserRoutes.GOVERNORATE_DETAILED_KPIS_PAGE.replace(
+          "GOV_ID",
+          gov.id!,
+        ),
         icon: MapPin,
         label:
           localize({

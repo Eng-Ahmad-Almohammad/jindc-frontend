@@ -1,5 +1,3 @@
-import { Topic } from "@workspace/types";
-
 export type AvailablePlacementObject = {
   id: string;
   name_en: string;
@@ -17,8 +15,10 @@ export type AvailableKpiPlacement = {
 };
 
 export type AvailableTrendingKpiPlacement = {
-  topics: Array<
-    Topic & {
+  main?: AvailablePlacementObject[];
+  governorates?: AvailablePlacementObject[];
+  topics?: Array<
+    AvailablePlacementObject & {
       sections: AvailablePlacementObject[];
     }
   >;

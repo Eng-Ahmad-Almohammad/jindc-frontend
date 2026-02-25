@@ -19,7 +19,6 @@ export function CreateKPIHero() {
     kpiDraft,
     setIsSafeToNavigate,
     href,
-    isPlacementsLocked,
     clearKpiDraft,
   } = useKPIsStore();
   const { mutateAsync: createKPI } = useCreateKPI();
@@ -40,10 +39,10 @@ export function CreateKPIHero() {
         ...kpiDraft,
         ...(kpiDraft?.refresh_period === "year"
           ? {
-              curerent_year: kpiDraft?.periodic_duration,
+              current_year: kpiDraft?.periodic_duration,
             }
           : {
-              curerent_quarter: kpiDraft?.periodic_duration,
+              current_quarter: kpiDraft?.periodic_duration,
             }),
       },
     });
@@ -71,36 +70,18 @@ export function CreateKPIHero() {
   const { prev, next, isFirstStep, isLastStep } = useStepsHelper({
     isSafeToNavigate,
     setIsSafeToNavigate,
-    steps: isPlacementsLocked
-      ? [
-          {
-            previousRoute: UserRoutes.HOME_PAGE,
-            route: UserRoutes.KPI_CREATE_PAGE_STEP_1,
-            nextRoute: UserRoutes.KPI_CREATE_PAGE_STEP_2,
-          },
-          {
-            previousRoute: UserRoutes.KPI_CREATE_PAGE_STEP_1,
-            route: UserRoutes.KPI_CREATE_PAGE_STEP_2,
-            handleNext: handleCreateKPI,
-          },
-        ]
-      : [
-          {
-            previousRoute: UserRoutes.HOME_PAGE,
-            route: UserRoutes.KPI_CREATE_PAGE_STEP_1,
-            nextRoute: UserRoutes.KPI_CREATE_PAGE_STEP_2,
-          },
-          {
-            previousRoute: UserRoutes.KPI_CREATE_PAGE_STEP_1,
-            route: UserRoutes.KPI_CREATE_PAGE_STEP_2,
-            nextRoute: UserRoutes.KPI_CREATE_PAGE_STEP_3,
-          },
-          {
-            previousRoute: UserRoutes.KPI_CREATE_PAGE_STEP_2,
-            route: UserRoutes.KPI_CREATE_PAGE_STEP_3,
-            handleNext: handleCreateKPI,
-          },
-        ],
+    steps: [
+      {
+        previousRoute: UserRoutes.HOME_PAGE,
+        route: UserRoutes.KPI_CREATE_PAGE_STEP_1,
+        nextRoute: UserRoutes.KPI_CREATE_PAGE_STEP_2,
+      },
+      {
+        previousRoute: UserRoutes.KPI_CREATE_PAGE_STEP_1,
+        route: UserRoutes.KPI_CREATE_PAGE_STEP_2,
+        handleNext: handleCreateKPI,
+      },
+    ],
   });
 
   return (

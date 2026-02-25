@@ -3,10 +3,14 @@ export const govsEn = {
   details: {
     title: "Governorate Details",
     sections: {
-      details: "Gov Details",
-      kpis: "Gov KPIs",
-      trendCharts: "Gov Trend Charts",
-      populationClock: "Gov Population Clock",
+      details: "Selected Main Indicators",
+      kpis: "Governorate KPIs",
+      trendCharts: "Governorate Trend Charts",
+      populationClock: "Governorate Population Clock",
+    },
+    trendCharts: {
+      title: "Governorate Trend Charts",
+      addTrendingKpi: "Add Trend Chart",
     },
   },
   indicators: {

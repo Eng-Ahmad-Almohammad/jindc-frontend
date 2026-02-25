@@ -40,7 +40,7 @@ export function GovHero({ governorate }: { governorate?: Governorate | null }) {
       title: locale.user.govs.title,
     },
     {
-      route: UserRoutes.GOVERNORATE_DETAILS_PAGE.replace(
+      route: UserRoutes.GOVERNORATE_DETAILED_KPIS_PAGE.replace(
         "GOV_ID",
         govId as string,
       ),

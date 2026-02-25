@@ -8,8 +8,12 @@ export const kpisAr = {
     selectBigNumber: "اختر الرقم",
     selectedBigNumber: "الرقم المختار",
     description: "الوصف",
+    enterDescription: "أدخل الوصف",
+    selectedDescription: "الوصف المختار",
     selectPlacements: "اختر الاماكن",
+    selectTopicPlacements: "اختر المواضيع",
     selectSectionPlacements: "اختر الاقسام",
+    selectedTopicPlacements: "المواضيع المختارة",
     selectedSectionPlacements: "الاقسام المختارة",
     selectedPlacements: "الاماكن المختارة",
     enterKPIName: "أدخل اسم المؤشر",
@@ -70,11 +74,11 @@ export const kpisAr = {
     selectIconColor: "لون الأيقونة",
   },
   deleteTrendingKPI: {
-    title: "حذف المؤشر الرائج",
-    content: "هل أنت متأكد أنك تريد حذف هذا المؤشر الرائج؟",
+    title: "حذف مؤشر الرسم بياني",
+    content: "هل أنت متأكد أنك تريد حذف هذا مؤشر الرسم بياني؟",
   },
   updateTrendingKPI: {
-    title: "تعديل المؤشر الرائج",
+    title: "تعديل مؤشر الرسم بياني",
     enterDescription: "أدخل الوصف",
   },
 };

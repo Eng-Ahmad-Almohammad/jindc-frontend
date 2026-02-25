@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
 import {
   CustomColorPicker,
-  CustomInput,
   IconPicker,
   MultilingualInput,
 } from "@workspace/ui";
@@ -53,10 +52,6 @@ export function TrendingKpiAdditionalInfoStep() {
 
     reset({
       ...trendingKpiDraft,
-      cache_refresh_interval_hours:
-        trendingKpiDraft?.cache_refresh_interval_hours?.toString(),
-      max_cached_trend_points:
-        trendingKpiDraft?.max_cached_trend_points?.toString(),
     });
 
     isInitializedFromDraftRef.current = true;
@@ -67,18 +62,15 @@ export function TrendingKpiAdditionalInfoStep() {
     if (
       trendingKpiDraft?.source_en &&
       trendingKpiDraft?.source_ar &&
-      trendingKpiDraft?.icon &&
       trendingKpiDraft?.unit_en &&
       trendingKpiDraft?.unit_ar &&
       trendingKpiDraft?.x_axis_label_en &&
       trendingKpiDraft?.x_axis_label_ar &&
       trendingKpiDraft?.y_axis_label_en &&
       trendingKpiDraft?.y_axis_label_ar &&
+      trendingKpiDraft?.icon &&
       trendingKpiDraft?.positive_change_color &&
-      trendingKpiDraft?.negative_change_color &&
-      trendingKpiDraft?.cached_trend_color &&
-      trendingKpiDraft?.cache_refresh_interval_hours &&
-      trendingKpiDraft?.max_cached_trend_points
+      trendingKpiDraft?.negative_change_color
     ) {
       setIsSafeToNavigate(true);
     } else {
@@ -105,6 +97,23 @@ export function TrendingKpiAdditionalInfoStep() {
       <MultilingualInput
         inputType="input"
         control={control}
+        nameAr="name_ar"
+        nameEn="name_en"
+        isRequiredAr
+        isRequiredEn
+        label={addNewKPITexts.enterKPIName}
+        onChangeAr={(value) => handleChange({ name: "name_ar", value })}
+        onChangeEn={(value) => handleChange({ name: "name_en", value })}
+        className="md:col-span-2"
+        inputProps={{
+          maxLength: 100,
+        }}
+        withCounter
+      />
+
+      <MultilingualInput
+        inputType="input"
+        control={control}
         nameAr="source_ar"
         nameEn="source_en"
         isRequiredAr
@@ -112,7 +121,11 @@ export function TrendingKpiAdditionalInfoStep() {
         label={addNewKPITexts.enterSourceName}
         onChangeAr={(value) => handleChange({ name: "source_ar", value })}
         onChangeEn={(value) => handleChange({ name: "source_en", value })}
-        className="md:col-span-3"
+        className="md:col-span-2"
+        inputProps={{
+          maxLength: 100,
+        }}
+        withCounter
       />
 
       <MultilingualInput
@@ -125,7 +138,11 @@ export function TrendingKpiAdditionalInfoStep() {
         label={addNewKPI.enterUnitName}
         onChangeAr={(value) => handleChange({ name: "unit_ar", value })}
         onChangeEn={(value) => handleChange({ name: "unit_en", value })}
-        className="md:col-span-3"
+        className="md:col-span-2"
+        inputProps={{
+          maxLength: 100,
+        }}
+        withCounter
       />
 
       <MultilingualInput
@@ -139,6 +156,10 @@ export function TrendingKpiAdditionalInfoStep() {
         onChangeAr={(value) => handleChange({ name: "x_axis_label_ar", value })}
         onChangeEn={(value) => handleChange({ name: "x_axis_label_en", value })}
         className="md:col-span-3"
+        inputProps={{
+          maxLength: 100,
+        }}
+        withCounter
       />
 
       <MultilingualInput
@@ -152,6 +173,28 @@ export function TrendingKpiAdditionalInfoStep() {
         onChangeAr={(value) => handleChange({ name: "y_axis_label_ar", value })}
         onChangeEn={(value) => handleChange({ name: "y_axis_label_en", value })}
         className="md:col-span-3"
+        inputProps={{
+          maxLength: 100,
+        }}
+        withCounter
+      />
+
+      <MultilingualInput
+        inputType="textarea"
+        control={control}
+        nameAr="description_ar"
+        nameEn="description_en"
+        isRequiredAr
+        isRequiredEn
+        label={addNewKPITexts.enterDescription}
+        onChangeAr={(value) => handleChange({ name: "description_ar", value })}
+        onChangeEn={(value) => handleChange({ name: "description_en", value })}
+        className="md:col-span-6"
+        textareaProps={{
+          maxLength: 500,
+          minRows: 4,
+        }}
+        withCounter
       />
 
       <CustomColorPicker
@@ -178,42 +221,6 @@ export function TrendingKpiAdditionalInfoStep() {
         onChange={(value) =>
           handleChange({ name: "negative_change_color", value })
         }
-      />
-
-      <CustomColorPicker
-        control={control}
-        name="cached_trend_color"
-        label={addNewKPITexts.selectCachedTrendColor}
-        onChange={(value) =>
-          handleChange({ name: "cached_trend_color", value })
-        }
-        className="md:col-span-2"
-      />
-
-      <CustomInput
-        control={control}
-        name="cache_refresh_interval_hours"
-        label={addNewKPITexts.enterCacheRefreshInterval}
-        onChange={(value) =>
-          handleChange({
-            name: "cache_refresh_interval_hours",
-            value: value as string,
-          })
-        }
-        className="md:col-span-2"
-      />
-
-      <CustomInput
-        control={control}
-        name="max_cached_trend_points"
-        label={addNewKPITexts.enterMaxCachedTrendPoints}
-        onChange={(value) =>
-          handleChange({
-            name: "max_cached_trend_points",
-            value: value as string,
-          })
-        }
-        className="md:col-span-2"
       />
 
       <IconPicker
