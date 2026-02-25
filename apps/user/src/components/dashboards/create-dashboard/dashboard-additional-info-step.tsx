@@ -39,7 +39,7 @@ export function DashboardAdditionalInfoStep() {
   }, [dashboardDraft]);
 
   return (
-    <section className="w-full grid md:grid-cols-[35%_auto] gap-5">
+    <section className="w-full flex flex-col gap-5">
       <MultilingualInput
         control={control}
         inputType="input"
@@ -50,6 +50,10 @@ export function DashboardAdditionalInfoStep() {
         isRequiredAr
         isRequiredEn
         label={addNewDashboard.enterDashboardName}
+        inputProps={{
+          maxLength: 100,
+        }}
+        withCounter
         onChangeAr={(value) => {
           if (value) {
             appendToDashboardDraft({
@@ -80,6 +84,10 @@ export function DashboardAdditionalInfoStep() {
         isRequiredAr
         isRequiredEn
         label={addNewDashboard.enterDashboardDescription}
+        textareaProps={{
+          maxLength: 500,
+        }}
+        withCounter
         onChangeAr={(value) => {
           if (value) {
             appendToDashboardDraft({

@@ -33,8 +33,7 @@ export enum UserRoutes {
 
   // dashboards
   DASHBOARDS_CREATE_PAGE_STEP_1 = "/dashboards/create",
-  DASHBOARDS_CREATE_PAGE_STEP_2 = "/dashboards/create/place",
-  DASHBOARDS_CREATE_PAGE_STEP_3 = "/dashboards/create/info",
+  DASHBOARDS_CREATE_PAGE_STEP_2 = "/dashboards/create/info",
 
   // kpis
   KPI_CREATE_PAGE_STEP_1 = "/kpis/create",

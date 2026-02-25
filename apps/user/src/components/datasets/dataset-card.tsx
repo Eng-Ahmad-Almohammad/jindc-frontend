@@ -16,8 +16,6 @@ import {
   useDisclosure,
 } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { UserRoutes } from "@workspace/constants";
-import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Dataset } from "@workspace/types";
 import { ConfirmationModal, cn } from "@workspace/ui";
@@ -34,8 +32,7 @@ export function DatasetCard({
 } & CardProps) {
   const { lang, locale } = useI18n();
   const { onOpen, onOpenChange, isOpen, onClose } = useDisclosure();
-  const { clearDatasetDraft, setDatasetDraft } = useDatasetStore();
-  const { push } = useCustomRouter();
+  const { setSelectedDataset, setIsEditModalOpen } = useDatasetStore();
   const queryClient = useQueryClient();
 
   const { mutateAsync: deleteDatasetAction, isPending: isDeleting } =
@@ -78,21 +75,8 @@ export function DatasetCard({
   };
 
   const handleEdit = () => {
-    clearDatasetDraft();
-    setDatasetDraft({
-      ...dataset,
-      superset_dataset_id: dataset.superset_dataset_id,
-    });
-
-    setTimeout(() => {
-      push({ href: UserRoutes.DATASETS_CREATE_PAGE_STEP_1 });
-    }, 300);
-
-    setTimeout(async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["GetDatasets"],
-      });
-    }, 600);
+    setSelectedDataset(dataset);
+    setIsEditModalOpen(true);
   };
 
   const handleDelete = async () => {

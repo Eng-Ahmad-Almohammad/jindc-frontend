@@ -1,12 +1,13 @@
 "use client";
 
+import { CreateDashboardPreviewBox } from "@/components";
 import { useCreateDashboard } from "@/hooks";
 import { useDashboardStore } from "@/stores";
 import { Button, addToast } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter, useStepsHelper } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { BreadcrumbsComponent, HeroCard, PreviewBox } from "@workspace/ui";
+import { HeroCard } from "@workspace/ui";
 import { ArrowLeft, ArrowRight, XIcon } from "lucide-react";
 import React, { Fragment } from "react";
 
@@ -23,7 +24,6 @@ export function CreateDashboardHero() {
   const { mutateAsync: createDashboard } = useCreateDashboard();
 
   const { addNewDashboard } = locale.user.dashboards;
-  const { home } = locale.common.global.breadcrumbs;
   const { buttons } = locale.common.global;
 
   const handleCreateDashboard = async () => {
@@ -47,41 +47,6 @@ export function CreateDashboardHero() {
     }
   };
 
-  const crumbs = [
-    { route: UserRoutes.HOME_PAGE, title: home },
-    {
-      route: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_1,
-      title: addNewDashboard.addNewDashboard,
-    },
-  ];
-
-  const previewBoxes = [
-    {
-      title: addNewDashboard.selectedDashboard,
-      content: dashboardDraft?.superset_dashboard_id,
-    },
-    {
-      title: addNewDashboard.selectedPlace,
-      content: dashboardDraft?.entity_id,
-    },
-    {
-      title: addNewDashboard.enteredDashboardName,
-      content:
-        dashboardDraft?.name_en && dashboardDraft?.name_ar
-          ? `${dashboardDraft?.name_en} - ${dashboardDraft?.name_ar}`
-          : null,
-    },
-    {
-      title: addNewDashboard.enteredDashboardDescription,
-      content:
-        dashboardDraft?.description_en && dashboardDraft?.description_ar
-          ? `${dashboardDraft?.description_en} - ${dashboardDraft?.description_ar}`
-          : dashboardDraft?.description_en ||
-            dashboardDraft?.description_ar ||
-            null,
-    },
-  ];
-
   const { prev, next, isFirstStep, isLastStep } = useStepsHelper({
     isSafeToNavigate,
     setIsSafeToNavigate,
@@ -94,11 +59,6 @@ export function CreateDashboardHero() {
       {
         previousRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_1,
         route: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_2,
-        nextRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_3,
-      },
-      {
-        previousRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_2,
-        route: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_3,
         handleNext: handleCreateDashboard,
       },
     ],
@@ -174,12 +134,8 @@ export function CreateDashboardHero() {
           {addNewDashboard.addNewDashboard}
         </h1>
 
-        {previewBoxes.map((box) => (
-          <PreviewBox key={box.title} title={box.title} content={box.content} />
-        ))}
+        <CreateDashboardPreviewBox />
       </HeroCard>
-
-      <BreadcrumbsComponent crumbs={crumbs} />
     </Fragment>
   );
 }

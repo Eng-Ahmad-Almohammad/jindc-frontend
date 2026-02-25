@@ -28,12 +28,15 @@ export function FolderDetailsLayout({
   const { lang, locale } = useI18n();
   const { folderId } = useParams();
   const { push } = useCustomRouter();
+  const pathname = usePathname();
+  const { permissionsMatrix } = useAuthStore();
+
+  const { setHref, setIsNodeLocked, appendToDatasetDraft, clearDatasetDraft } =
+    useDatasetStore();
+
+  const isFolderUnpublished = !folder?.status || folder?.status !== "completed";
   const { addNewDataset } = locale.user.datasets;
   const { disabledReasons } = locale.user.topics;
-  const pathname = usePathname();
-  const { setHref, setIsNodeLocked, appendToDatasetDraft } = useDatasetStore();
-  const { permissionsMatrix } = useAuthStore();
-  const isFolderUnpublished = !folder?.status || folder?.status !== "completed";
 
   const { canWriteDataset } = useMemo(
     () => ({
@@ -48,6 +51,7 @@ export function FolderDetailsLayout({
   const handleAddNewDataset = () => {
     const hrefToNavigate = pathname?.slice(3);
 
+    clearDatasetDraft();
     appendToDatasetDraft({
       node: folderId as string,
       node_name_en: folder?.name_en || "",

@@ -105,6 +105,20 @@ export function RoleFormModal({
 
   const isSubmitting = action === "create" ? isCreating : isUpdating;
 
+  const handleFormKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== "Enter") return;
+
+    const target = e.target as HTMLElement;
+    const tagName = target.tagName;
+    const type = (target as HTMLInputElement).type;
+
+    if (tagName === "TEXTAREA") {
+      e.preventDefault();
+    } else if (tagName === "INPUT" && type !== "submit" && type !== "button") {
+      e.preventDefault();
+    }
+  };
+
   return (
     <Modal
       isOpen={isOpen}
@@ -118,6 +132,7 @@ export function RoleFormModal({
         className="w-full h-fit"
         as="form"
         onSubmit={handleSubmit(onSubmit)}
+        onKeyDown={handleFormKeyDown}
       >
         <ModalHeader>
           {action === "create"

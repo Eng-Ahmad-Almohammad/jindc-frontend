@@ -161,6 +161,9 @@ export enum BackendEndpoints {
   UPDATE_DASHBOARD = "/superset/dashboards/DASHBOARD_ID/",
   CREATE_DASHBOARD = "/superset/dashboards/",
 
+  // dashboards (admin)
+  GET_AVAILABLE_DASHBOARDS_ADMIN = "/superset/admin/dashboards/available/",
+
   // config
   GET_POPULATION_GLOBAL_VARIABLES = "/config/population-global-variables/",
 

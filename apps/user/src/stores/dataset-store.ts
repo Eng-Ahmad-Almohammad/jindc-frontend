@@ -1,5 +1,6 @@
 import { CreateDatasetSchema } from "@/schemas";
 import { PreservedKeys } from "@workspace/constants";
+import { Dataset } from "@workspace/types";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -17,6 +18,10 @@ export interface DatasetStoreState {
   setIsSafeToNavigate: (value: boolean) => void;
   isHydrated: boolean;
   setIsHydrated: (value: boolean) => void;
+  selectedDataset: Dataset | null;
+  setSelectedDataset: (dataset: Dataset | null) => void;
+  isEditModalOpen: boolean;
+  setIsEditModalOpen: (value: boolean) => void;
 }
 
 const getInitialState = (set: {
@@ -76,15 +81,30 @@ const getInitialState = (set: {
   setIsHydrated: (isHydrated) => {
     set((state) => ({ ...state, isHydrated }));
   },
+  selectedDataset: null,
+  setSelectedDataset: (selectedDataset) => {
+    set((state) => ({ ...state, selectedDataset }));
+  },
+  isEditModalOpen: false,
+  setIsEditModalOpen: (isEditModalOpen) => {
+    set((state) => ({ ...state, isEditModalOpen }));
+  },
 });
 
 export const useDatasetStore = create<DatasetStoreState>()(
   persist((set) => getInitialState(set), {
     name: PreservedKeys.DATASET_STORAGE_KEY,
     storage: createJSONStorage(() => localStorage),
+    partialize: (state) => ({
+      datasetDraft: state.datasetDraft,
+      isNodeLocked: state.isNodeLocked,
+      href: state.href,
+      isSafeToNavigate: state.isSafeToNavigate,
+      isHydrated: state.isHydrated,
+    }),
     onRehydrateStorage: () => (state) => {
       if (state) {
-        state.setIsHydrated(true); // This will be called when the persisted state is hydrated
+        state.setIsHydrated(true);
       }
     },
   }),
