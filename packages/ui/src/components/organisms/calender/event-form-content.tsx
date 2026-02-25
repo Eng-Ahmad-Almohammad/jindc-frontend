@@ -12,7 +12,7 @@ import {
   RecurrenceCard,
 } from "@workspace/ui";
 import { formatDateWithWeekdayAndArabicMonths } from "@workspace/utils";
-import { CalendarRange, RefreshCw } from "lucide-react";
+import { CalendarRange, Download, RefreshCw } from "lucide-react";
 import React, { useMemo } from "react";
 import {
   Control,
@@ -46,6 +46,8 @@ interface EventFormContentProps {
   cancelLabel?: string;
   isEditMode?: boolean;
   isLoading?: boolean;
+  onDeleteImage?: () => void;
+  getImageDownloadUrl?: (image: string) => string;
 }
 
 export function EventFormContent({
@@ -61,11 +63,13 @@ export function EventFormContent({
   cancelLabel,
   isEditMode = false,
   isLoading = false,
+  onDeleteImage,
+  getImageDownloadUrl,
 }: EventFormContentProps) {
   const { lang, locale } = useI18n();
   const { modal } = locale.common.calender;
   const selectedTopicId = watch("topic");
-
+  const { uploader } = locale.user.applications;
   const sectionOptions = useMemo(() => {
     if (!selectedTopicId) return [];
     const topic = topicOptions.find(
@@ -216,11 +220,38 @@ export function EventFormContent({
             listingItem: "border-2  border-dashed border-green-1",
             label: "h-[20vh]",
           }}
+          locales={uploader}
         />
-        {isEditMode && event?.image && !uploaderProps?.files?.[0] && (
-          <p className="text-sm text-gray-500 mt-2">
-            {modal.currentImage}: {event.image}
-          </p>
+        {isEditMode && event?.image && (
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="ghost"
+              as="a"
+              href={
+                getImageDownloadUrl
+                  ? getImageDownloadUrl(event.image)
+                  : event.image.startsWith("http")
+                    ? event.image
+                    : `/${event.image}`
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              startContent={<Download className="size-4" />}
+            >
+              {modal.downloadImage}
+            </Button>
+            {onDeleteImage && (
+              <Button
+                type="button"
+                variant="ghost"
+                color="danger"
+                onPress={onDeleteImage}
+              >
+                {modal.deleteImage}
+              </Button>
+            )}
+          </div>
         )}
       </div>
 

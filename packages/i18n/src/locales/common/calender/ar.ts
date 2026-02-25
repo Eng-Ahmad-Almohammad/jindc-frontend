@@ -54,6 +54,8 @@ export const calenderAr = {
     },
     image: "صورة الحدث",
     currentImage: "الصورة الحالية",
+    downloadImage: "تحميل الصورة",
+    deleteImage: "حذف الصورة",
     buttons: {
       add: "اضافة",
       edit: "تعديل",

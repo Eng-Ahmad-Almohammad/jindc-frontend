@@ -1,5 +1,5 @@
 "use client";
-import { Accordion, AccordionItem } from "@heroui/react";
+import { Accordion, AccordionItem, Skeleton } from "@heroui/react";
 import { Locale } from "@workspace/i18n";
 import { CalendarEvent } from "@workspace/types";
 import React from "react";
@@ -14,6 +14,7 @@ export function DayEventsPanel({
   lang,
   locale,
   readOnly,
+  isLoading,
 }: {
   eventsList: CalendarEvent[];
   EventCardRow: (props: {
@@ -29,10 +30,17 @@ export function DayEventsPanel({
   lang: "ar" | "en";
   locale: Locale;
   readOnly?: boolean;
+  isLoading?: boolean;
 }) {
   return (
     <div>
-      {eventsList.length === 0 ? (
+      {isLoading ? (
+        <div className="overflow-hidden bg-white">
+          <div className="px-4 border-medium border-divider rounded-medium w-full">
+            <Skeleton className="h-24 w-full rounded-medium" />
+          </div>
+        </div>
+      ) : eventsList.length === 0 ? (
         <p className="text-sm text-gray-500">
           {readOnly
             ? locale.common.calender.dayPanel.noEventsReadOnlyHint

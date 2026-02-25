@@ -83,7 +83,7 @@ export function CalendarComponent({
     queryClient,
   });
 
-  const { setSelectedDate, setEventsList } = useCalendarContext();
+  const { setSelectedDate, setEventsList, createEvent } = useCalendarContext();
   const dayEventsContainer = useDayEventsPanelEffect(selectedDate);
 
   const calendarApi = useCallback(
@@ -260,6 +260,7 @@ export function CalendarComponent({
             lang={lang}
             locale={locale}
             readOnly={readOnly}
+            isLoading={!!createEvent?.isPending}
           />,
           dayEventsContainer,
         )}

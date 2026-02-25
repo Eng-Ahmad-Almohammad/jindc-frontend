@@ -15,5 +15,6 @@ export const getEmperorUIConfig = ({
     isMultiLingual: true,
     lang,
     dir: lang === "ar" ? "rtl" : "ltr",
+   
   },
 });

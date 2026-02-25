@@ -123,4 +123,9 @@ export const applicationsEn = {
     createdAt: "Created At",
     createdBy: "Created By",
   },
+  uploader: {
+    errorUploadedTypes: "Uploaded files are not supported. Allowed types: ",
+    maxSizeExceededError: "File size exceeds the allowed limit",
+    selectionTypes: "JPG, PNG, file size no more than 5MB",
+  },
 };
