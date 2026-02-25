@@ -1,12 +1,13 @@
 /**
  * Workflow Audit Log types per Workflow Audit Log API.
- * content_type is case-insensitive: kpi, kpiwithtrends, dataset, dashboard, topic, section, folder.
+ * content_type is case-insensitive: kpi, kpiwithtrends, dataset, dashboard, contentnode (topic, section, folder).
  */
 export type WorkflowAuditLogContentType =
   | "kpi"
   | "kpiwithtrends"
   | "dataset"
   | "dashboard"
+  | "contentnode"
   | "topic"
   | "section"
   | "folder";
