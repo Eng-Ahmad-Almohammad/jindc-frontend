@@ -12,6 +12,8 @@ export const dashboardsAr = {
   addNewDashboard: {
     addNewDashboard: "إضافة لوحة بيانية",
     selectDashboard: "اختر اللوحة البيانية",
+    selectArabicDashboard: "اختر اللوحة البيانية العربية",
+    selectEnglishDashboard: "اختر اللوحة البيانية الإنجليزية",
     selectColumns: "اختر الأعمدة",
     selectFolder: "اختر المجلد",
     enterDashboardName: "أدخل اسم اللوحة البيانية",
@@ -19,6 +21,8 @@ export const dashboardsAr = {
     enteredDashboardDescription: "وصف اللوحة البيانية المدخل",
     noSelectedColumns: "لم يتم اختيار أي عمود",
     selectedDashboard: "اللوحة البيانية المختارة",
+    selectedArabicDashboard: "اللوحة البيانية العربية المختارة",
+    selectedEnglishDashboard: "اللوحة البيانية الإنجليزية المختارة",
     selectedColumns: "الأعمدة المختارة",
     selectedFolder: "المجلد المختار",
     enteredDashboardName: "اسم اللوحة البيانية المدخل",

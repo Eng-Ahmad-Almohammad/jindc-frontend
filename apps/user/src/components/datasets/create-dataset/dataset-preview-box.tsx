@@ -14,10 +14,9 @@ export function DatasetPreviewBox() {
   const previewBoxes = [
     {
       title: addNewDataset.selectedDataset,
-      content:
-        datasetDraft?.superset_dataset_id &&
-        (datasetDraft?.superset_table_name ||
-          datasetDraft?.superset_dataset_id),
+      content: datasetDraft?.superset_dataset_id
+        ? `${datasetDraft?.superset_table_name} (${datasetDraft?.superset_dataset_id})`
+        : null,
     },
     {
       title: addNewDataset.selectedFolder,
@@ -29,7 +28,7 @@ export function DatasetPreviewBox() {
     {
       title: addNewDataset.enteredDatasetName,
       content:
-        datasetDraft?.name_en && datasetDraft?.name_ar ? (
+        datasetDraft?.name_en || datasetDraft?.name_ar ? (
           <div className="flex flex-wrap gap-3">
             <p>{datasetDraft?.name_en}</p>
             <span>{"-"}</span>

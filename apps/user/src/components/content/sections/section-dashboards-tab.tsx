@@ -54,11 +54,14 @@ export function SectionDashboardsTab({ sectionId }: { sectionId: string }) {
     !section?.status || section?.status !== "completed";
 
   const handleAddNewDashboard = () => {
-    clearDashboardDraft();
-
     const hrefToNavigate = pathname?.slice(3);
 
-    appendToDashboardDraft({ entity_id: sectionId });
+    clearDashboardDraft();
+    appendToDashboardDraft({
+      entity_id: sectionId,
+      section_name_en: section?.name_en,
+      section_name_ar: section?.name_ar,
+    });
     setHref(hrefToNavigate);
     setIsSafeToNavigate(false);
 

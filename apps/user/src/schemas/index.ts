@@ -1,5 +1,6 @@
 export * from "./content-schema";
 export * from "./create-dataset-schema";
+export * from "./update-dataset-schema";
 export * from "./create-kpi-schema";
 export * from "./create-trending-kpi-schema";
 export * from "./create-dashboard-schema";

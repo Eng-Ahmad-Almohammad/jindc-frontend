@@ -29,4 +29,7 @@ export const datasetsEn = {
     title: "Delete Dataset",
     content: "Are you sure you want to delete this dataset?",
   },
+  editDataset: {
+    title: "Edit Dataset",
+  },
 };

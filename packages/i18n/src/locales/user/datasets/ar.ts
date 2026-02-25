@@ -28,4 +28,7 @@ export const datasetsAr = {
     title: "حذف الجدول",
     content: "هل أنت متأكد من حذف هذا الجدول؟",
   },
+  editDataset: {
+    title: "تعديل الجدول",
+  },
 };

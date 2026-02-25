@@ -43,7 +43,8 @@ export function DashboardPicker<T extends FieldValues>({
           {data?.data?.length === 0 && <p>{empty.dashboards}</p>}
 
           {data?.data?.map((dashboard) => {
-            const isSelected = fieldValue === dashboard?.id;
+            const isSelected =
+              String(fieldValue ?? "") === String(dashboard?.id ?? "");
 
             return (
               <Card

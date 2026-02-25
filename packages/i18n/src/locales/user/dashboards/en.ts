@@ -12,6 +12,8 @@ export const dashboardsEn = {
   addNewDashboard: {
     addNewDashboard: "Add New Dashboard",
     selectDashboard: "Select Dashboard",
+    selectArabicDashboard: "Select Arabic Dashboard",
+    selectEnglishDashboard: "Select English Dashboard",
     selectColumns: "Select Columns",
     selectFolder: "Select Folder",
     enterDashboardName: "Enter dashboard name",
@@ -19,6 +21,8 @@ export const dashboardsEn = {
     enteredDashboardDescription: "Entered dashboard description",
     noSelectedColumns: "No columns selected",
     selectedDashboard: "Selected Dashboard",
+    selectedArabicDashboard: "Selected Arabic Dashboard",
+    selectedEnglishDashboard: "Selected English Dashboard",
     selectedColumns: "Selected Columns",
     selectedFolder: "Selected Folder",
     enteredDashboardName: "Entered dashboard name",

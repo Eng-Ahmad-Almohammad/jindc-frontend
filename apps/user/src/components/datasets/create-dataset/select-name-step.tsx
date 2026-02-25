@@ -48,6 +48,10 @@ export function SelectNameStep() {
         isRequiredAr
         isRequiredEn
         label={addNewDataset.enterDatasetName}
+        inputProps={{
+          maxLength: 100,
+        }}
+        withCounter
         onChangeAr={(value) => {
           if (value) {
             appendToDatasetDraft({

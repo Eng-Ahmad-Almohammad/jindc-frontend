@@ -16,7 +16,7 @@ export function useGetAvailableDashboards() {
     queryFn: async () => {
       const dashboards = await apiGetPaginated<AvailableDashboard>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.GET_AVAILABLE_DASHBOARDS,
+        endpoint: BackendEndpoints.GET_AVAILABLE_DASHBOARDS_ADMIN,
         lang,
         params: {
           limit: paginationLimit?.dashboards,

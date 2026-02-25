@@ -1,7 +1,7 @@
 "use client";
 
 import { isAuthorized } from "@/auth";
-import { DatasetCard } from "@/components";
+import { DatasetCard, UpdateDatasetModal } from "@/components";
 import { useGetDatasets } from "@/hooks";
 import { useAuthStore } from "@/stores";
 import { Spinner } from "@heroui/react";
@@ -76,6 +76,8 @@ export function DatasetsListings({ type, parent_id }: DatasetsListingsProps) {
         pageSize={paginationLimit?.datasets}
         setPage={setPage}
       />
+
+      <UpdateDatasetModal />
     </div>
   );
 }
