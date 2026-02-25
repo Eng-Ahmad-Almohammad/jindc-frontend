@@ -11,7 +11,7 @@ export const landingPageAr = {
   mainTopics: "المواضيع الرئيسية",
   statisticalTopics: "المواضيع الإحصائية",
   tabs: {
-    main: "الاحصاءات",
+    main: "احصاءات",
     modeling: "نمذجة",
     platforms: "منصات",
     selectiveIndicators: "منتجات",
