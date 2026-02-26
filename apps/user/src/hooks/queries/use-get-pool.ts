@@ -10,7 +10,7 @@ import { ReviewPoolItem } from "@workspace/types";
 
 export type ReviewPoolContentType =
   | "kpi"
-  | "kpiwithtrend"
+  | "kpiwithtrends"
   | "dataset"
   | "dashboard"
   | "topic"

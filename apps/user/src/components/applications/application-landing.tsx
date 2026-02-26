@@ -87,7 +87,7 @@ export function ApplicationLanding() {
       { lable: applicationTypes.sections, value: "section" },
       { lable: applicationTypes.folders, value: "folder" },
       { lable: applicationTypes.datasets, value: "dataset" },
-      { lable: applicationTypes.kpiwithtrends, value: "kpiwithtrend" },
+      { lable: applicationTypes.kpiwithtrends, value: "kpiwithtrends" },
     ],
     [applicationTypes],
   );

@@ -10,7 +10,13 @@ import { KPI } from "@workspace/types";
 import { Edit2, RefreshCcw, Send, Trash2 } from "lucide-react";
 import React from "react";
 
-export function KpiCardFooter({ kpi }: { kpi: KPI }) {
+export function KpiCardFooter({
+  kpi,
+  isDetailsKpi,
+}: {
+  kpi: KPI;
+  isDetailsKpi?: boolean;
+}) {
   const { locale } = useI18n();
   const queryClient = useQueryClient();
   const { setSelectedKpi, setIsUpdateModalOpen, setIsDeleteModalOpen } =
@@ -69,7 +75,7 @@ export function KpiCardFooter({ kpi }: { kpi: KPI }) {
 
   return (
     <div className="flex items-center justify-end gap-2">
-      {kpi?.status && kpi?.status === "draft" && (
+      {kpi?.status && kpi?.status === "draft" && !isDetailsKpi && (
         <Tooltip content={buttons?.submit}>
           <Button
             isIconOnly
@@ -85,17 +91,19 @@ export function KpiCardFooter({ kpi }: { kpi: KPI }) {
         </Tooltip>
       )}
 
-      <Tooltip content={buttons?.refresh}>
-        <Button
-          isIconOnly
-          size="sm"
-          variant="flat"
-          color="success"
-          startContent={!isRefreshing && <RefreshCcw className="size-4" />}
-          onPress={handleRefresh}
-          isLoading={isRefreshing}
-        />
-      </Tooltip>
+      {!isDetailsKpi && (
+        <Tooltip content={buttons?.refresh}>
+          <Button
+            isIconOnly
+            size="sm"
+            variant="flat"
+            color="success"
+            startContent={!isRefreshing && <RefreshCcw className="size-4" />}
+            onPress={handleRefresh}
+            isLoading={isRefreshing}
+          />
+        </Tooltip>
+      )}
 
       {kpi?.status && ["draft", "completed"].includes(kpi?.status) && (
         <>

@@ -3,6 +3,7 @@
 import { BASE_BACKEND_API } from "@/constants";
 import {
   useGetGovernorate,
+  useGetKpis,
   useGovernoratePopulationCalculation,
 } from "@/hooks";
 import { useGetGovernorates } from "@/hooks";
@@ -49,43 +50,19 @@ export function GovPopulationClock() {
       enabled: governoratesData?.data && governoratesData?.data?.length > 0,
     });
 
+  const { data: kpis, isLoading: isKpisLoading } = useGetKpis({
+    isDetailsKpi: true,
+    params: {
+      governorate_id: govId,
+    },
+  });
+
   const { populationClock } = locale.web.landingPage;
 
   // Calculate governorate population using exponential growth formula
   const governoratePopulation = useGovernoratePopulationCalculation(
     governorateDetails?.data ?? null,
   );
-
-  const populationData: {
-    label: string;
-    value: number;
-    unit?: string;
-  }[] = [
-    {
-      label: populationClock?.populationData?.space,
-      value: governorateDetails?.data?.area || 0,
-      unit: populationClock?.populationData?.units?.km2,
-    },
-    {
-      label: populationClock?.populationData?.actualPopulation,
-      value: 0,
-    },
-    {
-      label: populationClock?.populationData?.populationDensity,
-      value: 0,
-      unit: populationClock?.populationData?.units?.peoplePerKm2,
-    },
-    {
-      label: populationClock?.populationData?.unemploymentRate,
-      value: 0,
-      unit: populationClock?.populationData?.units?.percent,
-    },
-    {
-      label: populationClock?.populationData?.waterSupplyShare,
-      value: 0,
-      unit: populationClock?.populationData?.units?.literPerDay,
-    },
-  ];
 
   if (
     !selectedGovernorateId ||
@@ -94,7 +71,7 @@ export function GovPopulationClock() {
   )
     return null;
 
-  if (isGovernoratesPending || isGovernoratePending) {
+  if (isGovernoratesPending || isGovernoratePending || isKpisLoading) {
     return (
       <Card
         shadow="lg"
@@ -141,15 +118,24 @@ export function GovPopulationClock() {
         className="w-full mx-auto md:w-2/3"
       />
 
-      <map className="w-full flex flex-col gap-4 px-7">
-        {populationData?.map((item) => (
-          <div key={item.label} className="flex items-center justify-between">
+      <map className="w-full flex flex-col gap-4 px-7 my-5">
+        {kpis?.data?.map((item) => (
+          <div key={item?.id} className="flex items-center justify-between">
             <span className="text-lg font-bold text-black-1 dark:text-gray-6">
-              {item.label}
+              {localize({
+                lang,
+                object: item,
+                key: "name",
+              }) ?? ""}
             </span>
 
             <span className="text-lg font-semibold text-black-1 dark:text-gray-6">
-              {item.value} {item.unit}
+              {Number(item?.cached_value || 0)?.toFixed(2)}{" "}
+              {localize({
+                lang,
+                object: item,
+                key: "unit",
+              }) ?? ""}
             </span>
           </div>
         ))}

@@ -139,7 +139,6 @@ export enum BackendEndpoints {
 
   // kpis
   GET_KPIS = "/kpis/admin/",
-  GET_KPIS_GOVERNORATE_DETAILED = "/kpis/admin/governorate/admin/",
   GET_KPIS_PUBLIC = "/kpis/",
   CREATE_KPI = "/kpis/admin/",
   GET_AVAILABLE_CHARTS = "/superset/chart/",
@@ -148,6 +147,15 @@ export enum BackendEndpoints {
   REFRESH_KPI_VALUE = "/kpis/admin/KPI_ID/refresh/",
   DELETE_KPI = "/kpis/admin/KPI_ID/",
   UPDATE_KPI = "/kpis/admin/KPI_ID/",
+
+  // governorate kpis
+  GET_KPIS_GOVERNORATE_DETAILED_ADMIN = "/kpis/governorate/admin/",
+  GET_KPIS_GOVERNORATE_DETAILED = "/kpis/governorate/",
+  CREATE_GOVERNORATE_KPI = "/kpis/governorate/admin/",
+  DELETE_GOVERNORATE_KPI = "/kpis/governorate/admin/KPI_ID/",
+  UPDATE_GOVERNORATE_KPI = "/kpis/governorate/admin/KPI_ID/",
+
+  // trending kpis
   GET_TRENDING_KPIS = "/kpis/with-trends/admin/",
   CREATE_TRENDING_KPI = "/kpis/with-trends/admin/",
   DELETE_TRENDING_KPI = "/kpis/with-trends/admin/TRENDING_KPI_ID/",

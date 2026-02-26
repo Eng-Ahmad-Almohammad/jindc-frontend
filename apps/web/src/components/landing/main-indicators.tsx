@@ -1,10 +1,9 @@
 "use client";
 
-import { useGetMainIndicators } from "@/hooks";
+import { useGetKpis } from "@/hooks";
 import { Card, CardBody, CardFooter, CardHeader, Divider } from "@heroui/react";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
-import { RefreshPeriod } from "@workspace/types";
 import { Carousel, CarouselSlide, WebTitle, cn } from "@workspace/ui";
 import {
   getCurrentPeriod,
@@ -25,7 +24,7 @@ const visibleSlides: Record<WindowSize, number> = {
 };
 
 export function MainIndicators({
-  place,
+  place = "main",
 }: {
   place: "main" | "gov" | "topic" | "section";
 }) {
@@ -36,41 +35,30 @@ export function MainIndicators({
   const { empty } = locale.common.global;
   const { mainIndicators } = locale.web.landingPage;
 
-  let queryParams = {};
-
-  if (place === "topic") {
-    queryParams = {
-      id: params?.["topicId"],
-      place: "topic",
-    };
-  } else if (place === "section") {
-    queryParams = {
-      id: params?.["sectionId"],
-      place: "section",
-    };
-  } else if (place === "gov") {
-    queryParams = {
-      gov_code: params?.["id"],
-    };
-  } else {
-    queryParams = {
-      place: place || "main",
-    };
-  }
-
-  const { data: indicators, isLoading } = useGetMainIndicators({
-    ...queryParams,
+  const { data: indicators, isLoading } = useGetKpis({
+    params: {
+      ...(place == "gov"
+        ? {
+            gov_code: params?.["id"] as string,
+          }
+        : {}),
+      ...(place == "topic" ? { place, id: params?.["topicId"] as string } : {}),
+      ...(place == "section"
+        ? { place, id: params?.["sectionId"] as string }
+        : {}),
+      ...(place == "main" ? { place } : {}),
+    },
   });
 
   const getCurrentPeriodValue = useMemo(() => {
-    return (period: RefreshPeriod) => {
+    return (period?: string) => {
       if (!period) return "";
       return getCurrentPeriod(period, lang);
     };
   }, [lang]);
 
   const getPreviousPeriodValue = useMemo(() => {
-    return (period: RefreshPeriod) => {
+    return (period: string) => {
       if (!period) return "";
       return getPreviousPeriod(period, lang);
     };
@@ -198,7 +186,11 @@ export function MainIndicators({
                     <Divider className=" bg-gray-300 visible" />
 
                     <CardFooter className="p-1 text-gray-500  text-sm dark:text-gray-400 flex justify-between items-center">
-                      <p>{getPreviousPeriodValue(indicator?.refresh_period)}</p>
+                      <p>
+                        {getPreviousPeriodValue(
+                          indicator?.refresh_period ?? "",
+                        )}
+                      </p>
                       <p>
                         {indicator?.previousValue !== null
                           ? indicator?.previousValue?.toLocaleString()

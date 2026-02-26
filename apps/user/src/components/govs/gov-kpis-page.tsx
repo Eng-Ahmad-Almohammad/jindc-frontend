@@ -19,8 +19,12 @@ export function GovKpisPage({
 }) {
   const { locale } = useI18n();
   const { push } = useCustomRouter();
-  const { appendToKpiDraft, clearKpiDraft, setHref, setIsKingdomDetailedKpi } =
-    useKPIsStore();
+  const {
+    appendToKpiDraft,
+    clearKpiDraft,
+    setHref,
+    setIsGovernorateKpi,
+  } = useKPIsStore();
   const pathname = usePathname();
   const { indicators } = locale.user.govs;
   const governorate = useGovernorateContext();
@@ -62,7 +66,7 @@ export function GovKpisPage({
               const hrefToNavigate = pathname?.slice(3);
               setHref(hrefToNavigate);
 
-              if (isDetailsKpi) setIsKingdomDetailedKpi(true);
+              if (isDetailsKpi) setIsGovernorateKpi(true);
 
               appendToKpiDraft({
                 placements: [

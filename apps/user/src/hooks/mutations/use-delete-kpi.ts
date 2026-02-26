@@ -11,10 +11,20 @@ export function useDeleteKPI() {
   const { lang } = useI18n();
 
   return useMutation({
-    mutationFn: async ({ kpiId }: { kpiId: string }) => {
+    mutationFn: async ({
+      kpiId,
+      isDetailsKpi,
+    }: {
+      kpiId: string;
+      isDetailsKpi: boolean;
+    }) => {
+      const endpoint = isDetailsKpi
+        ? BackendEndpoints.DELETE_GOVERNORATE_KPI
+        : BackendEndpoints.DELETE_KPI;
+
       const response = await apiDelete<CustomResponse<null>>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.DELETE_KPI,
+        endpoint,
         lang,
         endpointReplacements: {
           KPI_ID: kpiId,

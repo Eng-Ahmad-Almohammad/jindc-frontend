@@ -12,6 +12,7 @@ export type KPI = {
   negative_change_color?: string;
   current_value?: string;
   previous_value?: string;
+  cached_value?: string;
   last_snapshot_date?: string;
   icon?: string;
   icon_color?: string;
@@ -22,6 +23,11 @@ export type KPI = {
   placements?: KPIPlacement[];
   created_at?: string;
   updated_at?: string;
+
+  currentValue?: number;
+  previousValue?: number | null;
+  change?: number | null; // Plain change (current - previous)
+  changeColor?: string | null; // positive_change_color or negative_change_color
 };
 
 export type KPIPlacement = {

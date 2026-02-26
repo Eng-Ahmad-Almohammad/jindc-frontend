@@ -22,10 +22,12 @@ import React, { useMemo } from "react";
 export function KPICard({
   kpi,
   className,
+  isDetailsKpi,
   ...props
 }: {
   className?: string;
   kpi: KPI;
+  isDetailsKpi?: boolean;
 } & CardProps) {
   const { lang, locale } = useI18n();
   const { permissionsMatrix } = useAuthStore();
@@ -115,26 +117,28 @@ export function KPICard({
             </h3>
           </Tooltip>
 
-          <Chip
-            size="sm"
-            variant="bordered"
-            className="flex items-center gap-1"
-            style={{
-              color: valueDiffColor,
-              backgroundColor: valueDiffColor + "30",
-              border: `1px solid ${valueDiffColor}`,
-            }}
-            endContent={
-              valueDiff > 0 ? (
-                <TrendingUp className="size-3" />
-              ) : (
-                <TrendingDown className="size-3" />
-              )
-            }
-          >
-            <span>{valueDiffPercentage.toFixed(2)?.toLocaleString()}</span>
-            <span>{"%"}</span>
-          </Chip>
+          {!isDetailsKpi && (
+            <Chip
+              size="sm"
+              variant="bordered"
+              className="flex items-center gap-1"
+              style={{
+                color: valueDiffColor,
+                backgroundColor: valueDiffColor + "30",
+                border: `1px solid ${valueDiffColor}`,
+              }}
+              endContent={
+                valueDiff > 0 ? (
+                  <TrendingUp className="size-3" />
+                ) : (
+                  <TrendingDown className="size-3" />
+                )
+              }
+            >
+              <span>{valueDiffPercentage.toFixed(2)?.toLocaleString()}</span>
+              <span>{"%"}</span>
+            </Chip>
+          )}
         </div>
 
         {description && (
@@ -145,7 +149,9 @@ export function KPICard({
       <CardBody className="flex flex-col gap-3">
         <p className="text-start">
           <span className="text-4xl font-bold me-2">
-            {Number(kpi?.current_value)?.toFixed(2)?.toLocaleString()}
+            {Number(isDetailsKpi ? kpi?.cached_value : kpi?.current_value)
+              ?.toFixed(2)
+              ?.toLocaleString()}
           </span>
           <span className="text-sm text-gray-500">{unit}</span>
         </p>
@@ -186,11 +192,13 @@ export function KPICard({
           })}
         </menu>
 
-        <WorkflowStatusChip status={kpi?.status} className="w-fit" />
+        {!isDetailsKpi && (
+          <WorkflowStatusChip status={kpi?.status} className="w-fit" />
+        )}
       </CardBody>
 
       <CardFooter className="flex items-center justify-end gap-2">
-        {canWriteKPI && <KpiCardFooter kpi={kpi} />}
+        {canWriteKPI && <KpiCardFooter kpi={kpi} isDetailsKpi={isDetailsKpi} />}
       </CardFooter>
     </Card>
   );

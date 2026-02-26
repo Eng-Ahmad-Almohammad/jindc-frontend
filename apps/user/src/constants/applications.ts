@@ -15,5 +15,5 @@ export const SELECTED_TYPE_TO_CONTENT_TYPE: Record<
   section: "section",
   folder: "folder",
   dataset: "dataset",
-  kpiwithtrend: "kpiwithtrend",
+  kpiwithtrends: "kpiwithtrends",
 };

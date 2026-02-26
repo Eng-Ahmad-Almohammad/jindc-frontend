@@ -30,7 +30,7 @@ export function AdditionalInfoStep() {
     setIsSafeToNavigate,
     removeFromKpiDraft,
     isHydrated,
-    isKingdomDetailedKpi,
+    isGovernorateKpi,
   } = useKPIsStore();
 
   const { control, reset, watch, setValue } = useForm({
@@ -98,7 +98,7 @@ export function AdditionalInfoStep() {
   }, [isHydrated, kpiDraft]);
 
   useEffect(() => {
-    const isSafeToNavigate = isKingdomDetailedKpi
+    const isSafeToNavigate = isGovernorateKpi
       ? !!kpiDraft?.name_en &&
         !!kpiDraft?.name_ar &&
         !!kpiDraft?.unit_en &&
@@ -175,7 +175,7 @@ export function AdditionalInfoStep() {
         withCounter
       />
 
-      {!isKingdomDetailedKpi && (
+      {!isGovernorateKpi && (
         <>
           <CustomInput
             control={control}

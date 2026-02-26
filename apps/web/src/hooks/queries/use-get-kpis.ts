@@ -5,12 +5,9 @@ import { useQuery } from "@tanstack/react-query";
 import { CustomPaginatedResponse, apiGetPaginated } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { KPI, MainIndicator } from "@workspace/types";
+import { KPI } from "@workspace/types";
 
-/**
- * Transform KPI API response to MainIndicator format
- */
-const transformKpiToMainIndicator = (kpi: KPI): MainIndicator => {
+const transformKpiToMainIndicator = (kpi: KPI): KPI => {
   // Parse current value
   const currentValue = kpi.current_value ? parseFloat(kpi.current_value) : 0;
 
@@ -49,36 +46,50 @@ const transformKpiToMainIndicator = (kpi: KPI): MainIndicator => {
   };
 };
 
-export type UseGetMainIndicatorsParams = {
-  place?: "main" | "gov" | "topic" | "section";
-  id?: string;
-  gov_code?: string;
-};
-
-export const useGetMainIndicators = (params?: UseGetMainIndicatorsParams) => {
+export const useGetKpis = ({
+  isDetailsKpi = false,
+  params,
+}: {
+  isDetailsKpi?: boolean;
+  params?: {
+    place?: "main" | "gov" | "topic" | "section";
+    id?: string;
+    gov_code?: string;
+    governorate_id?: string;
+  };
+}) => {
   const { lang } = useI18n();
 
-  return useQuery<CustomPaginatedResponse<MainIndicator>>({
-    queryKey: ["GetMainIndicators", params, lang],
+  return useQuery<CustomPaginatedResponse<KPI>>({
+    queryKey: ["GetKpis", params, lang],
     queryFn: async () => {
       const response = await apiGetPaginated<KPI>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.GET_KPIS_PUBLIC,
+        endpoint: isDetailsKpi
+          ? BackendEndpoints.GET_KPIS_GOVERNORATE_DETAILED
+          : BackendEndpoints.GET_KPIS_PUBLIC,
         lang,
         params,
       });
 
       return {
         ...response,
-        data: (response?.data || []).reduce((acc, kpi) => {
-          const mainIndicator = transformKpiToMainIndicator(kpi);
+        data: isDetailsKpi
+          ? response?.data
+          : (response?.data || []).reduce((acc, kpi) => {
+              const mainIndicator = transformKpiToMainIndicator(kpi);
 
-          if (!kpi.id || !kpi.name_en || !kpi.name_ar || !kpi?.refresh_period) {
-            return acc;
-          }
+              if (
+                !kpi.id ||
+                !kpi.name_en ||
+                !kpi.name_ar ||
+                !kpi?.refresh_period
+              ) {
+                return acc;
+              }
 
-          return [...acc, mainIndicator];
-        }, [] as MainIndicator[]),
+              return [...acc, mainIndicator];
+            }, [] as KPI[]),
       };
     },
   });
