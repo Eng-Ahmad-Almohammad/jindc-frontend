@@ -7,6 +7,8 @@ import { HeaderWrapper, LangSwitcher, ThemeSwitcher } from "@workspace/ui";
 import { useSession } from "next-auth/react";
 import React, { useMemo } from "react";
 
+import { Notifications } from "./notifications";
+
 export function Header() {
   const { user } = useAuthStore();
   const { status } = useSession();
@@ -37,11 +39,12 @@ export function Header() {
 
   return (
     <HeaderWrapper>
-      <section className="flex items-center gap-2 w-full">
+      <section className="flex w-full items-center gap-2">
         <span className="me-auto">{userNameContent}</span>
 
         <LangSwitcher />
         <ThemeSwitcher />
+        <Notifications />
         <LogoutButton />
       </section>
     </HeaderWrapper>
