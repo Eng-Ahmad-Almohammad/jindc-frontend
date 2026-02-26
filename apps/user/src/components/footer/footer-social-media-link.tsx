@@ -54,7 +54,7 @@ export function FooterSocialMediaLink({ link }: FooterSocialMediaLinkProps) {
     <section
       className={cn(
         "flex flex-col justify-between gap-2 border border-gray-400",
-        "bg-gray-100 rounded-xl p-3",
+        "bg-gray-100 dark:bg-dark-gray-2 rounded-xl p-3",
       )}
     >
       <div className="flex items-center gap-3 w-fit">

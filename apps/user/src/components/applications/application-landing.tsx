@@ -145,7 +145,7 @@ export function ApplicationLanding() {
           className="my-3 max-w-xs"
           classNames={{
             trigger:
-              "rounded-2xl border border-default-200 bg-white dark:bg-gray-900",
+              "rounded-2xl border border-default-200 ",
           }}
           selectedKeys={[selectedType]}
           onSelectionChange={(keys) => {
