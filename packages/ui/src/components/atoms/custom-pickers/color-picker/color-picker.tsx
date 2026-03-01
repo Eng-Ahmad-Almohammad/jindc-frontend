@@ -45,7 +45,7 @@ export function CustomColorPicker<T extends FieldValues>({
           <ColorPicker
             inputType={inputType}
             value={fieldValue}
-            onChange={(value) => {
+            onChange={(value: string) => {
               onChangeField(value);
               onChange?.(value);
             }}

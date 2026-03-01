@@ -16,6 +16,8 @@ export function useSubmitToWorkflow() {
     folder: BackendEndpoints.SUBMIT_FOLDER_TO_WORKFLOW,
     kpi: BackendEndpoints.SUBMIT_KPI_TO_WORKFLOW,
     trendingKpi: BackendEndpoints.SUBMIT_TRENDING_KPI_TO_WORKFLOW,
+    dashboard: BackendEndpoints.SUBMIT_DASHBOARD_TO_WORKFLOW,
+    dataset: BackendEndpoints.SUBMIT_DATASET_TO_WORKFLOW,
   };
 
   return useMutation({
@@ -23,7 +25,14 @@ export function useSubmitToWorkflow() {
       resourceType,
       resourceId,
     }: {
-      resourceType: "topic" | "section" | "folder" | "kpi" | "trendingKpi";
+      resourceType:
+        | "topic"
+        | "section"
+        | "folder"
+        | "kpi"
+        | "trendingKpi"
+        | "dashboard"
+        | "dataset";
       resourceId: string;
     }): Promise<CustomResponse<unknown>> => {
       const endpoint = endpointMapping[resourceType];
@@ -38,6 +47,8 @@ export function useSubmitToWorkflow() {
           FOLDER_ID: resourceId,
           TRENDING_KPI_ID: resourceId,
           KPI_ID: resourceId,
+          DASHBOARD_ID: resourceId,
+          DATASET_ID: resourceId,
         },
       });
 

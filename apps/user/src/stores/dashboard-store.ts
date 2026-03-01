@@ -1,5 +1,6 @@
 import { CreateDashboardSchema } from "@/schemas";
 import { PreservedKeys } from "@workspace/constants";
+import { Dashboard } from "@workspace/types";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -15,6 +16,10 @@ export interface DashboardStoreState {
   setIsHydrated: (value: boolean) => void;
   href?: string;
   setHref: (href?: string) => void;
+  selectedDashboard: Dashboard | null;
+  setSelectedDashboard: (dashboard: Dashboard | null) => void;
+  isEditModalOpen: boolean;
+  setIsEditModalOpen: (value: boolean) => void;
 }
 
 const getInitialState = (set: {
@@ -66,12 +71,26 @@ const getInitialState = (set: {
   setIsHydrated: (isHydrated) => {
     set((state) => ({ ...state, isHydrated }));
   },
+  selectedDashboard: null,
+  setSelectedDashboard: (selectedDashboard) => {
+    set((state) => ({ ...state, selectedDashboard }));
+  },
+  isEditModalOpen: false,
+  setIsEditModalOpen: (isEditModalOpen) => {
+    set((state) => ({ ...state, isEditModalOpen }));
+  },
 });
 
 export const useDashboardStore = create<DashboardStoreState>()(
   persist((set) => getInitialState(set), {
     name: PreservedKeys.DASHBOARD_STORAGE_KEY,
     storage: createJSONStorage(() => localStorage),
+    partialize: (state) => ({
+      dashboardDraft: state.dashboardDraft,
+      href: state.href,
+      isSafeToNavigate: state.isSafeToNavigate,
+      isHydrated: state.isHydrated,
+    }),
     onRehydrateStorage: () => (state) => {
       if (state) {
         state.setIsHydrated(true); // This will be called when the persisted state is hydrated

@@ -4,6 +4,7 @@ export * from "./update-dataset-schema";
 export * from "./create-kpi-schema";
 export * from "./create-trending-kpi-schema";
 export * from "./create-dashboard-schema";
+export * from "./update-dashboard-schema";
 export * from "./faq-footer-schema";
 export * from "./footer-policies-schema";
 export * from "./footer-contact-us-schema";

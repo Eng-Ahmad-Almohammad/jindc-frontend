@@ -1,12 +1,11 @@
 "use client";
 
 import { isAuthorized } from "@/auth";
-import { DashboardCard } from "@/components";
+import { DashboardsListings } from "@/components";
 import { useSectionContext } from "@/components";
-import { useGetDashboards } from "@/hooks";
 import { useAuthStore, useDashboardStore } from "@/stores";
-import { Button, Skeleton } from "@heroui/react";
-import { UserRoutes, paginationLimit } from "@workspace/constants";
+import { Button } from "@heroui/react";
+import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { FeatureBlockedMessage, UnauthorizedAlert } from "@workspace/ui";
@@ -19,11 +18,6 @@ export function SectionDashboardsTab({ sectionId }: { sectionId: string }) {
   const { permissionsMatrix } = useAuthStore();
   const pathname = usePathname();
   const { push } = useCustomRouter();
-
-  const { isPending, isRefetching, data } = useGetDashboards({
-    entityId: sectionId,
-    type: "all",
-  });
 
   const {
     clearDashboardDraft,
@@ -47,7 +41,6 @@ export function SectionDashboardsTab({ sectionId }: { sectionId: string }) {
   );
 
   const section = useSectionContext();
-  const { empty } = locale.common.global;
   const { addNewDashboard } = locale.user.dashboards;
   const { disabledReasons } = locale.user.topics;
   const isSectionUnpublished =
@@ -91,25 +84,7 @@ export function SectionDashboardsTab({ sectionId }: { sectionId: string }) {
         />
       )}
 
-      <menu className="grid gap-4 p-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {(isPending || isRefetching) && (
-          <>
-            {Array.from({ length: paginationLimit.dashboards }).map(
-              (_, index) => (
-                <Skeleton key={index} className="min-h-32 rounded-lg" />
-              ),
-            )}
-          </>
-        )}
-
-        {data?.data?.results?.length === 0 && (
-          <p className="col-span-full mx-auto my-10">{empty?.dashboards}</p>
-        )}
-
-        {data?.data?.results?.map((dashboard) => (
-          <DashboardCard key={dashboard?.id} dashboard={dashboard} />
-        ))}
-      </menu>
+      <DashboardsListings entityId={sectionId} />
     </section>
   );
 }
