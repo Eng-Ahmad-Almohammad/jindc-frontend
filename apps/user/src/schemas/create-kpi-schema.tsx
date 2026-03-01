@@ -52,6 +52,7 @@ export const createKPISchema = ({ locale }: { locale: Locale }) =>
         name_en: z.string().optional(),
       }),
     ),
+    governorate: z.string().optional(),
   });
 
 export type CreateKPISchema = z.infer<ReturnType<typeof createKPISchema>>;

@@ -16,16 +16,22 @@ export function useUpdateKPI() {
     mutationFn: async ({
       kpiId,
       data,
+      isDetailsKpi,
     }: {
       kpiId: string;
       data: Partial<UpdateKPIPayload>;
+      isDetailsKpi?: boolean;
     }) => {
+      const endpoint = isDetailsKpi
+        ? BackendEndpoints.UPDATE_GOVERNORATE_KPI
+        : BackendEndpoints.UPDATE_KPI;
+
       const response = await apiPatch<
         CustomResponse<KPI>,
         Partial<UpdateKPIPayload>
       >({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.UPDATE_KPI,
+        endpoint,
         lang,
         endpointReplacements: {
           KPI_ID: kpiId,

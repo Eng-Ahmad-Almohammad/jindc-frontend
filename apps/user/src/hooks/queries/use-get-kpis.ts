@@ -6,42 +6,6 @@ import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { KPI, WorkflowFilterStatus } from "@workspace/types";
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export function useGetKPIs({
   page,
   pageSize = paginationLimit?.kpis,
@@ -65,7 +29,7 @@ export function useGetKPIs({
       const kpis = await apiGetPaginated<KPI>({
         baseUrl: BASE_BACKEND_API,
         endpoint: isDetailsKpi
-          ? BackendEndpoints.GET_KPIS_GOVERNORATE_DETAILED
+          ? BackendEndpoints.GET_KPIS_GOVERNORATE_DETAILED_ADMIN
           : BackendEndpoints.GET_KPIS,
         lang,
         params: {

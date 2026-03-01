@@ -32,7 +32,7 @@ const FirstColorPreset = "#10b981";
 const SecondColorPreset = "#f44336";
 const presets = [FirstColorPreset, SecondColorPreset];
 
-export function UpdateKpiModal() {
+export function UpdateKpiModal({ isDetailsKpi }: { isDetailsKpi?: boolean }) {
   const { locale } = useI18n();
   const queryClient = useQueryClient();
   const {
@@ -72,6 +72,7 @@ export function UpdateKpiModal() {
     const response = await updateKPI({
       kpiId: selectedKpi?.id ?? "",
       data: rest,
+      isDetailsKpi,
     });
 
     addToast({

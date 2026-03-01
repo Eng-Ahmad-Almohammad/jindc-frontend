@@ -16,7 +16,7 @@ export const VALID_TYPES = [
   "section",
   "folder",
   "dataset",
-  "kpiwithtrend",
+  "kpiwithtrends",
 ] as const;
 
 export type ApplicationTypeKey = (typeof VALID_TYPES)[number];

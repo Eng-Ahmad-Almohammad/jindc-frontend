@@ -159,7 +159,25 @@ export function CreateTrendingKpiPreviewBox() {
                   variant="bordered"
                   size="sm"
                 >
-                  {`${placement.name} (${placement?.place || ""})`}
+                  {(() => {
+                    const placementKey =
+                      placement.place === "gov"
+                        ? "governorates"
+                        : placement.place === "topic"
+                          ? "topics"
+                          : placement.place === "section"
+                            ? "sections"
+                            : placement.place;
+
+                    const placementLabel =
+                      placementKey && addNewKPI.placements
+                        ? addNewKPI.placements[
+                            placementKey as keyof typeof addNewKPI.placements
+                          ] || placement.place
+                        : placement.place;
+
+                    return `${placement.name} (${placementLabel || ""})`;
+                  })()}
                 </Chip>
               ))}
             </menu>
@@ -179,7 +197,25 @@ export function CreateTrendingKpiPreviewBox() {
                   variant="bordered"
                   size="sm"
                 >
-                  {`${placement.name} (${trendingKpiDraft?.place || ""})`}
+                  {(() => {
+                    const placementKey =
+                      trendingKpiDraft?.place === "gov"
+                        ? "governorates"
+                        : trendingKpiDraft?.place === "topic"
+                          ? "topics"
+                          : trendingKpiDraft?.place === "section"
+                            ? "sections"
+                            : trendingKpiDraft?.place;
+
+                    const placementLabel =
+                      placementKey && addNewKPI.placements
+                        ? addNewKPI.placements[
+                            placementKey as keyof typeof addNewKPI.placements
+                          ] || trendingKpiDraft?.place
+                        : trendingKpiDraft?.place;
+
+                    return `${placement.name} (${placementLabel || ""})`;
+                  })()}
                 </Chip>
               ))}
             </menu>

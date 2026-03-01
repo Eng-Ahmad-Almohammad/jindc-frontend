@@ -1,4 +1,3 @@
-import { RefreshPeriod } from "@workspace/types";
 import { getMonthName } from "./date";
 
 const getArabicQuarterOrdinal = (quarter: number): string => {
@@ -12,7 +11,7 @@ const getArabicQuarterOrdinal = (quarter: number): string => {
 };
 
 export const getCurrentPeriod = (
-  period: Exclude<RefreshPeriod, undefined>,
+  period: Exclude<string, undefined>,
   lang: "ar" | "en",
 ): string => {
   const now = new Date();
@@ -35,7 +34,7 @@ export const getCurrentPeriod = (
 };
 
 export const getPreviousPeriod = (
-  period: Exclude<RefreshPeriod, undefined>,
+  period: Exclude<string, undefined>,
   lang: "ar" | "en",
 ): string => {
   const now = new Date();

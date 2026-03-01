@@ -12,7 +12,7 @@ export const createTrendingKPISchema = ({ locale }: { locale: Locale }) =>
         z.object({
           id: z.string().min(1),
           name: z.string().optional(),
-          place: z.enum(["section"]).optional(),
+          place: z.enum(["main", "gov", "topic", "section"]).optional(),
         }),
       )
       .optional(),

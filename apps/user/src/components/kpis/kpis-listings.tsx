@@ -51,9 +51,7 @@ export function KPIsListings({
   const { empty } = locale.common.global;
   const { deleteKPI: deleteKPILocale } = locale.user.kpis;
 
-  const isEmpty = isDetailsKpi
-    ? data?.data?.length === 0
-    : data?.data?.results?.length === 0;
+  const isEmpty = data?.data?.results?.length === 0;
 
   const { canReadKPI, canWriteKPI } = useMemo(
     () => ({
@@ -70,7 +68,10 @@ export function KPIsListings({
   );
 
   const handleDelete = async () => {
-    const response = await deleteKPI({ kpiId: selectedKpi?.id || "" });
+    const response = await deleteKPI({
+      kpiId: selectedKpi?.id || "",
+      isDetailsKpi,
+    });
 
     addToast({
       title: response?.message,
@@ -106,8 +107,8 @@ export function KPIsListings({
 
       {!isPending &&
         !isEmpty &&
-        (isDetailsKpi ? data?.data : data?.data?.results)?.map((kpi) => (
-          <KPICard key={kpi?.id} kpi={kpi} />
+        data?.data?.results?.map((kpi) => (
+          <KPICard key={kpi?.id} kpi={kpi} isDetailsKpi={isDetailsKpi} />
         ))}
 
       <PaginationComponent
@@ -133,7 +134,7 @@ export function KPIsListings({
         }}
       />
 
-      <UpdateKpiModal />
+      <UpdateKpiModal isDetailsKpi={isDetailsKpi} />
     </menu>
   );
 }

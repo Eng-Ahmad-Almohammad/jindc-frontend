@@ -22,8 +22,8 @@ export interface KPIsStoreState {
   setIsUpdateModalOpen: (isUpdateModalOpen: boolean) => void;
   isDeleteModalOpen: boolean;
   setIsDeleteModalOpen: (isDeleteModalOpen: boolean) => void;
-  isKingdomDetailedKpi: boolean;
-  setIsKingdomDetailedKpi: (isKingdomDetailedKpi: boolean) => void;
+  isGovernorateKpi: boolean;
+  setIsGovernorateKpi: (isGovernorateKpi: boolean) => void;
 }
 
 const getInitialState = (set: {
@@ -48,7 +48,7 @@ const getInitialState = (set: {
       kpiDraft: {},
       href: undefined,
       isSafeToNavigate: false,
-      isKingdomDetailedKpi: false,
+      isGovernorateKpi: false,
     }));
   },
   setKpiDraft: (kpiDraft) => {
@@ -57,9 +57,9 @@ const getInitialState = (set: {
       kpiDraft,
     }));
   },
-  isKingdomDetailedKpi: false,
-  setIsKingdomDetailedKpi: (isKingdomDetailedKpi) => {
-    set((state) => ({ ...state, isKingdomDetailedKpi }));
+  isGovernorateKpi: false,
+  setIsGovernorateKpi: (isGovernorateKpi) => {
+    set((state) => ({ ...state, isGovernorateKpi }));
   },
   isSafeToNavigate: false,
   setIsSafeToNavigate: (isSafeToNavigate) => {

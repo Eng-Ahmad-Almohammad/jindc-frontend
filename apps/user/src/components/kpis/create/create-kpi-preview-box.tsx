@@ -48,9 +48,17 @@ export function CreateKPIPreviewBox() {
       },
       {
         title: addNewKPI.selectedPeriod,
-        content: kpiDraft?.refresh_period ? (
-          <p>{kpiDraft?.refresh_period}</p>
-        ) : null,
+        content: (() => {
+          const period = kpiDraft?.refresh_period;
+          if (!period) return null;
+
+          const periodLabel =
+            locale.common.forms.select.refreshPeriod[
+              period as keyof typeof locale.common.forms.select.refreshPeriod
+            ] || period;
+
+          return <p>{periodLabel}</p>;
+        })(),
       },
       {
         title: addNewKPI.selectedPeriodicDuration,
@@ -103,16 +111,32 @@ export function CreateKPIPreviewBox() {
         content:
           kpiDraft?.placements?.length && kpiDraft?.placements?.length > 0 ? (
             <menu className="flex gap-1 flex-wrap">
-              {kpiDraft?.placements?.map((placement) => (
-                <Chip
-                  key={placement.id}
-                  color="primary"
-                  variant="bordered"
-                  size="sm"
-                >
-                  {`${localize({ key: "name", lang, object: placement })} (${placement.place})`}
-                </Chip>
-              ))}
+              {kpiDraft?.placements?.map((placement) => {
+                const placementKey =
+                  placement.place === "gov"
+                    ? "governorates"
+                    : placement.place === "topic"
+                      ? "topics"
+                      : placement.place === "section"
+                        ? "sections"
+                        : placement.place;
+
+                const placementLabel =
+                  addNewKPI.placements[
+                    placementKey as keyof typeof addNewKPI.placements
+                  ] || placement.place;
+
+                return (
+                  <Chip
+                    key={placement.id}
+                    color="primary"
+                    variant="bordered"
+                    size="sm"
+                  >
+                    {`${localize({ key: "name", lang, object: placement })} (${placementLabel})`}
+                  </Chip>
+                );
+              })}
             </menu>
           ) : null,
       },
