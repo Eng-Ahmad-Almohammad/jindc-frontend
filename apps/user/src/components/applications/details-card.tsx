@@ -12,7 +12,7 @@ export function DetailsCard({
   content: React.ReactNode;
 }) {
   return (
-    <Card className="border border-default-200 bg-white shadow-sm">
+    <Card className="border border-default-200  shadow-sm">
       <CardBody className="gap-2 p-5">
         <div className="flex items-center gap-2 text-default-600">
           {icon}

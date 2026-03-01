@@ -1,5 +1,6 @@
 "use client";
 
+import { FaqModal } from "@/components";
 import { useDeleteFaq } from "@/hooks";
 import { Button, addToast, useDisclosure } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -8,8 +9,6 @@ import { Faq } from "@workspace/types";
 import { ConfirmationModal, cn } from "@workspace/ui";
 import { Edit2, Trash2 } from "lucide-react";
 import React from "react";
-
-import { FaqModal } from "./faq-modal";
 
 type FooterFaqProps = {
   faq: Faq;
@@ -63,7 +62,7 @@ export function FooterFaq({ faq }: FooterFaqProps) {
     <section
       className={cn(
         "flex flex-col justify-between gap-2 border border-gray-400",
-        "bg-gray-100 rounded-xl p-3",
+        "bg-gray-100 rounded-xl p-3 dark:bg-dark-gray-2",
       )}
     >
       <div>
@@ -121,4 +120,3 @@ export function FooterFaq({ faq }: FooterFaqProps) {
     </section>
   );
 }
-
