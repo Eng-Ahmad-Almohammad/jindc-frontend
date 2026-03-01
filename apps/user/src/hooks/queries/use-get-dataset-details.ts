@@ -6,7 +6,13 @@ import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { DatasetDetails } from "@workspace/types";
 
-export function useGetDatasetDetails({ datasetId }: { datasetId?: string }) {
+export function useGetDatasetDetails({
+  datasetId,
+  enabled = true,
+}: {
+  datasetId?: string;
+  enabled?: boolean;
+}) {
   const { lang } = useI18n();
 
   return useQuery<CustomResponse<DatasetDetails>>({
@@ -23,5 +29,6 @@ export function useGetDatasetDetails({ datasetId }: { datasetId?: string }) {
 
       return details;
     },
+    enabled: enabled && !!datasetId,
   });
 }

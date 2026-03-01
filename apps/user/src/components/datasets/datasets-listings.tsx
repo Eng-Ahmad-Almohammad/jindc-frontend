@@ -53,7 +53,7 @@ export function DatasetsListings({ type, parent_id }: DatasetsListingsProps) {
   if (!canReadDataset && !canWriteDataset) return <UnauthorizedAlert />;
 
   return (
-    <div className="flex flex-col gap-4 items-center">
+    <div className="w-full flex flex-col gap-4 items-center">
       {isPending && (
         <Spinner color="primary" size="lg" className="m-auto my-20" />
       )}
@@ -62,7 +62,7 @@ export function DatasetsListings({ type, parent_id }: DatasetsListingsProps) {
         <p className="mx-auto my-10">{empty?.datasets}</p>
       )}
 
-      <menu className="grid gap-4 p-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <menu className="w-full grid gap-4 p-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {!isPending &&
           !isEmpty &&
           data?.data?.results?.map((dataset) => (

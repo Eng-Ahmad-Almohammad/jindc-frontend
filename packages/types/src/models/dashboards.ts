@@ -1,3 +1,5 @@
+import { WorkflowStatus } from "@workspace/types";
+
 import { ContentType } from "./content";
 import { Section } from "./sections";
 
@@ -7,6 +9,8 @@ export type Dashboard = {
   name_ar?: string;
   description_en?: string;
   description_ar?: string;
+  superset_dashboard_id_ar?: string;
+  superset_dashboard_id_en?: string;
   placement?: string;
   is_published?: boolean;
   entity_type?: ContentType;
@@ -14,6 +18,7 @@ export type Dashboard = {
   entity_info?: Section;
   created_at?: string;
   updated_at?: string;
+  status?: WorkflowStatus;
 };
 
 export interface DashboardOwner {

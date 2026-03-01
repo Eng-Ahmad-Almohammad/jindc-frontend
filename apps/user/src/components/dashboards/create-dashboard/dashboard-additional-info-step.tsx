@@ -1,6 +1,6 @@
 "use client";
 
-import { CreateDashboardSchema, createDashboardSchema } from "@/schemas";
+import { createDashboardSchema } from "@/schemas";
 import { useDashboardStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
@@ -17,9 +17,9 @@ export function DashboardAdditionalInfoStep() {
     removeFromDashboardDraft,
   } = useDashboardStore();
 
-  const { control, watch } = useForm<CreateDashboardSchema>({
+  const { control, watch } = useForm({
     mode: "all",
-    resolver: zodResolver(createDashboardSchema()),
+    resolver: zodResolver(createDashboardSchema({ locale })),
   });
 
   const { addNewDashboard } = locale.user.dashboards;

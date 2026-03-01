@@ -6,27 +6,20 @@ import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Dashboard } from "@workspace/types";
 
-export function useGetDashboards({
-  type,
-  entityId,
-}: {
-  type: "published" | "unpublished" | "all";
-  entityId?: string;
-}) {
+export function useGetDashboards({ entityId }: { entityId?: string }) {
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedSupersetResponse<Dashboard>>({
-    queryKey: ["GetDashboards", type, entityId],
+    queryKey: ["GetDashboards", entityId],
     queryFn: async () => {
       const dashboards = await apiGetPaginated<Dashboard>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.GET_DASHBOARDS,
+        endpoint: BackendEndpoints.GET_DASHBOARDS_ADMIN,
         lang,
         params: {
           limit: paginationLimit?.dashboards,
           offset: 0,
-          is_published: type === "published",
-          entity_id: entityId,
+          ...(entityId && { entity_id: entityId }),
         },
       });
 

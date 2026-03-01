@@ -1,4 +1,4 @@
-import { Folder } from "@workspace/types";
+import { Folder, WorkflowStatus } from "@workspace/types";
 
 export type Dataset = {
   id?: string;
@@ -11,6 +11,7 @@ export type Dataset = {
   selected_columns?: DatasetColumn[];
   created_at?: string;
   updated_at?: string;
+  status?: WorkflowStatus;
 };
 
 export type AvailableDataset = {

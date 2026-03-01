@@ -89,7 +89,8 @@ export function TrendingKpiAdditionalInfoStep() {
         removeFromTrendingKpiDraft(name);
       }
     },
-    [appendToTrendingKpiDraft, removeFromTrendingKpiDraft],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
   );
 
   return (

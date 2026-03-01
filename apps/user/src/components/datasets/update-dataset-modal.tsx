@@ -1,6 +1,6 @@
 "use client";
 
-import { useUpdateDataset } from "@/hooks";
+import { useGetDatasetDetails, useUpdateDataset } from "@/hooks";
 import { UpdateDatasetFormSchema, updateDatasetSchema } from "@/schemas";
 import { useDatasetStore } from "@/stores";
 import {
@@ -16,9 +16,9 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
-import { DatasetColumnCell, MultilingualInput, cn } from "@workspace/ui";
+import { DatasetColumnsPicker, MultilingualInput } from "@workspace/ui";
 import React, { useEffect } from "react";
-import { useFieldArray, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 
 export function UpdateDatasetModal() {
   const { locale } = useI18n();
@@ -37,14 +37,16 @@ export function UpdateDatasetModal() {
   const { mutateAsync: updateDataset, isPending: isUpdating } =
     useUpdateDataset();
 
+  const { data, isPending: isDetailsPending } = useGetDatasetDetails({
+    datasetId: selectedDataset?.superset_dataset_id
+      ? String(selectedDataset.superset_dataset_id)
+      : "",
+    enabled: isEditModalOpen && !!selectedDataset?.superset_dataset_id,
+  });
+
   const { control, handleSubmit, reset } = useForm({
     mode: "all",
     resolver: zodResolver(updateDatasetSchema({ locale })),
-  });
-
-  const { fields } = useFieldArray({
-    control,
-    name: "selected_columns",
   });
 
   useEffect(() => {
@@ -123,31 +125,14 @@ export function UpdateDatasetModal() {
             className="w-full"
           />
 
-          <section className="w-full flex flex-col gap-5">
-            <label className="text-xl font-bold text-foreground">
-              {addNewDataset.selectColumns}
-            </label>
-            {fields.length === 0 ? (
-              <p className="text-center my-10 text-default-500">
-                {addNewDataset.noSelectedColumns}
-              </p>
-            ) : (
-              <menu
-                className={cn(
-                  "grid gap-4 md:grid-cols-3 lg:grid-cols-5 w-full",
-                )}
-              >
-                {fields?.map((field, index) => (
-                  <DatasetColumnCell
-                    key={field.id}
-                    control={control}
-                    name="selected_columns"
-                    index={index}
-                  />
-                ))}
-              </menu>
-            )}
-          </section>
+          <DatasetColumnsPicker
+            control={control}
+            name="selected_columns"
+            label={addNewDataset.selectColumns}
+            className="mt-5"
+            isPending={isDetailsPending}
+            data={data}
+          />
         </ModalBody>
 
         <ModalFooter>

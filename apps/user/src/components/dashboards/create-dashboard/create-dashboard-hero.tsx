@@ -4,6 +4,7 @@ import { CreateDashboardPreviewBox } from "@/components";
 import { useCreateDashboard } from "@/hooks";
 import { useDashboardStore } from "@/stores";
 import { Button, addToast } from "@heroui/react";
+import { useQueryClient } from "@tanstack/react-query";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter, useStepsHelper } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
@@ -14,6 +15,7 @@ import React, { Fragment } from "react";
 export function CreateDashboardHero() {
   const { locale, isRtl } = useI18n();
   const { push } = useCustomRouter();
+  const queryClient = useQueryClient();
   const {
     isSafeToNavigate,
     clearDashboardDraft,
@@ -33,6 +35,10 @@ export function CreateDashboardHero() {
       addToast({
         title: response.message,
         color: "success",
+      });
+
+      await queryClient.invalidateQueries({
+        queryKey: ["GetDashboards"],
       });
 
       setTimeout(() => {
