@@ -272,4 +272,8 @@ export enum BackendEndpoints {
   UNCLAIM_APPLICATIONS = "/workflow/assigned/INSTANCE_ID/unclaim/",
   POST_APPLICATIONS_ACTION = "/workflow/assigned/INSTANCE_ID/action/",
   GET_AUDIT_LOG = "/workflow/audit-log/CONTENT_TYPE/OBJECT_ID/",
+  // notifications
+  GET_NOTIFICATIONS = "/notifications/",
+  MARK_NOTIFICATIONS_READ = "/notifications/mark-read/",
+  GET_UNREAD_NOTIFICATIONS_COUNT = "/notifications/unread-count/",
 }
