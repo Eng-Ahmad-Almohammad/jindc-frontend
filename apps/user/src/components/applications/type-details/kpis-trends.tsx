@@ -24,6 +24,16 @@ export function KPIsTrends({ details }: { details: DetailsWithContent }) {
   const LucideIcon = getLucideIconComponent(content?.icon ?? undefined);
   const detailsCardValue = [
     {
+      icon: <Info className="size-4 shrink-0" />,
+      title: kpisTrendsDetails.arabicName,
+      content: content?.name_ar ?? "—",
+    },
+    {
+      icon: <Info className="size-4 shrink-0" />,
+      title: kpisTrendsDetails.englishName,
+      content: content?.name_en ?? "—",
+    },
+    {
       icon: <Languages className="size-4 shrink-0" />,
       title: kpisTrendsDetails.SourceOfTrends,
       content: localize({ object: content, key: "source", lang }) ?? "—",
