@@ -1,13 +1,12 @@
 "use client";
 
 import { LogoutButton } from "@/components";
+import { Notifications } from "@/components";
 import { useAuthStore } from "@/stores";
 import { Skeleton } from "@heroui/react";
 import { HeaderWrapper, LangSwitcher, ThemeSwitcher } from "@workspace/ui";
 import { useSession } from "next-auth/react";
 import React, { useMemo } from "react";
-
-import { Notifications } from "./notifications";
 
 export function Header() {
   const { user } = useAuthStore();
