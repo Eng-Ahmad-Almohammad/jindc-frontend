@@ -187,7 +187,15 @@ export function Sidebar() {
                 <Divider />
                 <MultilingualLink
                   lang={lang}
-                  href="/"
+                  href={WebRoutes.REGISTER_PAGE}
+                  className="font-bold px-2  inline-block cursor-pointer"
+                  onClick={onClose}
+                >
+                  {locale.web.header.signUp}
+                </MultilingualLink>
+                <MultilingualLink
+                  lang={lang}
+                  href={WebRoutes.LOGIN_PAGE}
                   className="font-bold px-2  inline-block cursor-pointer"
                   onClick={onClose}
                 >

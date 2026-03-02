@@ -2,6 +2,9 @@
 
 import { Sidebar } from "@/components";
 import { Button } from "@heroui/react";
+import { WebRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
+import { useI18n } from "@workspace/i18n";
 import {
   GrayScale,
   HeaderWrapper,
@@ -14,17 +17,17 @@ import { Home, LogIn } from "lucide-react";
 import React from "react";
 
 import "../../styles/header.css";
-import { WebRoutes } from "@workspace/constants";
-import { useCustomRouter } from "@workspace/hooks";
 
 export function Header() {
   const { push } = useCustomRouter();
+  const { locale } = useI18n();
+
   return (
     <HeaderWrapper>
       <Sidebar />
 
-      <section className="flex items-center">
-         <Button
+      <section className="flex items-center gap-1">
+        <Button
           variant="light"
           endContent={<Home className="size-4" />}
           size="sm"
@@ -40,14 +43,14 @@ export function Header() {
         <LangSwitcher />
 
         <Button
-          variant="light"
+          variant="ghost"
+          color="primary"
           endContent={<LogIn className="size-4" />}
           size="sm"
-          isIconOnly
+          onPress={() => push({ href: WebRoutes.LOGIN_PAGE })}
         >
-          {/* <p className="hidden md:flex">{locale?.web?.header?.login}</p> */}
+          <span className="hidden md:inline">{locale.web.header.login}</span>
         </Button>
-       
       </section>
     </HeaderWrapper>
   );

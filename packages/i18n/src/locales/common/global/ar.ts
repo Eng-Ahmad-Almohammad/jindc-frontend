@@ -167,6 +167,14 @@ export const globalAr = {
     maxLength: "يجب أن يكون الحقل أقصر من NUMBER حرف",
     invalidPositiveInteger: "الرقم المدخل يجب أن يكون رقم صحيح موجب",
     invalidUrl: "الرابط غير صالح",
+    passwordMinLength: "يجب أن تكون كلمة المرور NUMBER أحرف على الأقل",
+    passwordRequireLowercase:
+      "يجب أن تتضمن كلمة المرور حرفاً صغيراً واحداً على الأقل",
+    passwordRequireUppercase:
+      "يجب أن تتضمن كلمة المرور حرفاً كبيراً واحداً على الأقل",
+    passwordRequireNumber: "يجب أن تتضمن كلمة المرور رقماً واحداً على الأقل",
+    passwordRequireSpecialChar:
+      "يجب أن تتضمن كلمة المرور رمزاً خاصاً واحداً على الأقل (مثل !@#$%^&*)",
   },
   workflowStatus: {
     published: "منشور",

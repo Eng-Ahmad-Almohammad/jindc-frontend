@@ -1,7 +1,14 @@
 /* eslint-disable @typescript-eslint/no-duplicate-enum-values */
 export enum BackendEndpoints {
   // auth
-  LOGIN = "/auth/accounts/oidc/keycloak/login/",
+  LOGIN_KEYCLOAK = "/auth/accounts/oidc/keycloak/login/",
+  LOGIN_SANAD = "/auth/accounts/oidc/sanad/login/",
+  LOGIN_EMAIL = "/auth/login/",
+  REGISTER = "/auth/register/",
+  VERIFY_REGISTER_OTP = "/auth/register/verify/",
+  VERIFY_LOGIN_OTP = "/auth/login/verify/",
+  RESEND_REGISTER_OTP = "/auth/register/resend-otp/",
+  RESEND_LOGIN_OTP = "/auth/login/resend-otp/",
   LOGOUT = "/auth/keycloak/sso-logout/",
   REFRESH_TOKEN = "/auth/refresh/",
   GET_USER_INFO = "/auth/profile/",

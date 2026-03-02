@@ -19,6 +19,7 @@
   "dependencies": {
     "@heroui/react": "^2.8.6",
     "@heroui/theme": "^2.4.24",
+    "@internationalized/date": "^3.11.0",
     "@tailwindcss/postcss": "^4.1.18",
     "@workspace/hooks": "workspace:*",
     "@workspace/i18n": "workspace:*",

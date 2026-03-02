@@ -1,3 +1,4 @@
+import { authAr, authEn } from "./auth";
 import { footerAr, footerEn } from "./footer";
 import { govAr, govEn } from "./gov";
 import { headerAr, headerEn } from "./header";
@@ -7,6 +8,7 @@ import { sectionAr, sectionEn } from "./section";
 import { sendNotesAr, sendNotesEn } from "./send-notes";
 
 export const webAr = {
+  auth: authAr,
   header: headerAr,
   landingPage: landingPageAr,
   footer: footerAr,
@@ -17,6 +19,7 @@ export const webAr = {
 };
 
 export const webEn = {
+  auth: authEn,
   header: headerEn,
   landingPage: landingPageEn,
   footer: footerEn,

@@ -4,6 +4,7 @@ import { getEmperorUIConfig } from "@/configs";
 import { HeroUIProvider, ToastProvider } from "@heroui/react";
 import { EmperorUIProvider } from "@js-empire/emperor-ui";
 import { useI18n } from "@workspace/i18n";
+import { SessionProvider } from "next-auth/react";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import React, { Fragment } from "react";
 
@@ -20,8 +21,9 @@ export function Providers({ children }: ProvidersProps) {
     <Fragment>
       <HeroUIProvider>
         <NextThemesProvider attribute="class" defaultTheme="light">
-          <TanStackProvider>
-            <EmperorUIProvider config={getEmperorUIConfig({ lang })}>
+          <SessionProvider>
+            <TanStackProvider>
+              <EmperorUIProvider config={getEmperorUIConfig({ lang })}>
               {children}
               <ToastProvider
                 placement="top-right"
@@ -36,8 +38,9 @@ export function Providers({ children }: ProvidersProps) {
                   },
                 }}
               />
-            </EmperorUIProvider>
-          </TanStackProvider>
+              </EmperorUIProvider>
+            </TanStackProvider>
+          </SessionProvider>
         </NextThemesProvider>
       </HeroUIProvider>
     </Fragment>

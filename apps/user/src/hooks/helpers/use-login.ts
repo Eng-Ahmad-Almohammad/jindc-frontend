@@ -28,7 +28,7 @@ export function useLogin() {
       key: PreservedKeys.LANG,
       value: lang,
     });
-    window.location.href = `${BASE_BACKEND_API}/api/v1${BackendEndpoints.LOGIN}`;
+    window.location.href = `${BASE_BACKEND_API}/api/v1${BackendEndpoints.LOGIN_EMAIL}`;
   };
 
   return {
