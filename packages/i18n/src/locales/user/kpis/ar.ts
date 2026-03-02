@@ -18,6 +18,7 @@ export const kpisAr = {
     selectedPlacements: "الاماكن المختارة",
     enterKPIName: "أدخل اسم المؤشر",
     selectIcon: "اختر الأيقونة",
+    selectChangeColor: "اختر اللون للتغير",
     selectPositiveChangeColor: "اختر اللون للتغير الايجابي",
     selectPositiveChangeColorDefault:
       "سيتم استخدام هذا اللون عندما يكون الفرق بين القيمة الحالية والقيمة السابقة موجب",
@@ -47,6 +48,10 @@ export const kpisAr = {
     selectedCacheRefreshInterval: "مدة التحديث المخزن المؤقت (بالساعات)",
     selectedMaxCachedTrendPoints: "الحد الأقصى لنقاط الاتجاه المخزنة",
     enterPreviousValue: "القيمة السابقة",
+    coloredChange: {
+      positiveChange: "التغير الايجابي",
+      negativeChange: "التغير السلبي",
+    },
     placements: {
       main: "الصفحة الرئيسية",
       governorates: "صفحة المحافظات",

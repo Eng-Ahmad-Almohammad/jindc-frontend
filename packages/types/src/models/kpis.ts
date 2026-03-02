@@ -8,6 +8,8 @@ export type KPI = {
   description_ar?: string;
   superset_chart_id?: string;
   refresh_period?: "year" | "quarter";
+  current_year?: string;
+  current_quarter?: string;
   positive_change_color?: string;
   negative_change_color?: string;
   current_value?: string;
