@@ -102,8 +102,6 @@ export function ContentModal({
       resourceMetadataId: resource?.topic_metadata?.id || undefined,
     });
 
-    console.log(response);
-
     if (response?.success) {
       reset(defaultFormValues);
       if (props?.onClose) props?.onClose();
