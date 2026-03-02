@@ -22,7 +22,7 @@ export function KPIsTrends({ details }: { details: DetailsWithContent }) {
   const content = (details?.content_object_detail ??
     null) as ContentDetail | null;
   const LucideIcon = getLucideIconComponent(content?.icon ?? undefined);
-
+  console.log("content", content);
   const detailsCardValue = [
     {
       icon: <Languages className="size-4 shrink-0" />,
@@ -94,6 +94,8 @@ export function KPIsTrends({ details }: { details: DetailsWithContent }) {
             {getPlacementDisplayLabel({
               placement: content?.placements?.[0],
               labels: kpisTrendsPlacementTypes,
+              lang,
+              contentTypeDisplay: details?.content_type_display,
             })}
           </div>
         </div>

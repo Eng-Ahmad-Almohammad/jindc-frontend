@@ -101,6 +101,8 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
             {getPlacementDisplayLabel({
               placement: content?.placements?.[0],
               labels: kpisTrendsPlacementTypes,
+              lang,
+              contentTypeDisplay: details?.content_type_display,
             })}
           </div>
           <div>

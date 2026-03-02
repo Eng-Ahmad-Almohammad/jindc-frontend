@@ -51,6 +51,7 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
                 entity_type: content?.entity_info?.type,
               },
               labels: kpisTrendsPlacementTypes,
+              lang,
             })}
           </div>
           <div>
