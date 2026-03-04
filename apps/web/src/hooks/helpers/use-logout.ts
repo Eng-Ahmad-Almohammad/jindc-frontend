@@ -9,11 +9,13 @@ import {
   PreservedKeys,
   WebRoutes,
 } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { signOut } from "next-auth/react";
 
 export function useLogout() {
   const { lang } = useI18n();
+  const { push } = useCustomRouter();
 
   return useMutation({
     mutationFn: async () => {
@@ -39,9 +41,12 @@ export function useLogout() {
       await clearSession();
 
       await signOut({
-        redirect: true,
-        callbackUrl: WebRoutes.LOGIN_PAGE,
+        redirect: false,
       });
+
+      setTimeout(() => {
+        push({ href: WebRoutes.LOGIN_PAGE });
+      }, 500);
     },
   });
 }
