@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeleteDashboard, useUpdateDashboard } from "@/hooks";
+import { useDeleteDashboard, useSubmitToWorkflow } from "@/hooks";
 import { useDashboardStore } from "@/stores";
 import {
   Button,
@@ -16,12 +16,10 @@ import {
   useDisclosure,
 } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { UserRoutes } from "@workspace/constants";
-import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Dashboard } from "@workspace/types";
-import { ConfirmationModal, cn } from "@workspace/ui";
-import { Ban, Edit2, Send, Trash2 } from "lucide-react";
+import { ConfirmationModal, WorkflowStatusChip, cn } from "@workspace/ui";
+import { Edit2, Send, Trash2 } from "lucide-react";
 import React, { useMemo } from "react";
 
 export function DashboardCard({
@@ -34,13 +32,14 @@ export function DashboardCard({
 } & CardProps) {
   const { lang, locale } = useI18n();
   const { onOpen, onOpenChange, isOpen, onClose } = useDisclosure();
-  const { clearDashboardDraft, setDashboardDraft } = useDashboardStore();
-  const { push } = useCustomRouter();
+  const { setSelectedDashboard, setIsEditModalOpen } = useDashboardStore();
+  const queryClient = useQueryClient();
+
   const { mutateAsync: deleteDashboardAction, isPending: isDeleting } =
     useDeleteDashboard();
-  const queryClient = useQueryClient();
-  const { mutateAsync: updateDashboard, isPending: isUpdating } =
-    useUpdateDashboard();
+
+  const { mutateAsync: submitToWorkflow, isPending: isSubmittingToWorkflow } =
+    useSubmitToWorkflow();
 
   const { deleteDashboard } = locale.user.dashboards;
   const { buttons } = locale.common.global;
@@ -65,12 +64,10 @@ export function DashboardCard({
     };
   }, [dashboard, lang]);
 
-  const handleTogglePublish = async () => {
-    const response = await updateDashboard({
-      dashboardId: dashboard?.id || "",
-      data: {
-        is_published: !dashboard?.is_published,
-      },
+  const handleSubmit = async () => {
+    const response = await submitToWorkflow({
+      resourceType: "dashboard",
+      resourceId: dashboard?.id || "",
     });
 
     addToast({
@@ -78,28 +75,18 @@ export function DashboardCard({
       color: response?.success ? "success" : "danger",
     });
 
-    // push({
-    //   href: dashboard?.is_published
-    //     ? UserRoutes.DASHBOARDS_UNPUBLISHED_PAGE
-    //     : UserRoutes.DASHBOARDS_PUBLISHED_PAGE,
-    // });
+    if (response?.success) {
+      setTimeout(async () => {
+        await queryClient.invalidateQueries({
+          queryKey: ["GetDashboards"],
+        });
+      }, 500);
+    }
   };
 
   const handleEdit = () => {
-    clearDashboardDraft();
-    setDashboardDraft({
-      ...dashboard,
-    });
-
-    setTimeout(() => {
-      push({ href: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_1 });
-    }, 300);
-
-    setTimeout(async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["GetDashboards"],
-      });
-    }, 600);
+    setSelectedDashboard(dashboard);
+    setIsEditModalOpen(true);
   };
 
   const handleDelete = async () => {
@@ -136,38 +123,35 @@ export function DashboardCard({
       </CardHeader>
 
       {entity && (
-        <CardBody>
-          <Chip color="primary" variant="bordered">
+        <CardBody className="flex gap-2">
+          <Chip color="primary" size="sm" variant="flat">
             {entity}
           </Chip>
+
+          <WorkflowStatusChip status={dashboard?.status} />
         </CardBody>
       )}
 
       <Divider />
 
       <CardFooter className="flex items-center justify-end gap-2">
-        <Tooltip
-          content={
-            dashboard?.is_published ? buttons?.unpublish : buttons?.publish
-          }
-        >
-          <Button
-            isIconOnly
-            size="sm"
-            variant={dashboard?.is_published ? "flat" : "solid"}
-            color={dashboard?.is_published ? "danger" : "primary"}
-            startContent={
-              !isUpdating &&
-              (dashboard?.is_published ? (
-                <Ban className="size-4" />
-              ) : (
-                <Send className="size-4 " />
-              ))
-            }
-            onPress={handleTogglePublish}
-            isLoading={isUpdating}
-          />
-        </Tooltip>
+        {dashboard?.status && dashboard?.status === "draft" && (
+          <Tooltip content={buttons?.submit}>
+            <Button
+              isIconOnly
+              size="sm"
+              variant="flat"
+              color="primary"
+              startContent={
+                !isSubmittingToWorkflow && <Send className="size-4" />
+              }
+              onClick={(e) => e.stopPropagation()}
+              onPress={handleSubmit}
+              isDisabled={isSubmittingToWorkflow}
+              isLoading={isSubmittingToWorkflow}
+            />
+          </Tooltip>
+        )}
 
         <Tooltip content={buttons?.edit}>
           <Button

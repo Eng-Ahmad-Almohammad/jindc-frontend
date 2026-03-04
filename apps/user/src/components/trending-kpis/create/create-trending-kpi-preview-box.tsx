@@ -26,7 +26,7 @@ export function CreateTrendingKpiPreviewBox() {
       {
         title: addNewKPI.selectedName,
         content:
-          trendingKpiDraft?.name_en && trendingKpiDraft?.name_ar ? (
+          trendingKpiDraft?.name_en || trendingKpiDraft?.name_ar ? (
             <div className="flex flex-wrap gap-1">
               <p>{trendingKpiDraft?.name_en}</p>
               <span>{"-"}</span>
@@ -37,7 +37,7 @@ export function CreateTrendingKpiPreviewBox() {
       {
         title: addNewKPITexts?.selectedSource || addNewKPI.selectedName,
         content:
-          trendingKpiDraft?.source_en && trendingKpiDraft?.source_ar ? (
+          trendingKpiDraft?.source_en || trendingKpiDraft?.source_ar ? (
             <div className="flex flex-wrap gap-1">
               <p>{trendingKpiDraft?.source_en}</p>
               <span>{"-"}</span>
@@ -48,7 +48,7 @@ export function CreateTrendingKpiPreviewBox() {
       {
         title: addNewKPI.selectedUnit,
         content:
-          trendingKpiDraft?.unit_en && trendingKpiDraft?.unit_ar ? (
+          trendingKpiDraft?.unit_en || trendingKpiDraft?.unit_ar ? (
             <div className="flex flex-wrap gap-1">
               <p>{trendingKpiDraft?.unit_en}</p>
               <span>{"-"}</span>
@@ -66,7 +66,7 @@ export function CreateTrendingKpiPreviewBox() {
       {
         title: addNewKPI.selectedXAxisLabel,
         content:
-          trendingKpiDraft?.x_axis_label_en &&
+          trendingKpiDraft?.x_axis_label_en ||
           trendingKpiDraft?.x_axis_label_ar ? (
             <div className="flex flex-wrap gap-1">
               <p>{trendingKpiDraft?.x_axis_label_en}</p>
@@ -78,7 +78,7 @@ export function CreateTrendingKpiPreviewBox() {
       {
         title: addNewKPI.selectedYAxisLabel,
         content:
-          trendingKpiDraft?.y_axis_label_en &&
+          trendingKpiDraft?.y_axis_label_en ||
           trendingKpiDraft?.y_axis_label_ar ? (
             <div className="flex flex-wrap gap-1">
               <p>{trendingKpiDraft?.y_axis_label_en}</p>

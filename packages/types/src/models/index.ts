@@ -25,3 +25,4 @@ export * from "./platforms";
 export * from "./event";
 export * from "./review-pool";
 export * from "./workflow-audit-log";
+export * from "./notification";

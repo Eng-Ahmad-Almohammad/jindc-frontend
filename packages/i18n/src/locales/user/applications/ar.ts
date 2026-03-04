@@ -40,6 +40,8 @@ export const applicationsAr = {
   datasetDetails: {
     title: "تفاصيل الجدول",
     tableName: "اسم الجدول",
+    englishName: "اسم الجدول بالانجليزية",
+    arabicName: "اسم الجدول بالعربية",
     columns: "الأعمدة المضافة",
     viewTable: "عرض الجدول",
     placement: "مكان عرض الجدول",
@@ -60,6 +62,8 @@ export const applicationsAr = {
   },
   indicatorDetails: {
     title: "تفاصيل المؤشر",
+    arabicName: "الاسم المؤشر بالعربية",
+    englishName: "الاسم المؤشر بالانجليزية",
     currentValue: "القيمة الحالية",
     previousValue: "القيمة السابقة",
     targetValue: "القيمة المستهدفة",
@@ -82,14 +86,17 @@ export const applicationsAr = {
   },
   topicDetails: {
     title: "تفاصيل الموضوع",
-    name_ar: "الاسم بالعربية",
-    name_en: "الاسم بالانجليزية",
+    name_ar: "الاسم الموضوع الرئيسي بالعربية",
+    name_en: "الاسم الموضوع الرئيسي بالانجليزية",
     icon: "الأيقونة",
     description_ar: "الوصف بالعربية",
     description_en: "الوصف بالانجليزية",
   },
   kpisTrendsDetails: {
     title: "تفاصيل المؤشرات مع الرسم البياني",
+    arabicName: "الاسم المؤشرات مع الرسم البياني بالعربية",
+    englishName: "الاسم المؤشرات مع الرسم البياني بالانجليزية",
+
     SourceOfTrends: "مصدر الرسم البياني",
     trendsIcon: "أيقونة الرسم البياني",
     trendsUnit: "وحدة الرسم البياني",
@@ -110,8 +117,8 @@ export const applicationsAr = {
   },
   sectionDetails: {
     title: "تفاصيل الموضوع الفرعي",
-    name_ar: "الاسم بالعربية",
-    name_en: "الاسم بالانجليزية",
+    name_ar: "الاسم الموضوع الفرعي  بالعربية",
+    name_en: "الاسم الموضوع الفرعي بالانجليزية",
     description_ar: "الوصف بالعربية",
     description_en: "الوصف بالانجليزية",
     createdAt: "تاريخ الإنشاء",
@@ -121,8 +128,8 @@ export const applicationsAr = {
   },
   folderDetails: {
     title: "تفاصيل المجلد",
-    name_ar: "الاسم بالعربية",
-    name_en: "الاسم بالانجليزية",
+    name_ar: "الاسم المجلد بالعربية",
+    name_en: "الاسم المجلد بالانجليزية",
     description_ar: "الوصف بالعربية",
     description_en: "الوصف بالانجليزية",
     sections: "الموضوع الفرعي المرتبط",

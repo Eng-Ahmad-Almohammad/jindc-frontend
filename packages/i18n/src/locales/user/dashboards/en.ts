@@ -38,4 +38,7 @@ export const dashboardsEn = {
     title: "Delete Dashboard",
     content: "Are you sure you want to delete this dashboard?",
   },
+  editDashboard: {
+    title: "Edit Dashboard",
+  },
 };

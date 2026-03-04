@@ -173,11 +173,12 @@ export enum BackendEndpoints {
   GET_DASHBOARDS = "/superset/dashboards/",
   GET_AVAILABLE_DASHBOARDS = "/superset/dashboards/available/",
   GET_AVAILABLE_SECTIONS = "/superset/dashboards/available-sections/",
-  DELETE_DASHBOARD = "/superset/dashboards/DASHBOARD_ID/",
-  UPDATE_DASHBOARD = "/superset/dashboards/DASHBOARD_ID/",
-  CREATE_DASHBOARD = "/superset/dashboards/",
+  DELETE_DASHBOARD = "/superset/admin/dashboards/DASHBOARD_ID/",
+  UPDATE_DASHBOARD = "/superset/admin/dashboards/DASHBOARD_ID/",
+  CREATE_DASHBOARD = "/superset/admin/dashboards/",
 
   // dashboards (admin)
+  GET_DASHBOARDS_ADMIN = "/superset/admin/dashboards/",
   GET_AVAILABLE_DASHBOARDS_ADMIN = "/superset/admin/dashboards/available/",
 
   // config
@@ -269,6 +270,8 @@ export enum BackendEndpoints {
   SUBMIT_FOLDER_TO_WORKFLOW = "/content/admin/folders/FOLDER_ID/submit-to-workflow/",
   SUBMIT_KPI_TO_WORKFLOW = "/kpis/admin/KPI_ID/submit-to-workflow/",
   SUBMIT_TRENDING_KPI_TO_WORKFLOW = "/kpis/with-trends/admin/TRENDING_KPI_ID/submit-to-workflow/",
+  SUBMIT_DASHBOARD_TO_WORKFLOW = "/superset/admin/dashboards/DASHBOARD_ID/submit-to-workflow/",
+  SUBMIT_DATASET_TO_WORKFLOW = "/superset/admin/datasets/DATASET_ID/submit-to-workflow/",
   GET_REVIEW_POOL = "/workflow/review-pool/",
   GET_REVIEW_POOL_DETAILS = "/workflow/review-pool/INSTANCE_ID/",
   CLAIM_APPLICATIONS = "/workflow/review-pool/INSTANCE_ID/claim/",
@@ -277,4 +280,8 @@ export enum BackendEndpoints {
   UNCLAIM_APPLICATIONS = "/workflow/assigned/INSTANCE_ID/unclaim/",
   POST_APPLICATIONS_ACTION = "/workflow/assigned/INSTANCE_ID/action/",
   GET_AUDIT_LOG = "/workflow/audit-log/CONTENT_TYPE/OBJECT_ID/",
+  // notifications
+  GET_NOTIFICATIONS = "/notifications/",
+  MARK_NOTIFICATIONS_READ = "/notifications/mark-read/",
+  GET_UNREAD_NOTIFICATIONS_COUNT = "/notifications/unread-count/",
 }

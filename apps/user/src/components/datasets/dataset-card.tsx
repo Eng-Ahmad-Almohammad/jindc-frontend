@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeleteDataset, useUpdateDataset } from "@/hooks";
+import { useDeleteDataset, useSubmitToWorkflow } from "@/hooks";
 import { useDatasetStore } from "@/stores";
 import {
   Button,
@@ -18,8 +18,8 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { localize, useI18n } from "@workspace/i18n";
 import { Dataset } from "@workspace/types";
-import { ConfirmationModal, cn } from "@workspace/ui";
-import { Ban, Edit2, Send, Trash2 } from "lucide-react";
+import { ConfirmationModal, WorkflowStatusChip, cn } from "@workspace/ui";
+import { Edit2, Send, Trash2 } from "lucide-react";
 import React, { useMemo } from "react";
 
 export function DatasetCard({
@@ -38,8 +38,8 @@ export function DatasetCard({
   const { mutateAsync: deleteDatasetAction, isPending: isDeleting } =
     useDeleteDataset();
 
-  const { mutateAsync: updateDataset, isPending: isUpdating } =
-    useUpdateDataset();
+  const { mutateAsync: submitToWorkflow, isPending: isSubmittingToWorkflow } =
+    useSubmitToWorkflow();
 
   const { deleteDataset } = locale.user.datasets;
   const { buttons } = locale.common.global;
@@ -54,12 +54,10 @@ export function DatasetCard({
     ];
   }, [dataset, lang]);
 
-  const handleTogglePublish = async () => {
-    const response = await updateDataset({
-      datasetId: dataset?.id || "",
-      data: {
-        is_published: !dataset?.is_published,
-      },
+  const handleSubmit = async () => {
+    const response = await submitToWorkflow({
+      resourceType: "dataset",
+      resourceId: dataset?.id || "",
     });
 
     addToast({
@@ -67,11 +65,13 @@ export function DatasetCard({
       color: response?.success ? "success" : "danger",
     });
 
-    // push({
-    //   href: dataset?.is_published
-    //     ? UserRoutes.DATASETS_UNPUBLISHED_PAGE
-    //     : UserRoutes.DATASETS_PUBLISHED_PAGE,
-    // });
+    if (response?.success) {
+      setTimeout(async () => {
+        await queryClient.invalidateQueries({
+          queryKey: ["GetDatasets"],
+        });
+      }, 500);
+    }
   };
 
   const handleEdit = () => {
@@ -131,7 +131,7 @@ export function DatasetCard({
         </p>
       </CardHeader>
 
-      <CardBody>
+      <CardBody className="flex gap-2">
         <ul className="flex flex-wrap gap-2 items-center">
           {dataset.selected_columns?.map((column) => (
             <Chip key={column.name} color="primary" variant="flat" size="sm">
@@ -139,32 +139,30 @@ export function DatasetCard({
             </Chip>
           ))}
         </ul>
+
+        <WorkflowStatusChip status={dataset?.status} />
       </CardBody>
 
       <Divider />
 
       <CardFooter className="flex items-center justify-end gap-2">
-        <Tooltip
-          content={
-            dataset?.is_published ? buttons?.unpublish : buttons?.publish
-          }
-        >
-          <Button
-            isIconOnly
-            size="sm"
-            variant={dataset?.is_published ? "flat" : "solid"}
-            color={dataset?.is_published ? "danger" : "primary"}
-            startContent={
-              dataset?.is_published ? (
-                <Ban className="size-4" />
-              ) : (
-                <Send className="size-4 " />
-              )
-            }
-            onPress={handleTogglePublish}
-            isLoading={isUpdating}
-          />
-        </Tooltip>
+        {dataset?.status && dataset?.status === "draft" && (
+          <Tooltip content={buttons?.submit}>
+            <Button
+              isIconOnly
+              size="sm"
+              variant="flat"
+              color="primary"
+              startContent={
+                !isSubmittingToWorkflow && <Send className="size-4" />
+              }
+              onClick={(e) => e.stopPropagation()}
+              onPress={handleSubmit}
+              isDisabled={isSubmittingToWorkflow}
+              isLoading={isSubmittingToWorkflow}
+            />
+          </Tooltip>
+        )}
 
         <Tooltip content={buttons?.edit}>
           <Button

@@ -37,6 +37,17 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
   const currentValueCard = [
     {
       icon: <Percent className="size-4 shrink-0" />,
+      title: indicatorDetails.arabicName,
+      content: content?.name_ar ?? "—",
+    },
+    {
+      icon: <Percent className="size-4 shrink-0" />,
+      title: indicatorDetails.englishName,
+      content: content?.name_en ?? "—",
+    },
+
+    {
+      icon: <Percent className="size-4 shrink-0" />,
       title: indicatorDetails.currentValue,
       content: formatPercent(currentValue),
     },
@@ -101,6 +112,8 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
             {getPlacementDisplayLabel({
               placement: content?.placements?.[0],
               labels: kpisTrendsPlacementTypes,
+              lang,
+              contentTypeDisplay: details?.content_type_display,
             })}
           </div>
           <div>

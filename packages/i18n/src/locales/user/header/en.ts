@@ -8,4 +8,5 @@ export const headerEn = {
   clock: "Population Clock Settings",
   logout: "Logout",
   noteManagement: "Note Management",
+  notificationsEmpty: "No notifications available",
 };

@@ -38,4 +38,7 @@ export const dashboardsAr = {
     title: "حذف اللوحة البيانية",
     content: "هل أنت متأكد من حذف هذه اللوحة البيانية؟",
   },
+  editDashboard: {
+    title: "تعديل اللوحة البيانية",
+  },
 };

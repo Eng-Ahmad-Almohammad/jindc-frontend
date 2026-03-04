@@ -1,7 +1,7 @@
 "use client";
 
 import { useGetAvailableDashboards } from "@/hooks";
-import { CreateDashboardSchema, createDashboardSchema } from "@/schemas";
+import { createDashboardSchema } from "@/schemas";
 import { useDashboardStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
@@ -25,9 +25,9 @@ export function SelectDashboardStep() {
   const draftIdAr = dashboardDraft?.superset_dashboard_id_ar;
   const draftIdEn = dashboardDraft?.superset_dashboard_id_en;
 
-  const { control, watch, setValue } = useForm<CreateDashboardSchema>({
+  const { control, watch, setValue } = useForm({
     mode: "all",
-    resolver: zodResolver(createDashboardSchema()),
+    resolver: zodResolver(createDashboardSchema({ locale })),
     defaultValues: {
       superset_dashboard_id_ar: "",
       superset_dashboard_id_en: "",
@@ -60,7 +60,7 @@ export function SelectDashboardStep() {
 
   return (
     <section className="mt-5 flex flex-col gap-5">
-      <DashboardPicker<CreateDashboardSchema>
+      <DashboardPicker
         control={control}
         name="superset_dashboard_id_ar"
         label={addNewDashboard.selectArabicDashboard}
@@ -83,7 +83,7 @@ export function SelectDashboardStep() {
         }}
       />
 
-      <DashboardPicker<CreateDashboardSchema>
+      <DashboardPicker
         control={control}
         name="superset_dashboard_id_en"
         label={addNewDashboard.selectEnglishDashboard}

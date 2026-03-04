@@ -1,6 +1,7 @@
 "use client";
 
 import { LogoutButton } from "@/components";
+import { Notifications } from "@/components";
 import { useAuthStore } from "@/stores";
 import { Skeleton } from "@heroui/react";
 import { HeaderWrapper, LangSwitcher, ThemeSwitcher } from "@workspace/ui";
@@ -37,11 +38,12 @@ export function Header() {
 
   return (
     <HeaderWrapper>
-      <section className="flex items-center gap-2 w-full">
+      <section className="flex w-full items-center gap-2">
         <span className="me-auto">{userNameContent}</span>
 
         <LangSwitcher />
         <ThemeSwitcher />
+        <Notifications />
         <LogoutButton />
       </section>
     </HeaderWrapper>

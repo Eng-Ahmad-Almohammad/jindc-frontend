@@ -19,8 +19,10 @@ export function KpiCardFooter({
 }) {
   const { locale } = useI18n();
   const queryClient = useQueryClient();
+
   const { setSelectedKpi, setIsUpdateModalOpen, setIsDeleteModalOpen } =
     useKPIsStore();
+
   const { mutateAsync: submitToWorkflow, isPending: isSubmitting } =
     useSubmitToWorkflow();
 
