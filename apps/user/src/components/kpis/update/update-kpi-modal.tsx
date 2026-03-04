@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { UpdateDetailedKpiForm, UpdateKpiForm } from "@/components";
 import { useUpdateKPI } from "@/hooks";
 import {
   UpdateDetailsKPIFormSchema,
@@ -32,9 +33,6 @@ import {
   UseFormWatch,
   useForm,
 } from "react-hook-form";
-
-import { UpdateDetailedKpiForm } from "./update-detailed-kpi-form";
-import { UpdateKpiForm } from "./update-kpi-form";
 
 export function UpdateKpiModal({ isDetailsKpi }: { isDetailsKpi?: boolean }) {
   const { locale } = useI18n();

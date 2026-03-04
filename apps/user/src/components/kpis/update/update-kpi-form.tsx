@@ -57,8 +57,6 @@ export function UpdateKpiForm({
     });
   }, [selectedKpi, isUpdateModalOpen, reset]);
 
-  console.log(positiveChangeColor, negativeChangeColor);
-
   return (
     <Fragment>
       <MultilingualInput
