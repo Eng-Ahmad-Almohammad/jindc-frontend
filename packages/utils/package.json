@@ -25,8 +25,8 @@
     "typescript": "5.9.2"
   },
   "dependencies": {
-    "@workspace/types": "workspace:*",
     "@workspace/constants": "workspace:*",
+    "@workspace/types": "workspace:*",
     "html2canvas": "^1.4.1",
     "jspdf": "^4.0.0",
     "next": "^16.0.7",

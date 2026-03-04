@@ -26,7 +26,7 @@ export function useLogout() {
 
       await apiPost({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.LOGOUT,
+        endpoint: BackendEndpoints.LOGOUT_KEYCLOAk,
         lang,
         headers: {
           Authorization: `Bearer ${accessToken || ""}`,

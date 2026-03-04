@@ -2,10 +2,11 @@
 
 import { useRegister } from "@/hooks";
 import { SignUpSchema, signUpSchema } from "@/schemas";
+import { AuthPurpose } from "@/types";
 import { addToast } from "@heroui/react";
 import { Button } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { WebRoutes } from "@workspace/constants";
+import { PreservedKeys, WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import {
@@ -68,7 +69,13 @@ export function RegisterPage() {
       setTimeout(() => {
         push({
           href: WebRoutes.OTP_PAGE,
-          options: { params: { email: data.email }, preserveParams: true },
+          options: {
+            params: {
+              email: data.email,
+              [PreservedKeys.AUTH_PURPOSE]: AuthPurpose.REGISTER,
+            },
+            preserveParams: true,
+          },
         });
       }, 500);
     }

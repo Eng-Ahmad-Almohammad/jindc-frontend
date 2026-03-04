@@ -2,25 +2,27 @@
 
 import { useResendOtp, useVerifyOtp } from "@/hooks";
 import { OTP_LENGTH_CONST, OtpSchema, otpSchema } from "@/schemas";
+import { AuthPurpose } from "@/types";
 import { Button, Divider, addToast } from "@heroui/react";
 import { InputOtp } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { WebRoutes } from "@workspace/constants";
+import { PreservedKeys, WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
+import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export function OtpPage() {
-  const { locale } = useI18n();
+  const { locale, lang } = useI18n();
   const { push } = useCustomRouter();
   const searchParams = useSearchParams();
   const [missingQueries, setMissingQueries] = useState(false);
   const [resendCountdown, setResendCountdown] = useState(0);
 
   const email = searchParams.get("email") ?? "";
-  const entry = searchParams.get("entry") ?? "";
+  const purpose = searchParams.get(PreservedKeys.AUTH_PURPOSE) ?? "";
 
   const { formState, handleSubmit, setValue, watch } = useForm<OtpSchema>({
     mode: "all",
@@ -29,11 +31,11 @@ export function OtpPage() {
   });
 
   const { mutateAsync: verifyOtp, isPending } = useVerifyOtp({
-    entry: entry as "register" | "login",
+    purpose: purpose as AuthPurpose,
   });
 
   const { mutateAsync: resendOtp, isPending: isResendPending } = useResendOtp({
-    entry: entry as "register" | "login",
+    purpose: purpose as AuthPurpose,
   });
 
   const isResendDisabled = resendCountdown > 0 || isResendPending;
@@ -68,10 +70,10 @@ export function OtpPage() {
   }, [email, resendCountdown, resendOtp, authLocale.toasts]);
 
   useEffect(() => {
-    if ((!email || !entry) && typeof window !== "undefined") {
+    if ((!email || !purpose) && typeof window !== "undefined") {
       setMissingQueries(true);
     }
-  }, [email, entry]);
+  }, [email, purpose]);
 
   const onSubmit = async (data: OtpSchema) => {
     if (!email) {
@@ -92,9 +94,49 @@ export function OtpPage() {
     });
 
     if (response?.success) {
-      setTimeout(() => {
-        push({ href: WebRoutes.HOME_PAGE });
-      }, 500);
+      if (purpose === AuthPurpose.LOGIN) {
+        const accessToken = (response?.data as { access_token?: string })
+          ?.access_token;
+        const refreshToken = (response?.data as { refresh_token?: string })
+          ?.refresh_token;
+
+        if (accessToken && refreshToken) {
+          await signIn("credentials", {
+            callbackUrl: `/${lang}${WebRoutes.HOME_PAGE}`,
+            redirect: true,
+            accessToken,
+            refreshToken,
+          });
+        } else {
+          setTimeout(() => {
+            push({ href: WebRoutes.HOME_PAGE });
+          }, 500);
+        }
+      } else if (purpose === AuthPurpose.PASSWORD_RESET) {
+        const token =
+          (response?.data as { token?: string })?.token ??
+          (response?.data as { reset_token?: string })?.reset_token;
+
+        if (token) {
+          setTimeout(() => {
+            push({
+              href: WebRoutes.RESET_PASS_PAGE,
+              options: {
+                params: { [PreservedKeys.RESET_TOKEN]: token },
+                preserveParams: true,
+              },
+            });
+          }, 500);
+        } else {
+          setTimeout(() => {
+            push({ href: WebRoutes.LOGIN_PAGE });
+          }, 500);
+        }
+      } else {
+        setTimeout(() => {
+          push({ href: WebRoutes.HOME_PAGE });
+        }, 500);
+      }
     }
   };
 

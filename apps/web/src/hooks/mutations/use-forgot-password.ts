@@ -1,28 +1,26 @@
 "use client";
 
 import { BASE_BACKEND_API } from "@/constants";
-import { SignInSchema } from "@/schemas";
+import { ForgotPasswordSchema } from "@/schemas";
 import { useMutation } from "@tanstack/react-query";
 import { CustomResponse, apiPost } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 
-export type LoginResponse = {
-  access_token?: string;
-  refresh_token?: string;
-};
+export type ForgotPasswordPayload = ForgotPasswordSchema;
 
-export function useSignIn() {
+/** Sends forgot password request to backend. On success, user should be navigated to OTP page with PASSWORD_RESET purpose. */
+export function useForgotPassword() {
   const { lang } = useI18n();
 
   return useMutation({
-    mutationFn: async ({ data }: { data: SignInSchema }) => {
+    mutationFn: async ({ data }: { data: ForgotPasswordPayload }) => {
       const response = await apiPost<
-        CustomResponse<LoginResponse>,
-        SignInSchema
+        CustomResponse<Record<string, unknown>>,
+        ForgotPasswordPayload
       >({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.LOGIN_EMAIL,
+        endpoint: BackendEndpoints.FORGOT_PASSWORD,
         lang,
         body: data,
         withAuth: false,

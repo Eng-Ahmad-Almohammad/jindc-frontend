@@ -27,7 +27,24 @@ export const authEn = {
     password: "Password",
     signIn: "Sign In",
     noAccount: "Don't have an account?",
+    forgotPassword: "Forgot password?",
     or: "Or",
+  },
+  forgotPassPage: {
+    title: "Forgot Password",
+    description:
+      "Enter your email address and we'll send you a verification code to reset your password.",
+    email: "Email",
+    submit: "Send verification code",
+    backToSignIn: "Back to sign in",
+  },
+  resetPassPage: {
+    title: "Reset Password",
+    description: "Enter your new password below.",
+    password: "New password",
+    passwordConfirmation: "Confirm new password",
+    submit: "Reset password",
+    backToSignIn: "Back to sign in",
   },
   validation: {
     captchaRequired: "Please complete the captcha verification",
@@ -48,6 +65,10 @@ export const authEn = {
     resendOtpSuccess:
       "A new verification code has been sent to your email. Check your inbox and enter the 6-digit code above.",
     resendOtpError: "Failed to resend code. Please try again.",
+    forgotPasswordSuccess: "Verification code sent to your email",
+    forgotPasswordError: "Failed to send verification code",
+    resetPasswordSuccess: "Password reset successfully",
+    resetPasswordError: "Failed to reset password",
   },
   otpPage: {
     title: "Verify your email",

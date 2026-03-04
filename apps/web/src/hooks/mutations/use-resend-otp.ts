@@ -1,6 +1,7 @@
 "use client";
 
 import { BASE_BACKEND_API } from "@/constants";
+import { AuthPurpose } from "@/types";
 import { useMutation } from "@tanstack/react-query";
 import { CustomResponse, apiPost } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
@@ -10,22 +11,19 @@ export type ResendOtpPayload = {
   email: string;
 };
 
-export function useResendOtp({ entry }: { entry: "register" | "login" }) {
+export function useResendOtp({ purpose }: { purpose: AuthPurpose }) {
   const { lang } = useI18n();
 
   return useMutation({
     mutationFn: async ({ payload }: { payload: ResendOtpPayload }) => {
       const response = await apiPost<
         CustomResponse<Record<string, unknown>>,
-        ResendOtpPayload
+        ResendOtpPayload & { purpose: AuthPurpose }
       >({
         baseUrl: BASE_BACKEND_API,
-        endpoint:
-          entry === "register"
-            ? BackendEndpoints.RESEND_REGISTER_OTP
-            : BackendEndpoints.RESEND_LOGIN_OTP,
+        endpoint: BackendEndpoints.RESEND_OTP,
         lang,
-        body: payload,
+        body: { ...payload, purpose },
         withAuth: false,
       });
 

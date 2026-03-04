@@ -27,7 +27,24 @@ export const authAr = {
     password: "كلمة المرور",
     signIn: "تسجيل الدخول",
     noAccount: "ليس لديك حساب؟",
+    forgotPassword: "نسيت كلمة المرور؟",
     or: "أو",
+  },
+  forgotPassPage: {
+    title: "نسيان كلمة المرور",
+    description:
+      "أدخل بريدك الإلكتروني وسنرسل لك رمز التحقق لإعادة تعيين كلمة المرور.",
+    email: "البريد الإلكتروني",
+    submit: "إرسال رمز التحقق",
+    backToSignIn: "العودة لتسجيل الدخول",
+  },
+  resetPassPage: {
+    title: "إعادة تعيين كلمة المرور",
+    description: "أدخل كلمة المرور الجديدة أدناه.",
+    password: "كلمة المرور الجديدة",
+    passwordConfirmation: "تأكيد كلمة المرور الجديدة",
+    submit: "إعادة تعيين كلمة المرور",
+    backToSignIn: "العودة لتسجيل الدخول",
   },
   validation: {
     captchaRequired: "يرجى إكمال التحقق",
@@ -48,6 +65,10 @@ export const authAr = {
     resendOtpSuccess:
       "تم إرسال رمز تحقق جديد إلى بريدك. تحقق من صندوق الوارد وأدخل الرمز المكون من 6 أرقام أعلاه.",
     resendOtpError: "فشل إعادة إرسال الرمز. يرجى المحاولة مرة أخرى.",
+    forgotPasswordSuccess: "تم إرسال رمز التحقق إلى بريدك الإلكتروني",
+    forgotPasswordError: "فشل إرسال رمز التحقق",
+    resetPasswordSuccess: "تم إعادة تعيين كلمة المرور بنجاح",
+    resetPasswordError: "فشل إعادة تعيين كلمة المرور",
   },
   otpPage: {
     title: "تحقق من بريدك الإلكتروني",

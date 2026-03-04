@@ -1,25 +1,26 @@
 "use client";
 
-import { useIntegratedLogin, useSignIn } from "@/hooks";
+import { useIntegratedLogin, useLogin } from "@/hooks";
 import { SignInSchema, signInSchema } from "@/schemas";
+import { AuthPurpose } from "@/types";
 import { Divider, addToast } from "@heroui/react";
 import { Button } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { WebRoutes } from "@workspace/constants";
+import { PreservedKeys, WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { CustomInput } from "@workspace/ui";
-import { signIn } from "next-auth/react";
+import { CustomInput, PasswordInput } from "@workspace/ui";
 import React from "react";
 import { useForm } from "react-hook-form";
 
 export function LoginPage() {
-  const { locale, lang } = useI18n();
+  const { locale } = useI18n();
   const { push } = useCustomRouter();
   const { handleLoginWithSanad } = useIntegratedLogin();
-  const { mutateAsync: signInWithEmail, isPending } = useSignIn();
+  const { mutateAsync: signInWithEmail, isPending } = useLogin();
 
   const authLocale = locale.web.auth;
+
   const { control, handleSubmit } = useForm<SignInSchema>({
     mode: "all",
     resolver: zodResolver(signInSchema({ locale })),
@@ -28,25 +29,17 @@ export function LoginPage() {
   const onSubmit = async (data: SignInSchema) => {
     const response = await signInWithEmail({ data });
 
-    if (response?.success && response?.data) {
-      const accessToken = (response.data as { access_token?: string })
-        ?.access_token;
-      const refreshToken = (response.data as { refresh_token?: string })
-        ?.refresh_token;
-
-      if (accessToken && refreshToken) {
-        await signIn("credentials", {
-          callbackUrl: `/${lang}${WebRoutes.HOME_PAGE}`,
-          redirect: true,
-          accessToken,
-          refreshToken,
-        });
-      } else {
-        addToast({
-          title: authLocale.toasts.signInError,
-          color: "danger",
-        });
-      }
+    if (response?.success) {
+      push({
+        href: WebRoutes.OTP_PAGE,
+        options: {
+          params: {
+            email: data.email,
+            [PreservedKeys.AUTH_PURPOSE]: AuthPurpose.LOGIN,
+          },
+          preserveParams: true,
+        },
+      });
     } else {
       addToast({
         title: response?.message || authLocale.toasts.signInError,
@@ -70,10 +63,9 @@ export function LoginPage() {
             isRequired
           />
 
-          <CustomInput
+          <PasswordInput
             control={control}
             name="password"
-            type="password"
             label={authLocale.signInPage.password}
             placeholder={authLocale.signInPage.password}
             isRequired
@@ -88,6 +80,15 @@ export function LoginPage() {
             isDisabled={isPending}
           >
             {authLocale.signInPage.signIn}
+          </Button>
+
+          <Button
+            variant="light"
+            size="sm"
+            className="self-end -mt-2"
+            onPress={() => push({ href: WebRoutes.FORGOT_PASS_PAGE })}
+          >
+            {authLocale.signInPage.forgotPassword}
           </Button>
         </form>
 
