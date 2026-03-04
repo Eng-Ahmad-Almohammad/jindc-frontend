@@ -8,4 +8,5 @@ export const headerAr = {
   logout: "تسجيل الخروج",
   clock: "اعدادات الساعة السكانية",
   noteManagement: "إدارة الملاحظات",
+  notificationsEmpty: "لا توجد إشعارات متاحة",
 };
