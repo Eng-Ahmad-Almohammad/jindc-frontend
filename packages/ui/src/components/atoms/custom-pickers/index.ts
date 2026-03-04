@@ -4,3 +4,4 @@ export * from "./chart-pickers";
 export * from "./color-picker";
 export * from "./placement-picker";
 export * from "./dashboard-pickers";
+export * from "./change-colors-picker";

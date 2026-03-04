@@ -2,7 +2,12 @@ import { Locale } from "@workspace/i18n";
 import { colorSchema, textFieldSchema } from "@workspace/schemas";
 import * as z from "zod";
 
-export const createKPISchema = ({ locale }: { locale: Locale }) =>
+export const createKPISchema = ({
+  locale,
+}: {
+  locale: Locale;
+  isDetailsKpi?: boolean;
+}) =>
   z.object({
     name_en: textFieldSchema({
       locale,
@@ -62,8 +67,36 @@ export const updateKPISchema = ({ locale }: { locale: Locale }) =>
     icon_color: z.string().optional(),
   });
 
+export const updateDetailsKPISchema = ({ locale }: { locale: Locale }) =>
+  z.object({
+    name_en: textFieldSchema({
+      locale,
+      minLength: 1,
+      maxLength: 255,
+    }),
+    name_ar: textFieldSchema({
+      locale,
+      minLength: 1,
+      maxLength: 255,
+    }),
+    unit_en: textFieldSchema({
+      locale,
+      minLength: 1,
+      maxLength: 255,
+    }),
+    unit_ar: textFieldSchema({
+      locale,
+      minLength: 1,
+      maxLength: 255,
+    }),
+  });
+
 export type UpdateKPIFormSchema = z.infer<ReturnType<typeof updateKPISchema>>;
 
 export type UpdateKPIPayload = Partial<CreateKPISchema> & {
   icon_color?: string;
 };
+
+export type UpdateDetailsKPIFormSchema = z.infer<
+  ReturnType<typeof updateDetailsKPISchema>
+>;

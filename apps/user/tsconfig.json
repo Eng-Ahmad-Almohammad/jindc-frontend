@@ -23,7 +23,7 @@
     "../../packages/schemas/src/index.ts",
     "../../packages/schemas/src/event-schema.ts",
     "../../packages/schemas/src/shared.ts"
-  ],
+, "../../packages/constants/src/variables/color-pickers.ts"  ],
   "exclude": ["node_modules"],
   "references": [
     {

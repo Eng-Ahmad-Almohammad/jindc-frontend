@@ -49,7 +49,7 @@ export function SelectNameStep() {
         isRequiredEn
         label={addNewDataset.enterDatasetName}
         inputProps={{
-          maxLength: 100,
+          maxLength: 50,
         }}
         withCounter
         onChangeAr={(value) => {

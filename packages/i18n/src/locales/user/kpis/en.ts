@@ -18,6 +18,7 @@ export const kpisEn = {
     selectedPlacements: "Selected Placements",
     enterKPIName: "Enter KPI Name",
     selectIcon: "Select Icon",
+    selectChangeColor: "Select Color for Change",
     selectPositiveChangeColor: "Select Color for Positive Change",
     selectPositiveChangeColorDefault:
       "This color will be used when the difference between the current and previous value is positive",
@@ -57,6 +58,10 @@ export const kpisEn = {
     kingdomPage: "Kingdom Page",
     selectIconColor: "Select Icon Color",
     enterPreviousValue: "Previous Value",
+    coloredChange: {
+      positiveChange: "Positive Change",
+      negativeChange: "Negative Change",
+    },
   },
   kpiCard: {
     period: "Refresh Period",
