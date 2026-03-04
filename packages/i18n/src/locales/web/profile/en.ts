@@ -1,0 +1,32 @@
+export const profileEn = {
+  title: "Profile",
+  description: "Profile description",
+  personalInfo: {
+    title: "Personal Information",
+    fullName: "Full name",
+    email: "Email",
+    countryCode: "Country code",
+    phoneNumber: "Phone number",
+    accountType: "Account type",
+  },
+  resetPassword: {
+    title: "Reset Password",
+    currentPassword: "Current password",
+    newPassword: "New password",
+    confirmPassword: "Confirm password",
+    helperText:
+      "At least 8 characters, an uppercase letter, a number, and a special character (!@#$)",
+    mismatch: "New password and confirmation do not match",
+  },
+  followings: {
+    title: "Followings",
+  },
+  deleteAccount: {
+    title: "Delete Account",
+    dangerTitle: "Danger zone - permanent delete",
+    warning:
+      'Warning: When you delete your account, it will be permanently deactivated and you will not be able to use it again. The account status will change to "deleted" while keeping historical records.',
+    passwordLabel: "Enter your password to confirm deletion",
+    deleteButton: "Delete account permanently",
+  },
+};

@@ -1,0 +1,119 @@
+"use client";
+
+import { Divider, Tab, Tabs } from "@heroui/react";
+import { UserRoutes, WebRoutes } from "@workspace/constants";
+import { useCustomRouter, useWindowSize } from "@workspace/hooks";
+import { useI18n } from "@workspace/i18n";
+import { BreadcrumbsComponent } from "@workspace/ui";
+import { Bell, LockIcon, Mail, TrashIcon, UserIcon } from "lucide-react";
+import { usePathname } from "next/navigation";
+import React, { useMemo } from "react";
+
+export function ProfileHero() {
+  const { locale } = useI18n();
+  const { push } = useCustomRouter();
+  const { isSmallDevice } = useWindowSize();
+  const pathname = usePathname();
+
+  const { personalInfo, resetPassword, followings, deleteAccount, title } =
+    locale.web.profile;
+  const { home } = locale.common.global.breadcrumbs;
+  const { routes } = locale.user.home;
+
+  const tabs = useMemo(
+    () => [
+      {
+        icon: <UserIcon size={20} />,
+        key: WebRoutes.PROFILE_DETAILS_PAGE,
+        title: personalInfo.title,
+      },
+      {
+        icon: <LockIcon size={20} />,
+        key: WebRoutes.PROFILE_RESET_PASSWORD_PAGE,
+        title: resetPassword.title,
+        isVisible: true,
+      },
+      {
+        icon: <Bell size={20} />,
+        key: WebRoutes.PROFILE_FOLLOWINGS_PAGE,
+        title: followings.title,
+      },
+      {
+        icon: <TrashIcon size={20} />,
+        key: WebRoutes.PROFILE_DELETE_ACCOUNT_PAGE,
+        title: deleteAccount.title,
+      },
+    ],
+    [personalInfo, resetPassword, followings, deleteAccount],
+  );
+
+  const crumbs = [
+    {
+      route: UserRoutes.HOME_PAGE,
+      title: home,
+    },
+    {
+      route: WebRoutes.PROFILE_DETAILS_PAGE,
+      title: title,
+    },
+  ];
+
+  const selectedKey = useMemo(() => {
+    if (pathname?.includes(WebRoutes.PROFILE_RESET_PASSWORD_PAGE)) {
+      return WebRoutes.PROFILE_RESET_PASSWORD_PAGE;
+    }
+    if (pathname?.includes(WebRoutes.PROFILE_FOLLOWINGS_PAGE)) {
+      return WebRoutes.PROFILE_FOLLOWINGS_PAGE;
+    }
+    if (pathname?.includes(WebRoutes.PROFILE_DELETE_ACCOUNT_PAGE)) {
+      return WebRoutes.PROFILE_DELETE_ACCOUNT_PAGE;
+    }
+    return WebRoutes.PROFILE_DETAILS_PAGE;
+  }, [pathname]);
+
+  return (
+    <section className="w-full flex flex-col gap-2">
+      <BreadcrumbsComponent crumbs={crumbs} />
+
+      <div className="mt-2 flex flex-col gap-1">
+        {/* TODO: Replace static data with real user info when available */}
+        <h1 className="text-2xl font-semibold text-foreground">
+          أحمد محمد العلي
+        </h1>
+        <p className="text-small text-default-500 flex items-center gap-2">
+          <Mail size={16} />
+          ahmed.mohammed@example.com
+        </p>
+      </div>
+
+      <Divider />
+
+      <Tabs
+        color="primary"
+        variant="underlined"
+        size="lg"
+        className="my-3 border-b-1 border-default-300 w-full"
+        isVertical={isSmallDevice}
+        selectedKey={selectedKey}
+        onSelectionChange={(key) => {
+          push({
+            href: key as string,
+          });
+        }}
+      >
+        {tabs?.map((item) => (
+          <Tab
+            key={item?.key}
+            title={
+              <div className="flex items-center gap-2">
+                {item?.icon}
+                {item?.title}
+              </div>
+            }
+            className="font-bold"
+          />
+        ))}
+      </Tabs>
+    </section>
+  );
+}
