@@ -167,6 +167,14 @@ export const globalEn = {
     maxLength: "The field must be shorter than NUMBER characters",
     invalidPositiveInteger: "The input must be a positive integer number",
     invalidUrl: "The URL is invalid",
+    passwordMinLength: "Password must be at least NUMBER characters",
+    passwordRequireLowercase:
+      "Password must include at least one lowercase letter",
+    passwordRequireUppercase:
+      "Password must include at least one uppercase letter",
+    passwordRequireNumber: "Password must include at least one number",
+    passwordRequireSpecialChar:
+      "Password must include at least one special character (e.g. !@#$%^&*)",
   },
   workflowStatus: {
     published: "Published",

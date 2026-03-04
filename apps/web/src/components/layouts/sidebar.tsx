@@ -20,6 +20,8 @@ import { MultilingualLink } from "@workspace/ui";
 import { Menu } from "lucide-react";
 import React, { Fragment } from "react";
 
+import { LogoutButton } from "./logout-button";
+
 export function Sidebar() {
   const { isOpen, onOpen, onOpenChange, onClose } = useDisclosure();
   const { isRtl, locale, lang } = useI18n();
@@ -185,14 +187,8 @@ export function Sidebar() {
                 </MultilingualLink>
 
                 <Divider />
-                <MultilingualLink
-                  lang={lang}
-                  href="/"
-                  className="font-bold px-2  inline-block cursor-pointer"
-                  onClick={onClose}
-                >
-                  {locale.common.global.sidebar.login}
-                </MultilingualLink>
+
+                <LogoutButton />
               </div>
             </DrawerFooter>
           </>

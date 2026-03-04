@@ -1,4 +1,6 @@
 export enum PreservedKeys {
+  AUTH_PURPOSE = "purpose",
+  RESET_TOKEN = "token",
   DATASET_STORAGE_KEY = "dataset-storage-key",
   KPI_STORAGE_KEY = "kpi-storage-key",
   TRENDING_KPI_STORAGE_KEY = "trending-kpi-storage-key",

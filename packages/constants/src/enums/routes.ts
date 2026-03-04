@@ -1,5 +1,11 @@
 export enum WebRoutes {
   HOME_PAGE = "/",
+  LOGIN_PAGE = "/auth/login",
+  REGISTER_PAGE = "/auth/register",
+  OTP_PAGE = "/auth/otp",
+  FORGOT_PASS_PAGE = "/auth/forgot-pass",
+  RESET_PASS_PAGE = "/auth/reset-pass",
+  AUTH_SPLASH_PAGE = "/auth/splash",
   GOV_PAGE = "/gov/GOV_ID",
   TOPIC_PAGE = "/topic/TOPIC_ID",
   SECTION_PAGE = "/topic/TOPIC_ID/SECTION_ID",

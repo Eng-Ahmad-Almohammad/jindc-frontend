@@ -17,6 +17,8 @@ export * from "./custom-time-input";
 export * from "./custom-dropdown";
 export * from "./pagination-component";
 export * from "./custom-checkbox";
+export * from "./custom-date-picker";
+export * from "./password-input";
 export * from "./unauthorized-alert";
 export * from "./feature-blocked-message";
 export * from "./workflow-status-chip";

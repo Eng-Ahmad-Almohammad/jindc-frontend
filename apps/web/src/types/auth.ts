@@ -1,0 +1,5 @@
+export enum AuthPurpose {
+  REGISTER = "REGISTRATION",
+  LOGIN = "LOGIN",
+  PASSWORD_RESET = "PASSWORD_RESET",
+}
