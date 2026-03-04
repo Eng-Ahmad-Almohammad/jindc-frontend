@@ -1,10 +1,11 @@
 "use client";
 
+import { useChangeCurrentCitizenPassword } from "@/hooks";
 import {
   ProfileResetPasswordSchema,
   profileResetPasswordSchema,
 } from "@/schemas";
-import { Button, Progress } from "@heroui/react";
+import { Button, Progress, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
 import { CustomInput } from "@workspace/ui";
@@ -17,12 +18,15 @@ export function ProfileResetPassword() {
   const { resetPassword } = locale.web.profile;
   const { buttons } = locale.common.global;
 
+  const { mutateAsync: changePassword, isPending } =
+    useChangeCurrentCitizenPassword();
+
   const {
     control,
     handleSubmit,
     watch,
     reset,
-    formState: { isSubmitting },
+    setError,
   } = useForm<ProfileResetPasswordSchema>({
     mode: "all",
     resolver: zodResolver(profileResetPasswordSchema({ locale })),
@@ -46,8 +50,42 @@ export function ProfileResetPassword() {
   }, [newPasswordValue]);
 
   const onSubmit = async (data: ProfileResetPasswordSchema) => {
-    // TODO: integrate with real reset-password API
-    console.log("Profile reset password submit", data);
+    const response = await changePassword({ data });
+
+    if (response?.error?.errors?.length) {
+      response.error.errors.forEach((error) => {
+        if (!error.attr) return;
+
+        if (error.attr === "old_password") {
+          setError("currentPassword", {
+            type: "server",
+            message: error.detail,
+          });
+        }
+
+        if (error.attr === "new_password") {
+          setError("newPassword", {
+            type: "server",
+            message: error.detail,
+          });
+        }
+      });
+    }
+
+    if (response?.message) {
+      addToast({
+        title: response.message,
+        color: response.success ? "success" : "danger",
+      });
+    }
+
+    if (response?.success) {
+      reset({
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
+    }
   };
 
   return (
@@ -67,6 +105,7 @@ export function ProfileResetPassword() {
           label={resetPassword.currentPassword}
           type="password"
           className="md:col-span-2"
+          classNames={{ inputWrapper: "bg-white" }}
         />
 
         <CustomInput<ProfileResetPasswordSchema>
@@ -75,6 +114,7 @@ export function ProfileResetPassword() {
           label={resetPassword.newPassword}
           type="password"
           description={resetPassword.helperText}
+          classNames={{ inputWrapper: "bg-white" }}
         />
 
         <CustomInput<ProfileResetPasswordSchema>
@@ -82,6 +122,7 @@ export function ProfileResetPassword() {
           name="confirmPassword"
           label={resetPassword.confirmPassword}
           type="password"
+          classNames={{ inputWrapper: "bg-white" }}
         />
       </div>
 
@@ -105,11 +146,16 @@ export function ProfileResetPassword() {
               confirmPassword: "",
             })
           }
-          isDisabled={isSubmitting}
+          isDisabled={isPending}
         >
           {buttons.reset}
         </Button>
-        <Button type="submit" color="primary" isLoading={isSubmitting}>
+        <Button
+          type="submit"
+          color="primary"
+          isLoading={isPending}
+          isDisabled={isPending}
+        >
           {buttons.save}
         </Button>
       </div>
