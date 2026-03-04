@@ -18,7 +18,6 @@ export function ProfileHero() {
   const { personalInfo, resetPassword, followings, deleteAccount, title } =
     locale.web.profile;
   const { home } = locale.common.global.breadcrumbs;
-  const { routes } = locale.user.home;
 
   const tabs = useMemo(
     () => [

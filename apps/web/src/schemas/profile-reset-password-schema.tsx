@@ -6,17 +6,17 @@ export const profileResetPasswordSchema = ({ locale }: { locale: Locale }) =>
     .object({
       currentPassword: z
         .string({
-          required_error: locale.common.global.validation.required,
+          error: locale.common.global.validation.required,
         })
         .min(1, locale.common.global.validation.required),
       newPassword: z
         .string({
-          required_error: locale.common.global.validation.required,
+          error: locale.common.global.validation.required,
         })
         .min(8, locale.common.global.validation.minLength.replace("NUMBER", "8")),
       confirmPassword: z
         .string({
-          required_error: locale.common.global.validation.required,
+          error: locale.common.global.validation.required,
         })
         .min(1, locale.common.global.validation.required),
     })
