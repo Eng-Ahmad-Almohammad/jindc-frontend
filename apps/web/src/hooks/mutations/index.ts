@@ -5,3 +5,5 @@ export * from "./use-resend-otp";
 export * from "./use-reset-password";
 export * from "./use-login";
 export * from "./use-verify-otp";
+export * from "./use-update-current-citizen-phone";
+

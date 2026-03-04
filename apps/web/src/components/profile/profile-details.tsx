@@ -1,5 +1,7 @@
 "use client";
 
+import { useGetCurrentCitizenProfile } from "@/hooks";
+import { useUpdateCurrentCitizenPhone } from "@/hooks";
 import { ProfileDetailsSchema, profileDetailsSchema } from "@/schemas";
 import { Button } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -7,40 +9,70 @@ import { useI18n } from "@workspace/i18n";
 import { SelectOption } from "@workspace/types";
 import { CustomDropdown, CustomInput } from "@workspace/ui";
 import { IdCard } from "lucide-react";
-import React from "react";
+import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
+import {
+  getCountries,
+  getCountryCallingCode,
+} from "react-phone-number-input/input";
 
 export function ProfileDetails() {
   const { locale } = useI18n();
   const { personalInfo } = locale.web.profile;
   const { buttons } = locale.common.global;
 
-  const countries: SelectOption[] = [
-    { id: "+962", label: "الأردن (+962)" },
-    { id: "+966", label: "السعودية (+966)" },
-    { id: "+971", label: "الإمارات (+971)" },
-    { id: "+974", label: "قطر (+974)" },
-    { id: "+965", label: "الكويت (+965)" },
-    { id: "+973", label: "البحرين (+973)" },
-    { id: "+968", label: "عمان (+968)" },
-    { id: "+20", label: "مصر (+20)" },
-  ];
+  const { data: profileResponse } = useGetCurrentCitizenProfile();
+  const profile = profileResponse?.data;
+
+  // Build country calling codes from library (no custom translation)
+  const countries: SelectOption[] = useMemo(
+    () =>
+      getCountries().map((isoCode) => {
+        const callingCode = getCountryCallingCode(isoCode);
+        return {
+          id: `+${callingCode}`,
+          label: `${isoCode} (+${callingCode})`,
+        };
+      }),
+    [],
+  );
+
+  const initialValues = useMemo<ProfileDetailsSchema>(() => {
+    const fullName = profile?.full_name ?? "";
+    const email = profile?.email ?? "";
+
+    // For now, account type and defaults are static; phone can be entered by user
+    const accountType = "زائر";
+    const countryCode = "+962";
+    const phoneNumber = "";
+
+    return {
+      accountType,
+      countryCode,
+      email,
+      fullName,
+      phoneNumber,
+    };
+  }, [profile]);
 
   const { control, handleSubmit, reset } = useForm<ProfileDetailsSchema>({
     mode: "all",
     resolver: zodResolver(profileDetailsSchema({ locale })),
-    defaultValues: {
-      fullName: "أحمد محمد العلي",
-      email: "ahmed.mohammed@example.com",
-      accountType: "زائر",
-      countryCode: "+962",
-      phoneNumber: "791234567",
-    },
+    defaultValues: initialValues,
   });
 
-  const onSubmit = (data: ProfileDetailsSchema) => {
-    // TODO: integrate with real profile update API
-    console.log("Profile details submit", data);
+  const { mutateAsync: updatePhone, isPending } =
+    useUpdateCurrentCitizenPhone();
+
+  useEffect(() => {
+    if (profile) {
+      reset(initialValues);
+    }
+  }, [profile, initialValues, reset]);
+
+  const onSubmit = async (data: ProfileDetailsSchema) => {
+    const fullPhone = `${data.countryCode}${data.phoneNumber}`;
+    await updatePhone({ phone_number: fullPhone });
   };
 
   return (
@@ -102,19 +134,16 @@ export function ProfileDetails() {
         <Button
           type="button"
           variant="flat"
-          onPress={() =>
-            reset({
-              fullName: "أحمد محمد العلي",
-              email: "ahmed.mohammed@example.com",
-              accountType: "زائر",
-              countryCode: "+962",
-              phoneNumber: "791234567",
-            })
-          }
+          onPress={() => reset(initialValues)}
         >
           {buttons.reset}
         </Button>
-        <Button type="submit" color="primary">
+        <Button
+          type="submit"
+          color="primary"
+          isLoading={isPending}
+          isDisabled={isPending}
+        >
           {buttons.save}
         </Button>
       </div>

@@ -18,6 +18,8 @@ export enum BackendEndpoints {
   GET_USER_DETAILS = "/auth/users/USER_ID/",
   GET_CURRENT_USER_PROFILE = "/auth/profile/",
   UPDATE_USER_ROLES = "/auth/users/USER_ID/roles/",
+  UPDATE_CURRENT_USER_PROFILE = "/auth/profile/update/",
+
   GET_ROLES = "/auth/roles/",
   GET_ROLE_DETAILS = "/auth/roles/ROLE_ID/",
   CREATE_ROLE = "/auth/roles/",
