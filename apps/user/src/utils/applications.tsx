@@ -1,3 +1,4 @@
+import { Lang, localize } from "@workspace/i18n";
 import type { ReviewPoolItem, ReviewPoolPlacement } from "@workspace/types";
 import {
   BookOpen,
@@ -58,6 +59,8 @@ export function getPoolItemTypeIcon(item: ReviewPoolItem): React.ReactElement {
 export function getPlacementDisplayLabel({
   placement,
   labels,
+  lang,
+  contentTypeDisplay,
 }: {
   placement?: ReviewPoolPlacement;
   labels: {
@@ -66,12 +69,13 @@ export function getPlacementDisplayLabel({
     mainTopic: string;
     section?: string;
   };
+  lang: Lang;
+  contentTypeDisplay?: string;
 }): string {
   const rawType =
     placement?.place_info?.type ??
     placement?.place_type ??
     placement?.entity_type;
-
   switch (rawType) {
     case "mainpage":
     case "main":
@@ -79,6 +83,9 @@ export function getPlacementDisplayLabel({
     case "govpage":
     case "gov":
     case "governorate":
+      if (contentTypeDisplay === "kpiwithtrends") {
+        return `${labels.governorate}-${localize({ object: placement?.place_info, key: "name", lang }) ?? "—"}`;
+      }
       return labels.governorate;
     case "topic":
       return labels.mainTopic;

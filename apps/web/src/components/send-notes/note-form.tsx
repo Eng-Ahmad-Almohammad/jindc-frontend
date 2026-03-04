@@ -23,7 +23,6 @@ export function NoteForm() {
     resolver: zodResolver(notesSchema({ errorMessages })),
   });
   const { data: categories } = useGetCategories();
-  console.log(categories);
   const { name, email, subject, noteText, send, cancel, subjectType } =
     locale.web.sendNotes;
 

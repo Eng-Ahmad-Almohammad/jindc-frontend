@@ -31,16 +31,17 @@ export function Dataset({ details }: { details: ReviewPoolItem }) {
     content: React.ReactNode;
     isSpanned?: boolean;
   }[] = [
+       {
+      icon: <Table2 className="size-4 shrink-0" />,
+      title: datasetDetails.arabicName,
+      content: content?.name_ar ?? "—",
+    },
     {
       icon: <Table2 className="size-4 shrink-0" />,
-      title: datasetDetails.tableName,
-      content:
-        localize({
-          object: content ?? undefined,
-          key: "name",
-          lang,
-        }) ?? "—",
+      title: datasetDetails.englishName,
+      content: content?.name_en ?? "—",
     },
+
     {
       icon: <Pin className="size-4 shrink-0" />,
       title: datasetDetails.placement,
