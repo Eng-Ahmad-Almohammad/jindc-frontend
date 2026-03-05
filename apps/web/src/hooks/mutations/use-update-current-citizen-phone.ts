@@ -1,26 +1,15 @@
 "use client";
 
+import { apiPatch } from "@/api";
 import { BASE_BACKEND_API } from "@/constants";
 import { useMutation } from "@tanstack/react-query";
-import { CustomResponse, apiPatch } from "@workspace/api";
+import { CustomResponse } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-
-type UpdateCurrentCitizenPhoneRequest = {
-  phone_number: string;
-};
-
-type CurrentCitizenProfile = {
-  id: string;
-  email: string | null;
-  full_name: string;
-  phone_number: string | null;
-  identity_number: string | null;
-  birthdate: string;
-  is_active: boolean;
-  created_at: string;
-  updated_at: string;
-};
+import {
+  CurrentCitizenProfile,
+  UpdateCurrentCitizenPhoneRequest,
+} from "@workspace/types";
 
 export function useUpdateCurrentCitizenPhone() {
   const { lang } = useI18n();
@@ -41,4 +30,3 @@ export function useUpdateCurrentCitizenPhone() {
     },
   });
 }
-

@@ -23,6 +23,7 @@ export function ProfileDetails() {
 
   const { data: profileResponse } = useGetCurrentCitizenProfile();
   const profile = profileResponse?.data;
+  console.log(profileResponse);
 
   // Build country calling codes from library (no custom translation)
   const countries: SelectOption[] = useMemo(
@@ -41,10 +42,24 @@ export function ProfileDetails() {
     const fullName = profile?.full_name ?? "";
     const email = profile?.email ?? "";
 
-    // For now, account type and defaults are static; phone can be entered by user
+    const rawPhone = profile?.phone_number ?? "";
+
+    let countryCode = "+962";
+    let phoneNumber = "";
+
+    if (rawPhone) {
+      const match = countries.find((option) => rawPhone.startsWith(option.id));
+
+      if (match) {
+        countryCode = match.id;
+        phoneNumber = rawPhone.slice(match.id.length);
+      } else {
+        // Fallback: strip leading "+" and use the rest as local number
+        phoneNumber = rawPhone.replace(/^\+/, "");
+      }
+    }
+
     const accountType = "زائر";
-    const countryCode = "+962";
-    const phoneNumber = "";
 
     return {
       accountType,
@@ -53,7 +68,7 @@ export function ProfileDetails() {
       fullName,
       phoneNumber,
     };
-  }, [profile]);
+  }, [profile, countries]);
 
   const { control, handleSubmit, reset } = useForm<ProfileDetailsSchema>({
     mode: "all",
@@ -109,14 +124,13 @@ export function ProfileDetails() {
           name="countryCode"
           label={personalInfo.countryCode}
           options={countries}
-          classNames={{ trigger: "bg-white" }}
+          classNames={{ trigger: "bg-white rounded-lg" }}
         />
 
         <CustomInput<ProfileDetailsSchema>
           control={control}
           name="phoneNumber"
           label={personalInfo.phoneNumber}
-          placeholder="791234567"
           classNames={{ inputWrapper: "bg-white" }}
         />
 

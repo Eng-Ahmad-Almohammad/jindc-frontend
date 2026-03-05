@@ -1,0 +1,14 @@
+export type CurrentCitizenProfile = {
+  id: string;
+  email: string | null;
+  full_name: string;
+  phone_number: string | null;
+  identity_number: string | null;
+  birthdate: string;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+};
+export type UpdateCurrentCitizenPhoneRequest = {
+  phone_number: string;
+};

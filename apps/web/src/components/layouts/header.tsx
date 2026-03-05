@@ -41,14 +41,19 @@ export function Header() {
     }
 
     return (
-      <div className="flex max-w-[220px] items-center gap-2 rounded-full bg-content1 px-3 py-1">
+      <div
+        className="flex max-w-[220px] items-center cursor-pointer gap-2 rounded-full bg-content1 px-3 py-1"
+        onClick={() => {
+          push({ href: WebRoutes.PROFILE_DETAILS_PAGE });
+        }}
+      >
         <span className="flex size-6 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground uppercase">
           {fullName.charAt(0)}
         </span>
         <span className="truncate text-sm font-medium">{fullName}</span>
       </div>
     );
-  }, [session?.user?.full_name, status]);
+  }, [session?.user?.full_name, status, push]);
 
   return (
     <HeaderWrapper>
