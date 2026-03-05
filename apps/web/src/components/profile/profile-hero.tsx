@@ -1,5 +1,6 @@
 "use client";
 
+import { useGetCurrentCitizenProfile } from "@/hooks";
 import { Divider, Tab, Tabs } from "@heroui/react";
 import { UserRoutes, WebRoutes } from "@workspace/constants";
 import { useCustomRouter, useWindowSize } from "@workspace/hooks";
@@ -18,6 +19,8 @@ export function ProfileHero() {
   const { personalInfo, resetPassword, followings, deleteAccount, title } =
     locale.web.profile;
   const { home } = locale.common.global.breadcrumbs;
+  const { data: profileResponse } = useGetCurrentCitizenProfile();
+  const profile = profileResponse?.data;
 
   const tabs = useMemo(
     () => [
@@ -77,11 +80,11 @@ export function ProfileHero() {
       <div className="mt-2 flex flex-col gap-1">
         {/* TODO: Replace static data with real user info when available */}
         <h1 className="text-2xl font-semibold text-foreground">
-          أحمد محمد العلي
+          {profile?.full_name}
         </h1>
         <p className="text-small text-default-500 flex items-center gap-2">
           <Mail size={16} />
-          ahmed.mohammed@example.com
+          {profile?.email}
         </p>
       </div>
 

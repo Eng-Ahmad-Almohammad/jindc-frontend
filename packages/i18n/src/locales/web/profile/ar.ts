@@ -8,6 +8,7 @@ export const profileAr = {
     countryCode: "رمز الدولة",
     phoneNumber: "رقم الهاتف",
     accountType: "نوع الحساب",
+    accountTypeVisitor: "زائر",
   },
   resetPassword: {
     title: "تغيير كلمة المرور",

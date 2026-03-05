@@ -1,4 +1,4 @@
-import { LandingHero, ProfileHero } from "@/components";
+import { LandingHero, ProfileAuthGuard, ProfileHero } from "@/components";
 import { LayoutCustomProps } from "@workspace/types";
 import React from "react";
 
@@ -9,8 +9,10 @@ export default async function Layout({
     <>
       <LandingHero />
       <main className="container mx-auto flex flex-col gap-4 p-5 w-full max-w-7xl pb-20">
-        <ProfileHero />
-        {children}
+        <ProfileAuthGuard>
+          <ProfileHero />
+          {children}
+        </ProfileAuthGuard>
       </main>
     </>
   );

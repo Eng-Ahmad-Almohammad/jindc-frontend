@@ -3,7 +3,7 @@
 import { useGetCurrentCitizenProfile } from "@/hooks";
 import { useUpdateCurrentCitizenPhone } from "@/hooks";
 import { ProfileDetailsSchema, profileDetailsSchema } from "@/schemas";
-import { Button } from "@heroui/react";
+import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
 import { SelectOption } from "@workspace/types";
@@ -11,10 +11,24 @@ import { CustomDropdown, CustomInput } from "@workspace/ui";
 import { IdCard } from "lucide-react";
 import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
-import {
-  getCountries,
-  getCountryCallingCode,
-} from "react-phone-number-input/input";
+import { getCountries, getCountryCallingCode } from "react-phone-number-input/input";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 export function ProfileDetails() {
   const { locale } = useI18n();
@@ -23,12 +37,11 @@ export function ProfileDetails() {
 
   const { data: profileResponse } = useGetCurrentCitizenProfile();
   const profile = profileResponse?.data;
-  console.log(profileResponse);
 
   // Build country calling codes from library (no custom translation)
   const countries: SelectOption[] = useMemo(
     () =>
-      getCountries().map((isoCode) => {
+      getCountries()?.map((isoCode) => {
         const callingCode = getCountryCallingCode(isoCode);
         return {
           id: `+${callingCode}`,
@@ -59,7 +72,7 @@ export function ProfileDetails() {
       }
     }
 
-    const accountType = "زائر";
+    const accountType = personalInfo?.accountTypeVisitor;
 
     return {
       accountType,
@@ -68,7 +81,7 @@ export function ProfileDetails() {
       fullName,
       phoneNumber,
     };
-  }, [profile, countries]);
+  }, [profile, countries, personalInfo]);
 
   const { control, handleSubmit, reset } = useForm<ProfileDetailsSchema>({
     mode: "all",
@@ -87,7 +100,14 @@ export function ProfileDetails() {
 
   const onSubmit = async (data: ProfileDetailsSchema) => {
     const fullPhone = `${data.countryCode}${data.phoneNumber}`;
-    await updatePhone({ phone_number: fullPhone });
+    const response = await updatePhone({ phone_number: fullPhone });
+
+    if (response?.message) {
+      addToast({
+        title: response.message,
+        color: response.success ? "success" : "danger",
+      });
+    }
   };
 
   return (

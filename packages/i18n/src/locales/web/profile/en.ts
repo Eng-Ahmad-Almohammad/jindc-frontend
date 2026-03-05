@@ -8,6 +8,7 @@ export const profileEn = {
     countryCode: "Country code",
     phoneNumber: "Phone number",
     accountType: "Account type",
+    accountTypeVisitor: "Visitor",
   },
   resetPassword: {
     title: "Reset Password",
