@@ -8,7 +8,7 @@ import {
 import { Button, Progress, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
-import { CustomInput } from "@workspace/ui";
+import {  PasswordInput } from "@workspace/ui";
 import { Lock } from "lucide-react";
 import React, { useMemo } from "react";
 import { useForm } from "react-hook-form";
@@ -20,23 +20,16 @@ export function ProfileResetPassword() {
 
   const { mutateAsync: changePassword, isPending } =
     useChangeCurrentCitizenPassword();
-
-  const {
-    control,
-    handleSubmit,
-    watch,
-    reset,
-    setError,
-  } = useForm<ProfileResetPasswordSchema>({
-    mode: "all",
-    resolver: zodResolver(profileResetPasswordSchema({ locale })),
-    defaultValues: {
-      currentPassword: "",
-      newPassword: "",
-      confirmPassword: "",
-    },
-  });
-
+  const { control, handleSubmit, watch, reset, setError } =
+    useForm<ProfileResetPasswordSchema>({
+      mode: "all",
+      resolver: zodResolver(profileResetPasswordSchema({ locale })),
+      defaultValues: {
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      },
+    });
   const newPasswordValue = watch("newPassword");
 
   const passwordStrength = useMemo(() => {
@@ -50,31 +43,37 @@ export function ProfileResetPassword() {
   }, [newPasswordValue]);
 
   const onSubmit = async (data: ProfileResetPasswordSchema) => {
-    const response = await changePassword({ data });
-
-    if (response?.error?.errors?.length) {
-      response.error.errors.forEach((error) => {
-        if (!error.attr) return;
-
-        if (error.attr === "old_password") {
-          setError("currentPassword", {
-            type: "server",
-            message: error.detail,
-          });
-        }
-
-        if (error.attr === "new_password") {
-          setError("newPassword", {
-            type: "server",
-            message: error.detail,
-          });
-        }
+    if (passwordStrength < 4) {
+      setError("newPassword", {
+        type: "manual",
+        message: resetPassword.weakPassword,
       });
+      return;
     }
 
-    if (response?.message) {
+    const response = await changePassword({ data });
+    const error = response?.error as
+      | {
+          detail?: string;
+          errors?: { attr?: string | null; detail?: string }[];
+        }
+      | undefined;
+
+    const isOldPasswordInvalid =
+      !response?.success &&
+      ((error?.errors &&
+        error.errors.some((item) => item.attr === "old_password")) ||
+        (!!error?.detail && !error?.errors?.length));
+
+    const toastTitle = response?.success
+      ? response?.message
+      : isOldPasswordInvalid
+        ? error?.detail || error?.errors?.[0]?.detail || response?.message
+        : error?.detail || error?.errors?.[0]?.detail || response?.message;
+
+    if (toastTitle) {
       addToast({
-        title: response.message,
+        title: toastTitle,
         color: response.success ? "success" : "danger",
       });
     }
@@ -99,29 +98,29 @@ export function ProfileResetPassword() {
       </h2>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <CustomInput<ProfileResetPasswordSchema>
+        <PasswordInput<ProfileResetPasswordSchema>
           control={control}
           name="currentPassword"
           label={resetPassword.currentPassword}
-          type="password"
+          isRequired
           className="md:col-span-2"
           classNames={{ inputWrapper: "bg-white" }}
         />
 
-        <CustomInput<ProfileResetPasswordSchema>
+        <PasswordInput<ProfileResetPasswordSchema>
           control={control}
           name="newPassword"
           label={resetPassword.newPassword}
-          type="password"
-          description={resetPassword.helperText}
+          isRequired
           classNames={{ inputWrapper: "bg-white" }}
+          description={resetPassword.helperText}
         />
 
-        <CustomInput<ProfileResetPasswordSchema>
+        <PasswordInput<ProfileResetPasswordSchema>
           control={control}
           name="confirmPassword"
           label={resetPassword.confirmPassword}
-          type="password"
+          isRequired
           classNames={{ inputWrapper: "bg-white" }}
         />
       </div>
@@ -132,6 +131,10 @@ export function ProfileResetPassword() {
           aria-label="password-strength"
           value={(passwordStrength / 4) * 100}
           className="max-w-full"
+          color="primary"
+          classNames={{
+            indicator: "bg-[var(--color-orange-1)]",
+          }}
         />
       </div>
 
