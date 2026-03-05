@@ -7,7 +7,6 @@ export enum BackendEndpoints {
   REGISTER = "/auth/register/",
   VERIFY_OTP = "/auth/verify-otp/",
   RESEND_OTP = "/auth/resend-otp/",
-  FORGOT_PASSWORD = "/auth/forgot-password/",
   RESET_PASSWORD = "/auth/reset-password/",
   LOGOUT_KEYCLOAk = "/auth/keycloak/sso-logout/",
   LOGOUT = "/auth/logout/",

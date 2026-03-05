@@ -157,7 +157,7 @@ export const globalEn = {
     invalidTime: "Please select a time",
     timeToAfterTimeFrom: "End time must be after start time",
     required: "This field is required",
-    phone: "Phone number is invalid",
+    phone: "Phone number is invalid, must start with + and be 10-15 digits",
     email: "Email is invalid",
     invalidDecimal: "The input must be a decimal number",
     invalidInteger: "The input must be an integer number",

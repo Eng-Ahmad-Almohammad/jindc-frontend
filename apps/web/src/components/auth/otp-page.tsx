@@ -15,7 +15,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export function OtpPage() {
-  const { locale, lang } = useI18n();
+  const { locale } = useI18n();
   const { push } = useCustomRouter();
   const searchParams = useSearchParams();
   const [missingQueries, setMissingQueries] = useState(false);
@@ -95,34 +95,33 @@ export function OtpPage() {
 
     if (response?.success) {
       if (purpose === AuthPurpose.LOGIN) {
-        const accessToken = (response?.data as { access_token?: string })
-          ?.access_token;
-        const refreshToken = (response?.data as { refresh_token?: string })
-          ?.refresh_token;
+        const accessToken = response?.data?.access;
+        const refreshToken = response?.data?.refresh;
 
         if (accessToken && refreshToken) {
           await signIn("credentials", {
-            callbackUrl: `/${lang}${WebRoutes.HOME_PAGE}`,
-            redirect: true,
+            redirect: false,
             accessToken,
             refreshToken,
           });
+
+          setTimeout(() => {
+            push({ href: WebRoutes.HOME_PAGE });
+          }, 500);
         } else {
           setTimeout(() => {
             push({ href: WebRoutes.HOME_PAGE });
           }, 500);
         }
       } else if (purpose === AuthPurpose.PASSWORD_RESET) {
-        const token =
-          (response?.data as { token?: string })?.token ??
-          (response?.data as { reset_token?: string })?.reset_token;
+        const resetToken = response?.data?.reset_token;
 
-        if (token) {
+        if (resetToken) {
           setTimeout(() => {
             push({
               href: WebRoutes.RESET_PASS_PAGE,
               options: {
-                params: { [PreservedKeys.RESET_TOKEN]: token },
+                params: { [PreservedKeys.RESET_TOKEN]: resetToken },
                 preserveParams: true,
               },
             });
@@ -132,9 +131,9 @@ export function OtpPage() {
             push({ href: WebRoutes.LOGIN_PAGE });
           }, 500);
         }
-      } else {
+      } else if (purpose === AuthPurpose.REGISTER) {
         setTimeout(() => {
-          push({ href: WebRoutes.HOME_PAGE });
+          push({ href: WebRoutes.LOGIN_PAGE });
         }, 500);
       }
     }
