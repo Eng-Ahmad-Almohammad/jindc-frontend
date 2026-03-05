@@ -10,8 +10,8 @@ export function useSplash() {
   const { lang } = useI18n();
   const searchParams = useSearchParams();
 
-  const accessToken = searchParams.get(PreservedKeys.ACCESS_TOKEN);
-  const refreshToken = searchParams.get(PreservedKeys.REFRESH_TOKEN);
+  const accessToken = searchParams.get(PreservedKeys.ADMIN_ACCESS_TOKEN);
+  const refreshToken = searchParams.get(PreservedKeys.ADMIN_REFRESH_TOKEN);
 
   useEffect(() => {
     if (accessToken && refreshToken) {

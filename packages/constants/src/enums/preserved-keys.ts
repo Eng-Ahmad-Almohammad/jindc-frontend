@@ -12,6 +12,8 @@ export enum PreservedKeys {
   SEARCH_STORAGE_KEY = "search-storage-key",
   ACCESS_TOKEN = "access-token",
   REFRESH_TOKEN = "refresh-token",
+  ADMIN_ACCESS_TOKEN = "access_token",
+  ADMIN_REFRESH_TOKEN = "refresh_token",
   ERROR_MESSAGE = "error-message",
   LANG = "lang",
   AUTH_STORAGE_KEY = "auth-storage-key",
