@@ -11,24 +11,10 @@ import { CustomDropdown, CustomInput } from "@workspace/ui";
 import { IdCard } from "lucide-react";
 import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
-import { getCountries, getCountryCallingCode } from "react-phone-number-input/input";
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+import {
+  getCountries,
+  getCountryCallingCode,
+} from "react-phone-number-input/input";
 
 export function ProfileDetails() {
   const { locale } = useI18n();
