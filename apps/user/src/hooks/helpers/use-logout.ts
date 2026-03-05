@@ -9,6 +9,7 @@ import {
   PreservedKeys,
   UserRoutes,
 } from "@workspace/constants";
+import { clearSessionInactivityState } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { signOut } from "next-auth/react";
 
@@ -17,6 +18,8 @@ export function useLogout() {
 
   return useMutation({
     mutationFn: async () => {
+      clearSessionInactivityState({});
+
       const accessToken = await getCookieAction({
         key: PreservedKeys.ACCESS_TOKEN,
       });

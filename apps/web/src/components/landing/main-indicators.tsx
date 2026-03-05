@@ -51,16 +51,34 @@ export function MainIndicators({
   });
 
   const getCurrentPeriodValue = useMemo(() => {
-    return (period?: string) => {
+    return (
+      period?: string,
+      {
+        currentYear,
+        currentQuarter,
+      }: { currentYear?: string; currentQuarter?: string } = {},
+    ) => {
       if (!period) return "";
-      return getCurrentPeriod(period, lang);
+      return getCurrentPeriod(period, lang, {
+        currentYear,
+        currentQuarter,
+      });
     };
   }, [lang]);
 
   const getPreviousPeriodValue = useMemo(() => {
-    return (period: string) => {
+    return (
+      period: string,
+      {
+        currentYear,
+        currentQuarter,
+      }: { currentYear?: string; currentQuarter?: string } = {},
+    ) => {
       if (!period) return "";
-      return getPreviousPeriod(period, lang);
+      return getPreviousPeriod(period, lang, {
+        currentYear,
+        currentQuarter,
+      });
     };
   }, [lang]);
 
@@ -93,6 +111,14 @@ export function MainIndicators({
                 indicator?.change !== null &&
                 indicator?.change !== undefined &&
                 indicator?.change >= 0;
+              const hasChangeValue =
+                indicator?.change !== null && indicator?.change !== undefined;
+              const changeColor =
+                hasChangeValue
+                  ? isPositive
+                    ? indicator?.positive_change_color || "#16a34a"
+                    : indicator?.negative_change_color || "#dc2626"
+                  : "#6b7280";
 
               return (
                 <CarouselSlide
@@ -154,33 +180,36 @@ export function MainIndicators({
                         </p>
                       </div>
                       <p className="text-start text-sm text-gray-500 col-span-2  dark:text-gray-400">
-                        {getCurrentPeriodValue(indicator?.refresh_period)}
+                        {getCurrentPeriodValue(indicator?.refresh_period, {
+                          currentYear: indicator?.current_year,
+                          currentQuarter: indicator?.current_quarter,
+                        })}
                       </p>
 
-                      {indicator?.change !== null && indicator?.changeColor && (
-                        <div className="flex justify-end">
-                          <div
-                            className={`flex flex-row-reverse items-center gap-1 p-1 rounded-full  text-xs h-fit border`}
-                            style={{
-                              backgroundColor: `${indicator.changeColor}20`, // 20 = ~12% opacity
-                              borderColor: indicator.changeColor,
-                              color: indicator.changeColor,
-                            }}
-                          >
-                            <ArrowUp
-                              className={cn(
-                                "size-3",
-                                !isPositive && "rotate-180",
-                              )}
-                            />
+                      <div className="flex justify-end">
+                        <div
+                          className={`flex flex-row-reverse items-center gap-1 p-1 rounded-full  text-xs h-fit border`}
+                          style={{
+                            backgroundColor: `${changeColor}20`, // 20 = ~12% opacity
+                            borderColor: changeColor,
+                            color: changeColor,
+                          }}
+                        >
+                          <ArrowUp
+                            className={cn(
+                              "size-3",
+                              hasChangeValue && !isPositive && "rotate-180",
+                            )}
+                          />
 
-                            <span>
-                              {isPositive ? "+" : ""}
-                              {indicator?.change?.toLocaleString()}
-                            </span>
-                          </div>
+                          <span>
+                            {hasChangeValue && isPositive ? "+" : ""}
+                            {hasChangeValue
+                              ? indicator?.change?.toLocaleString()
+                              : "-"}
+                          </span>
                         </div>
-                      )}
+                      </div>
                     </CardBody>
 
                     <Divider className=" bg-gray-300 visible" />
@@ -189,6 +218,10 @@ export function MainIndicators({
                       <p>
                         {getPreviousPeriodValue(
                           indicator?.refresh_period ?? "",
+                          {
+                            currentYear: indicator?.current_year,
+                            currentQuarter: indicator?.current_quarter,
+                          },
                         )}
                       </p>
                       <p>

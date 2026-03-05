@@ -18,9 +18,10 @@ import {
 } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
+import { ColorPickersPresets } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import {
-  CustomColorPicker,
+  ChangeColorPicker,
   IconPicker,
   MultilingualInput,
 } from "@workspace/ui";
@@ -45,10 +46,17 @@ export function UpdateTrendingKpiModal() {
   const { mutateAsync: updateTrendingKPIRequest, isPending: isUpdating } =
     useUpdateTrendingKPI();
 
-  const { control, handleSubmit, reset } = useForm({
+  const { control, handleSubmit, reset, watch, setValue } = useForm({
     mode: "all",
     resolver: zodResolver(updateTrendingKPISchema({ locale })),
+    defaultValues: {
+      positive_change_color: ColorPickersPresets[0],
+      negative_change_color: ColorPickersPresets[1],
+    },
   });
+
+  const positiveChangeColor = watch("positive_change_color");
+  const negativeChangeColor = watch("negative_change_color");
 
   useEffect(() => {
     if (!selectedTrendingKpi || !isUpdateModalOpen) return;
@@ -113,7 +121,7 @@ export function UpdateTrendingKpiModal() {
             isRequiredAr
             isRequiredEn
             label={addNewKPI.enterKPIName}
-            className="md:col-span-3"
+            className="md:col-span-6"
             inputProps={{
               maxLength: 100,
             }}
@@ -149,22 +157,6 @@ export function UpdateTrendingKpiModal() {
             }}
             withCounter
           />
-
-          <div className="flex flex-col justify-around py-6 md:col-span-3">
-            <CustomColorPicker
-              control={control}
-              name="positive_change_color"
-              label={addNewKPI.selectPositiveChangeColor}
-              className="md:col-span-2"
-            />
-
-            <CustomColorPicker
-              control={control}
-              name="negative_change_color"
-              label={addNewKPI.selectNegativeChangeColor}
-              className="md:col-span-2"
-            />
-          </div>
 
           <MultilingualInput
             inputType="input"
@@ -213,6 +205,12 @@ export function UpdateTrendingKpiModal() {
               minRows: 4,
             }}
             withCounter
+          />
+
+          <ChangeColorPicker
+            positiveChangeColor={positiveChangeColor ?? ""}
+            negativeChangeColor={negativeChangeColor ?? ""}
+            setValue={setValue}
           />
 
           <IconPicker

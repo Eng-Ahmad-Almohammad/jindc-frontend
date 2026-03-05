@@ -94,6 +94,7 @@ export function SectionTrendingKpisTab({ sectionId }: { sectionId: string }) {
 
       <TrendingKPIsListings
         topic_id={sectionId}
+        place_id={topic?.id || ""}
         place="topic"
         workflow_status={filters?.workflow_status}
       />

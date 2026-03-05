@@ -41,7 +41,7 @@ export function useGetTrendingKPIs({
           limit: pageSize,
           offset: 0,
           ...(place ? { place } : {}),
-          ...(topic_id ? { topic_id } : {}),
+          ...(place_id ? { place_id } : {}),
           ...(topic_id ? { topic_id } : {}),
           ...(workflow_status ? { workflow_status } : {}),
         },

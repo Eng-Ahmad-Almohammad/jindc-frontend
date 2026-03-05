@@ -7,7 +7,7 @@ import { Button, Divider, addToast } from "@heroui/react";
 import { InputOtp } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PreservedKeys, WebRoutes } from "@workspace/constants";
-import { useCustomRouter } from "@workspace/hooks";
+import { startSessionInactivityTimer, useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
@@ -104,6 +104,7 @@ export function OtpPage() {
             accessToken,
             refreshToken,
           });
+          startSessionInactivityTimer({});
 
           setTimeout(() => {
             push({ href: WebRoutes.HOME_PAGE });

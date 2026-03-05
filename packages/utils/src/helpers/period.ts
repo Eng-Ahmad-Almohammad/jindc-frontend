@@ -13,17 +13,24 @@ const getArabicQuarterOrdinal = (quarter: number): string => {
 export const getCurrentPeriod = (
   period: Exclude<string, undefined>,
   lang: "ar" | "en",
+  {
+    currentYear,
+    currentQuarter,
+  }: {
+    currentYear?: string;
+    currentQuarter?: string;
+  } = {},
 ): string => {
   const now = new Date();
 
   if (period === "year") {
-    const year = now.getFullYear().toString();
+    const year = currentYear || now.getFullYear().toString();
     return lang === "ar" ? `سنة ${year}` : `year ${year}`;
   }
 
   if (period === "quarter") {
-    const quarter = Math.floor(now.getMonth() / 3) + 1;
-    const year = now.getFullYear();
+    const quarter = Number(currentQuarter) || Math.floor(now.getMonth() / 3) + 1;
+    const year = Number(currentYear) || now.getFullYear();
     return lang === "ar"
       ? `سنة ${year} الربع ${getArabicQuarterOrdinal(quarter)}`
       : `year ${year} Q${quarter}`;
@@ -36,19 +43,30 @@ export const getCurrentPeriod = (
 export const getPreviousPeriod = (
   period: Exclude<string, undefined>,
   lang: "ar" | "en",
+  {
+    currentYear,
+    currentQuarter,
+  }: {
+    currentYear?: string;
+    currentQuarter?: string;
+  } = {},
 ): string => {
   const now = new Date();
 
   if (period === "year") {
-    const year = (now.getFullYear() - 1).toString();
+    const baseYear = Number(currentYear) || now.getFullYear();
+    const year = (baseYear - 1).toString();
     return lang === "ar" ? `سنة ${year}` : `year ${year}`;
   }
 
   if (period === "quarter") {
-    const currentQuarter = Math.floor(now.getMonth() / 3) + 1;
-    const previousQuarter = currentQuarter === 1 ? 4 : currentQuarter - 1;
+    const currentQuarterValue =
+      Number(currentQuarter) || Math.floor(now.getMonth() / 3) + 1;
+    const currentYearValue = Number(currentYear) || now.getFullYear();
+    const previousQuarter =
+      currentQuarterValue === 1 ? 4 : currentQuarterValue - 1;
     const previousYear =
-      currentQuarter === 1 ? now.getFullYear() - 1 : now.getFullYear();
+      currentQuarterValue === 1 ? currentYearValue - 1 : currentYearValue;
     return lang === "ar"
       ? `سنة ${previousYear} الربع ${getArabicQuarterOrdinal(previousQuarter)}`
       : `year ${previousYear} Q${previousQuarter}`;
