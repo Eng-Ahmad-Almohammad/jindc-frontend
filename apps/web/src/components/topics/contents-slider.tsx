@@ -1,12 +1,12 @@
 "use client";
 
+import { Tooltip } from "@heroui/react";
 import { WindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Section, Topic } from "@workspace/types";
 import { Carousel, CarouselSlide, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
 import React, { Dispatch, SetStateAction } from "react";
-import { Tooltip } from "@heroui/react";
 
 export type ContentsSliderProps = {
   resources: (Topic | Section)[];
@@ -96,17 +96,20 @@ export function ContentsSlider({
                   )}
                 >
                   {LucideIcon && <LucideIcon className="size-7" />}
-                  <Tooltip content={
-                        <div className="max-w-xs whitespace-normal wrap-break-word">
-
-                    { localize({ lang, object: resource, key: "name" }) }</div>}>
-                  <h3
-                    className={cn(
-                      "text-start text-xl font-bold line-clamp-2",
-                      !LucideIcon && "col-span-2",
-                    )}
+                  <Tooltip
+                    content={
+                      <div className="max-w-xs whitespace-normal wrap-break-word">
+                        {localize({ lang, object: resource, key: "name" })}
+                      </div>
+                    }
                   >
-                    {localize({ lang, object: resource, key: "name" })}
+                    <h3
+                      className={cn(
+                        "text-start text-xl font-bold line-clamp-2",
+                        !LucideIcon && "col-span-2",
+                      )}
+                    >
+                      {localize({ lang, object: resource, key: "name" })}
                     </h3>
                   </Tooltip>
 
@@ -115,19 +118,23 @@ export function ContentsSlider({
                       resource?.children_hierarchy ||
                       (resource as Topic)?.sections ||
                       []
-                    )
-                      ?.slice(0, 4)
-                      ?.map((section, idx) => (
-                        <span key={section.id}>
-                          {localize({
-                            lang,
-                            object: section,
-                            key: "name",
-                          })}
+                    )?.map((section, idx) => (
+                      <span key={section.id}>
+                        {localize({
+                          lang,
+                          object: section,
+                          key: "name",
+                        })}
 
-                          {idx < 3 && ", "}
-                        </span>
-                      ))}
+                        {idx <
+                          (
+                            resource?.children_hierarchy ||
+                            (resource as Topic)?.sections ||
+                            []
+                          ).length -
+                            1 && ", "}
+                      </span>
+                    ))}
                   </p>
                 </CarouselSlide>
               );

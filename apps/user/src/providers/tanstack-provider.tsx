@@ -2,18 +2,32 @@
 
 import {
   MutationCache,
+  QueryCache,
   QueryClient,
   QueryClientProvider,
 } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { registerSessionActivity } from "@workspace/hooks";
 import React, { ReactNode, useState } from "react";
 
 export const TanStackProvider = ({ children }: { children: ReactNode }) => {
   const [queryClient] = useState(
     () =>
       new QueryClient({
+        queryCache: new QueryCache({
+          onSuccess: () => {
+            registerSessionActivity({});
+          },
+          onError: () => {
+            registerSessionActivity({});
+          },
+        }),
         mutationCache: new MutationCache({
+          onSuccess: () => {
+            registerSessionActivity({});
+          },
           onError: (error) => {
+            registerSessionActivity({});
             console.error("Error at TanStackProvider: ", error);
           },
         }),

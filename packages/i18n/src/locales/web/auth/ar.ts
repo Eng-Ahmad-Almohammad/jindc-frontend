@@ -18,6 +18,13 @@ export const authAr = {
     passwordConfirmation: "تأكيد كلمة المرور",
     captcha: "أنا لست روبوتاً",
     acceptTerms: "أوافق على الشروط والأحكام وسياسة الخصوصية",
+    passwordStrengthLabel: "قوة كلمة المرور",
+    passwordStrengthLevels: {
+      empty: "غير محددة",
+      weak: "ضعيفة",
+      medium: "متوسطة",
+      strong: "قوية",
+    },
     register: "تسجيل",
     alreadyHaveAccount: "لديك حساب بالفعل؟",
   },

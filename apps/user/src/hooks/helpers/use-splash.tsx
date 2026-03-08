@@ -1,6 +1,7 @@
 "use client";
 
 import { PreservedKeys, UserRoutes } from "@workspace/constants";
+import { startSessionInactivityTimer } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
@@ -15,6 +16,7 @@ export function useSplash() {
 
   useEffect(() => {
     if (accessToken && refreshToken) {
+      startSessionInactivityTimer({});
       signIn("credentials", {
         callbackUrl: `/${lang}${UserRoutes.HOME_PAGE}`,
         redirect: true,

@@ -44,24 +44,27 @@ export function SelectSupersetChartStep() {
   const supersetChartId = watch("superset_chart_id");
   const supersetChartName = watch("superset_chart_name");
   const sectionPlacements = watch("section_placements");
+  const topicPlacements = watch("topic_placements");
 
   const { addNewKPI } = locale.user.kpis;
 
   useEffect(() => {
+    const hasSelectedPlacePlacement =
+      trendingKpiDraft?.place === "gov"
+        ? (trendingKpiDraft?.topic_placements?.length || 0) > 0
+        : true;
+
     if (
       trendingKpiDraft?.superset_chart_id &&
       trendingKpiDraft?.superset_chart_name &&
-      (trendingKpiDraft?.place === "topic"
-        ? trendingKpiDraft?.section_placements?.length &&
-          trendingKpiDraft?.section_placements?.length > 0
-        : true)
+      hasSelectedPlacePlacement
     ) {
       setIsSafeToNavigate(true);
     } else {
       setIsSafeToNavigate(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [supersetChartId, supersetChartName, sectionPlacements]);
+  }, [supersetChartId, supersetChartName, sectionPlacements, topicPlacements]);
 
   return (
     <section className="w-full flex flex-col gap-5">
