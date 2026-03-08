@@ -12,3 +12,7 @@ export type CurrentCitizenProfile = {
 export type UpdateCurrentCitizenPhoneRequest = {
   phone_number: string;
 };
+export type ChangeCurrentCitizenPasswordRequest = {
+  old_password: string;
+  new_password: string;
+};

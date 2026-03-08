@@ -15,6 +15,8 @@ export const profileEn = {
     currentPassword: "Current password",
     newPassword: "New password",
     confirmPassword: "Confirm password",
+    weakPassword: "Password is too weak",
+    invalidCurrentPassword: "Invalid current password",
     helperText:
       "At least 8 characters, an uppercase letter, a number, and a special character (!@#$)",
     mismatch: "New password and confirmation do not match",
