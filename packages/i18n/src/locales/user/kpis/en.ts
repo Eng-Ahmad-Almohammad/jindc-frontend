@@ -38,6 +38,7 @@ export const kpisEn = {
     selectedUnit: "Selected Unit",
     selectedIcon: "Selected Icon",
     selectedPeriod: "Selected Refresh Period",
+    selectedPreviousValue: "Selected Previous Value",
     selectedPeriodicDuration: "Periodic Duration",
     selectedPositiveChangeColor: "Selected Color for Positive Change",
     selectedNegativeChangeColor: "Selected Color for Negative Change",

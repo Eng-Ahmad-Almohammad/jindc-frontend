@@ -37,12 +37,13 @@ export function CreateKPIHero() {
     const response = await createKPI({
       data: {
         ...kpiDraft,
+        previous_value: Number(kpiDraft?.previous_value),
         ...(kpiDraft?.refresh_period === "year"
           ? {
-              current_year: kpiDraft?.periodic_duration,
+              current_year: Number(kpiDraft?.periodic_duration),
             }
           : {
-              current_quarter: kpiDraft?.periodic_duration,
+              current_quarter: Number(kpiDraft?.periodic_duration),
             }),
       },
     });

@@ -27,6 +27,8 @@ export async function apiDelete<ResType>(
       //   next,
     });
 
+    const parsedResponse = await response?.json();
+
     if (response?.status === 401) {
       const tokens = await refreshAccessToken(props);
 
@@ -46,7 +48,7 @@ export async function apiDelete<ResType>(
     }
 
     return await responseInterceptor<ResType, null>({
-      response: response?.ok ? { success: true } : { success: false },
+      response: parsedResponse,
       request: props,
       locale,
     });
