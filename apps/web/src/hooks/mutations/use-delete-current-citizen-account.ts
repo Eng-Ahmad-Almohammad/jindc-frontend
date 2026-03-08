@@ -1,6 +1,6 @@
 "use client";
 
-import { apiDeleteWithBody } from "@/api";
+import { apiDelete } from "@/api";
 import { BASE_BACKEND_API } from "@/constants";
 import { useMutation } from "@tanstack/react-query";
 import { BackendEndpoints } from "@workspace/constants";
@@ -17,7 +17,7 @@ export function useDeleteCurrentCitizenAccount() {
         password: await encryptAuthValue(password),
       };
 
-      const response = await apiDeleteWithBody<
+      const response = await apiDelete<
         null,
         DeleteCurrentCitizenAccountRequest
       >({
@@ -31,4 +31,3 @@ export function useDeleteCurrentCitizenAccount() {
     },
   });
 }
-
