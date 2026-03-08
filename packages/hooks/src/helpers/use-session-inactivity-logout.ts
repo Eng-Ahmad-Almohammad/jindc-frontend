@@ -5,15 +5,14 @@ import {
   SessionInactivityTimeoutInMs,
   UserActivityThrottleInMs,
 } from "@workspace/constants";
-import { useEffect, useRef } from "react";
-
 import {
   clearSessionInactivityState,
   getSessionInactivityState,
   hasSessionInactivityExpired,
   registerSessionActivity,
   startSessionInactivityTimer,
-} from "./session-inactivity";
+} from "@workspace/hooks";
+import { useEffect, useRef } from "react";
 
 export function useSessionInactivityLogout({
   isAuthenticated,
