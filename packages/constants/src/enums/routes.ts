@@ -22,6 +22,12 @@ export enum WebRoutes {
   POLICIES_PAGE = "/policies/POLICY_SLUG",
   PLATFORMS_PAGE = "/platforms/PLATFORM_ID",
   STATISTICAL_CALENDAR_PAGE = "/calendar",
+
+  // profile
+  PROFILE_DETAILS_PAGE = "/profile",
+  PROFILE_RESET_PASSWORD_PAGE = "/profile/reset-password",
+  PROFILE_FOLLOWINGS_PAGE = "/profile/followings",
+  PROFILE_DELETE_ACCOUNT_PAGE = "/profile/delete-account",
 }
 
 export enum UserRoutes {

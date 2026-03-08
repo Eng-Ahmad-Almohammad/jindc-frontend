@@ -145,7 +145,6 @@ export function EventFormContent({
           control={control}
           name="event_color"
           label={modal.eventColor}
-          description={modal.eventColor}
           defaultValue="#10b981"
           onChange={(value: string) => setValue("event_color", value)}
         />

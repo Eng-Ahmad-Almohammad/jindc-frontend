@@ -67,7 +67,7 @@ export const calenderAr = {
     eventLocation: "موقع الحدث",
     eventType: "نوع الحدث",
     eventCategory: "تصنيف الحدث",
-    eventColor: "اللون الحدث",
+    eventColor: "لون الحدث",
     mainTopic: "الموضوع الرئيسي",
     subTopic: "الموضوع الفرعي",
     noItems: "لا توجد عناصر.",

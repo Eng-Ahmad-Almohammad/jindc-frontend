@@ -4,6 +4,7 @@ import { govAr, govEn } from "./gov";
 import { headerAr, headerEn } from "./header";
 import { landingPageAr, landingPageEn } from "./landing-page";
 import { mainTopicsAr, mainTopicsEn } from "./main-topic";
+import { profileAr, profileEn } from "./profile";
 import { sectionAr, sectionEn } from "./section";
 import { sendNotesAr, sendNotesEn } from "./send-notes";
 
@@ -16,6 +17,7 @@ export const webAr = {
   section: sectionAr,
   gov: govAr,
   sendNotes: sendNotesAr,
+  profile: profileAr,
 };
 
 export const webEn = {
@@ -27,4 +29,5 @@ export const webEn = {
   section: sectionEn,
   gov: govEn,
   sendNotes: sendNotesEn,
+  profile: profileEn,
 };
