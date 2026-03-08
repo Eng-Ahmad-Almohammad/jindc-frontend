@@ -3,6 +3,7 @@
 import { useRegister } from "@/hooks";
 import { SignUpSchema, signUpSchema } from "@/schemas";
 import { AuthPurpose } from "@/types";
+import { getPasswordStrength, PasswordStrengthLevel } from "@/utils";
 import { addToast } from "@heroui/react";
 import { Button } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,12 +16,21 @@ import {
   CustomInput,
   PasswordInput,
 } from "@workspace/ui";
+import { useTheme } from "next-themes";
 import React from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useForm } from "react-hook-form";
 
+const PasswordStrengthStyles: Record<PasswordStrengthLevel, string> = {
+  empty: "bg-default-200",
+  weak: "bg-danger",
+  medium: "bg-warning",
+  strong: "bg-success",
+} as const;
+
 export function RegisterPage() {
-  const { locale } = useI18n();
+  const { locale, lang } = useI18n();
+  const { theme } = useTheme();
   const { push } = useCustomRouter();
   const { mutateAsync: register, isPending } = useRegister();
 
@@ -36,6 +46,16 @@ export function RegisterPage() {
   });
 
   const captchaToken = watch("captcha_token");
+  const password = watch("password") || "";
+  const passwordStrength = getPasswordStrength({ password });
+  const passwordStrengthLabel =
+    passwordStrength.level === "weak"
+      ? authLocale.signUpPage.passwordStrengthLevels.weak
+      : passwordStrength.level === "medium"
+        ? authLocale.signUpPage.passwordStrengthLevels.medium
+        : passwordStrength.level === "strong"
+          ? authLocale.signUpPage.passwordStrengthLevels.strong
+          : authLocale.signUpPage.passwordStrengthLevels.empty;
 
   const handleVerificationSuccess = async (token: string | null) => {
     if (!token) {
@@ -139,6 +159,18 @@ export function RegisterPage() {
           placeholder={authLocale.signUpPage.password}
           isRequired
         />
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between text-xs text-default-500">
+            <span>{authLocale.signUpPage.passwordStrengthLabel}</span>
+            <span>{passwordStrengthLabel}</span>
+          </div>
+          <div className="w-full h-2 rounded-full bg-default-100 overflow-hidden">
+            <div
+              className={`h-full transition-all duration-300 ${PasswordStrengthStyles[passwordStrength.level]}`}
+              style={{ width: `${passwordStrength.progress}%` }}
+            />
+          </div>
+        </div>
 
         <PasswordInput
           control={control}
@@ -155,6 +187,8 @@ export function RegisterPage() {
         <ReCAPTCHA
           sitekey={process.env.NEXT_PUBLIC_GOOGLE_CAPTCHA_SITEKEY || ""}
           onChange={handleVerificationSuccess}
+          hl={lang}
+          theme={theme === "light" ? "light" : "dark"}
         />
 
         <div className="flex flex-col gap-2">

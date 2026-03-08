@@ -18,6 +18,13 @@ export const authEn = {
     passwordConfirmation: "Confirm Password",
     captcha: "I'm not a robot",
     acceptTerms: "I accept the terms and conditions and privacy policy",
+    passwordStrengthLabel: "Password strength",
+    passwordStrengthLevels: {
+      empty: "Not set",
+      weak: "Weak",
+      medium: "Medium",
+      strong: "Strong",
+    },
     register: "Register",
     alreadyHaveAccount: "Already have an account?",
   },

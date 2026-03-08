@@ -8,6 +8,7 @@ import { SessionProvider } from "next-auth/react";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import React, { Fragment } from "react";
 
+import { SessionInactivityHandler } from "./session-inactivity-handler";
 import { TanStackProvider } from "./tanstack-provider";
 
 type ProvidersProps = {
@@ -23,6 +24,7 @@ export function Providers({ children }: ProvidersProps) {
         <NextThemesProvider attribute="class" defaultTheme="light">
           <SessionProvider>
             <TanStackProvider>
+              <SessionInactivityHandler />
               <EmperorUIProvider config={getEmperorUIConfig({ lang })}>
               {children}
               <ToastProvider
