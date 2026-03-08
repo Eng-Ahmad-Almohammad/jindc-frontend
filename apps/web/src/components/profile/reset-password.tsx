@@ -8,7 +8,7 @@ import {
 import { Button, Progress, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
-import {  PasswordInput } from "@workspace/ui";
+import { PasswordInput } from "@workspace/ui";
 import { Lock } from "lucide-react";
 import React, { useMemo } from "react";
 import { useForm } from "react-hook-form";
@@ -88,80 +88,82 @@ export function ProfileResetPassword() {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="flex w-full flex-col gap-6 rounded-large bg-white p-6 shadow-sm"
-    >
-      <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
-        <Lock size={20} />
-        <span>{resetPassword.title}</span>
-      </h2>
+    <div className="flex flex-col gap-4">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex w-full flex-col gap-6 rounded-large bg-white p-6 shadow-sm"
+      >
+        <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+          <Lock size={20} />
+          <span>{resetPassword.title}</span>
+        </h2>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <PasswordInput<ProfileResetPasswordSchema>
-          control={control}
-          name="currentPassword"
-          label={resetPassword.currentPassword}
-          isRequired
-          className="md:col-span-2"
-          classNames={{ inputWrapper: "bg-white" }}
-        />
+        <div className="grid gap-4 md:grid-cols-2">
+          <PasswordInput<ProfileResetPasswordSchema>
+            control={control}
+            name="currentPassword"
+            label={resetPassword.currentPassword}
+            isRequired
+            className="md:col-span-2"
+            classNames={{ inputWrapper: "bg-white" }}
+          />
 
-        <PasswordInput<ProfileResetPasswordSchema>
-          control={control}
-          name="newPassword"
-          label={resetPassword.newPassword}
-          isRequired
-          classNames={{ inputWrapper: "bg-white" }}
-          description={resetPassword.helperText}
-        />
+          <PasswordInput<ProfileResetPasswordSchema>
+            control={control}
+            name="newPassword"
+            label={resetPassword.newPassword}
+            isRequired
+            classNames={{ inputWrapper: "bg-white" }}
+            description={resetPassword.helperText}
+          />
 
-        <PasswordInput<ProfileResetPasswordSchema>
-          control={control}
-          name="confirmPassword"
-          label={resetPassword.confirmPassword}
-          isRequired
-          classNames={{ inputWrapper: "bg-white" }}
-        />
-      </div>
+          <PasswordInput<ProfileResetPasswordSchema>
+            control={control}
+            name="confirmPassword"
+            label={resetPassword.confirmPassword}
+            isRequired
+            classNames={{ inputWrapper: "bg-white" }}
+          />
+        </div>
 
-      <div className="flex flex-col gap-2 md:w-1/2">
-        <Progress
-          size="sm"
-          aria-label="password-strength"
-          value={(passwordStrength / 4) * 100}
-          className="max-w-full"
-          color="primary"
-          classNames={{
-            indicator: "bg-[var(--color-orange-1)]",
-          }}
-        />
-      </div>
+        <div className="flex flex-col gap-2 md:w-1/2">
+          <Progress
+            size="sm"
+            aria-label="password-strength"
+            value={(passwordStrength / 4) * 100}
+            className="max-w-full"
+            color="primary"
+            classNames={{
+              indicator: "bg-[var(--color-orange-1)]",
+            }}
+          />
+        </div>
 
-      <div className="mt-2 flex justify-end gap-3">
-        <Button
-          type="button"
-          variant="flat"
-          onPress={() =>
-            reset({
-              currentPassword: "",
-              newPassword: "",
-              confirmPassword: "",
-            })
-          }
-          isDisabled={isPending}
-        >
-          {buttons.reset}
-        </Button>
-        <Button
-          type="submit"
-          color="primary"
-          isLoading={isPending}
-          isDisabled={isPending}
-        >
-          {buttons.save}
-        </Button>
-      </div>
-    </form>
+        <div className="mt-2 flex justify-end gap-3">
+          <Button
+            type="button"
+            variant="flat"
+            onPress={() =>
+              reset({
+                currentPassword: "",
+                newPassword: "",
+                confirmPassword: "",
+              })
+            }
+            isDisabled={isPending}
+          >
+            {buttons.reset}
+          </Button>
+          <Button
+            type="submit"
+            color="primary"
+            isLoading={isPending}
+            isDisabled={isPending}
+          >
+            {buttons.save}
+          </Button>
+        </div>
+      </form>
+    </div>
   );
 }

@@ -88,85 +88,85 @@ export function ProfileDetails() {
     const fullPhone = `${data.countryCode}${data.phoneNumber}`;
     const response = await updatePhone({ phone_number: fullPhone });
 
-    if (response?.message) {
-      addToast({
-        title: response.message,
-        color: response.success ? "success" : "danger",
-      });
-    }
+    addToast({
+      title: response?.message ?? (response?.success ? "Saved." : "Something went wrong."),
+      color: response?.success ? "success" : "danger",
+    });
   };
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="flex w-full flex-col gap-6 rounded-large bg-white p-6 shadow-sm"
-    >
-      <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
-        <IdCard size={20} />
-        <span>{personalInfo.title}</span>
-      </h2>
+    <div className="flex flex-col gap-4">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex w-full flex-col gap-6 rounded-large bg-white p-6 shadow-sm"
+      >
+        <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+          <IdCard size={20} />
+          <span>{personalInfo.title}</span>
+        </h2>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <CustomInput<ProfileDetailsSchema>
-          control={control}
-          name="fullName"
-          label={personalInfo.fullName}
-          isRequired={false}
-          isReadOnly
-          classNames={{ inputWrapper: "bg-white" }}
-        />
+        <div className="grid gap-4 md:grid-cols-2">
+          <CustomInput<ProfileDetailsSchema>
+            control={control}
+            name="fullName"
+            label={personalInfo.fullName}
+            isRequired={false}
+            isReadOnly
+            classNames={{ inputWrapper: "bg-white" }}
+          />
 
-        <CustomInput<ProfileDetailsSchema>
-          control={control}
-          name="email"
-          label={personalInfo.email}
-          isRequired={false}
-          isReadOnly
-          classNames={{ inputWrapper: "bg-white" }}
-        />
+          <CustomInput<ProfileDetailsSchema>
+            control={control}
+            name="email"
+            label={personalInfo.email}
+            isRequired={false}
+            isReadOnly
+            classNames={{ inputWrapper: "bg-white" }}
+          />
 
-        <CustomDropdown<ProfileDetailsSchema>
-          control={control}
-          name="countryCode"
-          label={personalInfo.countryCode}
-          options={countries}
-          classNames={{ trigger: "bg-white rounded-lg" }}
-        />
+          <CustomDropdown<ProfileDetailsSchema>
+            control={control}
+            name="countryCode"
+            label={personalInfo.countryCode}
+            options={countries}
+            classNames={{ trigger: "bg-white rounded-lg" }}
+          />
 
-        <CustomInput<ProfileDetailsSchema>
-          control={control}
-          name="phoneNumber"
-          label={personalInfo.phoneNumber}
-          classNames={{ inputWrapper: "bg-white" }}
-        />
+          <CustomInput<ProfileDetailsSchema>
+            control={control}
+            name="phoneNumber"
+            label={personalInfo.phoneNumber}
+            classNames={{ inputWrapper: "bg-white" }}
+          />
 
-        <CustomInput<ProfileDetailsSchema>
-          control={control}
-          name="accountType"
-          label={personalInfo.accountType}
-          isRequired={false}
-          isReadOnly
-          classNames={{ inputWrapper: "bg-white" }}
-        />
-      </div>
+          <CustomInput<ProfileDetailsSchema>
+            control={control}
+            name="accountType"
+            label={personalInfo.accountType}
+            isRequired={false}
+            isReadOnly
+            classNames={{ inputWrapper: "bg-white" }}
+          />
+        </div>
 
-      <div className="mt-2 flex justify-end gap-3">
-        <Button
-          type="button"
-          variant="flat"
-          onPress={() => reset(initialValues)}
-        >
-          {buttons.reset}
-        </Button>
-        <Button
-          type="submit"
-          color="primary"
-          isLoading={isPending}
-          isDisabled={isPending}
-        >
-          {buttons.save}
-        </Button>
-      </div>
-    </form>
+        <div className="mt-2 flex justify-end gap-3">
+          <Button
+            type="button"
+            variant="flat"
+            onPress={() => reset(initialValues)}
+          >
+            {buttons.reset}
+          </Button>
+          <Button
+            type="submit"
+            color="primary"
+            isLoading={isPending}
+            isDisabled={isPending}
+          >
+            {buttons.save}
+          </Button>
+        </div>
+      </form>
+    </div>
   );
 }
