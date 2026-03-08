@@ -24,36 +24,38 @@ export function ProfileDetails() {
   const { data: profileResponse } = useGetCurrentCitizenProfile();
   const profile = profileResponse?.data;
 
-  // Build country calling codes from library (no custom translation)
+  // Build country options with unique id (isoCode) to avoid duplicate keys; label shows iso + calling code
   const countries: SelectOption[] = useMemo(
     () =>
       getCountries()?.map((isoCode) => {
         const callingCode = getCountryCallingCode(isoCode);
         return {
-          id: `+${callingCode}`,
+          id: isoCode,
           label: `${isoCode} (+${callingCode})`,
         };
-      }),
+      }) ?? [],
     [],
   );
 
   const initialValues = useMemo<ProfileDetailsSchema>(() => {
     const fullName = profile?.full_name ?? "";
     const email = profile?.email ?? "";
-
     const rawPhone = profile?.phone_number ?? "";
 
-    let countryCode = "+962";
+    let countryCode = "JO";
     let phoneNumber = "";
 
     if (rawPhone) {
-      const match = countries.find((option) => rawPhone.startsWith(option.id));
-
-      if (match) {
-        countryCode = match.id;
-        phoneNumber = rawPhone.slice(match.id.length);
-      } else {
-        // Fallback: strip leading "+" and use the rest as local number
+      const countriesList = getCountries();
+      for (const iso of countriesList ?? []) {
+        const prefix = `+${getCountryCallingCode(iso)}`;
+        if (rawPhone.startsWith(prefix)) {
+          countryCode = iso;
+          phoneNumber = rawPhone.slice(prefix.length);
+          break;
+        }
+      }
+      if (!phoneNumber && rawPhone) {
         phoneNumber = rawPhone.replace(/^\+/, "");
       }
     }
@@ -67,7 +69,7 @@ export function ProfileDetails() {
       fullName,
       phoneNumber,
     };
-  }, [profile, countries, personalInfo]);
+  }, [profile, personalInfo]);
 
   const { control, handleSubmit, reset } = useForm<ProfileDetailsSchema>({
     mode: "all",
@@ -85,7 +87,10 @@ export function ProfileDetails() {
   }, [profile, initialValues, reset]);
 
   const onSubmit = async (data: ProfileDetailsSchema) => {
-    const fullPhone = `${data.countryCode}${data.phoneNumber}`;
+    const callingCode = getCountryCallingCode(
+      data.countryCode as Parameters<typeof getCountryCallingCode>[0],
+    );
+    const fullPhone = `+${callingCode}${data.phoneNumber}`;
     const response = await updatePhone({ phone_number: fullPhone });
 
     if (response?.message) {
