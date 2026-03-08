@@ -19,9 +19,7 @@ export function useGetMyFollows() {
         endpoint: BackendEndpoints.GET_MY_FOLLOWS,
         lang,
       });
-
       return response;
     },
   });
 }
-
