@@ -17,4 +17,9 @@ export enum PreservedKeys {
   ERROR_MESSAGE = "error-message",
   LANG = "lang",
   AUTH_STORAGE_KEY = "auth-storage-key",
+
+  // session inactivity
+  SESSION_INACTIVITY_STORAGE_PREFIX = "session-inactivity",
+  SESSION_INACTIVITY_LOGIN_AT_STORAGE_KEY = "login-at",
+  SESSION_INACTIVITY_LAST_ACTIVITY_STORAGE_KEY = "last-activity-at",
 }

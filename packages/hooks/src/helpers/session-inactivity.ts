@@ -1,13 +1,10 @@
 "use client";
 
-const SessionInactivityStoragePrefix = "session-inactivity";
-const SessionInactivityLoginAtStorageKey = "login-at";
-const SessionInactivityLastActivityStorageKey = "last-activity-at";
+import { PreservedKeys } from "@workspace/constants";
 
-export const SessionInactivityTimeoutInMs = 30 * 60 * 1000;
 
 function getStorageKey({
-  storageKeyPrefix = SessionInactivityStoragePrefix,
+  storageKeyPrefix,
   key,
 }: {
   storageKeyPrefix?: string;
@@ -24,7 +21,7 @@ function isBrowserEnvironment() {
  * Starts a new inactivity session timer by storing login and activity timestamps.
  */
 export function startSessionInactivityTimer({
-  storageKeyPrefix = SessionInactivityStoragePrefix,
+  storageKeyPrefix = PreservedKeys.SESSION_INACTIVITY_STORAGE_PREFIX,
   now = Date.now(),
 }: {
   storageKeyPrefix?: string;
@@ -34,11 +31,11 @@ export function startSessionInactivityTimer({
 
   const loginAtKey = getStorageKey({
     storageKeyPrefix,
-    key: SessionInactivityLoginAtStorageKey,
+    key: PreservedKeys.SESSION_INACTIVITY_LOGIN_AT_STORAGE_KEY,
   });
   const lastActivityAtKey = getStorageKey({
     storageKeyPrefix,
-    key: SessionInactivityLastActivityStorageKey,
+    key: PreservedKeys.SESSION_INACTIVITY_LAST_ACTIVITY_STORAGE_KEY,
   });
 
   localStorage.setItem(loginAtKey, String(now));
@@ -49,7 +46,7 @@ export function startSessionInactivityTimer({
  * Updates the latest activity timestamp for the currently tracked session.
  */
 export function registerSessionActivity({
-  storageKeyPrefix = SessionInactivityStoragePrefix,
+  storageKeyPrefix = PreservedKeys.SESSION_INACTIVITY_STORAGE_PREFIX,
   now = Date.now(),
 }: {
   storageKeyPrefix?: string;
@@ -59,11 +56,11 @@ export function registerSessionActivity({
 
   const loginAtKey = getStorageKey({
     storageKeyPrefix,
-    key: SessionInactivityLoginAtStorageKey,
+    key: PreservedKeys.SESSION_INACTIVITY_LOGIN_AT_STORAGE_KEY,
   });
   const lastActivityAtKey = getStorageKey({
     storageKeyPrefix,
-    key: SessionInactivityLastActivityStorageKey,
+    key: PreservedKeys.SESSION_INACTIVITY_LAST_ACTIVITY_STORAGE_KEY,
   });
 
   const loginAt = localStorage.getItem(loginAtKey);
@@ -77,7 +74,7 @@ export function registerSessionActivity({
  * Removes inactivity timer state from browser storage.
  */
 export function clearSessionInactivityState({
-  storageKeyPrefix = SessionInactivityStoragePrefix,
+  storageKeyPrefix = PreservedKeys.SESSION_INACTIVITY_STORAGE_PREFIX,
 }: {
   storageKeyPrefix?: string;
 }) {
@@ -85,11 +82,11 @@ export function clearSessionInactivityState({
 
   const loginAtKey = getStorageKey({
     storageKeyPrefix,
-    key: SessionInactivityLoginAtStorageKey,
+    key: PreservedKeys.SESSION_INACTIVITY_LOGIN_AT_STORAGE_KEY,
   });
   const lastActivityAtKey = getStorageKey({
     storageKeyPrefix,
-    key: SessionInactivityLastActivityStorageKey,
+    key: PreservedKeys.SESSION_INACTIVITY_LAST_ACTIVITY_STORAGE_KEY,
   });
 
   localStorage.removeItem(loginAtKey);
@@ -100,7 +97,7 @@ export function clearSessionInactivityState({
  * Reads stored login and last activity timestamps.
  */
 export function getSessionInactivityState({
-  storageKeyPrefix = SessionInactivityStoragePrefix,
+  storageKeyPrefix = PreservedKeys.SESSION_INACTIVITY_STORAGE_PREFIX,
 }: {
   storageKeyPrefix?: string;
 }) {
@@ -114,13 +111,14 @@ export function getSessionInactivityState({
   const loginAt = localStorage.getItem(
     getStorageKey({
       storageKeyPrefix,
-      key: SessionInactivityLoginAtStorageKey,
+      key: PreservedKeys.SESSION_INACTIVITY_LOGIN_AT_STORAGE_KEY,
     }),
   );
+
   const lastActivityAt = localStorage.getItem(
     getStorageKey({
       storageKeyPrefix,
-      key: SessionInactivityLastActivityStorageKey,
+      key: PreservedKeys.SESSION_INACTIVITY_LAST_ACTIVITY_STORAGE_KEY,
     }),
   );
 
@@ -135,7 +133,7 @@ export function getSessionInactivityState({
  */
 export function hasSessionInactivityExpired({
   inactivityTimeoutInMs,
-  storageKeyPrefix = SessionInactivityStoragePrefix,
+  storageKeyPrefix = PreservedKeys.SESSION_INACTIVITY_STORAGE_PREFIX,
   now = Date.now(),
 }: {
   inactivityTimeoutInMs: number;

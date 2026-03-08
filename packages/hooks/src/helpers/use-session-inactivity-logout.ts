@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  SessionExpirationCheckIntervalInMs,
+  SessionInactivityTimeoutInMs,
+  UserActivityThrottleInMs,
+} from "@workspace/constants";
 import { useEffect, useRef } from "react";
 
 import {
@@ -7,12 +12,8 @@ import {
   getSessionInactivityState,
   hasSessionInactivityExpired,
   registerSessionActivity,
-  SessionInactivityTimeoutInMs,
   startSessionInactivityTimer,
 } from "./session-inactivity";
-
-const UserActivityThrottleInMs = 1000;
-const SessionExpirationCheckIntervalInMs = 1000;
 
 export function useSessionInactivityLogout({
   isAuthenticated,
@@ -73,7 +74,8 @@ export function useSessionInactivityLogout({
     const handleUserActivity = () => {
       const now = Date.now();
 
-      if (now - latestUserActivityRef.current < UserActivityThrottleInMs) return;
+      if (now - latestUserActivityRef.current < UserActivityThrottleInMs)
+        return;
 
       latestUserActivityRef.current = now;
 
@@ -107,7 +109,9 @@ export function useSessionInactivityLogout({
     window.addEventListener("mousedown", handleUserActivity, { passive: true });
     window.addEventListener("keydown", handleUserActivity, { passive: true });
     window.addEventListener("scroll", handleUserActivity, { passive: true });
-    window.addEventListener("touchstart", handleUserActivity, { passive: true });
+    window.addEventListener("touchstart", handleUserActivity, {
+      passive: true,
+    });
     window.addEventListener("focus", handleWindowFocus);
 
     document.addEventListener("visibilitychange", handleWindowFocus);

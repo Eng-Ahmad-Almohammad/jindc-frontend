@@ -6,7 +6,12 @@
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"],
-      "env": ["BASE_PATH", "BASE_BACKEND_API", "NODE_ENV"]
+      "env": [
+        "BASE_PATH",
+        "BASE_BACKEND_API",
+        "NODE_ENV",
+        "NEXT_PUBLIC_SESSION_INACTIVITY_TIMEOUT_IN_SECONDS"
+      ]
     },
     "clean": {
       "cache": false
