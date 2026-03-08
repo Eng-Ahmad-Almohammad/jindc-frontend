@@ -6,6 +6,8 @@ import { FieldsSharedProps, MultilingualInputProps } from "@workspace/ui";
 import React from "react";
 import { Controller } from "react-hook-form";
 
+const ARABIC_ONLY_REGEX = /[A-Za-z]/g;
+
 export function ArabicFields({
   control,
   nameAr,
@@ -33,7 +35,7 @@ export function ArabicFields({
     value: string,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onChange: (...event: any[]) => void,
-  ) => {
+  ): string => {
     // Block:
     // - English letters (A-Za-z)
     //
@@ -41,9 +43,10 @@ export function ArabicFields({
     // - Arabic letters: \u0600-\u06FF
     // - Arabic digits: \u0660-\u0669
     // - Whitespace and special characters
-    const arabicOnly = value.replace(/[A-Za-z]/g, "");
+    const arabicOnly = value.replace(ARABIC_ONLY_REGEX, "");
 
     onChange(arabicOnly);
+    return arabicOnly;
   };
 
   return (
@@ -51,19 +54,21 @@ export function ArabicFields({
       control={control}
       name={nameAr}
       render={({
-        field: { onChange: fieldOnChange, value, ...field },
+        field: { onChange: fieldOnChange, value: fieldValue, ...field },
         fieldState: { invalid },
       }) =>
         inputType === "input" ? (
           <Input
             type="text"
             isInvalid={invalid}
-            value={value || ""}
-            onValueChange={(value) => {
-              handleArabicInputChange(value, fieldOnChange);
-              onChangeAr?.(value);
+            value={fieldValue || ""}
+            onValueChange={(inputValue) => {
+              const effectiveValue = handleArabicInputChange(inputValue, fieldOnChange);
+              if (effectiveValue !== (fieldValue || "")) {
+                onChangeAr?.(effectiveValue);
+              }
             }}
-            description={getCounterDescription(value || "")}
+            description={getCounterDescription(fieldValue || "")}
             {...field}
             {...arSharedProps}
           />
@@ -71,12 +76,14 @@ export function ArabicFields({
           <Textarea
             isInvalid={invalid}
             isClearable={false}
-            value={value || ""}
-            onValueChange={(value) => {
-              handleArabicInputChange(value, fieldOnChange);
-              onChangeAr?.(value);
+            value={fieldValue || ""}
+            onValueChange={(inputValue) => {
+              const effectiveValue = handleArabicInputChange(inputValue, fieldOnChange);
+              if (effectiveValue !== (fieldValue || "")) {
+                onChangeAr?.(effectiveValue);
+              }
             }}
-            description={getCounterDescription(value || "")}
+            description={getCounterDescription(fieldValue || "")}
             {...field}
             {...arSharedProps}
           />
