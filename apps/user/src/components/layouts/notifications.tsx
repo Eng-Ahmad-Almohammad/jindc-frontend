@@ -16,6 +16,8 @@ import {
 } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { CustomResponse } from "@workspace/api";
+import { UserRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import type {
   NotificationsListResponse,
@@ -25,6 +27,7 @@ import React, { useCallback, useMemo, useState } from "react";
 
 export function Notifications() {
   const { locale, lang } = useI18n();
+  const { push } = useCustomRouter();
   const [isOpen, setIsOpen] = useState(false);
   const queryClient = useQueryClient();
   const { mutateAsync: markRead } = useMarkNotificationsRead();
@@ -113,7 +116,7 @@ export function Notifications() {
       );
     }
 
-    return notifications.map((notification) => (
+    const items = notifications.map((notification) => (
       <DropdownItem
         key={notification.id}
         className={`text-sm py-2 whitespace-normal max-w-xs ${
@@ -123,7 +126,34 @@ export function Notifications() {
         <NotificationContent notification={notification} lang={lang} />
       </DropdownItem>
     ));
-  }, [showLoading, notifications, notificationsEmpty, lang]);
+
+    const showMore =
+      notifications.length > 10 ||
+      (data?.data?.next && notifications.length > 0);
+
+    if (!showMore) {
+      return items;
+    }
+
+    return [
+      ...items,
+      <DropdownItem
+        key="show-more"
+        className="mt-1 border-t border-default-200 text-center text-xs font-semibold text-primary"
+        onPress={() => push({ href: UserRoutes.NOTIFICATIONS_PAGE })}
+      >
+        {locale.user.header.notificationsShowMore}
+      </DropdownItem>,
+    ];
+  }, [
+    showLoading,
+    notifications,
+    notificationsEmpty,
+    lang,
+    data?.data?.next,
+    locale.user.header.notificationsShowMore,
+    push,
+  ]);
 
   return (
     <Dropdown isOpen={isOpen} onOpenChange={handleOpenChange}>

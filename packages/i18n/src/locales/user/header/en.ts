@@ -9,4 +9,6 @@ export const headerEn = {
   logout: "Logout",
   noteManagement: "Note Management",
   notificationsEmpty: "No notifications available",
+  notificationsShowMore: "Show more",
+  notificationsTitle: "Notifications",
 };

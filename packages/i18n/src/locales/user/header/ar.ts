@@ -9,4 +9,6 @@ export const headerAr = {
   clock: "اعدادات الساعة السكانية",
   noteManagement: "إدارة الملاحظات",
   notificationsEmpty: "لا توجد إشعارات متاحة",
+  notificationsShowMore: "عرض المزيد",
+  notificationsTitle: "الإشعارات",
 };

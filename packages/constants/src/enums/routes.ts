@@ -99,6 +99,9 @@ export enum UserRoutes {
   // note management
   NOTE_MANAGEMENT_PAGE = "/note-management",
 
+  // notifications
+  NOTIFICATIONS_PAGE = "/notifications",
+
   // users settings
   USERS_SETTINGS_PAGE = "/users",
   USER_DETAILS_PAGE = "/users/USER_ID",
