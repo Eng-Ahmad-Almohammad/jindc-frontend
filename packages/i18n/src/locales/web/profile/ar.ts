@@ -34,6 +34,8 @@ export const profileAr = {
     emptyState: "أنت لا تتابع أي مواضيع حتى الآن.",
     unfollowSuccess: "تم إلغاء المتابعة بنجاح.",
     unfollowError: "فشل إلغاء المتابعة.",
+    followSuccess: "تمت المتابعة بنجاح.",
+    followError: "فشلت المتابعة.",
   },
   deleteAccount: {
     title: "حذف الحساب",

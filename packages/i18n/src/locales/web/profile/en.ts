@@ -35,6 +35,8 @@ export const profileEn = {
     emptyState: "You are not following any topics yet.",
     unfollowSuccess: "Unfollowed successfully.",
     unfollowError: "Failed to unfollow.",
+    followSuccess: "Following successfully.",
+    followError: "Failed to follow.",
   },
   deleteAccount: {
     title: "Delete Account",

@@ -1,11 +1,13 @@
 "use client";
 
+import { FollowComponent } from "@/components";
 import { Tooltip } from "@heroui/react";
 import { WindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Section, Topic } from "@workspace/types";
 import { Carousel, CarouselSlide, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
+import { Star } from "lucide-react";
 import React, { Dispatch, SetStateAction } from "react";
 
 export type ContentsSliderProps = {
@@ -95,24 +97,34 @@ export function ContentsSlider({
                     "after:scale-x-100",
                   )}
                 >
-                  {LucideIcon && <LucideIcon className="size-7" />}
-                  <Tooltip
-                    content={
-                      <div className="max-w-xs whitespace-normal wrap-break-word">
-                        {localize({ lang, object: resource, key: "name" })}
-                      </div>
-                    }
-                  >
-                    <h3
-                      className={cn(
-                        "text-start text-xl font-bold line-clamp-2",
-                        !LucideIcon && "col-span-2",
-                      )}
+                  <div className="flex col-span-full justify-between gap-1 w-full h-full">
+                    <div className="flex items-center gap-2">
+                      {LucideIcon && <LucideIcon className="size-7" />}
+                      <Tooltip
+                        content={
+                          <div className="max-w-xs whitespace-normal wrap-break-word">
+                            {localize({ lang, object: resource, key: "name" })}
+                          </div>
+                        }
+                      >
+                        <h3
+                          className={cn(
+                            "text-start text-xl font-bold line-clamp-2",
+                            !LucideIcon && "col-span-2",
+                          )}
+                        >
+                          {localize({ lang, object: resource, key: "name" })}
+                        </h3>
+                      </Tooltip>
+                    </div>
+                    <FollowComponent
+                      topicId={resource?.id ?? ""}
+                      isFollowing={true}
+                      variant="light"
                     >
-                      {localize({ lang, object: resource, key: "name" })}
-                    </h3>
-                  </Tooltip>
-
+                      <Star size={16} />
+                    </FollowComponent>
+                  </div>
                   <p className="text-start text-xs text-gray-500 col-span-full">
                     {(
                       resource?.children_hierarchy ||

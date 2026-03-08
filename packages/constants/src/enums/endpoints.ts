@@ -69,6 +69,7 @@ export enum BackendEndpoints {
   UPDATE_TOPIC = "/content/topics/TOPIC_ID/",
   DELETE_TOPIC = "/content/topics/TOPIC_ID/",
   DELETE_TOPIC_FOLLOW = "/content/topics/TOPIC_ID/follow/",
+  POST_TOPIC_FOLLOW = "/content/topics/TOPIC_ID/follow/",
 
   GET_TOPIC_METADATA = "/content/topics/TOPIC_ID/metadata/",
   UPDATE_TOPIC_METADATA = "/content/topics/TOPIC_ID/metadata/METADATA_ID/",
