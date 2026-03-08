@@ -9,6 +9,7 @@ export * from "./use-get-governorate-by-code";
 export * from "./use-get-section-dashboards";
 export * from "./use-generate-superset-embed-token";
 export * from "./use-get-search-suggestions";
+export * from "./use-get-my-follows";
 export * from "./use-get-category";
 export * from "./use-get-governorate";
 export * from "./use-get-platforms";

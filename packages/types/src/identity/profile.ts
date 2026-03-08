@@ -16,3 +16,9 @@ export type ChangeCurrentCitizenPasswordRequest = {
   old_password: string;
   new_password: string;
 };
+export type DeleteCurrentCitizenAccountRequest = {
+  password: string;
+};
+export type DeleteAccountForm = {
+  password: string;
+};

@@ -5,6 +5,7 @@ import {
   CustomPaginatedResponse,
   CustomResponse,
   apiDelete as apiDeleteBase,
+  apiDeleteWithBody as apiDeleteWithBodyBase,
   apiGet as apiGetBase,
   apiGetPaginated as apiGetPaginatedBase,
   apiPatch as apiPatchBase,
@@ -58,4 +59,10 @@ export async function apiDelete<ResType>(
   props: ApiClientProps<null>,
 ): Promise<CustomResponse<ResType>> {
   return apiDeleteBase<ResType>(await withAuthProps(props));
+}
+
+export async function apiDeleteWithBody<ResType, ReqType>(
+  props: ApiClientProps<ReqType>,
+): Promise<CustomResponse<ResType>> {
+  return apiDeleteWithBodyBase<ResType, ReqType>(await withAuthProps(props));
 }
