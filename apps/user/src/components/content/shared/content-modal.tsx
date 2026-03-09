@@ -2,12 +2,7 @@
 "use client";
 
 import { useTopicProcess } from "@/hooks";
-import {
-  ContentSchema,
-  FolderSchema,
-  contentSchema,
-  folderSchema,
-} from "@/schemas";
+import { ContentSchema, contentSchema, folderSchema } from "@/schemas";
 import {
   Button,
   Divider,
@@ -53,7 +48,7 @@ export function ContentModal({
   const { addNewTopic, addNewSubTopic, addNewFolder, addNewTopicForm } =
     locale.user.topics;
 
-  const { control, handleSubmit, reset, setValue } = useForm({
+  const { control, reset, setValue, getValues } = useForm({
     mode: "all",
     resolver: zodResolver(
       resourceType === "folder"
@@ -92,7 +87,9 @@ export function ContentModal({
     }
   }, [resource, lang, resourceType, addNewTopic, addNewSubTopic, addNewFolder]);
 
-  const handleTreeProcess = async (data: ContentSchema | FolderSchema) => {
+  const handleTreeProcess = async () => {
+    const data = getValues();
+
     const response = await mutateAsync({
       data,
       resourceId: resource?.id || undefined,
@@ -154,11 +151,7 @@ export function ContentModal({
       isDismissable={false}
       onOpenChange={handleOpenChange}
     >
-      <ModalContent
-        className="px-4 py-2"
-        as="form"
-        onSubmit={handleSubmit(handleTreeProcess)}
-      >
+      <ModalContent className="px-4 py-2">
         <ModalHeader className="flex items-center gap-2">
           <p>{title}</p>
           {resource?.id && <ContentNodeChip type={resourceType} />}
@@ -208,7 +201,13 @@ export function ContentModal({
         </ModalBody>
 
         <ModalFooter>
-          <Button isLoading={isPending} type="submit" size="sm" color="primary">
+          <Button
+            isLoading={isPending}
+            type="button"
+            onPress={handleTreeProcess}
+            size="sm"
+            color="primary"
+          >
             {buttons?.save}
           </Button>
 

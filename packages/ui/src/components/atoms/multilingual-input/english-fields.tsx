@@ -6,6 +6,8 @@ import { FieldsSharedProps, MultilingualInputProps } from "@workspace/ui";
 import React from "react";
 import { Controller } from "react-hook-form";
 
+const ENGLISH_ONLY_REGEX = /[\u0600-\u06FF]/g;
+
 export function EnglishFields({
   control,
   nameEn,
@@ -33,7 +35,7 @@ export function EnglishFields({
     value: string,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onChange: (...event: any[]) => void,
-  ) => {
+  ): string => {
     // Block:
     // - Arabic letters: \u0600-\u06FF
     // - Arabic digits: \u0660-\u0669
@@ -42,9 +44,10 @@ export function EnglishFields({
     // - English letters (A-Za-z)
     // - English digits (0-9)
     // - Whitespace and special characters
-    const englishOnly = value.replace(/[\u0600-\u06FF]/g, "");
+    const englishOnly = value.replace(ENGLISH_ONLY_REGEX, "");
 
     onChange(englishOnly);
+    return englishOnly;
   };
 
   return (
@@ -52,20 +55,22 @@ export function EnglishFields({
       control={control}
       name={nameEn}
       render={({
-        field: { onChange: fieldOnChange, value, ...field },
+        field: { onChange: fieldOnChange, value: fieldValue, ...field },
         fieldState: { invalid },
       }) =>
         inputType === "input" ? (
           <Input
             type="text"
             isInvalid={invalid}
-            value={value || ""}
-            onValueChange={(value) => {
-              handleEnglishInputChange(value, fieldOnChange);
-              onChangeEn?.(value);
+            value={fieldValue || ""}
+            onValueChange={(inputValue) => {
+              const effectiveValue = handleEnglishInputChange(inputValue, fieldOnChange);
+              if (effectiveValue !== (fieldValue || "")) {
+                onChangeEn?.(effectiveValue);
+              }
             }}
             dir="ltr"
-            description={getCounterDescription(value || "")}
+            description={getCounterDescription(fieldValue || "")}
             {...field}
             {...enSharedProps}
           />
@@ -73,13 +78,15 @@ export function EnglishFields({
           <Textarea
             isInvalid={invalid}
             isClearable={false}
-            value={value || ""}
-            onValueChange={(value) => {
-              handleEnglishInputChange(value, fieldOnChange);
-              onChangeEn?.(value);
+            value={fieldValue || ""}
+            onValueChange={(inputValue) => {
+              const effectiveValue = handleEnglishInputChange(inputValue, fieldOnChange);
+              if (effectiveValue !== (fieldValue || "")) {
+                onChangeEn?.(effectiveValue);
+              }
             }}
             dir="ltr"
-            description={getCounterDescription(value || "")}
+            description={getCounterDescription(fieldValue || "")}
             {...field}
             {...enSharedProps}
           />

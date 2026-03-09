@@ -38,6 +38,7 @@ export const kpisAr = {
     selectedUnit: "الوحدة المختارة",
     selectedIcon: "الأيقونة المختارة",
     selectedPeriod: "فترة التحديث المختارة",
+    selectedPreviousValue: "القيمة السابقة المختارة",
     selectedPeriodicDuration: "الدورة الحالية",
     selectedPositiveChangeColor: "اللون المختار للتغير الايجابي",
     selectedNegativeChangeColor: "اللون المختار للتغير السلبي",

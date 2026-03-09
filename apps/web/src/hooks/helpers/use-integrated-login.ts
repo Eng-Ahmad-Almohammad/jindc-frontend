@@ -3,14 +3,19 @@
 import { setCookieAction } from "@/actions";
 import { BASE_BACKEND_API } from "@/constants";
 import { addToast } from "@heroui/react";
-import { BackendEndpoints, PreservedKeys } from "@workspace/constants";
-import { useRunOnce } from "@workspace/hooks";
+import {
+  BackendEndpoints,
+  PreservedKeys,
+  WebRoutes,
+} from "@workspace/constants";
+import { useCustomRouter, useRunOnce } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { useSearchParams } from "next/navigation";
 
 export function useIntegratedLogin() {
   const searchParams = useSearchParams();
   const { lang, locale } = useI18n();
+  const { push } = useCustomRouter();
 
   useRunOnce({
     callback: () => {
@@ -27,6 +32,10 @@ export function useIntegratedLogin() {
   });
 
   const handleLoginWithSanad = async () => {
+    return push({
+      href: WebRoutes.UNDER_PROCESS_PAGE,
+    });
+
     await setCookieAction({
       key: PreservedKeys.LANG,
       value: lang,

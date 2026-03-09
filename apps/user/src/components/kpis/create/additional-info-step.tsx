@@ -108,6 +108,7 @@ export function AdditionalInfoStep() {
         !!kpiDraft?.unit_en &&
         !!kpiDraft?.unit_ar &&
         !!kpiDraft?.icon &&
+        !!kpiDraft?.previous_value &&
         !!kpiDraft?.refresh_period &&
         !!kpiDraft?.positive_change_color &&
         !!kpiDraft?.negative_change_color;
@@ -182,6 +183,9 @@ export function AdditionalInfoStep() {
             name="previous_value"
             label={addNewKPI.enterPreviousValue}
             className="md:col-span-2"
+            onChange={(value) =>
+              handleChange({ name: "previous_value", value })
+            }
           />
 
           <CustomSelect
