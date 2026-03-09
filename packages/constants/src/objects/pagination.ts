@@ -1,5 +1,6 @@
 export const paginationLimit = {
   topics: 24,
+  followings: 25,
   sections: 24,
   datasets: 24,
   datasetColumns: 24,

@@ -74,20 +74,17 @@ export function FollowComponent({
     followTopic,
     unfollowTopic,
     queryClient,
-    followings.unfollowSuccess,
-    followings.unfollowError,
-    followings.followSuccess,
-    followings.followError,
+    followings,
   ]);
 
   return (
     <Button
-      {...buttonProps}
-      onPress={handlePress}
-      isLoading={isPending}
-      isDisabled={isPending || !topicId}
-      aria-label={effectiveFollowing ? "Unfollow" : "Follow"}
-      className={cn("hover:bg-transparent", buttonProps.className)}
+    onPress={handlePress}
+    isLoading={isPending}
+    isDisabled={isPending || !topicId}
+    aria-label={effectiveFollowing ? "Unfollow" : "Follow"}
+    className={cn("hover:bg-transparent", buttonProps.className)}
+    {...buttonProps}
     >
       {React.Children.map(children, (child) =>
         React.isValidElement(child) && typeof child.type !== "string"

@@ -20,9 +20,10 @@ export function TopicPage({ topic }: { topic?: Topic | null }) {
   const { home } = locale.common.global.breadcrumbs;
   const { follow, unfollow } = locale.common.global.follows;
   const { data } = useGetMyFollows();
+  const follows = useMemo(() => data?.data?.results ?? [], [data?.data?.results]);
   const isFollowing = useMemo(
-    () => (data?.data ?? []).some((f) => f.topic?.id === topic?.id),
-    [data?.data, topic?.id],
+    () => follows.some((f) => f.topic?.id === topic?.id),
+    [follows, topic?.id],
   );
 
   const { bannerTitle, bannerDescription } = useMemo(() => {

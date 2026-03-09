@@ -1,4 +1,4 @@
-import { FollowingDetails } from "@/components/profile/following-details";
+import { FollowingDetails } from "@/components";
 
 export default function FollowingsPage() {
   return <FollowingDetails />;

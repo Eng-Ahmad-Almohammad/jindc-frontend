@@ -3,7 +3,7 @@
 import { clearSession } from "@/actions";
 import { useDeleteCurrentCitizenAccount, useGetCurrentCitizenProfile } from "@/hooks";
 import { DeleteAccountSchema, deleteAccountSchema } from "@/schemas";
-import { Button, Skeleton, addToast, useDisclosure } from "@heroui/react";
+import { Button, addToast, useDisclosure } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { WebRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
@@ -12,6 +12,7 @@ import { Trash2 } from "lucide-react";
 import { signOut } from "next-auth/react";
 import React from "react";
 import { useForm } from "react-hook-form";
+import { DeleteAccountSkeleton } from "./delete-account-skeleton";
 
 export function ProfileDeleteAccount() {
   const { locale, lang } = useI18n();
@@ -19,7 +20,7 @@ export function ProfileDeleteAccount() {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
   const { isLoading: isProfileLoading } = useGetCurrentCitizenProfile();
-  const { mutateAsync: deleteCurrentAccount } =
+  const { mutateAsync: deleteCurrentAccount, isPending: isDeletePending } =
     useDeleteCurrentCitizenAccount();
 
   const {
@@ -44,12 +45,14 @@ export function ProfileDeleteAccount() {
   const onSubmit = async (data: DeleteAccountSchema) => {
     const response = await deleteCurrentAccount({ password: data.password });
 
-    if (response?.message) {
-      addToast({
-        title: response.message,
-        color: response.success ? "success" : "danger",
-      });
-    }
+    addToast({
+      title:
+        response?.message ??
+        (response?.success
+          ? locale.toasts.SUCCEEDED
+          : locale.toasts.ERROR_OCCURRED),
+      color: response?.success ? "success" : "danger",
+    });
 
     if (response?.success) {
       onOpenChange();
@@ -66,26 +69,7 @@ export function ProfileDeleteAccount() {
   };
 
   if (isProfileLoading) {
-    return (
-      <div className="flex w-full flex-col gap-6 rounded-large bg-white p-6 shadow-sm">
-        <div className="flex items-center gap-2">
-          <Skeleton className="h-5 w-5 rounded" />
-          <Skeleton className="h-6 w-48 rounded" />
-        </div>
-
-        <div className="rounded-large border border-default-200 bg-default-50 p-4 space-y-4">
-          <Skeleton className="h-5 w-56 rounded" />
-          <Skeleton className="h-16 w-full rounded-medium" />
-          <div className="max-w-md">
-            <Skeleton className="h-4 w-28 rounded mb-2" />
-            <Skeleton className="h-10 w-full rounded-lg" />
-          </div>
-          <div className="mt-4 flex justify-end gap-3">
-            <Skeleton className="h-10 w-36 rounded-lg" />
-          </div>
-        </div>
-      </div>
-    );
+    return <DeleteAccountSkeleton />;
   }
 
   return (
@@ -143,7 +127,7 @@ export function ProfileDeleteAccount() {
         confirmBtn={{
           text: deleteAccount.confirmButton,
           color: "danger",
-          isLoading: isSubmitting,
+          isLoading: isDeletePending,
           onPress: onConfirmDelete,
           startContent: <Trash2 size={16} />,
         }}

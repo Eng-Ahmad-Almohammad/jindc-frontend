@@ -1,12 +1,12 @@
 "use client";
 
+import { FollowingTable } from "@/components";
 import { useGetMyFollows, useUnfollowTopic } from "@/hooks";
 import { addToast } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { Bell } from "lucide-react";
 import React, { useCallback } from "react";
-import { FollowingTable } from "./following-table";
 
 export function FollowingDetails() {
   const { locale } = useI18n();
@@ -31,7 +31,12 @@ export function FollowingDetails() {
         });
       }
     },
-    [unfollowTopic, queryClient, followings.unfollowSuccess, followings.unfollowError],
+    [
+      unfollowTopic,
+      queryClient,
+      followings.unfollowSuccess,
+      followings.unfollowError,
+    ],
   );
 
   return (
@@ -41,18 +46,16 @@ export function FollowingDetails() {
         <span>{followings.title}</span>
       </h2>
 
-      <div className="overflow-x-auto rounded-large border border-default-200">
-        <FollowingTable
-          follows={follows}
-          onDeleteRequest={handleDeleteRequest}
-          isLoading={isLoading}
-          strings={{
-            topicName: followings.topicName,
-            actions: followings.actions,
-            emptyState: followings.emptyState,
-          }}
-        />
-      </div>
+      <FollowingTable
+        follows={follows}
+        onDeleteRequest={handleDeleteRequest}
+        isLoading={isLoading}
+        strings={{
+          topicName: followings.topicName,
+          actions: followings.actions,
+          emptyState: followings.emptyState,
+        }}
+      />
     </div>
   );
 }

@@ -4,5 +4,8 @@ export * from "./following-details";
 export * from "./following-table";
 export * from "./reset-password";
 export * from "./delete-account";
+export * from "./delete-account-skeleton";
 export * from "./profile-auth-guard";
+export * from "./profile-loading-skeleton";
 export * from "./follow-component";
+export * from "./following-table-skeleton";
