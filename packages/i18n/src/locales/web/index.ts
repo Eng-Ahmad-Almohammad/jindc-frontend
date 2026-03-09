@@ -1,3 +1,4 @@
+import { applicationsAr, applicationsEn } from "./applications";
 import { authAr, authEn } from "./auth";
 import { footerAr, footerEn } from "./footer";
 import { govAr, govEn } from "./gov";
@@ -18,6 +19,7 @@ export const webAr = {
   gov: govAr,
   sendNotes: sendNotesAr,
   profile: profileAr,
+  applications: applicationsAr,
 };
 
 export const webEn = {
@@ -30,4 +32,5 @@ export const webEn = {
   gov: govEn,
   sendNotes: sendNotesEn,
   profile: profileEn,
+  applications: applicationsEn,
 };

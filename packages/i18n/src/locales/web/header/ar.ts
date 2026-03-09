@@ -4,5 +4,6 @@ export const headerAr = {
   logout: "تسجيل الخروج",
   sidebar: {
     mainPage: "الصفحة الرئيسية",
+    myApplications: "طلباتي",
   },
 };

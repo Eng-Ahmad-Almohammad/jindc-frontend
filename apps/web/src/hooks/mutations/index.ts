@@ -8,3 +8,4 @@ export * from "./use-login";
 export * from "./use-verify-otp";
 export * from "./use-update-current-citizen-phone";
 export * from "./use-delete-current-citizen-account";
+export * from "./use-request-transfer-to-researcher";

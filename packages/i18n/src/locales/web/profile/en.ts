@@ -7,6 +7,7 @@ export const profileEn = {
     email: "Email",
     countryCode: "Country code",
     phoneNumber: "Phone number",
+    identityNumber: "Identity number",
     accountType: "Account type",
     accountTypeVisitor: "Visitor",
   },
