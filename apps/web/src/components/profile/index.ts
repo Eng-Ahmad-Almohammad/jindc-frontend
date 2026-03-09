@@ -3,6 +3,7 @@ export * from "./profile-details";
 export * from "./following-details";
 export * from "./following-table";
 export * from "./reset-password";
+export * from "./reset-password-skeleton";
 export * from "./delete-account";
 export * from "./delete-account-skeleton";
 export * from "./profile-auth-guard";
