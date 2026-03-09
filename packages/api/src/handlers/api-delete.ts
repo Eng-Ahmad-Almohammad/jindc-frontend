@@ -34,6 +34,8 @@ export async function apiDelete<ResType, ReqType = undefined>({
       ...(refinedBody ? { body: refinedBody } : {}),
     });
 
+    const parsedResponse = await response?.json();
+
     if (response?.status === 401) {
       const tokens = await refreshAccessToken(props);
 
@@ -52,11 +54,12 @@ export async function apiDelete<ResType, ReqType = undefined>({
       }
     }
 
-    const parsedResponse = await response?.json();
-
     return await responseInterceptor<ResType, ReqType>({
       response: parsedResponse,
-      request: props,
+      request: {
+        withToast: false,
+        ...props,
+      },
       locale,
     });
   } catch (error) {

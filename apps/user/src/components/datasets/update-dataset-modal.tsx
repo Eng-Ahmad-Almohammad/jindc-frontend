@@ -123,6 +123,8 @@ export function UpdateDatasetModal() {
             isRequiredEn
             label={addNewDataset.enterDatasetName}
             className="w-full"
+            withCounter
+            inputProps={{ maxLength: 50 }}
           />
 
           <DatasetColumnsPicker

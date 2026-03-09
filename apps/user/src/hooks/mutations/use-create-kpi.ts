@@ -19,18 +19,20 @@ export function useCreateKPI() {
       data,
     }: {
       data: Partial<
-        CreateKPISchema & {
-          current_year?: string;
-          current_quarter?: string;
+        Omit<CreateKPISchema, "previous_value"> & {
+          current_year?: number;
+          current_quarter?: number;
+          previous_value?: number;
         }
       >;
     }) => {
       const response = await apiPost<
         CustomResponse<CreateKPISchema>,
         Partial<
-          CreateKPISchema & {
-            current_year?: string;
-            current_quarter?: string;
+          Omit<CreateKPISchema, "previous_value"> & {
+            current_year?: number;
+            current_quarter?: number;
+            previous_value?: number;
           }
         >
       >({
@@ -40,8 +42,8 @@ export function useCreateKPI() {
           : BackendEndpoints.CREATE_KPI,
         lang,
         body: {
-          current_quarter: "1",
-          current_year: new Date().getFullYear().toString(),
+          current_quarter: 1,
+          current_year: new Date().getFullYear(),
           icon: "smile",
           ...data,
           ...(isGovernorateKpi && data?.placements?.[0]?.id

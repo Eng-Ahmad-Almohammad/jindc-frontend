@@ -27,7 +27,7 @@ export function CreateKPIPreviewBox() {
       {
         title: addNewKPI.selectedName,
         content:
-          kpiDraft?.name_en && kpiDraft?.name_ar ? (
+          kpiDraft?.name_en || kpiDraft?.name_ar ? (
             <div className="flex flex-wrap gap-1">
               <p>{kpiDraft?.name_en}</p>
               <span>{"-"}</span>
@@ -38,13 +38,19 @@ export function CreateKPIPreviewBox() {
       {
         title: addNewKPI.selectedUnit,
         content:
-          kpiDraft?.unit_en && kpiDraft?.unit_ar ? (
+          kpiDraft?.unit_en || kpiDraft?.unit_ar ? (
             <div className="flex flex-wrap gap-1">
               <p>{kpiDraft?.unit_en}</p>
               <span>{"-"}</span>
               <p>{kpiDraft?.unit_ar}</p>
             </div>
           ) : null,
+      },
+      {
+        title: addNewKPI.selectedPreviousValue,
+        content: kpiDraft?.previous_value ? (
+          <p>{kpiDraft?.previous_value}</p>
+        ) : null,
       },
       {
         title: addNewKPI.selectedPeriod,

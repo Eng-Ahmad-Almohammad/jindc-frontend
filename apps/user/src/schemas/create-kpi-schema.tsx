@@ -1,5 +1,5 @@
 import { Locale } from "@workspace/i18n";
-import { colorSchema, textFieldSchema } from "@workspace/schemas";
+import { colorSchema, numberSchema, textFieldSchema } from "@workspace/schemas";
 import * as z from "zod";
 
 export const createKPISchema = ({
@@ -43,12 +43,10 @@ export const createKPISchema = ({
       minLength: 1,
       maxLength: 255,
     }),
-    previous_value: textFieldSchema({
+    previous_value: numberSchema({
       locale,
-      minLength: 1,
-      maxLength: 255,
-      isOptional: true,
-    }).optional(),
+      type: "decimal",
+    }).transform((value) => value?.toString()),
     placements: z.array(
       z.object({
         id: z.string().optional(),
