@@ -27,6 +27,7 @@ export function PaginationComponent({
       page={page}
       initialPage={1}
       showShadow
+      siblings={2}
       onChange={setPage}
       className={cn("mx-auto my-10 col-span-full", className)}
       classNames={{
