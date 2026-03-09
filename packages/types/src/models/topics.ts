@@ -28,3 +28,9 @@ export type TopicMetadata = {
   icon?: string;
   quality_standards_file?: string | null;
 };
+
+export type TopicFollow = {
+  id: string;
+  topic: Topic;
+  created_at: string;
+};

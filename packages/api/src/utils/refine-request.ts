@@ -13,7 +13,7 @@ export async function refineRequest({
   cacheTime,
   isFormData = false,
   accessToken,
-}: Omit<ApiClientProps<null>, "body">) {
+}: Omit<ApiClientProps<unknown>, "body">) {
   const locale = getLocales(lang);
 
   let refinedHeaders: Record<string, string> = {

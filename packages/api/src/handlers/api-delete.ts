@@ -1,30 +1,37 @@
 import {
   ApiClientProps,
   CustomResponse,
+  refineBody,
   refineRequest,
   refreshAccessToken,
   responseInterceptor,
 } from "@workspace/api";
 
-export async function apiDelete<ResType>(
-  props: ApiClientProps<null>,
-): Promise<CustomResponse<ResType>> {
+export async function apiDelete<ResType, ReqType = undefined>({
+  body,
+  ...props
+}: ApiClientProps<ReqType>): Promise<CustomResponse<ResType>> {
   try {
     const {
       refinedUrl,
       refinedHeaders,
       locale,
-      cacheProps: {
-        cache,
-        // next
-      },
+      cacheProps: { cache, next },
     } = await refineRequest(props);
+
+    const refinedBody = body
+      ? await refineBody<ReqType>({
+          body,
+          isFormData: props.isFormData,
+        })
+      : undefined;
 
     const response = await fetch(refinedUrl, {
       method: "DELETE",
       headers: refinedHeaders,
       cache,
-      //   next,
+      ...next,
+      ...(refinedBody ? { body: refinedBody } : {}),
     });
 
     const parsedResponse = await response?.json();
@@ -47,9 +54,12 @@ export async function apiDelete<ResType>(
       }
     }
 
-    return await responseInterceptor<ResType, null>({
+    return await responseInterceptor<ResType, ReqType>({
       response: parsedResponse,
-      request: props,
+      request: {
+        withToast: false,
+        ...props,
+      },
       locale,
     });
   } catch (error) {

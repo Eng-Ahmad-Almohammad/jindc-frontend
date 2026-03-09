@@ -31,5 +31,10 @@ export const profileEn = {
       'Warning: When you delete your account, it will be permanently deactivated and you will not be able to use it again. The account status will change to "deleted" while keeping historical records.',
     passwordLabel: "Enter your password to confirm deletion",
     deleteButton: "Delete account permanently",
+    confirmModalTitle: "Are you sure?",
+    confirmModalMessage:
+      "This action cannot be undone. Your account and all associated data will be permanently deleted.",
+    confirmButton: "Yes, delete my account",
+    cancelButton: "Cancel",
   },
 };

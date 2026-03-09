@@ -1,7 +1,7 @@
 "use client";
 
 import { useGetCurrentCitizenProfile } from "@/hooks";
-import { Divider, Tab, Tabs } from "@heroui/react";
+import { Divider, Skeleton, Tab, Tabs } from "@heroui/react";
 import { UserRoutes, WebRoutes } from "@workspace/constants";
 import { useCustomRouter, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
@@ -19,7 +19,8 @@ export function ProfileHero() {
   const { personalInfo, resetPassword, followings, deleteAccount, title } =
     locale.web.profile;
   const { home } = locale.common.global.breadcrumbs;
-  const { data: profileResponse } = useGetCurrentCitizenProfile();
+  const { data: profileResponse, isLoading: isProfileLoading } =
+    useGetCurrentCitizenProfile();
   const profile = profileResponse?.data;
 
   const tabs = useMemo(
@@ -76,46 +77,58 @@ export function ProfileHero() {
   return (
     <section className="w-full flex flex-col gap-2">
       <BreadcrumbsComponent crumbs={crumbs} />
-
-      <div className="mt-2 flex flex-col gap-1">
-        {/* TODO: Replace static data with real user info when available */}
-        <h1 className="text-2xl font-semibold text-foreground">
-          {profile?.full_name}
-        </h1>
-        <p className="text-small text-default-500 flex items-center gap-2">
-          <Mail size={16} />
-          {profile?.email}
-        </p>
-      </div>
-
-      <Divider />
-
-      <Tabs
-        color="primary"
-        variant="underlined"
-        size="lg"
-        className="my-3 border-b-1 border-default-300 w-full"
-        isVertical={isSmallDevice}
-        selectedKey={selectedKey}
-        onSelectionChange={(key) => {
-          push({
-            href: key as string,
-          });
-        }}
-      >
-        {tabs?.map((item) => (
-          <Tab
-            key={item?.key}
-            title={
+      <div className="bg-white p-5 rounded-xl">
+        <div className="mt-2 flex flex-col gap-1">
+          {isProfileLoading ? (
+            <>
+              <Skeleton className="h-8 w-48 rounded" />
               <div className="flex items-center gap-2">
-                {item?.icon}
-                {item?.title}
+                <Skeleton className="h-4 w-4 rounded" />
+                <Skeleton className="h-4 w-56 rounded" />
               </div>
-            }
-            className="font-bold"
-          />
-        ))}
-      </Tabs>
+            </>
+          ) : (
+            <>
+              <h1 className="text-2xl font-semibold text-foreground">
+                {profile?.full_name}
+              </h1>
+              <p className="text-small text-default-500 flex items-center gap-2">
+                <Mail size={16} />
+                {profile?.email}
+              </p>
+            </>
+          )}
+        </div>
+
+        <Divider />
+
+        <Tabs
+          color="primary"
+          variant="underlined"
+          size="lg"
+          className="my-3 border-b-1 border-default-300 w-full"
+          isVertical={isSmallDevice}
+          selectedKey={selectedKey}
+          onSelectionChange={(key) => {
+            push({
+              href: key as string,
+            });
+          }}
+        >
+          {tabs?.map((item) => (
+            <Tab
+              key={item?.key}
+              title={
+                <div className="flex items-center gap-2">
+                  {item?.icon}
+                  {item?.title}
+                </div>
+              }
+              className="font-bold"
+            />
+          ))}
+        </Tabs>
+      </div>
     </section>
   );
 }

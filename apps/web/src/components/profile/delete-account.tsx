@@ -1,41 +1,100 @@
 "use client";
 
-import { Button } from "@heroui/react";
+import { clearSession } from "@/actions";
+import { useDeleteCurrentCitizenAccount, useGetCurrentCitizenProfile } from "@/hooks";
+import { DeleteAccountSchema, deleteAccountSchema } from "@/schemas";
+import { Button, Skeleton, addToast, useDisclosure } from "@heroui/react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { WebRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { CustomInput } from "@workspace/ui";
+import { ConfirmationModal, PasswordInput } from "@workspace/ui";
 import { Trash2 } from "lucide-react";
+import { signOut } from "next-auth/react";
 import React from "react";
 import { useForm } from "react-hook-form";
 
-type DeleteAccountForm = {
-  password: string;
-};
-
 export function ProfileDeleteAccount() {
-  const { locale } = useI18n();
+  const { locale, lang } = useI18n();
   const { deleteAccount } = locale.web.profile;
-  const { buttons } = locale.common.global;
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
+
+  const { isLoading: isProfileLoading } = useGetCurrentCitizenProfile();
+  const { mutateAsync: deleteCurrentAccount } =
+    useDeleteCurrentCitizenAccount();
 
   const {
     control,
     handleSubmit,
     reset,
+    trigger,
     formState: { isSubmitting },
-  } = useForm<DeleteAccountForm>({
+  } = useForm<DeleteAccountSchema>({
+    mode: "onTouched",
+    resolver: zodResolver(deleteAccountSchema({ locale })),
     defaultValues: {
       password: "",
     },
   });
 
-  const onSubmit = async (data: DeleteAccountForm) => {
-    // TODO: integrate with real delete-account API
-    console.log("Profile delete account submit", data);
+  const onRequestDelete = async () => {
+    const isValid = await trigger();
+    if (isValid) onOpen();
   };
 
+  const onSubmit = async (data: DeleteAccountSchema) => {
+    const response = await deleteCurrentAccount({ password: data.password });
+
+    if (response?.message) {
+      addToast({
+        title: response.message,
+        color: response.success ? "success" : "danger",
+      });
+    }
+
+    if (response?.success) {
+      onOpenChange();
+      await clearSession();
+      await signOut({ redirect: false });
+      window.location.href = `/${lang}${WebRoutes.LOGIN_PAGE}`;
+    } else {
+      reset({ password: "" });
+    }
+  };
+
+  const onConfirmDelete = () => {
+    handleSubmit(onSubmit)();
+  };
+
+  if (isProfileLoading) {
+    return (
+      <div className="flex w-full flex-col gap-6 rounded-large bg-white p-6 shadow-sm">
+        <div className="flex items-center gap-2">
+          <Skeleton className="h-5 w-5 rounded" />
+          <Skeleton className="h-6 w-48 rounded" />
+        </div>
+
+        <div className="rounded-large border border-default-200 bg-default-50 p-4 space-y-4">
+          <Skeleton className="h-5 w-56 rounded" />
+          <Skeleton className="h-16 w-full rounded-medium" />
+          <div className="max-w-md">
+            <Skeleton className="h-4 w-28 rounded mb-2" />
+            <Skeleton className="h-10 w-full rounded-lg" />
+          </div>
+          <div className="mt-4 flex justify-end gap-3">
+            <Skeleton className="h-10 w-36 rounded-lg" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex flex-col gap-4">
+    <>
       <form
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={(e) => {
+          e.preventDefault();
+          onRequestDelete();
+        }}
         className="flex w-full flex-col gap-6 rounded-large bg-white p-6 shadow-sm"
       >
         <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
@@ -54,23 +113,16 @@ export function ProfileDeleteAccount() {
           </p>
 
           <div className="max-w-md">
-            <CustomInput<DeleteAccountForm>
+            <PasswordInput<DeleteAccountSchema>
               control={control}
               name="password"
-              type="password"
               label={deleteAccount.passwordLabel}
+              isRequired
+              classNames={{ inputWrapper: "bg-white" }}
             />
           </div>
 
-          <div className="mt-4 flex justify-end gap-3">
-            <Button
-              variant="flat"
-              type="button"
-              onPress={() => reset({ password: "" })}
-              isDisabled={isSubmitting}
-            >
-              {buttons.reset}
-            </Button>
+          <div className="mt-4 flex justify-start gap-3">
             <Button
               color="danger"
               type="submit"
@@ -82,6 +134,25 @@ export function ProfileDeleteAccount() {
           </div>
         </div>
       </form>
-    </div>
+
+      <ConfirmationModal
+        isOpen={isOpen}
+        onOpenChange={onOpenChange}
+        title={deleteAccount.confirmModalTitle}
+        content={deleteAccount.confirmModalMessage}
+        confirmBtn={{
+          text: deleteAccount.confirmButton,
+          color: "danger",
+          isLoading: isSubmitting,
+          onPress: onConfirmDelete,
+          startContent: <Trash2 size={16} />,
+        }}
+        declineBtn={{
+          text: deleteAccount.cancelButton,
+          variant: "flat",
+          onPress: () => onOpenChange(),
+        }}
+      />
+    </>
   );
 }

@@ -20,6 +20,7 @@ export enum BackendEndpoints {
   UPDATE_USER_ROLES = "/auth/users/USER_ID/roles/",
   UPDATE_CURRENT_USER_PROFILE = "/auth/profile/update/",
   CHANGE_CURRENT_USER_PASSWORD = "/auth/profile/change-password/",
+  DELETE_CURRENT_USER_ACCOUNT = "/auth/profile/delete/",
 
   GET_ROLES = "/auth/roles/",
   GET_ROLE_DETAILS = "/auth/roles/ROLE_ID/",
@@ -143,6 +144,7 @@ export enum BackendEndpoints {
   GET_SEARCH = "/search/",
   GET_SEARCH_SUGGESTIONS = "/search/autocomplete/",
   GET_MAIN_INDICATORS = "/indicators/main/",
+  GET_MY_FOLLOWS = "/my-follows/",
   GET_TOPIC_BY_ID = "/content/topics/TOPIC_ID/",
   GET_SECTIONS = "/content/topics/TOPIC_ID/sections/",
   GET_SECTIONS_BY_ID = "/content/topics/TOPIC_ID/sections/SECTION_ID/",

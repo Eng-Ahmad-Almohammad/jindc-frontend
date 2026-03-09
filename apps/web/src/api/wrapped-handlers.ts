@@ -54,8 +54,8 @@ export async function apiPatch<ResType, ReqType>(
   return apiPatchBase<ResType, ReqType>(await withAuthProps(props));
 }
 
-export async function apiDelete<ResType>(
-  props: ApiClientProps<null>,
+export async function apiDelete<ResType, ReqType = undefined>(
+  props: ApiClientProps<ReqType>,
 ): Promise<CustomResponse<ResType>> {
-  return apiDeleteBase<ResType>(await withAuthProps(props));
+  return apiDeleteBase<ResType, ReqType>(await withAuthProps(props));
 }

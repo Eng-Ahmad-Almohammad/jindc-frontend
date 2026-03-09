@@ -1,3 +1,4 @@
+export * from "./delete-account-schema";
 export * from "./forgot-password-schema";
 export * from "./notes-schema";
 export * from "./otp-schema";
