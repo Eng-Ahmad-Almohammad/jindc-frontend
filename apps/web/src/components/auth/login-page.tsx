@@ -21,12 +21,13 @@ export function LoginPage() {
 
   const authLocale = locale.web.auth;
 
-  const { control, handleSubmit } = useForm<SignInSchema>({
+  const { control, getValues } = useForm<SignInSchema>({
     mode: "all",
     resolver: zodResolver(signInSchema({ locale })),
   });
 
-  const onSubmit = async (data: SignInSchema) => {
+  const onSubmit = async () => {
+    const data = getValues();
     const response = await signInWithEmail({ data });
 
     if (response?.success) {
@@ -53,7 +54,7 @@ export function LoginPage() {
       <h1 className="text-3xl font-bold">{authLocale.signInPage.title}</h1>
 
       <div className="flex flex-col gap-6 w-full max-w-md">
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+        <form className="flex flex-col gap-4">
           <CustomInput
             control={control}
             name="email"
@@ -72,7 +73,8 @@ export function LoginPage() {
           />
 
           <Button
-            type="submit"
+            type="button"
+            onPress={onSubmit}
             color="primary"
             size="lg"
             variant="bordered"
