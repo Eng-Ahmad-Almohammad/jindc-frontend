@@ -95,24 +95,28 @@ export function ContentsSlider({
                     "after:scale-x-100",
                   )}
                 >
-                  {LucideIcon && <LucideIcon className="size-7" />}
-                  <Tooltip
-                    content={
-                      <div className="max-w-xs whitespace-normal wrap-break-word">
-                        {localize({ lang, object: resource, key: "name" })}
-                      </div>
-                    }
-                  >
-                    <h3
-                      className={cn(
-                        "text-start text-xl font-bold line-clamp-2",
-                        !LucideIcon && "col-span-2",
-                      )}
-                    >
-                      {localize({ lang, object: resource, key: "name" })}
-                    </h3>
-                  </Tooltip>
-
+                  <div className="flex col-span-full justify-between gap-1 w-full h-full">
+                    <div className="flex items-center gap-2">
+                      {LucideIcon && <LucideIcon className="size-7" />}
+                      <Tooltip
+                        content={
+                          <div className="max-w-xs whitespace-normal wrap-break-word">
+                            {localize({ lang, object: resource, key: "name" })}
+                          </div>
+                        }
+                      >
+                        <h3
+                          className={cn(
+                            "text-start text-xl font-bold line-clamp-2",
+                            !LucideIcon && "col-span-2",
+                          )}
+                        >
+                          {localize({ lang, object: resource, key: "name" })}
+                        </h3>
+                      </Tooltip>
+                    </div>
+                   
+                  </div>
                   <p className="text-start text-xs text-gray-500 col-span-full">
                     {(
                       resource?.children_hierarchy ||

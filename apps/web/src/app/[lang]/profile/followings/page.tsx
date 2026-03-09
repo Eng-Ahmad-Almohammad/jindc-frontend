@@ -1,3 +1,5 @@
+import { FollowingDetails } from "@/components";
+
 export default function FollowingsPage() {
-  return <div>FollowingsPage</div>;
+  return <FollowingDetails />;
 }
