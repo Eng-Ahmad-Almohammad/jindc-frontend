@@ -7,4 +7,5 @@ export * from "./placement-picker";
 export * from "./dashboard-picker";
 export * from "./portal";
 export * from "./pagination";
+export * from "./application-status-chip";
 export * from "./workflow-status-chip";

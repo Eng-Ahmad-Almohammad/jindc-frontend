@@ -21,4 +21,5 @@ export * from "./custom-date-picker";
 export * from "./password-input";
 export * from "./unauthorized-alert";
 export * from "./feature-blocked-message";
+export * from "./application-status-chip";
 export * from "./workflow-status-chip";

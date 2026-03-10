@@ -48,12 +48,23 @@ export const applicationsEn = {
     empty: "No applications found",
     table: {
       id: "ID",
-      type: "Type",
       status: "Status",
       createdAt: "Created At",
+    },
+    statuses: {
+      draft: "Draft",
+      submitted: "Submitted",
+      active: "Active",
+      paused: "Paused",
+      completed: "Completed",
+      cancelled: "Cancelled",
+      rejected: "Rejected",
+      failed: "Failed",
+      archived: "Archived",
     },
   },
   applicationDetails: {
     title: "Application Details",
+    applicationNumber: "Application Number",
   },
 };

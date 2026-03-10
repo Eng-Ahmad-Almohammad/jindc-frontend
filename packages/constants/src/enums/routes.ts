@@ -24,8 +24,8 @@ export enum WebRoutes {
   STATISTICAL_CALENDAR_PAGE = "/calendar",
 
   // applications
-  MY_APPLICATIONS_PAGE = "/my-applications",
-  APPLICATION_DETAILS_PAGE = "/my-applications/APPLICATION_ID",
+  MY_APPLICATIONS_PAGE = "/applications",
+  APPLICATION_DETAILS_PAGE = "/applications/APPLICATION_ID",
   TRANSFER_TO_RESEARCHER_PAGE = "/transfer-to-researcher",
   STATISTICAL_DATA_REQUEST_PAGE = "/statistical-data-request",
 

@@ -16,6 +16,9 @@ export type CitizenApplication = {
   reason: string;
   terms_accepted: boolean;
   proof_document: string;
+  service_instruction: string;
+  service_instruction_text_en: string;
+  service_instruction_text_ar: string;
   created_at: string;
   updated_at: string;
 };

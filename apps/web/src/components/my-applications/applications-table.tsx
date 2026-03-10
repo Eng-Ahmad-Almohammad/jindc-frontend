@@ -12,6 +12,7 @@ import { WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { CitizenApplication } from "@workspace/types";
+import { ApplicationStatusChip } from "@workspace/ui";
 import { format } from "date-fns";
 import React from "react";
 
@@ -37,7 +38,6 @@ export function ApplicationsTable({
     >
       <TableHeader>
         <TableColumn>{table.id}</TableColumn>
-        <TableColumn>{table.type}</TableColumn>
         <TableColumn>{table.status}</TableColumn>
         <TableColumn>{table.createdAt}</TableColumn>
       </TableHeader>
@@ -49,9 +49,10 @@ export function ApplicationsTable({
             className="cursor-pointer hover:bg-default-100 transition-colors"
             onClick={() => handleRowPress(app.id)}
           >
-            <TableCell>{app.id}</TableCell>
             <TableCell>{app.application_number || "-"}</TableCell>
-            <TableCell>{app.status || "-"}</TableCell>
+            <TableCell>
+              {app.status ? <ApplicationStatusChip status={app.status} /> : "-"}
+            </TableCell>
             <TableCell>
               {app.created_at
                 ? format(new Date(app.created_at), "yyyy-MM-dd")

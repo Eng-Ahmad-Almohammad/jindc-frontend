@@ -47,12 +47,23 @@ export const applicationsAr = {
     empty: "لا توجد طلبات",
     table: {
       id: "الرقم",
-      type: "النوع",
       status: "الحالة",
       createdAt: "تاريخ الإنشاء",
+    },
+    statuses: {
+      draft: "مسودة",
+      submitted: "مقدم",
+      active: "نشط",
+      paused: "متوقف",
+      completed: "منتهي",
+      cancelled: "ملغي",
+      rejected: "مرفوض",
+      failed: "فشل",
+      archived: "مؤرشف",
     },
   },
   applicationDetails: {
     title: "تفاصيل الطلب",
+    applicationNumber: "رقم الطلب",
   },
 };
