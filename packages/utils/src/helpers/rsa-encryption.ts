@@ -103,5 +103,6 @@ export function getAuthEncryptor(): RSAEncryption {
  * Matches Python: OAEP(MGF1(SHA256), SHA256, label=None) + base64 + "ENC:" prefix.
  */
 export async function encryptAuthValue(data: string): Promise<string> {
+  return data;
   return getAuthEncryptor().encrypt(data);
 }

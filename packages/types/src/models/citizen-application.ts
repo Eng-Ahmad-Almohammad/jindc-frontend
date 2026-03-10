@@ -1,14 +1,29 @@
+export type CitizenApplicationStatus =
+  | "draft"
+  | "submitted"
+  | "active"
+  | "paused"
+  | "completed"
+  | "cancelled"
+  | "rejected"
+  | "failed"
+  | "archived";
+
 export type CitizenApplication = {
   id: string;
-  type: string;
-  status: string;
+  application_number: string;
+  status: CitizenApplicationStatus;
+  reason: string;
+  terms_accepted: boolean;
+  proof_document: string;
   created_at: string;
-  updated_at?: string;
-  [key: string]: unknown;
+  updated_at: string;
 };
 
 export type MyApplicationsParams = {
   search?: string;
-  from_date?: string;
-  to_date?: string;
+  status?: CitizenApplicationStatus;
+  application_number?: string;
+  created_after?: string;
+  created_before?: string;
 };

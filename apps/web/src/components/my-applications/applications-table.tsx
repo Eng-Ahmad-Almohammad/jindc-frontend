@@ -1,7 +1,5 @@
 "use client";
 
-import { useCustomRouter } from "@workspace/hooks";
-import { useI18n } from "@workspace/i18n";
 import {
   Table,
   TableBody,
@@ -11,6 +9,8 @@ import {
   TableRow,
 } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
+import { useI18n } from "@workspace/i18n";
 import { CitizenApplication } from "@workspace/types";
 import { format } from "date-fns";
 import React from "react";
@@ -41,6 +41,7 @@ export function ApplicationsTable({
         <TableColumn>{table.status}</TableColumn>
         <TableColumn>{table.createdAt}</TableColumn>
       </TableHeader>
+
       <TableBody>
         {applications.map((app) => (
           <TableRow
@@ -49,7 +50,7 @@ export function ApplicationsTable({
             onClick={() => handleRowPress(app.id)}
           >
             <TableCell>{app.id}</TableCell>
-            <TableCell>{app.type || "-"}</TableCell>
+            <TableCell>{app.application_number || "-"}</TableCell>
             <TableCell>{app.status || "-"}</TableCell>
             <TableCell>
               {app.created_at

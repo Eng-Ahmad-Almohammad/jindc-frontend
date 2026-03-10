@@ -203,9 +203,9 @@ export enum BackendEndpoints {
   DELETE_GOV_INDICATOR = "",
 
   // citizen applications
-  REQUEST_TRANSFER_TO_RESEARCHER = "/request-transfer-to-researcher",
-  GET_MY_APPLICATIONS = "/my-applications/",
-  GET_APPLICATION_DETAILS = "/my-applications/APPLICATION_ID/",
+  CREATE_NEW_APPLICATION = "/applications/",
+  GET_MY_APPLICATIONS = "/applications/",
+  GET_APPLICATION_DETAILS = "/applications/APPLICATION_ID/",
 
   // services instructions
   GET_PUBLIC_SERVICES_INSTRUCTIONS = "/cms/service-instructions/",

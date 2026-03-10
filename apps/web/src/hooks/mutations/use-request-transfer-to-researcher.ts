@@ -1,34 +1,50 @@
 "use client";
 
+import { apiPost } from "@/api";
 import { BASE_BACKEND_API } from "@/constants";
+import { TransferToResearcherSchema } from "@/schemas";
 import { useMutation } from "@tanstack/react-query";
-import { CustomResponse, apiPost } from "@workspace/api";
+import { CustomResponse } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { TransferToResearcherSchema } from "@/schemas";
+
+import { useGetInstructions } from "../queries";
 
 export function useRequestTransferToResearcher() {
   const { lang } = useI18n();
 
+  const { data: instructions } = useGetInstructions();
+
+  const transferToResearcherInstruction = instructions?.data?.find(
+    (instruction) => instruction?.service === "transfer_to_researcher",
+  );
+
   return useMutation({
     mutationFn: async ({
       data,
-      attachment,
+      proof_document,
     }: {
       data: TransferToResearcherSchema;
-      attachment: File;
+      proof_document: File;
     }): Promise<CustomResponse<unknown>> => {
       const formData = new FormData();
+
       formData.append("reason", data.reason);
-      formData.append("acknowledgement", String(data.acknowledgement));
-      formData.append("attachment", attachment);
+      formData.append("terms_accepted", String(data.terms_accepted));
+      formData.append("proof_document", proof_document);
+      formData.append("service_instruction", data.service_instruction || "");
+      formData.append(
+        "service_instruction",
+        transferToResearcherInstruction?.id || "",
+      );
 
       const response = await apiPost<unknown, FormData>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.REQUEST_TRANSFER_TO_RESEARCHER,
+        endpoint: BackendEndpoints.CREATE_NEW_APPLICATION,
         lang,
         body: formData,
         isFormData: true,
+        withAuth: true,
       });
 
       return response;

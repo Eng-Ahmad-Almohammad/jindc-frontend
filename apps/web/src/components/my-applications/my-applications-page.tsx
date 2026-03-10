@@ -1,7 +1,7 @@
 "use client";
 
-import { useGetMyApplications } from "@/hooks";
 import { LandingHero } from "@/components";
+import { useGetMyApplications } from "@/hooks";
 import { Skeleton } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
@@ -15,13 +15,14 @@ import { ApplicationsTable } from "./applications-table";
 
 export function MyApplicationsPage() {
   const { locale } = useI18n();
-  const { breadcrumbs } = locale.web.applications;
-  const { title, empty } = locale.web.applications.myApplications;
-  const { data, isPending } = useGetMyApplications();
-  const applications = data?.data ?? [];
-
   const { data: session, status } = useSession();
   const { push } = useCustomRouter();
+
+  const { breadcrumbs } = locale.web.applications;
+  const { title, empty } = locale.web.applications.myApplications;
+
+  const { data, isPending } = useGetMyApplications();
+  const applications = data?.data ?? [];
 
   useEffect(() => {
     if (status === "unauthenticated" || (!session && status !== "loading")) {

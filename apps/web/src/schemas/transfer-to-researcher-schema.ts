@@ -13,9 +13,10 @@ export const transferToResearcherSchema = ({
     reason: z
       .string({ error: errorMessages.reasonRequired })
       .min(2, errorMessages.reasonMinLength),
-    acknowledgement: z.boolean().refine((v) => v === true, {
+    terms_accepted: z.refine((v) => v === true, {
       message: errorMessages.acknowledgementRequired,
     }),
+    service_instruction: z.string().optional(),
   });
 
 export type TransferToResearcherSchema = z.infer<

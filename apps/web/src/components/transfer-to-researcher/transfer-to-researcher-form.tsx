@@ -8,11 +8,11 @@ import {
 import { addToast } from "@heroui/react";
 import { Button } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Uploader, useUploader } from "@js-empire/emperor-ui";
 import { WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { cn, CustomCheckbox, CustomTextarea } from "@workspace/ui";
-import { Uploader, useUploader } from "@js-empire/emperor-ui";
+import { CustomCheckbox, CustomTextarea, cn } from "@workspace/ui";
 import { UploadCloudIcon } from "lucide-react";
 import React from "react";
 import { useForm } from "react-hook-form";
@@ -31,13 +31,13 @@ export function TransferToResearcherForm() {
     ),
     defaultValues: {
       reason: "",
-      acknowledgement: false,
+      terms_accepted: false,
     },
   });
 
   const uploaderProps = useUploader({
     labelId: "transfer-attachment",
-    fileTypes: ["pdf", "doc"],
+    fileTypes: ["pdf"],
     isRequired: true,
     isMulti: false,
     maxCount: 1,
@@ -69,7 +69,10 @@ export function TransferToResearcherForm() {
       return;
     }
 
-    const response = await submitRequest({ data, attachment: attachmentFile });
+    const response = await submitRequest({
+      data,
+      proof_document: attachmentFile,
+    });
 
     if (response?.success) {
       addToast({ title: toast.success, color: "success" });
@@ -90,6 +93,7 @@ export function TransferToResearcherForm() {
         label={form.reason}
         placeholder={form.reasonPlaceholder}
         minRows={4}
+        isRequired
       />
 
       <div className="flex flex-col gap-2">
@@ -104,20 +108,19 @@ export function TransferToResearcherForm() {
         />
       </div>
 
-      <CustomCheckbox control={control} name="acknowledgement">
+      <CustomCheckbox control={control} name="terms_accepted">
         {form.confirmation}
       </CustomCheckbox>
 
-      <div className="flex justify-end">
-        <Button
-          type="submit"
-          color="primary"
-          isLoading={isPending}
-          isDisabled={isPending}
-        >
-          {form.submit}
-        </Button>
-      </div>
+      <Button
+        type="submit"
+        color="primary"
+        className="w-fit ms-auto"
+        isLoading={isPending}
+        isDisabled={isPending}
+      >
+        {form.submit}
+      </Button>
     </form>
   );
 }
