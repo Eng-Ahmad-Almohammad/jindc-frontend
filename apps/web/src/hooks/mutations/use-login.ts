@@ -1,6 +1,6 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
+import { AUTH_RSA_PUBLIC_KEY_PEM, BASE_BACKEND_API } from "@/constants";
 import { SignInSchema } from "@/schemas";
 import { useMutation } from "@tanstack/react-query";
 import { apiPost } from "@workspace/api";
@@ -9,9 +9,10 @@ import { useI18n } from "@workspace/i18n";
 import { encryptAuthValue } from "@workspace/utils";
 
 export type LoginResponse = {
+  message?: string;
   token?: string;
-  access_token?: string;
-  refresh_token?: string;
+  email?: string;
+  requires_otp?: boolean;
 };
 
 export function useLogin() {
@@ -19,7 +20,10 @@ export function useLogin() {
 
   return useMutation({
     mutationFn: async ({ data }: { data: SignInSchema }) => {
-      const encryptedPassword = await encryptAuthValue(data.password);
+      const encryptedPassword = await encryptAuthValue(
+        data.password,
+        AUTH_RSA_PUBLIC_KEY_PEM,
+      );
 
       const body = {
         ...data,
