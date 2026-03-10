@@ -58,11 +58,23 @@ export function TooltipContent({ event }: { event: CalendarEvent }) {
 
   const title = localize({ lang, key: "name", object: event });
   const description = localize({ lang, key: "description", object: event });
-  const topicName = event.topic
-    ? localize({ lang, key: "name", object: event.topic })
+
+  const topicObject =
+    (event.topic_detail as CalendarEvent["topic_detail"]) ??
+    (typeof event.topic === "object" && event.topic !== null
+      ? event.topic
+      : null);
+  const sectionObject =
+    (event.section_detail as CalendarEvent["section_detail"]) ??
+    (typeof event.section === "object" && event.section !== null
+      ? event.section
+      : null);
+
+  const topicName = topicObject
+    ? localize({ lang, key: "name", object: topicObject })
     : null;
-  const sectionName = event.section
-    ? localize({ lang, key: "name", object: event.section })
+  const sectionName = sectionObject
+    ? localize({ lang, key: "name", object: sectionObject })
     : null;
 
   const dayNum = eventDate.getDate();

@@ -128,6 +128,7 @@ export function useEventHelper({
       );
 
       const response = await updateEvent?.mutateAsync({ id, data: payload });
+
       const labels = toastLabelsRef.current;
       addToast({
         title:
