@@ -1,12 +1,11 @@
 "use client";
-import { DetailsCard } from "@/components";
+import { DetailsCard, useRefreshPeriodLabel } from "@/components";
 import { getPlacementDisplayLabel } from "@/utils";
 import { localize, useI18n } from "@workspace/i18n";
 import type { ContentDetail, DetailsWithContent } from "@workspace/types";
 import { getLucideIconComponent } from "@workspace/utils";
 import {
   Calendar,
-  FileText,
   Info,
   PaintbrushVertical,
   Percent,
@@ -18,15 +17,10 @@ import React from "react";
 
 /** KPI content from pool details API (content_object_detail when content_type is kpi). */
 
-function formatPercent(value: number | string | null | undefined): string {
-  if (value == null) return "—";
-  const n = typeof value === "string" ? parseFloat(value) : value;
-  if (Number.isNaN(n)) return "—";
-  return `${n}%`;
-}
-
 export function KPIs({ details }: { details: DetailsWithContent }) {
   const { locale, lang } = useI18n();
+  const getRefreshPeriodLabel = useRefreshPeriodLabel();
+  console.log("details", details);
   const { indicatorDetails, kpisTrendsPlacementTypes } =
     locale.user.applications;
   const content = (details?.content_object_detail ??
@@ -36,12 +30,12 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
   const LucideIcon = getLucideIconComponent(content?.icon ?? undefined);
   const currentValueCard = [
     {
-      icon: <Percent className="size-4 shrink-0" />,
+      icon: <Info className="size-4 shrink-0" />,
       title: indicatorDetails.arabicName,
       content: content?.name_ar ?? "—",
     },
     {
-      icon: <Percent className="size-4 shrink-0" />,
+      icon: <Info className="size-4 shrink-0" />,
       title: indicatorDetails.englishName,
       content: content?.name_en ?? "—",
     },
@@ -49,12 +43,12 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
     {
       icon: <Percent className="size-4 shrink-0" />,
       title: indicatorDetails.currentValue,
-      content: formatPercent(currentValue),
+      content: currentValue ?? "—",
     },
     {
-      icon: <Calendar className="size-4 shrink-0" />,
+      icon: <Percent className="size-4 shrink-0" />,
       title: indicatorDetails.previousValue,
-      content: formatPercent(previousValue),
+      content: previousValue ?? "—",
     },
     {
       icon: <Target className="size-4 shrink-0" />,
@@ -69,9 +63,9 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
       ),
     },
     {
-      icon: <Tag className="size-4 shrink-0" />,
+      icon: <Calendar className="size-4 shrink-0" />,
       title: indicatorDetails.deuration,
-      content: content?.refresh_period ?? "—",
+      content: getRefreshPeriodLabel(content?.refresh_period),
     },
     {
       icon: <PaintbrushVertical className="size-4 shrink-0" />,
@@ -126,18 +120,6 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
         </div>
       ),
     },
-    {
-      icon: <FileText className="size-4 shrink-0" />,
-      title: indicatorDetails.description_en,
-      content: content?.description_en,
-      isSpanned: true,
-    },
-    {
-      icon: <FileText className="size-4 shrink-0" />,
-      title: indicatorDetails.description_ar,
-      content: content?.description_ar,
-      isSpanned: true,
-    },
   ];
   return (
     <div className="space-y-4">
@@ -147,14 +129,7 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
       </h3>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {currentValueCard?.map((card) => {
-          const { isSpanned, ...cardProps } = card;
-          return isSpanned ? (
-            <div key={cardProps.title} className="sm:col-span-2">
-              <DetailsCard {...cardProps} />
-            </div>
-          ) : (
-            <DetailsCard key={cardProps.title} {...cardProps} />
-          );
+          return <DetailsCard key={card.title} {...card} />;
         })}
       </div>
     </div>

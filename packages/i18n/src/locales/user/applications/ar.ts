@@ -83,6 +83,10 @@ export const applicationsAr = {
     projects: "مشاريع",
     description_en: "الوصف بالانجليزية",
     description_ar: "الوصف بالعربية",
+    refreshPeriodLabels: {
+      year: "سنوي",
+      quarter: "ربع سنوي",
+    },
   },
   topicDetails: {
     title: "تفاصيل الموضوع",

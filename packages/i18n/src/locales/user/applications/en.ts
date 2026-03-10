@@ -83,6 +83,10 @@ export const applicationsEn = {
     projects: "Projects",
     description_en: "Description in English",
     description_ar: "Description in Arabic",
+    refreshPeriodLabels: {
+      year: "Yearly",
+      quarter: "Quarterly",
+    },
   },
   topicDetails: {
     title: "Topic Details",
