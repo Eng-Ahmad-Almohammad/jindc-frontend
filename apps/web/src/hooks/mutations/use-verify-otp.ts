@@ -1,6 +1,6 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
+import { AUTH_RSA_PUBLIC_KEY_PEM, BASE_BACKEND_API } from "@/constants";
 import { AuthPurpose } from "@/types";
 import { useMutation } from "@tanstack/react-query";
 import { apiPost } from "@workspace/api";
@@ -20,7 +20,7 @@ export function useVerifyOtp({ purpose }: { purpose: AuthPurpose }) {
     mutationFn: async ({ payload }: { payload: VerifyOtpPayload }) => {
       const body = {
         ...payload,
-        code: await encryptAuthValue(payload.code),
+        code: await encryptAuthValue(payload.code, AUTH_RSA_PUBLIC_KEY_PEM),
         purpose,
       };
 

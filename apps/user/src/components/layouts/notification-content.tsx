@@ -19,10 +19,12 @@ export function NotificationContent({
         <span className="mt-1 h-2 w-2 rounded-full bg-primary flex-shrink-0" />
       )}
       <div className="flex flex-col gap-1">
-        <span className={isUnread ? "font-semibold" : "font-medium"}>
+        <span
+          className={`${isUnread ? "font-semibold" : "font-medium"} text-start`}
+        >
           {localize({ key: "title", lang: lang as Lang, object: notification })}
         </span>
-        <span className="text-foreground-500 text-xs">
+        <span className="text-foreground-500 text-xs text-start">
           {localize({
             key: "message",
             lang: lang as Lang,

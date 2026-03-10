@@ -187,4 +187,8 @@ export const globalEn = {
     completed: "Completed",
     cancelled: "Cancelled",
   },
+  follows: {
+    follow: "Follow",
+    unfollow: "Unfollow",
+  },
 };

@@ -69,7 +69,7 @@ export function ApplicationDetailsClient({ id }: { id: string }) {
                 <span className="font-medium text-default-500">
                   {locale.web.applications.myApplications.table.type}:{" "}
                 </span>
-                {application.type || "-"}
+                {application?.application_number || "-"}
               </p>
               <p>
                 <span className="font-medium text-default-500">
@@ -94,4 +94,3 @@ export function ApplicationDetailsClient({ id }: { id: string }) {
     </section>
   );
 }
-

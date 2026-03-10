@@ -68,6 +68,8 @@ export enum BackendEndpoints {
   CREATE_TOPIC = "/content/topics/",
   UPDATE_TOPIC = "/content/topics/TOPIC_ID/",
   DELETE_TOPIC = "/content/topics/TOPIC_ID/",
+  DELETE_TOPIC_FOLLOW = "/content/topics/TOPIC_ID/follow/",
+  POST_TOPIC_FOLLOW = "/content/topics/TOPIC_ID/follow/",
 
   GET_TOPIC_METADATA = "/content/topics/TOPIC_ID/metadata/",
   UPDATE_TOPIC_METADATA = "/content/topics/TOPIC_ID/metadata/METADATA_ID/",
@@ -144,7 +146,7 @@ export enum BackendEndpoints {
   GET_SEARCH = "/search/",
   GET_SEARCH_SUGGESTIONS = "/search/autocomplete/",
   GET_MAIN_INDICATORS = "/indicators/main/",
-  GET_MY_FOLLOWS = "/my-follows/",
+  GET_MY_FOLLOWS = "/content/my-follows/",
   GET_TOPIC_BY_ID = "/content/topics/TOPIC_ID/",
   GET_SECTIONS = "/content/topics/TOPIC_ID/sections/",
   GET_SECTIONS_BY_ID = "/content/topics/TOPIC_ID/sections/SECTION_ID/",

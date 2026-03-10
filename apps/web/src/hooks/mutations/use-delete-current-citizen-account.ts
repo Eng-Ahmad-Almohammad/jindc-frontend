@@ -1,7 +1,7 @@
 "use client";
 
 import { apiDelete } from "@/api";
-import { BASE_BACKEND_API } from "@/constants";
+import { AUTH_RSA_PUBLIC_KEY_PEM, BASE_BACKEND_API } from "@/constants";
 import { useMutation } from "@tanstack/react-query";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
@@ -14,7 +14,7 @@ export function useDeleteCurrentCitizenAccount() {
   return useMutation({
     mutationFn: async ({ password }: { password: string }) => {
       const body: DeleteCurrentCitizenAccountRequest = {
-        password: await encryptAuthValue(password),
+        password: await encryptAuthValue(password, AUTH_RSA_PUBLIC_KEY_PEM),
       };
 
       const response = await apiDelete<

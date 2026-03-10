@@ -1,3 +1,5 @@
+import { TopicFollow } from "../models/topics";
+
 export type CurrentCitizenProfile = {
   id: string;
   email: string | null;
@@ -21,4 +23,10 @@ export type DeleteCurrentCitizenAccountRequest = {
 };
 export type DeleteAccountForm = {
   password: string;
+};
+export type FollowingTableProps = {
+  follows: TopicFollow[];
+  onDeleteRequest: (id: string) => void;
+  strings: { topicName: string; actions: string; emptyState: string };
+  isLoading?: boolean;
 };

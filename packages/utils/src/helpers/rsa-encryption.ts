@@ -1,108 +1,96 @@
-import { AUTH_RSA_PUBLIC_KEY_PEM } from "@workspace/constants";
+import * as forge from "node-forge";
 
 /**
- * Strips PEM headers and decodes base64 to binary.
- */
-function pemToBinary(pem: string): Uint8Array {
-  const pemContents = pem
-    .replace(/-----BEGIN PUBLIC KEY-----/, "")
-    .replace(/-----END PUBLIC KEY-----/, "")
-    .replace(/\s/g, "");
-  const binary = atob(pemContents);
-  return Uint8Array.from(binary, (c) => c.charCodeAt(0));
-}
-
-/**
- * Imports RSA public key from PEM for OAEP with SHA-256 (matches Python cryptography).
- */
-async function importPublicKey(pem: string): Promise<CryptoKey> {
-  const binary = pemToBinary(pem);
-  const buffer = new ArrayBuffer(binary.length);
-  new Uint8Array(buffer).set(binary);
-  return crypto.subtle.importKey(
-    "spki",
-    buffer as ArrayBuffer,
-    { name: "RSA-OAEP", hash: "SHA-256" },
-    false,
-    ["encrypt"],
-  );
-}
-
-/**
- * RSA encryption utility: RSA-OAEP with SHA-256, matching backend (Python cryptography).
- * Use for encrypting auth-sensitive payloads (password, OTP code) before sending.
+ * RSA Encryption Utility.
+ * Matches backend implementation: RSA-OAEP with SHA-256.
  */
 export class RSAEncryption {
-  private publicKey: CryptoKey | null = null;
+  publicKey: forge.pki.rsa.PublicKey | null = null;
 
-  constructor({ publicKeyPem }: { publicKeyPem: string }) {
+  constructor(publicKeyPem: string) {
     this.publicKeyPem = publicKeyPem;
+    this._initializeKey();
   }
 
   private readonly publicKeyPem: string;
 
-  private async getKey(): Promise<CryptoKey> {
-    if (!this.publicKey) {
-      this.publicKey = await importPublicKey(this.publicKeyPem);
+  /**
+   * Initialize and parse the public key from PEM format.
+   */
+  private _initializeKey(): void {
+    try {
+      this.publicKey = forge?.pki?.publicKeyFromPem(
+        this.publicKeyPem,
+      ) as forge.pki.rsa.PublicKey;
+    } catch (error) {
+      throw new Error(
+        `Failed to parse public key: ${error instanceof Error ? error?.message : String(error)}`,
+      );
     }
-    return this.publicKey;
   }
 
   /**
-   * Encrypts a string using RSA-OAEP with SHA-256 (MGF1+SHA256, label=None).
-   * @param data - Plain text to encrypt (e.g. password, OTP code).
-   * @returns Base64-encoded encrypted string with "ENC:" prefix (backend format).
+   * Encrypt data using RSA-OAEP with SHA-256.
+   * @param data - Data to encrypt (password, OTP code, etc.)
+   * @returns Base64-encoded encrypted data with ENC: prefix
    */
-  async encrypt(data: string): Promise<string> {
-    const key = await this.getKey();
-    const encoded = new TextEncoder().encode(data);
-    const encrypted = await crypto.subtle.encrypt(
-      { name: "RSA-OAEP" },
-      key,
-      encoded,
-    );
-    const bytes = new Uint8Array(encrypted);
-    let base64 = "";
-    for (let i = 0; i < bytes.length; i += 1024) {
-      base64 += String.fromCharCode(...bytes.subarray(i, i + 1024));
+  encrypt(data: string): string {
+    if (!this?.publicKey) {
+      throw new Error("Public key not initialized");
     }
-    return `ENC:${btoa(base64)}`;
+
+    try {
+      const encrypted = this?.publicKey?.encrypt(data, "RSA-OAEP", {
+        md: forge?.md?.sha256?.create(),
+        mgf1: {
+          md: forge?.md?.sha256?.create(),
+        },
+      });
+
+      const base64 = forge?.util?.encode64(encrypted);
+      return `ENC:${base64}`;
+    } catch (error) {
+      throw new Error(
+        `Encryption failed: ${error instanceof Error ? error?.message : String(error)}`,
+      );
+    }
   }
 
   /**
-   * Encrypts multiple string fields in an object; non-strings or empty strings are left as-is.
+   * Encrypt multiple fields at once.
+   * @param data - Object with fields to encrypt
+   * @returns Object with encrypted fields
    */
-  async encryptFields<T extends Record<string, unknown>>(data: T): Promise<T> {
-    const result = { ...data } as Record<string, unknown>;
+  encryptFields<T extends Record<string, unknown>>(data: T): T {
+    const encrypted = { ...data } as Record<string, unknown>;
     for (const [key, value] of Object.entries(data)) {
-      if (typeof value === "string" && value.length > 0) {
-        result[key] = await this.encrypt(value);
+      if (typeof value === "string" && value?.length > 0) {
+        encrypted[key] = this?.encrypt(value);
+      } else {
+        encrypted[key] = value;
       }
     }
-    return result as T;
+    return encrypted as T;
   }
 }
 
-let authEncryptor: RSAEncryption | null = null;
-
 /**
- * Returns a shared RSA encryptor using the global auth public key.
+ * Returns an RSA encryptor for the given public key PEM.
  * Use to encrypt password or OTP code before sending in auth API bodies.
  */
-export function getAuthEncryptor(): RSAEncryption {
-  if (!authEncryptor) {
-    authEncryptor = new RSAEncryption({
-      publicKeyPem: AUTH_RSA_PUBLIC_KEY_PEM,
-    });
-  }
-  return authEncryptor;
+export function getAuthEncryptor(publicKeyPem: string): RSAEncryption {
+  return new RSAEncryption(publicKeyPem);
 }
 
 /**
- * Encrypts a single auth-sensitive value (e.g. password, OTP code) with the global key.
- * Matches Python: OAEP(MGF1(SHA256), SHA256, label=None) + base64 + "ENC:" prefix.
+ * Encrypts a single auth-sensitive value (e.g. password, OTP code) with the given public key.
+ * Matches backend: RSA-OAEP with SHA-256 + base64 + "ENC:" prefix.
+ * @param data - Data to encrypt
+ * @param publicKeyPem - RSA public key in PEM format
  */
-export async function encryptAuthValue(data: string): Promise<string> {
-  return data;
-  return getAuthEncryptor().encrypt(data);
+export function encryptAuthValue(
+  data: string,
+  publicKeyPem: string,
+): Promise<string> {
+  return Promise.resolve(getAuthEncryptor(publicKeyPem).encrypt(data));
 }

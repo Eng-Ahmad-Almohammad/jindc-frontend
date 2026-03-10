@@ -187,4 +187,8 @@ export const globalAr = {
     completed: "منتهي",
     cancelled: "ملغي",
   },
+  follows: {
+    follow: "متابعة",
+    unfollow: "إلغاء المتابعة",
+  },
 };

@@ -1,11 +1,13 @@
 "use client";
 
 import {
+  FollowComponent,
   MainIndicators,
   Overview,
   SectionsSlider,
   TopicHero,
 } from "@/components";
+import { useGetMyFollows } from "@/hooks";
 import { WebRoutes } from "@workspace/constants";
 import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
@@ -16,6 +18,13 @@ export function TopicPage({ topic }: { topic?: Topic | null }) {
   const { lang } = useI18n();
   const locale = getLocales(lang as Lang);
   const { home } = locale.common.global.breadcrumbs;
+  const { follow, unfollow } = locale.common.global.follows;
+  const { data } = useGetMyFollows();
+  const follows = useMemo(() => data?.data?.results ?? [], [data?.data?.results]);
+  const isFollowing = useMemo(
+    () => follows.some((f) => f.topic?.id === topic?.id),
+    [follows, topic?.id],
+  );
 
   const { bannerTitle, bannerDescription } = useMemo(() => {
     return {
@@ -57,7 +66,20 @@ export function TopicPage({ topic }: { topic?: Topic | null }) {
       />
 
       <section className="lg:w-[83vw] w-full max-w-7xl  container mx-auto gap-2 justify-between h-full flex flex-col px-13 lg:px-0">
-        <BreadcrumbsComponent crumbs={crumbs} className="my-6" />
+        <div className="my-6 flex  items-center justify-between gap-3">
+          <BreadcrumbsComponent crumbs={crumbs} />
+          {topic?.id && (
+            <FollowComponent
+              topicId={topic.id}
+              isFollowing={isFollowing}
+              variant="flat"
+              size="md"
+              className={`${isFollowing ? "border border-green-2 text-green-2" : "border border-gray-200 text-gray-500"}  rounded-lg`}
+            >
+              {!isFollowing ? follow : unfollow}
+            </FollowComponent>
+          )}
+        </div>
 
         <Overview
           description={
