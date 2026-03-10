@@ -19,12 +19,12 @@ export class RSAEncryption {
    */
   private _initializeKey(): void {
     try {
-      this.publicKey = forge.pki.publicKeyFromPem(
+      this.publicKey = forge?.pki?.publicKeyFromPem(
         this.publicKeyPem,
       ) as forge.pki.rsa.PublicKey;
     } catch (error) {
       throw new Error(
-        `Failed to parse public key: ${error instanceof Error ? error.message : String(error)}`,
+        `Failed to parse public key: ${error instanceof Error ? error?.message : String(error)}`,
       );
     }
   }
@@ -35,23 +35,23 @@ export class RSAEncryption {
    * @returns Base64-encoded encrypted data with ENC: prefix
    */
   encrypt(data: string): string {
-    if (!this.publicKey) {
+    if (!this?.publicKey) {
       throw new Error("Public key not initialized");
     }
 
     try {
-      const encrypted = this.publicKey.encrypt(data, "RSA-OAEP", {
-        md: forge.md.sha256.create(),
+      const encrypted = this?.publicKey?.encrypt(data, "RSA-OAEP", {
+        md: forge?.md?.sha256?.create(),
         mgf1: {
-          md: forge.md.sha256.create(),
+          md: forge?.md?.sha256?.create(),
         },
       });
 
-      const base64 = forge.util.encode64(encrypted);
+      const base64 = forge?.util?.encode64(encrypted);
       return `ENC:${base64}`;
     } catch (error) {
       throw new Error(
-        `Encryption failed: ${error instanceof Error ? error.message : String(error)}`,
+        `Encryption failed: ${error instanceof Error ? error?.message : String(error)}`,
       );
     }
   }
@@ -64,8 +64,8 @@ export class RSAEncryption {
   encryptFields<T extends Record<string, unknown>>(data: T): T {
     const encrypted = { ...data } as Record<string, unknown>;
     for (const [key, value] of Object.entries(data)) {
-      if (typeof value === "string" && value.length > 0) {
-        encrypted[key] = this.encrypt(value);
+      if (typeof value === "string" && value?.length > 0) {
+        encrypted[key] = this?.encrypt(value);
       } else {
         encrypted[key] = value;
       }
