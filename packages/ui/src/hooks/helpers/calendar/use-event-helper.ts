@@ -128,9 +128,6 @@ export function useEventHelper({
       );
 
       const response = await updateEvent?.mutateAsync({ id, data: payload });
-      // Temporary: inspect backend response shape to align local updates
-      // eslint-disable-next-line no-console
-      console.log("[Calendar] updateEvent response:", response);
       const labels = toastLabelsRef.current;
       addToast({
         title:
