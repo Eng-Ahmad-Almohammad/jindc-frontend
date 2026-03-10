@@ -125,6 +125,19 @@ export function EditEventModal({
     }
 
     const imageFile = uploaderProps?.files?.[0]?.file;
+
+    // Require an image in edit mode similar to create mode:
+    // - If the event currently has no image, or
+    // - The user chose to delete the existing image,
+    // then a new image must be uploaded.
+    if ((!event.image || removeImage) && !imageFile) {
+      addToast({
+        title: locale.common.global.validation.requiredField,
+        color: "danger",
+      });
+      return;
+    }
+
     const eventDate = event.occurrence_date
       ? new Date(event.occurrence_date)
       : new Date(event.event_date);
@@ -148,9 +161,10 @@ export function EditEventModal({
     if (imageFile) {
       payload.image = imageFile;
     }
-    // Signal to remove existing image when user clicked "Delete image"
-    if (removeImage) {
-      (payload as Record<string, unknown>).delete_image = true;
+    // Signal to remove existing image when user clicked "Delete image".
+    // NOTE: updateEvent mutation builds FormData and ignores booleans, so send as string.
+    if (removeImage && !imageFile) {
+      (payload as Record<string, unknown>).delete_image = "true";
     }
 
     if (onUpdateEvent) {
@@ -174,6 +188,7 @@ export function EditEventModal({
   };
 
   if (!event) return null;
+  const eventForForm = removeImage ? { ...event, image: "" } : event;
 
   return (
     <Modal
@@ -194,7 +209,7 @@ export function EditEventModal({
           <ModalHeader>{modal.title.editEvent}</ModalHeader>
           <ModalBody className="max-h-[75vh] overflow-y-scroll">
             <EventFormContent
-              event={event}
+              event={eventForForm}
               control={control as Control<EventSchema>}
               setValue={setValue as UseFormSetValue<EventSchema>}
               watch={watch as UseFormWatch<EventSchema>}
@@ -206,7 +221,10 @@ export function EditEventModal({
               isEditMode={true}
               submitLabel={modal.buttons.edit}
               cancelLabel={modal.buttons.cancel}
-              onDeleteImage={() => setRemoveImage(true)}
+              onDeleteImage={() => {
+                setRemoveImage(true);
+                uploaderProps.setFiles([]);
+              }}
               getImageDownloadUrl={(img) =>
                 img.startsWith("http")
                   ? img
