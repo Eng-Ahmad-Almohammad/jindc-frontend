@@ -1,6 +1,6 @@
 "use client";
 
-import { BASE_BACKEND_API } from "@/constants";
+import { AUTH_RSA_PUBLIC_KEY_PEM, BASE_BACKEND_API } from "@/constants";
 import { SignUpSchema } from "@/schemas";
 import { useMutation } from "@tanstack/react-query";
 import { CustomResponse, apiPost } from "@workspace/api";
@@ -17,7 +17,7 @@ export function useRegister() {
 
       const body = {
         ...rest,
-        password: await encryptAuthValue(password),
+        password: await encryptAuthValue(password, AUTH_RSA_PUBLIC_KEY_PEM),
         full_name: `${first_name} ${last_name}`,
       };
 

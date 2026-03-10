@@ -30,7 +30,12 @@ export function LoginPage() {
     const data = getValues();
     const response = await signInWithEmail({ data });
 
-    if (response?.success) {
+    addToast({
+      title: response?.data?.message || authLocale.toasts.signInError,
+      color: response?.success ? "success" : "danger",
+    });
+
+    if (response?.success && response?.data?.requires_otp) {
       push({
         href: WebRoutes.OTP_PAGE,
         options: {
@@ -40,11 +45,6 @@ export function LoginPage() {
           },
           preserveParams: true,
         },
-      });
-    } else {
-      addToast({
-        title: response?.message || authLocale.toasts.signInError,
-        color: "danger",
       });
     }
   };
