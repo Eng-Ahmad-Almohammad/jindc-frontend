@@ -14,7 +14,7 @@ export function TransferToResearcherStepper({
   return (
     <div className="flex flex-col gap-2 mb-4">
       <div className="grid grid-cols-3 text-xs text-default-500">
-        {stepNumbers.map((step) => (
+        {stepNumbers?.map((step) => (
           <div key={step} className="flex justify-center">
             <span
               className={

@@ -2,7 +2,7 @@
 
 import { ChipProps } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
-import type { ApplicationStatusChipProps } from "../../types/atoms/application-status-chip";
+import { ApplicationStatusChipProps } from "@workspace/ui";
 
 /**
  * Maps application status to chip color and localized label.

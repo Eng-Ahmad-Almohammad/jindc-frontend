@@ -50,8 +50,7 @@ export function ToolsSection() {
           href:
             {
               transfer_to_researcher: WebRoutes.TRANSFER_TO_RESEARCHER_PAGE,
-              statistical_data_request:
-                WebRoutes.STATISTICAL_DATA_REQUEST_PAGE,
+              statistical_data_request: WebRoutes.STATISTICAL_DATA_REQUEST_PAGE,
             }[service] || WebRoutes.UNDER_PROCESS_PAGE,
           requiresAuth: true,
         }) as Tool,
@@ -118,7 +117,7 @@ export function ToolsSection() {
           </>
         )}
 
-        {tools.map(({ key, value, href, requiresAuth }) => (
+        {tools?.map(({ key, value, href, requiresAuth }) => (
           <li key={key}>
             {href ? (
               <MultilingualLink

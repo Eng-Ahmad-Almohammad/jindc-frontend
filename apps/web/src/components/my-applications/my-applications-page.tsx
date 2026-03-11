@@ -1,6 +1,7 @@
 "use client";
 
 import { LandingHero } from "@/components";
+import { ApplicationsFilter, ApplicationsTable } from "@/components";
 import { useGetMyApplications } from "@/hooks";
 import { Skeleton } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
@@ -9,9 +10,6 @@ import { useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent } from "@workspace/ui";
 import { useSession } from "next-auth/react";
 import React, { useEffect } from "react";
-
-import { ApplicationsFilter } from "./applications-filter";
-import { ApplicationsTable } from "./applications-table";
 
 export function MyApplicationsPage() {
   const { locale } = useI18n();
@@ -58,7 +56,7 @@ export function MyApplicationsPage() {
 
             {isPending ? (
               <div className="flex flex-col gap-2">
-                {Array.from({ length: 5 }).map((_, i) => (
+                {Array.from({ length: 5 })?.map((_, i) => (
                   <Skeleton key={i} className="h-12 w-full rounded-lg" />
                 ))}
               </div>

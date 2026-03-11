@@ -1,8 +1,10 @@
 "use client";
 
 import { Chip } from "@heroui/react";
-import type { ApplicationStatusChipProps } from "../../../types/atoms/application-status-chip";
-import { useApplicationStatusChipsMappers } from "../../../hooks/mappers/use-application-status-chips-mappers";
+import {
+  ApplicationStatusChipProps,
+  useApplicationStatusChipsMappers,
+} from "@workspace/ui";
 import React from "react";
 
 /**

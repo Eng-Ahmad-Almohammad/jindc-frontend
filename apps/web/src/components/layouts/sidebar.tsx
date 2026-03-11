@@ -1,5 +1,6 @@
 "use client";
 
+import { LogoutButton } from "@/components";
 import { useGetTreeRange } from "@/hooks";
 import {
   Accordion,
@@ -21,8 +22,6 @@ import { MultilingualLink } from "@workspace/ui";
 import { FileText, Menu } from "lucide-react";
 import { useSession } from "next-auth/react";
 import React, { Fragment } from "react";
-
-import { LogoutButton } from "./logout-button";
 
 export function Sidebar() {
   const { isOpen, onOpen, onOpenChange, onClose } = useDisclosure();

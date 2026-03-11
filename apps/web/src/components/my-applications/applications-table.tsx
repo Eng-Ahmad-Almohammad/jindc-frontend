@@ -43,18 +43,22 @@ export function ApplicationsTable({
       </TableHeader>
 
       <TableBody>
-        {applications.map((app) => (
+        {applications?.map((app) => (
           <TableRow
             key={app.id}
             className="cursor-pointer hover:bg-default-100 transition-colors"
             onClick={() => handleRowPress(app.id)}
           >
-            <TableCell>{app.application_number || "-"}</TableCell>
+            <TableCell>{app?.application_number || "-"}</TableCell>
             <TableCell>
-              {app.status ? <ApplicationStatusChip status={app.status} /> : "-"}
+              {app?.status ? (
+                <ApplicationStatusChip status={app.status} />
+              ) : (
+                "-"
+              )}
             </TableCell>
             <TableCell>
-              {app.created_at
+              {app?.created_at
                 ? format(new Date(app.created_at), "yyyy-MM-dd")
                 : "-"}
             </TableCell>
