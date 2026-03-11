@@ -1,5 +1,6 @@
 "use client";
 
+import { ProfileLoadingSkeleton } from "@/components";
 import { useGetCurrentCitizenProfile } from "@/hooks";
 import { useUpdateCurrentCitizenPhone } from "@/hooks";
 import { ProfileDetailsSchema, profileDetailsSchema } from "@/schemas";
@@ -15,7 +16,6 @@ import {
   getCountries,
   getCountryCallingCode,
 } from "react-phone-number-input/input";
-import { ProfileLoadingSkeleton } from "./profile-loading-skeleton";
 
 export function ProfileDetails() {
   const { locale } = useI18n();
@@ -25,7 +25,7 @@ export function ProfileDetails() {
   const { data: profileResponse, isLoading: isProfileLoading } =
     useGetCurrentCitizenProfile();
   const profile = profileResponse?.data;
-
+  console.log("profile", profile);
   // Build country options with unique id (isoCode) to avoid duplicate keys; label shows iso + calling code
   const countries: SelectOption[] = useMemo(
     () =>
@@ -42,27 +42,25 @@ export function ProfileDetails() {
   const initialValues = useMemo<ProfileDetailsSchema>(() => {
     const fullName = profile?.full_name ?? "";
     const email = profile?.email ?? "";
-    const rawPhone = profile?.phone_number ?? "";
-
     let countryCode = "JO";
     let phoneNumber = "";
 
-    if (rawPhone) {
+    // Use structured phone fields from API if available
+    if (profile?.phone_country_code && profile?.phone_national_number) {
       const countriesList = getCountries();
       for (const iso of countriesList ?? []) {
-        const prefix = `+${getCountryCallingCode(iso)}`;
-        if (rawPhone.startsWith(prefix)) {
+        const code = getCountryCallingCode(iso);
+        if (code === profile.phone_country_code) {
           countryCode = iso;
-          phoneNumber = rawPhone.slice(prefix.length);
           break;
         }
       }
-      if (!phoneNumber && rawPhone) {
-        phoneNumber = rawPhone.replace(/^\+/, "");
-      }
+      phoneNumber = profile.phone_national_number;
     }
 
-    const accountType = personalInfo?.accountTypeVisitor;
+    const accountType = profile?.is_researcher
+      ? personalInfo?.researcher
+      : personalInfo?.accountTypeVisitor;
 
     return {
       accountType,
@@ -93,10 +91,14 @@ export function ProfileDetails() {
       data.countryCode as Parameters<typeof getCountryCallingCode>[0],
     );
     const fullPhone = `+${callingCode}${data.phoneNumber}`;
-    const response = await updatePhone({ phone_number: fullPhone });
+    const response = await updatePhone({
+      phone_number: fullPhone,
+    });
 
     addToast({
-      title: response?.message ?? (response?.success ? "Saved." : "Something went wrong."),
+      title:
+        response?.message ??
+        (response?.success ? "Saved." : "Something went wrong."),
       color: response?.success ? "success" : "danger",
     });
   };
@@ -122,7 +124,7 @@ export function ProfileDetails() {
             name="fullName"
             label={personalInfo.fullName}
             isRequired={false}
-            isReadOnly
+            isDisabled
             classNames={{ inputWrapper: "bg-white" }}
           />
 
@@ -131,7 +133,7 @@ export function ProfileDetails() {
             name="email"
             label={personalInfo.email}
             isRequired={false}
-            isReadOnly
+            isDisabled
             classNames={{ inputWrapper: "bg-white" }}
           />
 
@@ -155,7 +157,7 @@ export function ProfileDetails() {
             name="accountType"
             label={personalInfo.accountType}
             isRequired={false}
-            isReadOnly
+            isDisabled
             classNames={{ inputWrapper: "bg-white" }}
           />
         </div>

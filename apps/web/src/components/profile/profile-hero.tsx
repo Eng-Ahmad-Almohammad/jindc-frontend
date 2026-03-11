@@ -22,7 +22,16 @@ export function ProfileHero() {
   const { data: profileResponse, isLoading: isProfileLoading } =
     useGetCurrentCitizenProfile();
   const profile = profileResponse?.data;
-
+  const accountType = useMemo(() => {
+    if (profile?.is_researcher === true) {
+      return personalInfo.researcher;
+    }
+    return personalInfo.accountTypeVisitor;
+  }, [
+    profile?.is_researcher,
+    personalInfo.accountTypeVisitor,
+    personalInfo.researcher,
+  ]);
   const tabs = useMemo(
     () => [
       {
@@ -85,6 +94,7 @@ export function ProfileHero() {
               <div className="flex items-center gap-2">
                 <Skeleton className="h-4 w-4 rounded" />
                 <Skeleton className="h-4 w-56 rounded" />
+                <Skeleton className="h-4 w-6 rounded" />
               </div>
             </>
           ) : (
@@ -96,6 +106,9 @@ export function ProfileHero() {
                 <Mail size={16} />
                 {profile?.email}
               </p>
+              <span className="text-small text-white px-4 py-1 rounded-full mb-1 bg-green-1-50 w-fit">
+                {accountType}
+              </span>
             </>
           )}
         </div>

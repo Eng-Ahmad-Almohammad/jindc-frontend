@@ -21,6 +21,7 @@ export type Topic = {
   sections?: Section[];
   metadata?: TopicMetadata;
   status?: WorkflowStatus;
+  is_following?: boolean;
 };
 
 export type TopicMetadata = {
