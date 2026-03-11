@@ -132,6 +132,10 @@ export type ContentDetail = {
   };
   current_year?: string | null;
   current_quarter?: string | null;
+  reason?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  proof_document?: string | null;
 };
 
 export type DetailsWithContent = ReviewPoolItem & {

@@ -27,6 +27,10 @@ export const CONTENT_TYPE_LABELS = {
     name_en: "Sections",
     name_ar: "المواضيع الفرعية",
   },
+  researcherapplication: {
+    name_en: "Services",
+    name_ar: "الخدمات ",
+  },
 } as const;
 
 export function getContentTypeObject(type: string) {
