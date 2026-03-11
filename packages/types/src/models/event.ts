@@ -6,8 +6,10 @@ export type CalendarEvent = {
   event_date: string;
   name_ar: string;
   name_en: string;
-  topic: Topic;
-  section: Section | null;
+  topic: string | Topic;
+  topic_detail?: Topic | null;
+  section: string | Section | null;
+  section_detail?: Section | null;
   description_ar: string;
   description_en: string;
   place_ar: string;

@@ -27,6 +27,17 @@ export function EventCardRow({
   const { aria } = locale.common.calender;
   const title = localize({ lang, key: "name", object: event });
   const place = localize({ lang, key: "place", object: event });
+
+  const topicObject =
+    (event.topic_detail as CalendarEvent["topic_detail"]) ??
+    (typeof event.topic === "object" && event.topic !== null
+      ? event.topic
+      : null);
+  const sectionObject =
+    (event.section_detail as CalendarEvent["section_detail"]) ??
+    (typeof event.section === "object" && event.section !== null
+      ? event.section
+      : null);
   const iconBg = event.event_color || "#6b7280";
   const eventDate = event.occurrence_date
     ? new Date(event.occurrence_date)
@@ -57,14 +68,14 @@ export function EventCardRow({
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap gap-2 mb-1">
-            {event.topic && (
+            {topicObject && (
               <span className="inline-block px-2.5 py-0.5 rounded text-xs font-semibold text-white bg-[#c56a5a50]">
-                {localize({ lang, key: "name", object: event.topic })}
+                {localize({ lang, key: "name", object: topicObject })}
               </span>
             )}
-            {event.section && (
+            {sectionObject && (
               <span className="inline-block px-2.5 py-0.5 rounded text-xs font-semibold text-white bg-[#84cc1650]">
-                {localize({ lang, key: "name", object: event.section })}
+                {localize({ lang, key: "name", object: sectionObject })}
               </span>
             )}
           </div>
