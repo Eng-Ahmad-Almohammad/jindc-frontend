@@ -25,7 +25,6 @@ export function ProfileDetails() {
   const { data: profileResponse, isLoading: isProfileLoading } =
     useGetCurrentCitizenProfile();
   const profile = profileResponse?.data;
-  console.log("profile", profile);
   // Build country options with unique id (isoCode) to avoid duplicate keys; label shows iso + calling code
   const countries: SelectOption[] = useMemo(
     () =>
@@ -137,19 +136,18 @@ export function ProfileDetails() {
             classNames={{ inputWrapper: "bg-white" }}
           />
 
+          <CustomInput<ProfileDetailsSchema>
+            control={control}
+            name="phoneNumber"
+            label={personalInfo.phoneNumber}
+            classNames={{ inputWrapper: "bg-white" }}
+          />
           <CustomDropdown<ProfileDetailsSchema>
             control={control}
             name="countryCode"
             label={personalInfo.countryCode}
             options={countries}
             classNames={{ trigger: "bg-white rounded-lg" }}
-          />
-
-          <CustomInput<ProfileDetailsSchema>
-            control={control}
-            name="phoneNumber"
-            label={personalInfo.phoneNumber}
-            classNames={{ inputWrapper: "bg-white" }}
           />
 
           <CustomInput<ProfileDetailsSchema>

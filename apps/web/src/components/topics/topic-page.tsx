@@ -23,7 +23,6 @@ export function TopicPage({ topic }: { topic?: Topic | null }) {
   const [isFollowing, setIsFollowing] = useState<boolean | undefined>(
     topic?.is_following,
   );
-  console.log("topic", topic);
   const { bannerTitle, bannerDescription } = useMemo(() => {
     return {
       bannerTitle:

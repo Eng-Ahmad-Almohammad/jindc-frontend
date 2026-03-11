@@ -23,7 +23,6 @@ export function useGetMyFollows() {
           offset: 0,
         },
       });
-      console.log(response);
       return response;
     },
   });
