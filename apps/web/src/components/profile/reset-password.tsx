@@ -5,7 +5,8 @@ import {
   ProfileResetPasswordSchema,
   profileResetPasswordSchema,
 } from "@/schemas";
-import { Button, Progress, addToast } from "@heroui/react";
+import { getPasswordStrength, PasswordStrengthLevel } from "@/utils";
+import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
 import { PasswordInput } from "@workspace/ui";
@@ -14,10 +15,18 @@ import React, { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { ResetPasswordSkeleton } from "./reset-password-skeleton";
 
+const PasswordStrengthStyles: Record<PasswordStrengthLevel, string> = {
+  empty: "bg-default-200",
+  weak: "bg-danger",
+  medium: "bg-warning",
+  strong: "bg-success",
+} as const;
+
 export function ProfileResetPassword() {
   const { locale } = useI18n();
   const { resetPassword } = locale.web.profile;
   const { buttons } = locale.common.global;
+  const authLocale = locale.web.auth;
 
   const { isLoading: isProfileLoading } = useGetCurrentCitizenProfile();
   const { mutateAsync: changePassword, isPending } =
@@ -35,17 +44,21 @@ export function ProfileResetPassword() {
   const newPasswordValue = watch("newPassword");
 
   const passwordStrength = useMemo(() => {
-    if (!newPasswordValue) return 0;
-    let score = 0;
-    if (newPasswordValue.length >= 8) score++;
-    if (/[A-Z]/.test(newPasswordValue)) score++;
-    if (/[0-9]/.test(newPasswordValue)) score++;
-    if (/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(newPasswordValue)) score++;
-    return score;
+    return getPasswordStrength({ password: newPasswordValue || "" });
   }, [newPasswordValue]);
 
+  const passwordStrengthLabel = useMemo(() => {
+    return passwordStrength.level === "weak"
+      ? authLocale.signUpPage.passwordStrengthLevels.weak
+      : passwordStrength.level === "medium"
+        ? authLocale.signUpPage.passwordStrengthLevels.medium
+        : passwordStrength.level === "strong"
+          ? authLocale.signUpPage.passwordStrengthLevels.strong
+          : authLocale.signUpPage.passwordStrengthLevels.empty;
+  }, [authLocale.signUpPage.passwordStrengthLevels, passwordStrength.level]);
+
   const onSubmit = async (data: ProfileResetPasswordSchema) => {
-    if (passwordStrength < 4) {
+    if (passwordStrength.level !== "strong") {
       setError("newPassword", {
         type: "manual",
         message: resetPassword.weakPassword,
@@ -133,16 +146,18 @@ export function ProfileResetPassword() {
         </div>
 
         <div className="flex flex-col gap-2 md:w-1/2">
-          <Progress
-            size="sm"
-            aria-label="password-strength"
-            value={(passwordStrength / 4) * 100}
-            className="max-w-full"
-            color="primary"
-            classNames={{
-              indicator: "bg-[var(--color-orange-1)]",
-            }}
-          />
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between text-xs text-default-500">
+              <span>{authLocale.signUpPage.passwordStrengthLabel}</span>
+              <span>{passwordStrengthLabel}</span>
+            </div>
+            <div className="w-full h-2 rounded-full bg-default-100 overflow-hidden">
+              <div
+                className={`h-full transition-all duration-300 ${PasswordStrengthStyles[passwordStrength.level]}`}
+                style={{ width: `${passwordStrength.progress}%` }}
+              />
+            </div>
+          </div>
         </div>
 
         <div className="mt-2 flex justify-end gap-3">
