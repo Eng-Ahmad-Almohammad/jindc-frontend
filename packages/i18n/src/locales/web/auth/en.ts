@@ -55,6 +55,7 @@ export const authEn = {
   },
   validation: {
     captchaRequired: "Please complete the captcha verification",
+    passwordRequired: "Password is required",
     passwordMismatch: "Passwords do not match",
     acceptTermsRequired: "You must accept the terms and conditions",
     birthdayMinAge: "You must be at least 18 years old",

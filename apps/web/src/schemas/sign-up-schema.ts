@@ -2,7 +2,6 @@ import { Locale } from "@workspace/i18n";
 import {
   emailSchema,
   passwordSchema,
-  phoneNumberSchema,
   textFieldSchema,
 } from "@workspace/schemas";
 import * as z from "zod";
@@ -42,7 +41,18 @@ export const signUpSchema = ({ locale }: { locale: Locale }) =>
           },
           { message: locale.web.auth.validation.birthdayMinAge },
         ),
-      phone_number: phoneNumberSchema({ locale }),
+      countryCode: z
+        .string({
+          error: locale.common.global.validation.required,
+        })
+        .min(1, locale.common.global.validation.required),
+      phoneNumber: z
+        .string({
+          error: locale.common.global.validation.required,
+        })
+        .min(9, locale.common.global.validation.phone)
+        .max(12, locale.common.global.validation.phone)
+        .regex(/^\d+$/, locale.common.global.validation.phone),
       password: passwordSchema({ locale, minLength: 8 }),
       password_confirmation: z.string({
         error: locale.common.global.validation.required,
@@ -59,3 +69,9 @@ export const signUpSchema = ({ locale }: { locale: Locale }) =>
     });
 
 export type SignUpSchema = z.infer<ReturnType<typeof signUpSchema>>;
+
+/** API payload: SignUpSchema with countryCode + phoneNumber merged into phone_number */
+export type SignUpApiPayload = Omit<
+  SignUpSchema,
+  "countryCode" | "phoneNumber"
+> & { phone_number: string };

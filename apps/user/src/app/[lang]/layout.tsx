@@ -1,3 +1,4 @@
+import { setLangCookieAction } from "@/actions";
 import { Header } from "@/components";
 import { Providers } from "@/providers";
 import { LayoutCustomProps } from "@workspace/types";
@@ -40,7 +41,7 @@ export default async function RootLayout({
           "bg-gray-4 text-black-1 dark:bg-black-1/30 dark:text-gray-6",
         )}
       >
-        <Providers>
+        <Providers setLangCookieAction={setLangCookieAction}>
           <Header />
           <main className="container mx-auto">{children}</main>
         </Providers>

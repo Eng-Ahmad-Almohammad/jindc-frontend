@@ -1,3 +1,4 @@
+import { setLangCookieAction } from "@/actions";
 import { Footer, Header } from "@/components";
 import { Providers } from "@/providers";
 import { PortalId } from "@workspace/constants";
@@ -48,7 +49,7 @@ export default async function RootLayout({
           "bg-gray-4 text-black-1 dark:bg-black-1 dark:text-gray-6",
         )}
       >
-        <Providers>
+        <Providers setLangCookieAction={setLangCookieAction}>
           <div id={PortalId.LANDING_TABS_OVERLAY} />
           <div id={PortalId.SEARCH_SUGGESTIONS_BOX_OVERLAY} />
 

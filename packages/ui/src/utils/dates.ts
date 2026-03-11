@@ -1,3 +1,34 @@
+import {
+  type CalendarDate,
+  getLocalTimeZone,
+  today,
+} from "@internationalized/date";
+
+/**
+ * Returns date constraints for birthdate where user must be at least minAge years old.
+ * Use minValue/maxValue to disable invalid dates in DatePicker, and defaultDate for form default.
+ * @param minAge - Minimum age required (default 18)
+ * @returns Object with maxValue (latest allowed birthdate), minValue (oldest allowed), defaultDate, and defaultDateStr (ISO string for forms)
+ */
+export function getBirthdateConstraintsForMinAge(
+  minAge = 18,
+): {
+  minValue: CalendarDate;
+  maxValue: CalendarDate;
+  defaultDate: CalendarDate;
+  defaultDateStr: string;
+} {
+  const todayDate = today(getLocalTimeZone());
+  const maxValue = todayDate.subtract({ years: minAge });
+  const minValue = todayDate.subtract({ years: 120 });
+  return {
+    minValue,
+    maxValue,
+    defaultDate: maxValue,
+    defaultDateStr: maxValue.toString(),
+  };
+}
+
 /**
  * Builds year options centered on the given year (center ± 5).
  */

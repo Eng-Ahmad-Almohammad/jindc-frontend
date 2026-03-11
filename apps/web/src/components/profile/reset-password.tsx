@@ -1,11 +1,14 @@
 "use client";
 
-import { useChangeCurrentCitizenPassword, useGetCurrentCitizenProfile } from "@/hooks";
+import {
+  useChangeCurrentCitizenPassword,
+  useGetCurrentCitizenProfile,
+} from "@/hooks";
 import {
   ProfileResetPasswordSchema,
   profileResetPasswordSchema,
 } from "@/schemas";
-import { getPasswordStrength, PasswordStrengthLevel } from "@/utils";
+import { PasswordStrengthLevel, getPasswordStrength } from "@/utils";
 import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
@@ -13,6 +16,7 @@ import { PasswordInput } from "@workspace/ui";
 import { Lock } from "lucide-react";
 import React, { useMemo } from "react";
 import { useForm } from "react-hook-form";
+
 import { ResetPasswordSkeleton } from "./reset-password-skeleton";
 
 const PasswordStrengthStyles: Record<PasswordStrengthLevel, string> = {

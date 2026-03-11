@@ -1,14 +1,28 @@
 "use client";
 
-import { Lang, Locale, ar, getLocales } from "@workspace/i18n";
+import {
+  Lang,
+  Locale,
+  ar,
+  getLocales,
+  setLangCookie,
+  useLangCookieAction,
+} from "@workspace/i18n";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { useMemo } from "react";
 
-/**
- * Persists the selected language in a cookie for routing fallbacks.
- */
-function setLangCookie({ lang }: { lang: Lang }) {
-  document.cookie = `lang=${lang}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+async function persistLangCookie({
+  lang,
+  action,
+}: {
+  lang: "ar" | "en";
+  action: ((arg: { lang: "ar" | "en" }) => Promise<void>) | null;
+}) {
+  if (action) {
+    await action({ lang });
+  } else {
+    setLangCookie({ lang });
+  }
 }
 
 export function useI18n() {
@@ -16,6 +30,7 @@ export function useI18n() {
   const lang = (params?.lang as Lang | undefined) ?? "ar";
   const pathName = usePathname();
   const router = useRouter();
+  const setLangCookieAction = useLangCookieAction();
 
   const locale: Locale = useMemo(
     () => getLocales(lang as Lang) as Locale,
@@ -34,15 +49,21 @@ export function useI18n() {
     const newLang = lang === "ar" ? "en" : "ar";
     parts[1] = newLang;
 
-    setLangCookie({ lang: newLang as Lang });
+    await persistLangCookie({
+      lang: newLang,
+      action: setLangCookieAction,
+    });
     router.push(`${parts.join("/")}`);
   };
 
-  const switchLang = async (lang: Lang) => {
+  const switchLang = async (targetLang: Lang) => {
     const parts = pathName.split("/");
-    parts[1] = lang;
+    parts[1] = targetLang;
 
-    setLangCookie({ lang });
+    await persistLangCookie({
+      lang: targetLang,
+      action: setLangCookieAction,
+    });
     router.push(`${parts.join("/")}`);
   };
 

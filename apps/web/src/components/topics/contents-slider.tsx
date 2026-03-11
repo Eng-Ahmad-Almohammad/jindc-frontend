@@ -73,7 +73,7 @@ export function ContentsSlider({
               innerWrapper: "gap-0",
             }}
           >
-            {resources?.map((resource) => {
+            {(resources || [])?.map((resource) => {
               const LucideIcon = resource?.metadata?.icon
                 ? getLucideIconComponent(resource?.metadata?.icon)
                 : null;
@@ -115,7 +115,6 @@ export function ContentsSlider({
                         </h3>
                       </Tooltip>
                     </div>
-                   
                   </div>
                   <p className="text-start text-xs text-gray-500 col-span-full">
                     {(

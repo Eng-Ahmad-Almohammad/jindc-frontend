@@ -1,3 +1,4 @@
+export * from "./context/lang-cookie-context";
 export * from "./hooks";
 export * from "./locales";
 export * from "./configs";

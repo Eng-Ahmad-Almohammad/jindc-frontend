@@ -45,6 +45,10 @@ export type PermissionCode =
   | "superset_integration.dataset.write_dataset"
   | "superset_integration.dashboard.read_dashboard"
   | "superset_integration.dashboard.write_dashboard"
+  | "applications.directorate.read_directorate"
+  | "applications.directorate.write_directorate"
+  | "applications.department.read_department"
+  | "applications.department.write_department"
 
   // ! ============= not done yet ==============
   | "cms.feedback.export_feedback";
