@@ -16,3 +16,5 @@ export * from "./faq";
 export * from "./policies";
 export * from "./calendar";
 export * from "./profile";
+export * from "./transfer-to-researcher";
+export * from "./my-applications";

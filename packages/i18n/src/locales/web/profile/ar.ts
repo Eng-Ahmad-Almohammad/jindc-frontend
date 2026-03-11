@@ -7,6 +7,7 @@ export const profileAr = {
     email: "البريد الإلكتروني",
     countryCode: "رمز الدولة",
     phoneNumber: "رقم الهاتف",
+    identityNumber: "رقم الهوية",
     accountType: "نوع الحساب",
     accountTypeVisitor: "زائر",
   },

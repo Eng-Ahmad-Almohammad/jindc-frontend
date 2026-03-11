@@ -23,6 +23,12 @@ export enum WebRoutes {
   PLATFORMS_PAGE = "/platforms/PLATFORM_ID",
   STATISTICAL_CALENDAR_PAGE = "/calendar",
 
+  // applications
+  MY_APPLICATIONS_PAGE = "/applications",
+  APPLICATION_DETAILS_PAGE = "/applications/APPLICATION_ID",
+  TRANSFER_TO_RESEARCHER_PAGE = "/transfer-to-researcher",
+  STATISTICAL_DATA_REQUEST_PAGE = "/statistical-data-request",
+
   // profile
   PROFILE_DETAILS_PAGE = "/profile",
   PROFILE_RESET_PASSWORD_PAGE = "/profile/reset-password",

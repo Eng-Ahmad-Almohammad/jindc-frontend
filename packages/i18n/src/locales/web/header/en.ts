@@ -4,5 +4,6 @@ export const headerEn = {
   logout: "Log Out",
   sidebar: {
     mainPage: "Main Page",
+    myApplications: "My Applications",
   },
 };

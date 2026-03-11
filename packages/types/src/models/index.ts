@@ -26,3 +26,4 @@ export * from "./event";
 export * from "./review-pool";
 export * from "./workflow-audit-log";
 export * from "./notification";
+export * from "./citizen-application";

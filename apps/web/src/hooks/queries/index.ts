@@ -21,3 +21,5 @@ export * from "./use-get-dataset";
 export * from "./footer";
 export * from "./use-get-events";
 export * from "./use-get-current-citizen-profile";
+export * from "./use-get-my-applications";
+export * from "./use-get-application-details";

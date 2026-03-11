@@ -1,5 +1,6 @@
 "use client";
 
+import { LogoutButton } from "@/components";
 import { useGetTreeRange } from "@/hooks";
 import {
   Accordion,
@@ -14,18 +15,21 @@ import {
   useDisclosure,
 } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
 import { MultilingualLink } from "@workspace/ui";
-import { Menu } from "lucide-react";
+import { FileText, Menu } from "lucide-react";
+import { useSession } from "next-auth/react";
 import React, { Fragment } from "react";
-
-import { LogoutButton } from "./logout-button";
 
 export function Sidebar() {
   const { isOpen, onOpen, onOpenChange, onClose } = useDisclosure();
   const { isRtl, locale, lang } = useI18n();
+  const { data: session, status } = useSession();
   const { data } = useGetTreeRange({ from: 1, to: 2 });
+  const { push } = useCustomRouter();
+  const isAuthenticated = status === "authenticated" && !!session?.user;
 
   const topics = (Array.isArray(data?.data) ? data?.data : []) as Topic[];
 
@@ -36,11 +40,11 @@ export function Sidebar() {
   const statisticalDataContent = [
     {
       name: statisticalServices.AccountChangeService,
-      link: WebRoutes.UNDER_PROCESS_PAGE,
+      link: WebRoutes.TRANSFER_TO_RESEARCHER_PAGE,
     },
     {
       name: statisticalServices.StatisticalDataRequestServices,
-      link: WebRoutes.UNDER_PROCESS_PAGE,
+      link: WebRoutes.STATISTICAL_DATA_REQUEST_PAGE,
     },
   ];
 
@@ -158,6 +162,14 @@ export function Sidebar() {
                         lang={lang}
                         href={link}
                         className="font-bold hover:bg-white/80 transition-colors rounded px-2 py-2 -mx-2 -my-1 inline-block"
+                        onClick={(event) => {
+                          if (!isAuthenticated) {
+                            event.preventDefault();
+                            push({ href: WebRoutes.LOGIN_PAGE });
+                            return;
+                          }
+                          onClose();
+                        }}
                       >
                         <span className="text-sm text-gray-500 dark:text-white py-2">
                           {name}
@@ -185,6 +197,21 @@ export function Sidebar() {
                 >
                   {locale.common.global.sidebar.sendNote}
                 </MultilingualLink>
+
+                {isAuthenticated && (
+                  <>
+                    <Divider />
+                    <MultilingualLink
+                      lang={lang}
+                      href={WebRoutes.MY_APPLICATIONS_PAGE}
+                      className="font-bold px-2 flex items-center gap-2 cursor-pointer"
+                      onClick={onClose}
+                    >
+                      <FileText className="size-4" />
+                      {locale.web.header.sidebar.myApplications}
+                    </MultilingualLink>
+                  </>
+                )}
 
                 <Divider />
 

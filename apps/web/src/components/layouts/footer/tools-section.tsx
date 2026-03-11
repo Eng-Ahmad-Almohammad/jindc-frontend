@@ -3,18 +3,24 @@
 import { useGetInstructions } from "@/hooks";
 import { Skeleton } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { MultilingualLink } from "@workspace/ui";
+import { useSession } from "next-auth/react";
 import React, { useMemo } from "react";
 
 type Tool = {
   key: string;
   value: string | null | undefined;
   href: WebRoutes | null | undefined;
+  requiresAuth?: boolean;
 };
 
 export function ToolsSection() {
   const { locale, lang } = useI18n();
+  const { data: session, status } = useSession();
+  const { push } = useCustomRouter();
+  const isAuthenticated = status === "authenticated" && !!session?.user;
 
   const {
     toolsAndServices,
@@ -41,7 +47,12 @@ export function ToolsSection() {
               transfer_to_researcher: transToSearch,
               statistical_data_request: serviceDataRequest,
             }[service] || "",
-          href: WebRoutes.UNDER_PROCESS_PAGE,
+          href:
+            {
+              transfer_to_researcher: WebRoutes.TRANSFER_TO_RESEARCHER_PAGE,
+              statistical_data_request: WebRoutes.STATISTICAL_DATA_REQUEST_PAGE,
+            }[service] || WebRoutes.UNDER_PROCESS_PAGE,
+          requiresAuth: true,
         }) as Tool,
     );
 
@@ -106,13 +117,19 @@ export function ToolsSection() {
           </>
         )}
 
-        {tools.map(({ key, value, href }) => (
+        {tools?.map(({ key, value, href, requiresAuth }) => (
           <li key={key}>
             {href ? (
               <MultilingualLink
                 lang={lang}
                 href={href || WebRoutes.HOME_PAGE}
                 className="text-white font-light text-md hover:text-gray-300 transition-colors"
+                onClick={(event) => {
+                  if (requiresAuth && !isAuthenticated) {
+                    event.preventDefault();
+                    push({ href: WebRoutes.LOGIN_PAGE });
+                  }
+                }}
               >
                 {value}
               </MultilingualLink>
