@@ -50,7 +50,7 @@ export type ReviewPoolPlacement = {
     id?: string;
     name_en?: string;
     name_ar?: string;
-    type: "topic";
+    type?: "topic" | "section";
   };
   entity_id?: string;
   entity_info?: {
@@ -130,6 +130,8 @@ export type ContentDetail = {
     name_en?: string;
     name_ar?: string;
   };
+  current_year?: string | null;
+  current_quarter?: string | null;
 };
 
 export type DetailsWithContent = ReviewPoolItem & {

@@ -87,6 +87,7 @@ export const applicationsAr = {
       year: "سنوي",
       quarter: "ربع سنوي",
     },
+    currentPeriod: "الفترة الحالية",
   },
   topicDetails: {
     title: "تفاصيل الموضوع",

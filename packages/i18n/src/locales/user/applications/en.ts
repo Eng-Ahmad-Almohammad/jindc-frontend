@@ -87,6 +87,7 @@ export const applicationsEn = {
       year: "Yearly",
       quarter: "Quarterly",
     },
+    currentPeriod: "Current Period",
   },
   topicDetails: {
     title: "Topic Details",

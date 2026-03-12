@@ -20,11 +20,19 @@ import React from "react";
 export function KPIs({ details }: { details: DetailsWithContent }) {
   const { locale, lang } = useI18n();
   const getRefreshPeriodLabel = useRefreshPeriodLabel();
-  console.log("details", details);
   const { indicatorDetails, kpisTrendsPlacementTypes } =
     locale.user.applications;
   const content = (details?.content_object_detail ??
     null) as ContentDetail | null;
+  const normalizedRefreshPeriod = content?.refresh_period
+    ? content.refresh_period.toLowerCase()
+    : null;
+  const periodSpecificValue =
+    normalizedRefreshPeriod === "year"
+      ? content?.current_year
+      : normalizedRefreshPeriod === "quarter"
+        ? content?.current_quarter
+        : null;
   const currentValue = content?.current_value;
   const previousValue = content?.previous_value;
   const LucideIcon = getLucideIconComponent(content?.icon ?? undefined);
@@ -50,22 +58,16 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
       title: indicatorDetails.previousValue,
       content: previousValue ?? "—",
     },
-    {
-      icon: <Target className="size-4 shrink-0" />,
-      title: indicatorDetails.icon,
-      content: LucideIcon ? (
-        <LucideIcon
-          className="size-8 shrink-0"
-          style={{ color: content?.icon_color ?? undefined }}
-        />
-      ) : (
-        <span className="text-default-500">—</span>
-      ),
-    },
+
     {
       icon: <Calendar className="size-4 shrink-0" />,
       title: indicatorDetails.deuration,
       content: getRefreshPeriodLabel(content?.refresh_period),
+    },
+    {
+      icon: <Target className="size-4 shrink-0" />,
+      title: indicatorDetails.currentPeriod,
+      content: periodSpecificValue ?? "—",
     },
     {
       icon: <PaintbrushVertical className="size-4 shrink-0" />,
@@ -79,7 +81,6 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
         />
       ),
     },
-
     {
       icon: <PaintbrushVertical className="size-4 shrink-0" />,
       title: indicatorDetails.negativeColor,
@@ -90,6 +91,18 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
             backgroundColor: content?.negative_change_color ?? undefined,
           }}
         />
+      ),
+    },
+    {
+      icon: <Target className="size-4 shrink-0" />,
+      title: indicatorDetails.icon,
+      content: LucideIcon ? (
+        <LucideIcon
+          className="size-8 shrink-0"
+          style={{ color: content?.icon_color ?? undefined }}
+        />
+      ) : (
+        <span className="text-default-500">—</span>
       ),
     },
     {

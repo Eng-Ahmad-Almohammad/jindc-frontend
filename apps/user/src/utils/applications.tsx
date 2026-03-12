@@ -72,13 +72,22 @@ export function getPlacementDisplayLabel({
   lang: Lang;
   contentTypeDisplay?: string;
 }): string {
-  const rawType =
+  const rawPlacementType =
     placement?.place_info?.type ??
     placement?.place_type ??
     placement?.entity_type;
-  switch (rawType) {
+
+  const topicType = placement?.topic_info?.type;
+  const effectiveType =
+    topicType === "section" ? "section" : rawPlacementType;
+
+  switch (effectiveType) {
     case "mainpage":
     case "main":
+      if (contentTypeDisplay === "kpiwithtrends") {
+     
+        return `${labels.mainTopic} - ${labels.mainPage}`;
+      }
       return labels.mainPage;
     case "govpage":
     case "gov":
@@ -87,12 +96,12 @@ export function getPlacementDisplayLabel({
         return `${labels.governorate}-${localize({ object: placement?.place_info, key: "name", lang }) ?? "—"}`;
       }
       return labels.governorate;
-    case "topic":
-      return labels.mainTopic;
+  case "topic":
+    return labels.mainTopic;
     case "section":
       return labels.section ?? "section";
     default:
-      return rawType ?? "—";
+    return effectiveType ?? "—";
   }
 }
 
