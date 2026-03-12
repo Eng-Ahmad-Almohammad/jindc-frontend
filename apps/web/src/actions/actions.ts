@@ -98,3 +98,35 @@ export async function clearSession() {
     key: PreservedKeys.REFRESH_TOKEN,
   });
 }
+
+const LANG_COOKIE_KEY = "lang";
+const LANG_COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
+
+/**
+ * Sets the "lang" cookie for routing fallbacks when switching language.
+ */
+export async function setLangCookieAction({
+  lang,
+}: {
+  lang: "ar" | "en";
+}): Promise<void> {
+  try {
+    const cookieStore = await cookies();
+    const isHttps =
+      (process.env.NEXT_PUBLIC_USE_HTTPS || "false") === "true";
+    const isProd = process.env.NODE_ENV === "production";
+    const secure = isProd && isHttps;
+
+    cookieStore.set({
+      name: LANG_COOKIE_KEY,
+      value: lang,
+      path: "/",
+      maxAge: LANG_COOKIE_MAX_AGE,
+      sameSite: "lax",
+      secure,
+      httpOnly: false,
+    });
+  } catch (error) {
+    console.error("Error setting lang cookie:", error);
+  }
+}

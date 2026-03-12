@@ -21,10 +21,14 @@ export function LoginPage() {
 
   const authLocale = locale.web.auth;
 
-  const { control, getValues } = useForm<SignInSchema>({
+  const { control, getValues, watch } = useForm<SignInSchema>({
     mode: "all",
     resolver: zodResolver(signInSchema({ locale })),
   });
+
+  const email = watch("email");
+  const password = watch("password");
+  const isFormEmpty = !email?.trim() || !password;
 
   const onSubmit = async () => {
     const data = getValues();
@@ -79,7 +83,7 @@ export function LoginPage() {
             size="lg"
             variant="bordered"
             isLoading={isPending}
-            isDisabled={isPending}
+            isDisabled={isPending || isFormEmpty}
           >
             {authLocale.signInPage.signIn}
           </Button>

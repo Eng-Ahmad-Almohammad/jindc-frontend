@@ -1,7 +1,7 @@
 "use client";
 
 import { AUTH_RSA_PUBLIC_KEY_PEM, BASE_BACKEND_API } from "@/constants";
-import { SignUpSchema } from "@/schemas";
+import { SignUpApiPayload } from "@/schemas";
 import { useMutation } from "@tanstack/react-query";
 import { CustomResponse, apiPost } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
@@ -12,7 +12,7 @@ export function useRegister() {
   const { lang } = useI18n();
 
   return useMutation({
-    mutationFn: async ({ data }: { data: SignUpSchema }) => {
+    mutationFn: async ({ data }: { data: SignUpApiPayload }) => {
       const { first_name, last_name, password, ...rest } = data;
 
       const body = {

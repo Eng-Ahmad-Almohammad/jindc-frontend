@@ -1,25 +1,32 @@
 "use client";
 
 import { useRegister } from "@/hooks";
-import { SignUpSchema, signUpSchema } from "@/schemas";
+import { SignUpApiPayload, SignUpSchema, signUpSchema } from "@/schemas";
 import { AuthPurpose } from "@/types";
-import { getPasswordStrength, PasswordStrengthLevel } from "@/utils";
+import { PasswordStrengthLevel, getPasswordStrength } from "@/utils";
 import { addToast } from "@heroui/react";
 import { Button } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PreservedKeys, WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
+import { SelectOption } from "@workspace/types";
 import {
   CustomCheckbox,
   CustomDatePicker,
+  CustomDropdown,
   CustomInput,
   PasswordInput,
+  getBirthdateConstraintsForMinAge,
 } from "@workspace/ui";
 import { useTheme } from "next-themes";
-import React from "react";
+import React, { useMemo } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useForm } from "react-hook-form";
+import {
+  getCountries,
+  getCountryCallingCode,
+} from "react-phone-number-input/input";
 
 const PasswordStrengthStyles: Record<PasswordStrengthLevel, string> = {
   empty: "bg-default-200",
@@ -35,6 +42,24 @@ export function RegisterPage() {
   const { mutateAsync: register, isPending } = useRegister();
 
   const authLocale = locale.web.auth;
+  const { personalInfo } = locale.web.profile;
+
+  const countries: SelectOption[] = useMemo(
+    () =>
+      getCountries()?.map((isoCode) => {
+        const callingCode = getCountryCallingCode(isoCode);
+        return {
+          id: isoCode,
+          label: `${isoCode} (+${callingCode})`,
+        };
+      }) ?? [],
+    [],
+  );
+
+  const birthdateConstraints = useMemo(
+    () => getBirthdateConstraintsForMinAge(18),
+    [],
+  );
 
   const { control, handleSubmit, setValue, watch } = useForm({
     mode: "all",
@@ -43,6 +68,10 @@ export function RegisterPage() {
         locale,
       }),
     ),
+    defaultValues: {
+      birthdate: birthdateConstraints.defaultDateStr,
+      countryCode: "JO",
+    },
   });
 
   const captchaToken = watch("captcha_token");
@@ -78,7 +107,16 @@ export function RegisterPage() {
       return;
     }
 
-    const response = await register({ data });
+    const { countryCode, phoneNumber, ...rest } = data;
+    const callingCode = getCountryCallingCode(
+      countryCode as Parameters<typeof getCountryCallingCode>[0],
+    );
+    const apiPayload: SignUpApiPayload = {
+      ...rest,
+      phone_number: `+${callingCode}${phoneNumber}`,
+    };
+
+    const response = await register({ data: apiPayload });
 
     addToast({
       title: response?.message || authLocale.toasts.registerError,
@@ -141,16 +179,26 @@ export function RegisterPage() {
           name="birthdate"
           label={authLocale.signUpPage.birthday}
           isRequired
+          minValue={birthdateConstraints.minValue}
+          maxValue={birthdateConstraints.maxValue}
         />
 
-        <CustomInput
-          control={control}
-          name="phone_number"
-          label={authLocale.signUpPage.phoneNumber}
-          placeholder={authLocale.signUpPage.phoneNumber}
-          isRequired
-          dir="ltr"
-        />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <CustomDropdown
+            control={control}
+            name="countryCode"
+            label={personalInfo.countryCode}
+            options={countries}
+          />
+          <CustomInput
+            control={control}
+            name="phoneNumber"
+            label={personalInfo.phoneNumber}
+            placeholder={personalInfo.phoneNumber}
+            isRequired
+            dir="ltr"
+          />
+        </div>
 
         <PasswordInput
           control={control}

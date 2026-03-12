@@ -8,17 +8,18 @@ import {
   TransferToResearcherStepper,
 } from "@/components";
 import { useGetCurrentCitizenProfile, useGetInstructions } from "@/hooks";
+import { useTransferToResearcherDraftStore } from "@/stores";
 import { WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent } from "@workspace/ui";
 import { useSession } from "next-auth/react";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo } from "react";
 
 const TOTAL_STEPS = 3;
 
 export function TransferToResearcherPage() {
-  const [currentStep, setCurrentStep] = useState(1);
+  const { currentStep, setCurrentStep } = useTransferToResearcherDraftStore();
   const { locale, lang } = useI18n();
   const { status } = useSession();
   const { push } = useCustomRouter();
@@ -32,7 +33,7 @@ export function TransferToResearcherPage() {
   const { data: profileData, isPending: isProfilePending } =
     useGetCurrentCitizenProfile();
 
-  const { next, previous } = locale.common.global.buttons;
+  const { next, previous, cancel } = locale.common.global.buttons;
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -63,12 +64,18 @@ export function TransferToResearcherPage() {
     },
   ];
 
+  const step = Math.min(Math.max(currentStep, 1), TOTAL_STEPS);
+
   const handleNext = () => {
     setCurrentStep((prev) => Math.min(prev + 1, TOTAL_STEPS));
   };
 
   const handlePrevious = () => {
     setCurrentStep((prev) => Math.max(prev - 1, 1));
+  };
+
+  const handleCancel = () => {
+    push({ href: WebRoutes.HOME_PAGE });
   };
 
   if (status !== "authenticated") {
@@ -83,14 +90,14 @@ export function TransferToResearcherPage() {
         <BreadcrumbsComponent crumbs={crumbs} className="my-6" />
 
         <TransferToResearcherStepper
-          currentStep={currentStep}
+          currentStep={step}
           totalSteps={TOTAL_STEPS}
           stepDescriptions={stepDescriptions}
           steps={steps}
         />
 
         <div className="rounded-lg bg-white p-6 shadow-sm dark:bg-dark-gray-2">
-          {currentStep === 1 && (
+          {step === 1 && (
             <TransferToResearcherStep1
               instructions={instructions}
               instructionText={instructionText}
@@ -100,7 +107,7 @@ export function TransferToResearcherPage() {
             />
           )}
 
-          {currentStep === 2 && (
+          {step === 2 && (
             <TransferToResearcherStep2
               userDetails={userDetails}
               profile={profile}
@@ -113,10 +120,12 @@ export function TransferToResearcherPage() {
             />
           )}
 
-          {currentStep === 3 && (
+          {step === 3 && (
             <TransferToResearcherStep3
               previous={previous}
+              cancel={cancel}
               onPrevious={handlePrevious}
+              onCancel={handleCancel}
             />
           )}
         </div>

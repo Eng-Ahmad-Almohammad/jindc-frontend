@@ -55,6 +55,7 @@ export const authAr = {
   },
   validation: {
     captchaRequired: "يرجى إكمال التحقق",
+    passwordRequired: "كلمة المرور مطلوبة",
     passwordMismatch: "كلمات المرور غير متطابقة",
     acceptTermsRequired: "يجب الموافقة على الشروط والأحكام",
     birthdayMinAge: "يجب أن يكون عمرك 18 عاماً على الأقل",

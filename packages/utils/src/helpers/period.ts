@@ -30,10 +30,9 @@ export const getCurrentPeriod = (
 
   if (period === "quarter") {
     const quarter = Number(currentQuarter) || Math.floor(now.getMonth() / 3) + 1;
-    const year = Number(currentYear) || now.getFullYear();
     return lang === "ar"
-      ? `سنة ${year} الربع ${getArabicQuarterOrdinal(quarter)}`
-      : `year ${year} Q${quarter}`;
+      ? `الربع ${getArabicQuarterOrdinal(quarter)}`
+      : `Q${quarter}`;
   }
 
   // month
@@ -62,14 +61,11 @@ export const getPreviousPeriod = (
   if (period === "quarter") {
     const currentQuarterValue =
       Number(currentQuarter) || Math.floor(now.getMonth() / 3) + 1;
-    const currentYearValue = Number(currentYear) || now.getFullYear();
     const previousQuarter =
       currentQuarterValue === 1 ? 4 : currentQuarterValue - 1;
-    const previousYear =
-      currentQuarterValue === 1 ? currentYearValue - 1 : currentYearValue;
     return lang === "ar"
-      ? `سنة ${previousYear} الربع ${getArabicQuarterOrdinal(previousQuarter)}`
-      : `year ${previousYear} Q${previousQuarter}`;
+      ? `الربع ${getArabicQuarterOrdinal(previousQuarter)}`
+      : `Q${previousQuarter}`;
   }
 
   // month

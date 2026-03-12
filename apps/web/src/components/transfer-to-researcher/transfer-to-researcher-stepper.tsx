@@ -1,7 +1,13 @@
 "use client";
 
-import type { TransferToResearcherStepperProps } from "@/components/transfer-to-researcher/transfer-to-researcher-stepper.types";
 import React from "react";
+
+export type TransferToResearcherStepperProps = {
+  currentStep: number;
+  totalSteps: number;
+  stepDescriptions: Record<string, string>;
+  steps: Record<string, string>;
+};
 
 export function TransferToResearcherStepper({
   currentStep,

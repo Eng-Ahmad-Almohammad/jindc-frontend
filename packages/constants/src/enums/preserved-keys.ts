@@ -5,6 +5,7 @@ export enum PreservedKeys {
   KPI_STORAGE_KEY = "kpi-storage-key",
   TRENDING_KPI_STORAGE_KEY = "trending-kpi-storage-key",
   DASHBOARD_STORAGE_KEY = "dashboard-storage-key",
+  TRANSFER_TO_RESEARCHER_DRAFT_STORAGE_KEY = "transfer-to-researcher-draft-storage-key",
   SEARCH_TERM_QUERY = "searchTerm",
   SEARCH_CATEGORY_QUERY = "searchCategory",
   SEARCH_CONTENT_ID_QUERY = "searchContentId",

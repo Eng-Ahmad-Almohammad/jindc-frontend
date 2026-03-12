@@ -23,7 +23,7 @@ const visibleSlides: Record<WindowSize, number> = {
   "2xl": 5,
 };
 
-export function MainIndicators({
+export function KpisCarousel({
   place = "main",
 }: {
   place: "main" | "gov" | "topic" | "section";
@@ -104,7 +104,7 @@ export function MainIndicators({
             step={1}
             className="w-full py-3"
           >
-            {indicators?.data?.map((indicator) => {
+            {(indicators?.data || [])?.map((indicator) => {
               const Icon = getLucideIconComponent(indicator.icon) || Circle;
 
               const isPositive =
@@ -113,12 +113,11 @@ export function MainIndicators({
                 indicator?.change >= 0;
               const hasChangeValue =
                 indicator?.change !== null && indicator?.change !== undefined;
-              const changeColor =
-                hasChangeValue
-                  ? isPositive
-                    ? indicator?.positive_change_color || "#16a34a"
-                    : indicator?.negative_change_color || "#dc2626"
-                  : "#6b7280";
+              const changeColor = hasChangeValue
+                ? isPositive
+                  ? indicator?.positive_change_color || "#16a34a"
+                  : indicator?.negative_change_color || "#dc2626"
+                : "#6b7280";
 
               return (
                 <CarouselSlide

@@ -23,6 +23,7 @@ export const applicationsAr = {
       reason: "سبب التحويل",
       reasonPlaceholder: "أدخل سبب التحويل",
       attachment: "المرفق",
+      attachmentPdfOnly: "رفع ملفات PDF فقط",
       confirmation: "أؤكد أنني فهمت التعليمات وأوافق على طلب التحويل",
       submit: "إرسال",
       errorMessages: {

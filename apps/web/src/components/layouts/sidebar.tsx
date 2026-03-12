@@ -215,7 +215,7 @@ export function Sidebar() {
 
                 <Divider />
 
-                <LogoutButton />
+                <LogoutButton onAfterLogout={onClose} />
               </div>
             </DrawerFooter>
           </>
