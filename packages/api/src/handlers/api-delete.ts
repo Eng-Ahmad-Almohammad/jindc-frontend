@@ -34,7 +34,7 @@ export async function apiDelete<ResType, ReqType = undefined>({
       ...(refinedBody ? { body: refinedBody } : {}),
     });
 
-    const parsedResponse = await response?.json();
+    const parsedResponse = response.body ? await response?.json() : null;
 
     if (response?.status === 401) {
       const tokens = await refreshAccessToken(props);
@@ -54,14 +54,17 @@ export async function apiDelete<ResType, ReqType = undefined>({
       }
     }
 
-    return await responseInterceptor<ResType, ReqType>({
-      response: parsedResponse,
-      request: {
-        withToast: false,
-        ...props,
-      },
-      locale,
-    });
+    return {
+      ...(await responseInterceptor<ResType, ReqType>({
+        response: parsedResponse,
+        request: {
+          withToast: false,
+          ...props,
+        },
+        locale,
+      })),
+      success: response.ok,
+    };
   } catch (error) {
     console.error("Error at apiDelete: ", error);
 

@@ -10,6 +10,7 @@ export const profileEn = {
     identityNumber: "Identity number",
     accountType: "Account type",
     accountTypeVisitor: "Visitor",
+    researcher: "Researcher",
   },
   resetPassword: {
     title: "Reset Password",

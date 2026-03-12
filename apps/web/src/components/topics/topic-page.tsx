@@ -7,25 +7,22 @@ import {
   SectionsSlider,
   TopicHero,
 } from "@/components";
-import { useGetMyFollows } from "@/hooks";
 import { WebRoutes } from "@workspace/constants";
 import { Lang, getLocales, localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
 import { Breadcrumb, BreadcrumbsComponent } from "@workspace/ui";
-import React, { useMemo } from "react";
+import { Bookmark, BookmarkCheck } from "lucide-react";
+import React, { useMemo, useState } from "react";
 
 export function TopicPage({ topic }: { topic?: Topic | null }) {
   const { lang } = useI18n();
   const locale = getLocales(lang as Lang);
   const { home } = locale.common.global.breadcrumbs;
   const { follow, unfollow } = locale.common.global.follows;
-  const { data } = useGetMyFollows();
-  const follows = useMemo(() => data?.data?.results ?? [], [data?.data?.results]);
-  const isFollowing = useMemo(
-    () => follows.some((f) => f.topic?.id === topic?.id),
-    [follows, topic?.id],
-  );
 
+  const [isFollowing, setIsFollowing] = useState<boolean | undefined>(
+    topic?.is_following,
+  );
   const { bannerTitle, bannerDescription } = useMemo(() => {
     return {
       bannerTitle:
@@ -72,11 +69,19 @@ export function TopicPage({ topic }: { topic?: Topic | null }) {
             <FollowComponent
               topicId={topic.id}
               isFollowing={isFollowing}
+              onFollowingChange={setIsFollowing}
               variant="flat"
               size="md"
-              className={`${isFollowing ? "border border-green-2 text-green-2" : "border border-gray-200 text-gray-500"}  rounded-lg`}
+              startContent={
+                isFollowing ? (
+                  <BookmarkCheck size={50} />
+                ) : (
+                  <Bookmark size={50} />
+                )
+              }
+              className={`${isFollowing ? "border border-danger text-danger" : "border border-green-2 text-green-2"}  rounded-lg`}
             >
-              {!isFollowing ? follow : unfollow}
+              {isFollowing ? unfollow : follow}
             </FollowComponent>
           )}
         </div>

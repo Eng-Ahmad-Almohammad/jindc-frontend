@@ -1,6 +1,6 @@
+import { apiGet } from "@/api";
 import { TopicPage } from "@/components";
 import { BASE_BACKEND_API } from "@/constants";
-import { apiGet } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { PageCustomProps, Topic } from "@workspace/types";
 import React from "react";

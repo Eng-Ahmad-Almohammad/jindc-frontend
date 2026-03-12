@@ -5,14 +5,19 @@ export type CurrentCitizenProfile = {
   email: string | null;
   full_name: string;
   phone_number: string | null;
+  phone_country_code?: string | null;
+  phone_national_number?: string | null;
   identity_number: string | null;
   birthdate: string;
   is_active: boolean;
   created_at: string;
   updated_at: string;
+  is_researcher: boolean;
 };
 export type UpdateCurrentCitizenPhoneRequest = {
-  phone_number: string;
+  phone_number?: string;
+  phone_country_code?: string;
+  phone_national_number?: string;
 };
 export type ChangeCurrentCitizenPasswordRequest = {
   old_password: string;

@@ -10,6 +10,7 @@ export const profileAr = {
     identityNumber: "رقم الهوية",
     accountType: "نوع الحساب",
     accountTypeVisitor: "زائر",
+    researcher: "باحث",
   },
   resetPassword: {
     title: "تغيير كلمة المرور",

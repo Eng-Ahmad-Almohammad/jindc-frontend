@@ -9,15 +9,18 @@ import React, { useCallback, useEffect, useState } from "react";
 
 type FollowComponentProps = Omit<ButtonProps, "onPress" | "isLoading"> & {
   topicId: string;
-  isFollowing: boolean;
+  isFollowing?: boolean;
   /** Button content: label text and/or icon (e.g. children or startContent) */
   children?: React.ReactNode;
+  /** Optional callback to notify parent when follow state changes */
+  onFollowingChange?: (isFollowing: boolean) => void;
 };
 
 export function FollowComponent({
   topicId,
   isFollowing,
   children,
+  onFollowingChange,
   ...buttonProps
 }: FollowComponentProps) {
   const { locale } = useI18n();
@@ -29,9 +32,9 @@ export function FollowComponent({
     useUnfollowTopic();
 
   /** Optimistic state so star toggles immediately on success; stays in sync with prop when topicId or isFollowing from server changes. */
-  const [optimisticFollowing, setOptimisticFollowing] = useState<boolean | null>(
-    null,
-  );
+  const [optimisticFollowing, setOptimisticFollowing] = useState<
+    boolean | null
+  >(null);
   const effectiveFollowing = optimisticFollowing ?? isFollowing;
 
   useEffect(() => {
@@ -47,6 +50,7 @@ export function FollowComponent({
       const response = await unfollowTopic({ topicId });
       if (response?.success) {
         setOptimisticFollowing(false);
+        onFollowingChange?.(false);
         addToast({ title: followings.unfollowSuccess, color: "success" });
         await queryClient.invalidateQueries({ queryKey: ["GetMyFollows"] });
       } else {
@@ -59,6 +63,7 @@ export function FollowComponent({
       const response = await followTopic({ topicId });
       if (response?.success) {
         setOptimisticFollowing(true);
+        onFollowingChange?.(true);
         addToast({ title: followings.followSuccess, color: "success" });
         await queryClient.invalidateQueries({ queryKey: ["GetMyFollows"] });
       } else {
@@ -75,29 +80,32 @@ export function FollowComponent({
     unfollowTopic,
     queryClient,
     followings,
+    onFollowingChange,
   ]);
 
   return (
     <Button
-    onPress={handlePress}
-    isLoading={isPending}
-    isDisabled={isPending || !topicId}
-    aria-label={effectiveFollowing ? "Unfollow" : "Follow"}
-    className={cn("hover:bg-transparent", buttonProps.className)}
-    {...buttonProps}
+      onPress={handlePress}
+      isLoading={isPending}
+      isDisabled={isPending || !topicId}
+      aria-label={effectiveFollowing ? "Unfollow" : "Follow"}
+      className={cn("hover:bg-transparent", buttonProps.className)}
+      {...buttonProps}
     >
       {React.Children.map(children, (child) =>
         React.isValidElement(child) && typeof child.type !== "string"
-          ? React.cloneElement(child as React.ReactElement<{ className?: string }>, {
-              className: cn(
-                (child as React.ReactElement<{ className?: string }>).props
-                  .className,
-                effectiveFollowing && "fill-current",
-              ),
-            })
+          ? React.cloneElement(
+              child as React.ReactElement<{ className?: string }>,
+              {
+                className: cn(
+                  (child as React.ReactElement<{ className?: string }>).props
+                    .className,
+                  effectiveFollowing && "fill-current",
+                ),
+              },
+            )
           : child,
       )}
     </Button>
   );
 }
-
