@@ -20,7 +20,6 @@ export function Service({
   const serviceTypeObject = getServiceTypeObject(content_type_display);
   const content = (details?.content_object_detail ??
     null) as ContentDetail | null;
-
   const getProofDocumentDisplayName = (path?: string | null) => {
     if (!path) return "—";
     const cleanedPath = path.split("/download")[0] || path;
@@ -36,20 +35,15 @@ export function Service({
   const currentValueCard = [
     {
       icon: <Info className="size-4 shrink-0" />,
-      title: serviceDetails.name_ar,
-      content: content?.name_ar ?? "—",
+      title: serviceDetails.applicationNumber,
+      content: content?.application_number ?? "—",
     },
     {
       icon: <Info className="size-4 shrink-0" />,
-      title: serviceDetails.name_en,
-      content: content?.name_en ?? "—",
+      title: serviceDetails.email,
+      content: content?.created_by?.email ?? "—",
     },
-    {
-      icon: <Info className="size-4 shrink-0" />,
-      title: serviceDetails.reason,
-      content: content?.reason ?? "—",
-      isSpanned: true,
-    },
+
     {
       icon: <Info className="size-4 shrink-0" />,
       title: serviceDetails.attachemnts,
@@ -60,8 +54,9 @@ export function Service({
           </span>
           {content?.proof_document && (
             <Button
-              type="button"
-              variant="ghost"
+              size="sm"
+              color="primary"
+              variant="solid"
               as="a"
               href={getHelpCenterMediaFileDownloadUrl(content.proof_document)}
               target="_blank"
@@ -73,6 +68,22 @@ export function Service({
           )}
         </div>
       ),
+    },
+    {
+      icon: <Info className="size-4 shrink-0" />,
+      title: serviceDetails.phone,
+      content: content?.created_by?.phone_number ? (
+        <span dir="ltr" className="inline-block">
+          {content.created_by.phone_number}
+        </span>
+      ) : (
+        "—"
+      ),
+    },
+    {
+      icon: <Info className="size-4 shrink-0" />,
+      title: serviceDetails.reason,
+      content: content?.reason ?? "—",
       isSpanned: true,
     },
   ];

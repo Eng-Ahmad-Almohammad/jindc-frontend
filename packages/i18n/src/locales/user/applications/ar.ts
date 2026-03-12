@@ -159,5 +159,6 @@ export const applicationsAr = {
     reason: "سبب التحويل",
     attachemnts: "المرفقات",
     download: "تحميل المرفق",
+    applicationNumber: "رقم الطلب",
   },
 };

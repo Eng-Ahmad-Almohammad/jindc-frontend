@@ -157,5 +157,6 @@ export const applicationsEn = {
     reason: "Reason for the transfer",
     attachemnts: "Attachments",
     download: "Download Attachement",
+    applicationNumber: "Application Number",  
   },
 };
