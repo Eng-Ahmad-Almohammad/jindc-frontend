@@ -4,6 +4,7 @@ import { Button } from "@heroui/react";
 import { LangKey, type Locale, localize } from "@workspace/i18n";
 import { CalendarEvent } from "@workspace/types";
 import { useCalendarContext } from "@workspace/ui";
+import { getMonthName } from "@workspace/utils";
 import { Clock, MapPin, Pencil, Trash2 } from "lucide-react";
 import React from "react";
 
@@ -43,10 +44,7 @@ export function EventCardRow({
     ? new Date(event.occurrence_date)
     : new Date(event.event_date);
   const dayNum = eventDate.getDate();
-  const monthName = eventDate.toLocaleDateString(
-    lang === "ar" ? "ar" : "en-US",
-    { month: "long" },
-  );
+  const monthName = getMonthName(eventDate, lang === "ar" ? "ar" : "en");
 
   return (
     <div
