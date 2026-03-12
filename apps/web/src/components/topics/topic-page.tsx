@@ -2,7 +2,7 @@
 
 import {
   FollowComponent,
-  MainIndicators,
+  KpisCarousel,
   Overview,
   SectionsSlider,
   TopicHero,
@@ -91,7 +91,7 @@ export function TopicPage({ topic }: { topic?: Topic | null }) {
           }
         />
 
-        <MainIndicators place="topic" />
+        <KpisCarousel place="topic" />
 
         <SectionsSlider topicId={topic?.id || ""} />
       </section>

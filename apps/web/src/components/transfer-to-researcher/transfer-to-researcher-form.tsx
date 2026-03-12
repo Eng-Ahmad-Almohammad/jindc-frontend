@@ -5,6 +5,7 @@ import {
   TransferToResearcherSchema,
   transferToResearcherSchema,
 } from "@/schemas";
+import { useTransferToResearcherDraftStore } from "@/stores";
 import { addToast } from "@heroui/react";
 import { Button } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -14,26 +15,63 @@ import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { CustomCheckbox, CustomTextarea, cn } from "@workspace/ui";
 import { UploadCloudIcon } from "lucide-react";
-import React from "react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
-export function TransferToResearcherForm() {
+type TransferToResearcherFormProps = {
+  previous?: string;
+  cancel?: string;
+  onPrevious?: () => void;
+  onCancel?: () => void;
+};
+
+export function TransferToResearcherForm({
+  previous,
+  cancel,
+  onPrevious,
+  onCancel,
+}: TransferToResearcherFormProps) {
   const { locale } = useI18n();
   const { push } = useCustomRouter();
   const { form, toast } = locale.web.applications.transferToResearcher;
 
-  const { control, handleSubmit } = useForm<TransferToResearcherSchema>({
-    mode: "all",
-    resolver: zodResolver(
-      transferToResearcherSchema({
-        errorMessages: form.errorMessages,
-      }),
-    ),
-    defaultValues: {
-      reason: "",
-      terms_accepted: false,
-    },
-  });
+  const { draft, setDraft, clearDraft, isHydrated } =
+    useTransferToResearcherDraftStore();
+
+  const { control, watch, reset, getValues } =
+    useForm<TransferToResearcherSchema>({
+      mode: "all",
+      resolver: zodResolver(
+        transferToResearcherSchema({
+          errorMessages: form.errorMessages,
+        }),
+      ),
+      defaultValues: {
+        reason: draft.reason ?? "",
+        terms_accepted: draft.terms_accepted ?? false,
+      },
+    });
+
+  const formValues = watch();
+
+  useEffect(() => {
+    if (isHydrated && Object.keys(draft).length > 0) {
+      reset({
+        reason: draft.reason ?? "",
+        terms_accepted: draft.terms_accepted ?? false,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isHydrated]);
+
+  useEffect(() => {
+    if (isHydrated) {
+      setDraft({
+        reason: formValues.reason,
+        terms_accepted: formValues.terms_accepted,
+      });
+    }
+  }, [formValues.reason, formValues.terms_accepted, isHydrated, setDraft]);
 
   const uploaderProps = useUploader({
     labelId: "transfer-attachment",
@@ -51,6 +89,7 @@ export function TransferToResearcherForm() {
       >
         <UploadCloudIcon className="size-8" />
         <p className="text-sm font-medium">{form.attachment}</p>
+        <p className="text-xs text-default-500">{form.attachmentPdfOnly}</p>
       </div>
     ),
   });
@@ -58,7 +97,8 @@ export function TransferToResearcherForm() {
   const { mutateAsync: submitRequest, isPending } =
     useRequestTransferToResearcher();
 
-  const onSubmit = async (data: TransferToResearcherSchema) => {
+  const onSubmit = async () => {
+    const data = getValues();
     const attachmentFile = uploaderProps.files?.[0]?.file;
 
     if (!attachmentFile) {
@@ -75,6 +115,7 @@ export function TransferToResearcherForm() {
     });
 
     if (response?.success) {
+      clearDraft();
       addToast({ title: toast.success, color: "success" });
       push({ href: WebRoutes.MY_APPLICATIONS_PAGE });
     } else {
@@ -85,8 +126,15 @@ export function TransferToResearcherForm() {
     }
   };
 
+  const handleCancel = () => {
+    clearDraft();
+    onCancel?.();
+  };
+
+  const showStepButtons = previous && cancel && onPrevious && onCancel;
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+    <form className="flex flex-col gap-6">
       <CustomTextarea
         control={control}
         name="reason"
@@ -112,15 +160,35 @@ export function TransferToResearcherForm() {
         {form.confirmation}
       </CustomCheckbox>
 
-      <Button
-        type="submit"
-        color="primary"
-        className="w-fit ms-auto"
-        isLoading={isPending}
-        isDisabled={isPending}
-      >
-        {form.submit}
-      </Button>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {showStepButtons && (
+            <>
+              <Button type="button" variant="bordered" onPress={onPrevious}>
+                {previous}
+              </Button>
+              <Button
+                type="button"
+                variant="bordered"
+                color="danger"
+                onPress={handleCancel}
+              >
+                {cancel}
+              </Button>
+            </>
+          )}
+        </div>
+
+        <Button
+          type="button"
+          onPress={onSubmit}
+          color="primary"
+          isLoading={isPending}
+          isDisabled={isPending}
+        >
+          {form.submit}
+        </Button>
+      </div>
     </form>
   );
 }

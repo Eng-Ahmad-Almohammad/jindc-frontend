@@ -1,12 +1,12 @@
 "use client";
 
 import {
-  MainIndicators,
+  FolderAccordion,
+  KpisCarousel,
   Overview,
   SectionDashboards,
   TopicHero,
 } from "@/components";
-import { FolderAccordion } from "@/components";
 import { WebRoutes } from "@workspace/constants";
 import { Lang, localize, useI18n } from "@workspace/i18n";
 import { Folder, Section, Topic } from "@workspace/types";
@@ -87,7 +87,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
           }
         />
 
-        <MainIndicators place="section" />
+        <KpisCarousel place="section" />
 
         <SectionDashboards sectionId={(sectionId as string) || ""} />
 

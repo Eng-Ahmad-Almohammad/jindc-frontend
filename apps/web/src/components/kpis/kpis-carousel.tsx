@@ -23,7 +23,7 @@ const visibleSlides: Record<WindowSize, number> = {
   "2xl": 5,
 };
 
-export function MainIndicators({
+export function KpisCarousel({
   place = "main",
 }: {
   place: "main" | "gov" | "topic" | "section";

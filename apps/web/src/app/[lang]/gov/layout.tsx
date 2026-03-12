@@ -1,4 +1,4 @@
-import { LandingHero, MainIndicators, TopicsSlider } from "@/components";
+import { LandingHero, KpisCarousel, TopicsSlider } from "@/components";
 import { LayoutCustomProps } from "@workspace/types";
 import React from "react";
 
@@ -14,7 +14,7 @@ export default async function RootLayout({
       {children}
 
       <section className=" flex flex-col w-full max-w-7xl lg:w-[83vw] px-13 lg:px-0 ">
-        <MainIndicators place="gov" />
+        <KpisCarousel place="gov" />
         <TopicsSlider place="gov" />
       </section>
     </main>
