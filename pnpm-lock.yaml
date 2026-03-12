@@ -149,6 +149,9 @@ importers:
       decimal.js:
         specifier: ^10.6.0
         version: 10.6.0
+      flexmonster:
+        specifier: 2.9.120-1
+        version: 2.9.120-1(patch_hash=wcr6b7b3th23ij776tlsfcw354)
       framer-motion:
         specifier: ^12.23.26
         version: 12.34.5(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -182,6 +185,9 @@ importers:
       react-dom:
         specifier: ^19.2.0
         version: 19.2.4(react@19.2.4)
+      react-flexmonster:
+        specifier: 2.9.120-1
+        version: 2.9.120-1(flexmonster@2.9.120-1(patch_hash=wcr6b7b3th23ij776tlsfcw354))(prop-types@15.8.1)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
       tailwindcss:
         specifier: ^4.1.18
         version: 4.2.1

@@ -24,6 +24,7 @@
     "@workspace/ui": "workspace:*",
     "@workspace/utils": "workspace:*",
     "decimal.js": "^10.6.0",
+    "flexmonster": "2.9.120-1",
     "framer-motion": "^12.23.26",
     "highcharts": "^12.4.0",
     "highcharts-react-official": "^3.2.3",
@@ -35,6 +36,7 @@
     "postcss": "^8.5.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "react-flexmonster": "2.9.120-1",
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
@@ -42,9 +44,9 @@
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
     "@workspace/eslint-config": "workspace:*",
+    "@workspace/schemas": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
     "eslint": "^9.39.1",
-    "typescript": "5.9.2",
-    "@workspace/schemas": "workspace:*"
+    "typescript": "5.9.2"
   }
 }

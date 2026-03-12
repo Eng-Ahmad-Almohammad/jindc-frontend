@@ -116,4 +116,7 @@ export enum UserRoutes {
 
   // applications
   APPLICATIONS_PAGE = "/applications",
+
+  // flexmonster
+  FLEXMONSTER_PAGE = "/applications/FLEXMONSTER_ID",
 }

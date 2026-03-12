@@ -12,3 +12,4 @@ export * from "./type-details";
 export * from "./details-card";
 export * from "./use-refresh-period-label";
 export * from "./card-title";
+export * from "./application-preview";
