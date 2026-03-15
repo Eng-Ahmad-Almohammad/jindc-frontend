@@ -295,4 +295,15 @@ export enum BackendEndpoints {
   GET_NOTIFICATIONS = "/notifications/",
   MARK_NOTIFICATIONS_READ = "/notifications/mark-read/",
   GET_UNREAD_NOTIFICATIONS_COUNT = "/notifications/unread-count/",
+
+  // organization (applications admin)
+  GET_DIRECTORATES = "/applications/admin/directorates/",
+  GET_DIRECTORATE_DETAILS = "/applications/admin/directorates/DIRECTORATE_ID/",
+  CREATE_DIRECTORATE = "/applications/admin/directorates/",
+  UPDATE_DIRECTORATE = "/applications/admin/directorates/DIRECTORATE_ID/",
+
+  GET_DEPARTMENTS = "/applications/admin/departments/",
+  GET_DEPARTMENT_DETAILS = "/applications/admin/departments/DEPARTMENT_ID/",
+  CREATE_DEPARTMENT = "/applications/admin/departments/",
+  UPDATE_DEPARTMENT = "/applications/admin/departments/DEPARTMENT_ID/",
 }

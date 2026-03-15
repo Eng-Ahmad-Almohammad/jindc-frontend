@@ -17,5 +17,6 @@ export const homeEn = {
     roles: "Roles Settings",
     platforms: "Platforms",
     applications: "Applications",
+    organization: "Organization",
   },
 };

@@ -32,3 +32,7 @@ export * from "./use-get-pool-details";
 export * from "./use-get-logs";
 export * from "./use-get-notifications";
 export * from "./use-get-unread-notifications-count";
+export * from "./use-get-directorates";
+export * from "./use-get-directorate-details";
+export * from "./use-get-departments";
+export * from "./use-get-department-details";

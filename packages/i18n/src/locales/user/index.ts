@@ -19,6 +19,7 @@ import {
   platformManagementAr,
   platformManagementEn,
 } from "./platform-management";
+import { organizationAr, organizationEn } from "./organization";
 import { topicsAr, topicsEn } from "./topics";
 import { usersSettingsAr, usersSettingsEn } from "./users-settings";
 
@@ -36,6 +37,7 @@ export const userAr = {
   noteManagement: noteManagementAr,
   clockManagement: clockManagementAr,
   platformManagement: platformManagementAr,
+  organization: organizationAr,
   usersSettings: usersSettingsAr,
   calendarManagement: calendarManagementAr,
   applications: applicationsAr,
@@ -55,6 +57,7 @@ export const userEn = {
   noteManagement: noteManagementEn,
   clockManagement: clockManagementEn,
   platformManagement: platformManagementEn,
+  organization: organizationEn,
   usersSettings: usersSettingsEn,
   calendarManagement: calendarManagementEn,
   applications: applicationsEn,

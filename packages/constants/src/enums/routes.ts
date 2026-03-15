@@ -116,4 +116,9 @@ export enum UserRoutes {
 
   // applications
   APPLICATIONS_PAGE = "/applications",
+
+  // organization
+  ORGANIZATION_PAGE = "/org",
+  DIRECTORATE_DETAILS_PAGE = "/org/DIRECTORATE_ID",
+  DEPARTMENT_DETAILS_PAGE = "/org/DIRECTORATE_ID/DEPARTMENT_ID",
 }
