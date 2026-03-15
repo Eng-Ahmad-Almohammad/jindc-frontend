@@ -4,16 +4,12 @@ import { Providers } from "@/providers";
 import { LayoutCustomProps } from "@workspace/types";
 import { cn } from "@workspace/ui";
 import { Metadata } from "next";
-import { Cairo } from "next/font/google";
 import React from "react";
 
 import "../../../../../styles/globals.css";
 
-const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-});
+const CAIRO_FONT_URL =
+  "https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap";
 
 export const metadata: Metadata = {
   title: "مركز البيانات الوطني",
@@ -33,8 +29,17 @@ export default async function RootLayout({
     <html
       lang={lang}
       dir={lang === "ar" ? "rtl" : "ltr"}
-      className={cairo.className}
+      className="font-cairo"
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="stylesheet" href={CAIRO_FONT_URL} />
+      </head>
       <body
         className={cn(
           `w-full min-h-screen max-w-screen overflow-x-hidden flex h-fit flex-col antialiased`,
