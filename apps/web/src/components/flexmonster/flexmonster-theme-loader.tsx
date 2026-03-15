@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-
-const FLEXMONSTER_CDN = "https://cdn.flexmonster.com/";
+import { FLEXMONSTER_CDN } from "@workspace/constants";
 
 export function FlexmonsterThemeLoader({
   children,
