@@ -23,3 +23,5 @@ export * from "./unauthorized-alert";
 export * from "./feature-blocked-message";
 export * from "./application-status-chip";
 export * from "./workflow-status-chip";
+export * from "./kpi-card";
+
