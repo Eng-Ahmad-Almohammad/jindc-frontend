@@ -91,6 +91,8 @@ export function CalendarComponent({
     [],
   );
 
+  const calendarSectionRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (hasInitialGoto.current) return undefined;
     const api = calendarRef.current?.getApi();
@@ -187,31 +189,32 @@ export function CalendarComponent({
     <Fragment>
       <div className="p-4">
         <section className="w-full h-full min-h-[60vh] p-5 rounded-xl bg-white dark:bg-transparent   flex flex-col gap-4">
-          <div className="flex flex-col gap-4">
-            <CalendarToolbar
-              calendarApi={calendarApi}
-              currentDate={currentDate}
-              currentView={currentView}
-              lang={lang}
-              todayLabel={calender.actions.today}
-              weekLabel={calender.views.week}
-              monthLabel={calender.views.month}
-              onDateChange={(date: Date) => {
-                setCurrentDate(date);
-                // Clear selected date and events list when navigating
-                setSelectedDate("");
-                setEventsList([]);
-              }}
-              onViewChange={setCurrentView}
-              onBeforeViewChange={onBeforeViewChange}
-              baseBackendApi={baseBackendApi}
-              filters={filters}
-              onFiltersChange={setFilters}
-              ariaYearLabel={calender.aria.year}
-              ariaMonthLabel={calender.aria.month}
-              readOnly={readOnly}
-            />
-
+          <CalendarToolbar
+            calendarApi={calendarApi}
+            currentDate={currentDate}
+            currentView={currentView}
+            lang={lang}
+            todayLabel={calender.actions.today}
+            weekLabel={calender.views.week}
+            monthLabel={calender.views.month}
+            onDateChange={(date: Date) => {
+              setCurrentDate(date);
+              // Clear selected date and events list when navigating
+              setSelectedDate("");
+              setEventsList([]);
+            }}
+            onViewChange={setCurrentView}
+            onBeforeViewChange={onBeforeViewChange}
+            baseBackendApi={baseBackendApi}
+            filters={filters}
+            onFiltersChange={setFilters}
+            ariaYearLabel={calender.aria.year}
+            ariaMonthLabel={calender.aria.month}
+            readOnly={readOnly}
+            pdfTargetRef={readOnly ? calendarSectionRef : undefined}
+            pdfFilename="calendar.pdf"
+          />
+          <div ref={calendarSectionRef} className="flex flex-col gap-4">
             <CalendarGrid
               calendarRef={calendarRef}
               initialDate={currentDate}

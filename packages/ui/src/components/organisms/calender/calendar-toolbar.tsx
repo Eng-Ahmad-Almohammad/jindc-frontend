@@ -3,12 +3,17 @@
 import type { CalendarApi } from "@fullcalendar/core";
 import { Button, ButtonGroup, Select, SelectItem } from "@heroui/react";
 import { Lang } from "@workspace/i18n";
+import {
+  PrintButton,
+  ReminderButton,
+  SearchEvent,
+  SyncCalender,
+} from "@workspace/ui";
 import { getMonthName } from "@workspace/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import React, { useCallback, useMemo } from "react";
 
 import type { EventFilters } from "./calendar-types";
-import { SearchEvent } from "./search-event";
 
 type CalendarToolbarProps = {
   calendarApi: () => CalendarApi | null;
@@ -28,6 +33,16 @@ type CalendarToolbarProps = {
   ariaYearLabel: string;
   ariaMonthLabel: string;
   readOnly?: boolean;
+  /** Labels for read-only toolbar buttons */
+  printLabel?: string;
+  syncLabel?: string;
+  reminderLabel?: string;
+  /** Ref to the calendar section to capture as PDF. Passed to PrintButton when readOnly. */
+  pdfTargetRef?: React.RefObject<HTMLDivElement | null>;
+  /** Filename for the calendar PDF. Default: "calendar.pdf" */
+  pdfFilename?: string;
+  onSync?: () => void;
+  onReminder?: () => void;
 };
 
 export function CalendarToolbar({
@@ -46,6 +61,14 @@ export function CalendarToolbar({
   onFiltersChange,
   ariaYearLabel,
   ariaMonthLabel,
+  readOnly,
+  printLabel,
+  syncLabel,
+  reminderLabel,
+  pdfTargetRef,
+  pdfFilename,
+  onSync,
+  onReminder,
 }: CalendarToolbarProps) {
   const monthOptions = useMemo(
     () =>
@@ -214,6 +237,20 @@ export function CalendarToolbar({
         onFiltersChange={onFiltersChange}
         baseBackendApi={baseBackendApi}
       />
+
+      {readOnly && (
+        <ButtonGroup>
+          {pdfTargetRef && (
+            <PrintButton
+              label={printLabel}
+              pdfTargetRef={pdfTargetRef}
+              pdfFilename={pdfFilename}
+            />
+          )}
+          <SyncCalender label={syncLabel} onPress={onSync} />
+          <ReminderButton label={reminderLabel} onPress={onReminder} />
+        </ButtonGroup>
+      )}
 
       <ButtonGroup>
         <Button

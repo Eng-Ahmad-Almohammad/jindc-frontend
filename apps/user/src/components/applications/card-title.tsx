@@ -7,7 +7,6 @@ import React from "react";
 
 export function CardTitle({ item }: { item: ReviewPoolItem }) {
   const { lang } = useI18n();
-  console.log("item", item);
   const content_type_display = item.content_type_display;
   if (
     content_type_display === "researcherapplication" ||
