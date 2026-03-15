@@ -89,6 +89,7 @@ export const applicationsAr = {
       quarter: "ربع سنوي",
     },
     currentPeriod: "الفترة الحالية",
+    viewKpi: "عرض المؤشر",
   },
   topicDetails: {
     title: "تفاصيل الموضوع",

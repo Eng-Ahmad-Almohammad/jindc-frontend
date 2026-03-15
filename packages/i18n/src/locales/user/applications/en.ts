@@ -89,6 +89,7 @@ export const applicationsEn = {
       quarter: "Quarterly",
     },
     currentPeriod: "Current Period",
+    viewKpi: "View KPI",
   },
   topicDetails: {
     title: "Topic Details",

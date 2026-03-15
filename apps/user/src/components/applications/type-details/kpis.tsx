@@ -1,12 +1,19 @@
 "use client";
-import { DetailsCard, useRefreshPeriodLabel } from "@/components";
+import {
+  DetailsCard,
+  KpiViewer,
+  ViewerModal,
+  useRefreshPeriodLabel,
+} from "@/components";
 import { getPlacementDisplayLabel } from "@/utils";
+import { Button, useDisclosure } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import type { ContentDetail, DetailsWithContent } from "@workspace/types";
 import { getLucideIconComponent } from "@workspace/utils";
 import {
   Calendar,
   Info,
+  Link,
   PaintbrushVertical,
   Percent,
   Pin,
@@ -27,6 +34,8 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
   const normalizedRefreshPeriod = content?.refresh_period
     ? content.refresh_period.toLowerCase()
     : null;
+  const { isOpen, onOpen, onClose } = useDisclosure({ defaultOpen: false });
+  const handleViewKpi = () => onOpen();
   const periodSpecificValue =
     normalizedRefreshPeriod === "year"
       ? content?.current_year
@@ -133,6 +142,22 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
         </div>
       ),
     },
+    {
+      icon: <Link className="size-4 shrink-0" />,
+      title: indicatorDetails.viewKpi,
+      content: (
+        <Button
+          size="sm"
+          color="primary"
+          variant="solid"
+          startContent={<Link className="size-4" />}
+          onPress={handleViewKpi}
+          // isDisabled={!datasetId}
+        >
+          {indicatorDetails.viewKpi}
+        </Button>
+      ),
+    },
   ];
   return (
     <div className="space-y-4">
@@ -145,6 +170,14 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
           return <DetailsCard key={card.title} {...card} />;
         })}
       </div>
+      <ViewerModal
+        isOpen={isOpen}
+        onOpenChange={onOpen}
+        onClose={onClose}
+        title={indicatorDetails.title}
+      >
+        {content && <KpiViewer kpi={content} />}
+      </ViewerModal>
     </div>
   );
 }
