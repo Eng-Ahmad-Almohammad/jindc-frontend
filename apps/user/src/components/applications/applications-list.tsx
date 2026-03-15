@@ -1,10 +1,7 @@
 "use client";
-import { ApplicationView } from "@/components";
+import { ApplicationView, CardTitle } from "@/components";
 import { getContentTypeObject } from "@/hooks/helpers";
-import {
-  getPoolItemTypeIcon,
-  reviewPoolItemToNameObject,
-} from "@/utils";
+import { getPoolItemTypeIcon } from "@/utils";
 import { Button, Card, CardBody, CardFooter, Skeleton } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { ReviewPoolItem } from "@workspace/types";
@@ -58,13 +55,7 @@ export function ApplicationsList({
                 <div className="flex items-center gap-3">
                   {getPoolItemTypeIcon(item)}
                   <div className="flex item-start flex-col gap-1">
-                    <span className="font-bold text-start text-base text-foreground">
-                      {localize({
-                        key: "name",
-                        lang,
-                        object: reviewPoolItemToNameObject(item),
-                      })}
-                    </span>
+                    <CardTitle item={item} />
                     <span className="text-xs w-fit px-2 p-1 rounded-full text-start bg-orange-1-50 text-orange-1 font-medium">
                       {localize({
                         key: "name",

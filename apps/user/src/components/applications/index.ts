@@ -11,3 +11,4 @@ export * from "./action-footer";
 export * from "./type-details";
 export * from "./details-card";
 export * from "./use-refresh-period-label";
+export * from "./card-title";
