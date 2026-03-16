@@ -17,5 +17,6 @@ export const homeAr = {
     roles: "إعدادات الأدوار",
     platforms: "المنصات",
     applications: "الطلبات",
+    organization: "الهيكل التنظيمي",
   },
 };

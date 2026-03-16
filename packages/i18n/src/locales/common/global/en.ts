@@ -21,6 +21,8 @@ export const globalEn = {
     placements: "No placements available",
     sections: "No sub-topics available",
     topics: "No main topics yet. Add your first topic to get started.",
+    directorates: "No directorates available. Create your first directorate.",
+    departments: "No departments available. Create your first department.",
   },
   search: {
     placeholder: "Search...",

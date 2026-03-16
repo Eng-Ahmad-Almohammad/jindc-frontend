@@ -17,4 +17,5 @@ export * from "./roles";
 export * from "./identity";
 export * from "./calender";
 export * from "./applications";
+export * from "./organization";
 export * from "./notifications";

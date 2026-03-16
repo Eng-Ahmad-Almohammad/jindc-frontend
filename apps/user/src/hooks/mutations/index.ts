@@ -47,3 +47,7 @@ export * from "./calendar";
 export * from "./use-claim";
 export * from "./use-applications-action";
 export * from "./use-mark-notifications-read";
+export * from "./use-create-directorate";
+export * from "./use-update-directorate";
+export * from "./use-create-department";
+export * from "./use-update-department";

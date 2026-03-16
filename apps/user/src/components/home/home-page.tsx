@@ -5,6 +5,7 @@ import { useI18n } from "@workspace/i18n";
 import { HeroCard } from "@workspace/ui";
 import {
   BookOpen,
+  Building2,
   Calendar,
   Crown,
   ExternalLink,
@@ -30,7 +31,8 @@ type RouteKey =
   | "users"
   | "roles"
   | "platforms"
-  | "applications";
+  | "applications"
+  | "organization";
 
 interface RouteConfig {
   key: RouteKey;
@@ -93,6 +95,11 @@ export function HomePage() {
         key: "applications",
         route: UserRoutes.APPLICATIONS_PAGE,
         icon: Inbox,
+      },
+      {
+        key: "organization",
+        route: UserRoutes.ORGANIZATION_PAGE,
+        icon: Building2,
       },
     ];
 
