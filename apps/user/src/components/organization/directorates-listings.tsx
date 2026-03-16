@@ -88,7 +88,7 @@ export function DirectoratesListings() {
       <menu className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {(isPending || isRefetching) && (
           <>
-            {Array.from({ length: paginationLimit.directorates }).map(
+            {Array.from({ length: paginationLimit.directorates })?.map(
               (_, index) => (
                 <Skeleton key={index} className="min-h-32 rounded-lg" />
               ),
@@ -103,7 +103,7 @@ export function DirectoratesListings() {
         )}
 
         {!isEmpty &&
-          results.map((directorate: Directorate) => (
+          results?.map((directorate: Directorate) => (
             <DirectorateCard key={directorate?.id} directorate={directorate} />
           ))}
       </menu>

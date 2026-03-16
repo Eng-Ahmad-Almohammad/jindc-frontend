@@ -5,12 +5,6 @@ import { useI18n } from "@workspace/i18n";
 import { cn } from "@workspace/ui";
 import React from "react";
 
-type IsActiveChipProps = {
-  isActive: boolean;
-  size?: "sm" | "md" | "lg";
-  className?: string;
-};
-
 /**
  * Shared chip component that displays active/inactive status with localized labels.
  */
@@ -18,10 +12,13 @@ export function IsActiveChip({
   isActive,
   size = "sm",
   className,
-}: IsActiveChipProps) {
+}: {
+  isActive: boolean;
+  size?: "sm" | "md" | "lg";
+  className?: string;
+}) {
   const { locale } = useI18n();
-  const { active, inactive } =
-    locale.user.usersSettings.rolesSettings.roleCard;
+  const { active, inactive } = locale.user.usersSettings.rolesSettings.roleCard;
 
   return (
     <Chip

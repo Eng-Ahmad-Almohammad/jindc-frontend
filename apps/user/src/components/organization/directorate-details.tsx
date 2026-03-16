@@ -138,7 +138,7 @@ export function DirectorateDetails() {
       <menu className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {(isDeptsPending || isDeptsRefetching) && (
           <>
-            {Array.from({ length: paginationLimit.departments }).map(
+            {Array.from({ length: paginationLimit.departments })?.map(
               (_, index) => (
                 <Skeleton key={index} className="min-h-32 rounded-lg" />
               ),
@@ -164,7 +164,7 @@ export function DirectorateDetails() {
         )}
 
         {!isEmpty &&
-          departments.map((department: Department) => (
+          departments?.map((department: Department) => (
             <DepartmentCard
               key={department?.id}
               department={department}

@@ -21,18 +21,16 @@ import { CustomCheckbox, MultilingualInput } from "@workspace/ui";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
-type DepartmentFormModalProps = Omit<ModalProps, "children"> & {
-  department?: Department | null;
-  directorateId: string;
-  action: "create" | "update";
-};
-
 export function DepartmentFormModal({
   department,
   directorateId,
   action,
   ...props
-}: DepartmentFormModalProps) {
+}: Omit<ModalProps, "children"> & {
+  department?: Department | null;
+  directorateId: string;
+  action: "create" | "update";
+}) {
   const { locale } = useI18n();
   const queryClient = useQueryClient();
   const { mutateAsync: createDepartment, isPending: isCreating } =

@@ -21,11 +21,6 @@ import { CustomCheckbox, MultilingualInput } from "@workspace/ui";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
-type DirectorateFormModalProps = Omit<ModalProps, "children"> & {
-  directorate?: Directorate | null;
-  action: "create" | "update";
-};
-
 const defaultValues: DirectorateFormSchema = {
   name_ar: "",
   name_en: "",
@@ -36,7 +31,10 @@ export function DirectorateFormModal({
   directorate,
   action,
   ...props
-}: DirectorateFormModalProps) {
+}: Omit<ModalProps, "children"> & {
+  directorate?: Directorate | null;
+  action: "create" | "update";
+}) {
   const { locale } = useI18n();
   const queryClient = useQueryClient();
   const { mutateAsync: createDirectorate, isPending: isCreating } =
