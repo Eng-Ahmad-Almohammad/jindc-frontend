@@ -121,4 +121,6 @@ export enum UserRoutes {
   ORGANIZATION_PAGE = "/org",
   DIRECTORATE_DETAILS_PAGE = "/org/DIRECTORATE_ID",
   DEPARTMENT_DETAILS_PAGE = "/org/DIRECTORATE_ID/DEPARTMENT_ID",
+  // flexmonster
+  FLEXMONSTER_PAGE = "/applications/FLEXMONSTER_ID",
 }

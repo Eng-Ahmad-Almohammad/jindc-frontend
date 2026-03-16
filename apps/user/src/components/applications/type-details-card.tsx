@@ -7,6 +7,7 @@ import {
   KPIsTrends,
   MainTopic,
   Section,
+  Service,
 } from "@/components";
 import { ReviewPoolItem } from "@workspace/types";
 import { ClipboardCheck } from "lucide-react";
@@ -28,6 +29,8 @@ export function TypeDetailsCard({ details }: { details: ReviewPoolItem }) {
     return <Dashboard details={details} />;
   } else if (type === "dataset") {
     return <Dataset details={details} />;
+  } else if (type === "researcherapplication") {
+    return <Service details={details} content_type_display={type} />;
   }
 
   return (

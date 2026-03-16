@@ -109,6 +109,7 @@ export const globalEn = {
     flexmonster: "Dashboard",
     userDetails: "User details",
     calendar: "Statistical calendar",
+    flexmonsterUserPreview: "Flexmonster preview",
   },
   content: {
     topics: "Topics",

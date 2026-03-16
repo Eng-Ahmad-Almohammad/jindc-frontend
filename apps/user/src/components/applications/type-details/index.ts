@@ -5,3 +5,4 @@ export * from "./kpis-trends";
 export * from "./folder";
 export * from "./dashboard";
 export * from "./dataset";
+export * from "./service";

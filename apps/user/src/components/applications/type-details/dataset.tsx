@@ -1,7 +1,8 @@
 "use client";
 import { DetailsCard } from "@/components";
 import { Button, Chip } from "@heroui/react";
-import { WebRoutes } from "@workspace/constants";
+import { UserRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import type { Dataset as DatasetType, ReviewPoolItem } from "@workspace/types";
 import { Info, Link, Pin, Table2 } from "lucide-react";
@@ -9,6 +10,7 @@ import React from "react";
 
 export function Dataset({ details }: { details: ReviewPoolItem }) {
   const { locale, lang } = useI18n();
+  const { push } = useCustomRouter();
   const { datasetDetails } = locale.user.applications;
   const content = (details?.content_object_detail ??
     null) as DatasetType | null;
@@ -20,9 +22,9 @@ export function Dataset({ details }: { details: ReviewPoolItem }) {
 
   const handleViewTable = () => {
     if (!datasetId) return;
-    const path = WebRoutes.FLEXMONSTER_PAGE.replace("DASHBOARD_ID", datasetId);
-    const href = `/${lang}${path}`;
-    window.open(href, "_blank", "noopener,noreferrer");
+    push({
+      href: UserRoutes.FLEXMONSTER_PAGE.replace("FLEXMONSTER_ID", datasetId),
+    });
   };
 
   const datasetCards: {
@@ -31,7 +33,7 @@ export function Dataset({ details }: { details: ReviewPoolItem }) {
     content: React.ReactNode;
     isSpanned?: boolean;
   }[] = [
-       {
+    {
       icon: <Table2 className="size-4 shrink-0" />,
       title: datasetDetails.arabicName,
       content: content?.name_ar ?? "—",

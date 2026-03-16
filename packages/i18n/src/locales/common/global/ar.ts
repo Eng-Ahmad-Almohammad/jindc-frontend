@@ -109,6 +109,7 @@ export const globalAr = {
     flexmonster: "لوحة البيانات",
     userDetails: "تفاصيل المستخدم",
     calendar: "الرزنامة الإحصائية",
+    flexmonsterUserPreview: "معاينة الجداول الاحصائية",
   },
   content: {
     topics: "المواضيع",
