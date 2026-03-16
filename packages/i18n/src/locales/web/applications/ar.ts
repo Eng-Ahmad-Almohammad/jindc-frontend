@@ -66,5 +66,8 @@ export const applicationsAr = {
   applicationDetails: {
     title: "تفاصيل الطلب",
     applicationNumber: "رقم الطلب",
+    reason: "سبب الطلب",
+    attachment: "المرفق",
+    downloadAttachment: "تحميل المرفق",
   },
 };

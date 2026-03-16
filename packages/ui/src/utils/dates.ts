@@ -1,8 +1,26 @@
 import {
   type CalendarDate,
+  type DateValue,
   getLocalTimeZone,
+  parseDate,
   today,
 } from "@internationalized/date";
+
+/**
+ * Parses an ISO date string (YYYY-MM-DD or full ISO) to DateValue for DatePicker constraints.
+ * Returns undefined if parsing fails.
+ */
+export function parseDateValueFromString(
+  dateStr: string | undefined,
+): DateValue | undefined {
+  if (!dateStr) return undefined;
+  try {
+    const normalized = String(dateStr).slice(0, 10);
+    return parseDate(normalized);
+  } catch {
+    return undefined;
+  }
+}
 
 /**
  * Returns date constraints for birthdate where user must be at least minAge years old.

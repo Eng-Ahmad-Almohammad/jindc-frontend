@@ -6,6 +6,7 @@ import {
   refreshAccessToken,
   responseInterceptor,
 } from "@workspace/api";
+import { getLocales } from "@workspace/i18n";
 
 export async function apiPatch<ResType, ReqType>({
   body,
@@ -49,7 +50,7 @@ export async function apiPatch<ResType, ReqType>({
         return {
           data: null,
           success: false,
-          message: "ERROR_OCCURRED",
+          message: locale.toasts.ERROR_OCCURRED,
         };
       }
     }
@@ -62,12 +63,13 @@ export async function apiPatch<ResType, ReqType>({
       locale,
     });
   } catch (error) {
+    const locale = getLocales(props.lang);
     console.error("Error at apiPatch: ", error);
 
     return {
       data: null,
       success: false,
-      message: "ERROR_OCCURRED",
+      message: locale.toasts.ERROR_OCCURRED,
     };
   }
 }

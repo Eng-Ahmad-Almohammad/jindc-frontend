@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetInstructions } from "@/hooks";
+import { useGetCurrentCitizenProfile, useGetInstructions } from "@/hooks";
 import { Skeleton } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
@@ -14,6 +14,7 @@ type Tool = {
   value: string | null | undefined;
   href: WebRoutes | null | undefined;
   requiresAuth?: boolean;
+  service?: string;
 };
 
 export function ToolsSection() {
@@ -34,6 +35,8 @@ export function ToolsSection() {
 
   const { data: instructions, isPending: isInstructionsPending } =
     useGetInstructions();
+  const { data: profileData } = useGetCurrentCitizenProfile();
+  const isResearcher = profileData?.data?.is_researcher === true;
 
   const tools = useMemo(() => {
     const array: Tool[] = [];
@@ -53,6 +56,7 @@ export function ToolsSection() {
               statistical_data_request: WebRoutes.STATISTICAL_DATA_REQUEST_PAGE,
             }[service] || WebRoutes.UNDER_PROCESS_PAGE,
           requiresAuth: true,
+          service,
         }) as Tool,
     );
 
@@ -117,27 +121,40 @@ export function ToolsSection() {
           </>
         )}
 
-        {tools?.map(({ key, value, href, requiresAuth }) => (
-          <li key={key}>
-            {href ? (
-              <MultilingualLink
-                lang={lang}
-                href={href || WebRoutes.HOME_PAGE}
-                className="text-white font-light text-md hover:text-gray-300 transition-colors"
-                onClick={(event) => {
-                  if (requiresAuth && !isAuthenticated) {
-                    event.preventDefault();
-                    push({ href: WebRoutes.LOGIN_PAGE });
+        {tools?.map(({ key, value, href, requiresAuth, service }) => {
+          const isTransferToResearcherDisabled =
+            service === "transfer_to_researcher" && isResearcher;
+
+          return (
+            <li key={key}>
+              {href && !isTransferToResearcherDisabled ? (
+                <MultilingualLink
+                  lang={lang}
+                  href={href || WebRoutes.HOME_PAGE}
+                  className="text-white font-light text-md hover:text-gray-300 transition-colors"
+                  onClick={(event) => {
+                    if (requiresAuth && !isAuthenticated) {
+                      event.preventDefault();
+                      push({ href: WebRoutes.LOGIN_PAGE });
+                    }
+                  }}
+                >
+                  {value}
+                </MultilingualLink>
+              ) : (
+                <span
+                  className={
+                    isTransferToResearcherDisabled
+                      ? "text-white/50 font-light text-md cursor-not-allowed"
+                      : "text-white font-light text-md"
                   }
-                }}
-              >
-                {value}
-              </MultilingualLink>
-            ) : (
-              value
-            )}
-          </li>
-        ))}
+                >
+                  {value}
+                </span>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

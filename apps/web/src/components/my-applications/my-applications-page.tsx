@@ -11,7 +11,7 @@ import { BreadcrumbsComponent } from "@workspace/ui";
 import { useSession } from "next-auth/react";
 import React, { useEffect } from "react";
 
-export function MyApplicationsPage() {
+export function MyApplicationsPage({ hideHero }: { hideHero?: boolean }) {
   const { locale } = useI18n();
   const { data: session, status } = useSession();
   const { push } = useCustomRouter();
@@ -36,18 +36,21 @@ export function MyApplicationsPage() {
     { title: breadcrumbs.home, route: WebRoutes.HOME_PAGE },
     {
       title: breadcrumbs.myApplications,
-      route: WebRoutes.MY_APPLICATIONS_PAGE,
+      route: WebRoutes.PROFILE_MY_APPLICATIONS_PAGE,
     },
   ];
 
-  return (
-    <section className="flex w-full flex-col gap-4 items-center">
-      <LandingHero />
+  const content = (
+    <section
+      className={
+        hideHero
+          ? "flex flex-col gap-6 w-full"
+          : "flex flex-col gap-6 lg:w-[83vw] pb-10 px-13 lg:px-0 mx-auto rounded-lg w-full max-w-7xl"
+      }
+    >
+      {!hideHero && <BreadcrumbsComponent crumbs={crumbs} className="my-6" />}
 
-      <section className="flex flex-col gap-6 lg:w-[83vw] pb-10 px-13 lg:px-0 mx-auto rounded-lg w-full max-w-7xl">
-        <BreadcrumbsComponent crumbs={crumbs} className="my-6" />
-
-        <div className="rounded-2xl shadow-md bg-white dark:bg-dark-gray-2 p-6">
+      <div className="rounded-2xl shadow-md bg-white dark:bg-dark-gray-2 p-6">
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h1 className="text-xl font-bold">{title}</h1>
@@ -68,6 +71,16 @@ export function MyApplicationsPage() {
           </div>
         </div>
       </section>
+  );
+
+  if (hideHero) {
+    return content;
+  }
+
+  return (
+    <section className="flex w-full flex-col gap-4 items-center">
+      <LandingHero />
+      {content}
     </section>
   );
 }

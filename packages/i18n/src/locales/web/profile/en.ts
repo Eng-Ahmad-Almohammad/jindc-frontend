@@ -23,6 +23,9 @@ export const profileEn = {
       "At least 8 characters, an uppercase letter, a number, and a special character (!@#$)",
     mismatch: "New password and confirmation do not match",
   },
+  myApplications: {
+    title: "My Applications",
+  },
   followings: {
     title: "Followings Management",
     topicName: "Topic Name",

@@ -23,9 +23,7 @@ export enum WebRoutes {
   PLATFORMS_PAGE = "/platforms/PLATFORM_ID",
   STATISTICAL_CALENDAR_PAGE = "/calendar",
 
-  // applications
-  MY_APPLICATIONS_PAGE = "/applications",
-  APPLICATION_DETAILS_PAGE = "/applications/APPLICATION_ID",
+  // applications (under profile)
   TRANSFER_TO_RESEARCHER_PAGE = "/transfer-to-researcher",
   STATISTICAL_DATA_REQUEST_PAGE = "/statistical-data-request",
 
@@ -33,6 +31,8 @@ export enum WebRoutes {
   PROFILE_DETAILS_PAGE = "/profile",
   PROFILE_RESET_PASSWORD_PAGE = "/profile/reset-password",
   PROFILE_FOLLOWINGS_PAGE = "/profile/followings",
+  PROFILE_MY_APPLICATIONS_PAGE = "/profile/applications",
+  PROFILE_APPLICATION_DETAILS_PAGE = "/profile/applications/APPLICATION_ID",
   PROFILE_DELETE_ACCOUNT_PAGE = "/profile/delete-account",
 }
 

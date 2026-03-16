@@ -27,7 +27,7 @@ export function ApplicationsTable({
 
   const handleRowPress = (id: string) => {
     push({
-      href: WebRoutes.APPLICATION_DETAILS_PAGE.replace("APPLICATION_ID", id),
+      href: WebRoutes.PROFILE_APPLICATION_DETAILS_PAGE.replace("APPLICATION_ID", id),
     });
   };
 
