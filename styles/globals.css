@@ -75,6 +75,10 @@ body {
   overflow-x: hidden;
 }
 
+.font-cairo {
+  font-family: "Cairo", sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }

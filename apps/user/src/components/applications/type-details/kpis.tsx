@@ -172,7 +172,6 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
       </div>
       <ViewerModal
         isOpen={isOpen}
-        onOpenChange={onOpen}
         onClose={onClose}
         title={indicatorDetails.title}
       >
