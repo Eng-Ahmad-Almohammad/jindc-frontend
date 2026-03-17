@@ -36,3 +36,5 @@ export * from "./use-get-directorates";
 export * from "./use-get-directorate-details";
 export * from "./use-get-departments";
 export * from "./use-get-department-details";
+export * from "./use-get-public-application-directorates";
+export * from "./use-get-public-application-departments";

@@ -13,7 +13,7 @@ type CustomDropdownProps<T extends FieldValues = FieldValues> = Omit<
   control: Control<T>;
   name: Path<T>;
   options: SelectOption[];
-  label: React.ReactNode;
+  label?: React.ReactNode;
   onValueChange?: (value: string) => void;
   emptyContent?: React.ReactNode;
 };

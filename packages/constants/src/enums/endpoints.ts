@@ -299,11 +299,13 @@ export enum BackendEndpoints {
 
   // organization (applications admin)
   GET_DIRECTORATES = "/applications/admin/directorates/",
+  GET_PUBLIC_APPLICATION_DIRECTORATES = "/applications/directorates/",
   GET_DIRECTORATE_DETAILS = "/applications/admin/directorates/DIRECTORATE_ID/",
   CREATE_DIRECTORATE = "/applications/admin/directorates/",
   UPDATE_DIRECTORATE = "/applications/admin/directorates/DIRECTORATE_ID/",
 
   GET_DEPARTMENTS = "/applications/admin/departments/",
+  GET_PUBLIC_APPLICATION_DEPARTMENTS = "/applications/departments/",
   GET_DEPARTMENT_DETAILS = "/applications/admin/departments/DEPARTMENT_ID/",
   CREATE_DEPARTMENT = "/applications/admin/departments/",
   UPDATE_DEPARTMENT = "/applications/admin/departments/DEPARTMENT_ID/",

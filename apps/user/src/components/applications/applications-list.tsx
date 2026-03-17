@@ -1,5 +1,5 @@
 "use client";
-import { ApplicationView, CardTitle } from "@/components";
+import { ApplicationView, CardTitle, RequestDataView } from "@/components";
 import { getContentTypeObject } from "@/hooks/helpers";
 import { getPoolItemTypeIcon } from "@/utils";
 import { Button, Card, CardBody, CardFooter, Skeleton } from "@heroui/react";
@@ -85,6 +85,15 @@ export function ApplicationsList({
           </Card>
         ))}
       </div>
+      {selectedItem &&
+        selectedItem.content_type_display === "requestdataapplication" && (
+          <RequestDataView
+            icon={getPoolItemTypeIcon(selectedItem)}
+            id={selectedItem.id}
+            variant={variant}
+            onClose={() => setSelectedItem(null)}
+          />
+        )}
       {selectedItem && (
         <ApplicationView
           icon={getPoolItemTypeIcon(selectedItem)}

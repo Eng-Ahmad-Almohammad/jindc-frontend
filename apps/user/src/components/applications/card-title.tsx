@@ -9,7 +9,10 @@ export function CardTitle({ item }: { item: ReviewPoolItem }) {
   const { lang } = useI18n();
   console.log("item", item);
   const content_type_display = item.content_type_display;
-  if (content_type_display === "researcherapplication") {
+  if (
+    content_type_display === "researcherapplication" ||
+    content_type_display === "requestdataapplication"
+  ) {
     return (
       <span className="font-bold text-start text-base text-foreground">
         {localize({

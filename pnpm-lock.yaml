@@ -225,9 +225,6 @@ importers:
       '@highcharts/react':
         specifier: ^4.1.0
         version: 4.2.1(@types/react@19.2.2)(highcharts@12.5.0(jspdf@4.2.0))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      '@internationalized/date':
-        specifier: ^3.11.0
-        version: 3.11.0
       '@superset-ui/embedded-sdk':
         specifier: ^0.3.0
         version: 0.3.0
