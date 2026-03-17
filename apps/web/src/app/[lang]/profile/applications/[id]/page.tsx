@@ -4,7 +4,7 @@ import { BASE_BACKEND_API } from "@/constants";
 import { BackendEndpoints } from "@workspace/constants";
 import { CitizenApplication, PageCustomProps } from "@workspace/types";
 
-export default async function ApplicationDetailsPage({
+export default async function ProfileApplicationDetailsPage({
   params,
 }: PageCustomProps<{ id: string }>) {
   const { id, lang } = await params;
@@ -16,5 +16,7 @@ export default async function ApplicationDetailsPage({
     endpointReplacements: { APPLICATION_ID: id },
   });
 
-  return <ApplicationDetails application={response?.data ?? null} />;
+  return (
+    <ApplicationDetails application={response?.data ?? null} hideHero />
+  );
 }

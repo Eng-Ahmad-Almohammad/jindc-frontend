@@ -203,7 +203,7 @@ export function Sidebar() {
                     <Divider />
                     <MultilingualLink
                       lang={lang}
-                      href={WebRoutes.MY_APPLICATIONS_PAGE}
+                      href={WebRoutes.PROFILE_MY_APPLICATIONS_PAGE}
                       className="font-bold px-2 flex items-center gap-2 cursor-pointer"
                       onClick={onClose}
                     >

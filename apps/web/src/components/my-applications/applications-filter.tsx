@@ -1,13 +1,24 @@
 "use client";
 
-import { Filter } from "@js-empire/emperor-ui";
+import { Filter, useFilters } from "@js-empire/emperor-ui";
 import { useI18n } from "@workspace/i18n";
-import React from "react";
+import { parseDateValueFromString } from "@workspace/ui";
+import React, { useMemo } from "react";
 
 export function ApplicationsFilter() {
   const { locale } = useI18n();
+  const { filters } = useFilters<{ from_date?: string; to_date?: string }>();
   const { search, searchPlaceholder, fromDate, toDate } =
     locale.web.applications.myApplications;
+
+  const toDateValue = useMemo(
+    () => parseDateValueFromString(filters?.to_date),
+    [filters?.to_date],
+  );
+  const fromDateValue = useMemo(
+    () => parseDateValueFromString(filters?.from_date),
+    [filters?.from_date],
+  );
 
   return (
     <div className="flex flex-wrap items-end gap-4">
@@ -21,6 +32,7 @@ export function ApplicationsFilter() {
           size: "sm",
         }}
       />
+
       <Filter
         type="date"
         paramKey="from_date"
@@ -28,8 +40,10 @@ export function ApplicationsFilter() {
         dateProps={{
           label: fromDate,
           size: "sm",
+          maxValue: toDateValue,
         }}
       />
+
       <Filter
         type="date"
         paramKey="to_date"
@@ -37,6 +51,7 @@ export function ApplicationsFilter() {
         dateProps={{
           label: toDate,
           size: "sm",
+          minValue: fromDateValue,
         }}
       />
     </div>

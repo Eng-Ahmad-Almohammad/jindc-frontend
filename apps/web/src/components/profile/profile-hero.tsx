@@ -6,7 +6,14 @@ import { UserRoutes, WebRoutes } from "@workspace/constants";
 import { useCustomRouter, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent } from "@workspace/ui";
-import { Bell, LockIcon, Mail, TrashIcon, UserIcon } from "lucide-react";
+import {
+  Bell,
+  FileText,
+  LockIcon,
+  Mail,
+  TrashIcon,
+  UserIcon,
+} from "lucide-react";
 import { usePathname } from "next/navigation";
 import React, { useMemo } from "react";
 
@@ -16,12 +23,21 @@ export function ProfileHero() {
   const { isSmallDevice } = useWindowSize();
   const pathname = usePathname();
 
-  const { personalInfo, resetPassword, followings, deleteAccount, title } =
-    locale.web.profile;
+  const {
+    personalInfo,
+    resetPassword,
+    followings,
+    myApplications,
+    deleteAccount,
+    title,
+  } = locale.web.profile;
   const { home } = locale.common.global.breadcrumbs;
+
   const { data: profileResponse, isLoading: isProfileLoading } =
     useGetCurrentCitizenProfile();
+
   const profile = profileResponse?.data;
+
   const accountType = useMemo(() => {
     if (profile?.is_researcher === true) {
       return personalInfo.researcher;
@@ -32,6 +48,7 @@ export function ProfileHero() {
     personalInfo.accountTypeVisitor,
     personalInfo.researcher,
   ]);
+
   const tabs = useMemo(
     () => [
       {
@@ -51,12 +68,17 @@ export function ProfileHero() {
         title: followings.title,
       },
       {
+        icon: <FileText size={20} />,
+        key: WebRoutes.PROFILE_MY_APPLICATIONS_PAGE,
+        title: myApplications.title,
+      },
+      {
         icon: <TrashIcon size={20} />,
         key: WebRoutes.PROFILE_DELETE_ACCOUNT_PAGE,
         title: deleteAccount.title,
       },
     ],
-    [personalInfo, resetPassword, followings, deleteAccount],
+    [personalInfo, resetPassword, followings, myApplications, deleteAccount],
   );
 
   const crumbs = [
@@ -76,6 +98,9 @@ export function ProfileHero() {
     }
     if (pathname?.includes(WebRoutes.PROFILE_FOLLOWINGS_PAGE)) {
       return WebRoutes.PROFILE_FOLLOWINGS_PAGE;
+    }
+    if (pathname?.includes(WebRoutes.PROFILE_MY_APPLICATIONS_PAGE)) {
+      return WebRoutes.PROFILE_MY_APPLICATIONS_PAGE;
     }
     if (pathname?.includes(WebRoutes.PROFILE_DELETE_ACCOUNT_PAGE)) {
       return WebRoutes.PROFILE_DELETE_ACCOUNT_PAGE;

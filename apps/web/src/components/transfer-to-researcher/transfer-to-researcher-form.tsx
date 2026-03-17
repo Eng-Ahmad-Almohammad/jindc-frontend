@@ -117,7 +117,7 @@ export function TransferToResearcherForm({
     if (response?.success) {
       clearDraft();
       addToast({ title: toast.success, color: "success" });
-      push({ href: WebRoutes.MY_APPLICATIONS_PAGE });
+      push({ href: WebRoutes.PROFILE_MY_APPLICATIONS_PAGE });
     } else {
       addToast({
         title: response?.message || toast.error,
@@ -128,6 +128,7 @@ export function TransferToResearcherForm({
 
   const handleCancel = () => {
     clearDraft();
+    uploaderProps.handleClearFile();
     onCancel?.();
   };
 

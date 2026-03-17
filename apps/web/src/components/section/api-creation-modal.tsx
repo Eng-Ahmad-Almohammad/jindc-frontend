@@ -224,7 +224,13 @@ export function ApiCreationModal({
   };
 
   return (
-    <Modal size="2xl" placement="center" scrollBehavior="inside" {...props}>
+    <Modal
+      size="2xl"
+      isDismissable={false}
+      placement="center"
+      scrollBehavior="inside"
+      {...props}
+    >
       <ModalContent className="max-h-[90vh]">
         {() => (
           <>
@@ -296,8 +302,8 @@ export function ApiCreationModal({
                 </div>
               )}
             </ModalBody>
-            <ModalFooter className="flex justify-end">
-              {!isApiGenerated ? (
+            <ModalFooter className="flex justify-end gap-2">
+              {!isApiGenerated && (
                 <Button
                   color="primary"
                   variant="solid"
@@ -309,17 +315,16 @@ export function ApiCreationModal({
                 >
                   {create}
                 </Button>
-              ) : (
-                <Button
-                  color="primary"
-                  variant="solid"
-                  startContent={<Copy className="size-4" />}
-                  onPress={handleCopy}
-                  isDisabled={!generatedApiUrl}
-                >
-                  {copy}
-                </Button>
               )}
+              <Button
+                color="primary"
+                variant={isApiGenerated ? "solid" : "bordered"}
+                startContent={<Copy className="size-4" />}
+                onPress={handleCopy}
+                isDisabled={!generatedApiUrl}
+              >
+                {copy}
+              </Button>
             </ModalFooter>
           </>
         )}

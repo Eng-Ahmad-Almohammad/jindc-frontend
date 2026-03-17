@@ -24,6 +24,7 @@ export async function refreshAccessToken({
     if (!refreshToken) {
       console.error("\n\nNo refresh token found\n\n");
       await clearSession?.();
+      return null;
     }
 
     const refreshUrl = `${baseUrl}/api/v1${BackendEndpoints.REFRESH_TOKEN}`;
@@ -41,6 +42,7 @@ export async function refreshAccessToken({
     if (response?.status === 401) {
       console.error("\n\nFailed to refresh access token\n\n");
       await clearSession?.();
+      return null;
     }
 
     const parsedResponse = await response.json();

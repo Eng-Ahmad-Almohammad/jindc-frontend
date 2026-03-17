@@ -5,6 +5,7 @@ import {
   refreshAccessToken,
   responseInterceptor,
 } from "@workspace/api";
+import { getLocales } from "@workspace/i18n";
 
 export async function apiGetPaginated<ResType>(
   props: ApiClientProps<null>,
@@ -19,7 +20,7 @@ export async function apiGetPaginated<ResType>(
         // next
       },
     } = await refineRequest(props);
-
+    
     const response = await fetch(refinedUrl, {
       method: "GET",
       headers: refinedHeaders,
@@ -40,7 +41,7 @@ export async function apiGetPaginated<ResType>(
         return {
           data: [],
           success: false,
-          message: "ERROR_OCCURRED",
+          message: locale.toasts.ERROR_OCCURRED,
           count: 0,
           next: null,
           pagesCount: 0,
@@ -62,12 +63,13 @@ export async function apiGetPaginated<ResType>(
 
     return { ...refinedResponse } as CustomPaginatedResponse<ResType>;
   } catch (error) {
+    const locale = getLocales(props.lang);
     console.error("Error at apiGetPaginated: ", error);
 
     return {
       data: [],
       success: false,
-      message: "ERROR_OCCURRED",
+      message: locale.toasts.ERROR_OCCURRED,
       count: 0,
       pagesCount: 0,
       next: null,

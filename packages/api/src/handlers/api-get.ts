@@ -7,6 +7,7 @@ import {
   refreshAccessToken,
   responseInterceptor,
 } from "@workspace/api";
+import { getLocales } from "@workspace/i18n";
 
 export async function apiGet<ResType>(
   props: ApiClientProps<null>,
@@ -32,19 +33,20 @@ export async function apiGet<ResType>(
     if (response?.status === 401) {
       const tokens = await refreshAccessToken(props);
 
-      if (tokens) {
+      if (tokens)
         return await apiGet<ResType>({
           ...props,
           accessToken: tokens.newAccessToken,
           refreshToken: tokens.newRefreshToken,
         });
-      } else {
-        return {
-          data: null,
-          success: false,
-          message: "ERROR_OCCURRED",
-        };
-      }
+
+      await props.clearSession?.();
+
+      return {
+        data: null,
+        success: false,
+        message: locale.toasts.ERROR_OCCURRED,
+      };
     }
 
     const parsedResponse = await response?.json();
@@ -58,11 +60,13 @@ export async function apiGet<ResType>(
       locale,
     });
   } catch (error) {
+    const locale = getLocales(props.lang);
     console.error("Error at apiGet: ", error);
+
     return {
       data: null,
       success: false,
-      message: "ERROR_OCCURRED",
+      message: locale.toasts.ERROR_OCCURRED,
     };
   }
 }
