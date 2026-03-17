@@ -5,6 +5,50 @@ export const applicationsEn = {
     transferToResearcher: "Transfer to Researcher",
     statisticalDataRequest: "Statistical Data Request",
   },
+  statisticalDataRequest: {
+    title: "Request Statistical Data",
+    instructions: "Instructions",
+    userDetails: "User Details",
+    steps: {
+      step1: "1",
+      step2: "2",
+      step3: "3",
+    },
+    stepDescriptions: {
+      step1: "Read service instructions",
+      step2: "Review your details",
+      step3: "Fill and submit the form",
+    },
+    form: {
+      details: "Details",
+      detailsPlaceholder: "Describe the statistical data you need",
+      reason: "Reason",
+      reasonPlaceholder: "Select the reason for your request",
+      directorate: "Directorate",
+      directoratePlaceholder: "Select a directorate",
+      confirmation:
+        "I acknowledge that I have read the instructions and agree to the data request",
+      submit: "Submit",
+      reasonOptions: {
+        research: "Research",
+        media: "Media",
+        government: "Government",
+        personal: "Personal",
+        other: "Other",
+      },
+      errorMessages: {
+        detailsRequired: "Details are required",
+        detailsMinLength: "Details must be at least 2 characters",
+        reasonRequired: "Reason is required",
+        directorateRequired: "Directorate is required",
+        acknowledgementRequired: "You must acknowledge the instructions",
+      },
+    },
+    toast: {
+      success: "Request submitted successfully",
+      error: "An error occurred while submitting the request",
+    },
+  },
   transferToResearcher: {
     title: "Transfer to Researcher",
     instructions: "Instructions",

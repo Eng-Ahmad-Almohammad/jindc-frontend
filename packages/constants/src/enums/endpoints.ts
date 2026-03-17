@@ -208,6 +208,7 @@ export enum BackendEndpoints {
   CREATE_NEW_APPLICATION = "/applications/",
   GET_MY_APPLICATIONS = "/applications/",
   GET_APPLICATION_DETAILS = "/applications/APPLICATION_ID/",
+  GET_PUBLIC_DIRECTORATES = "/applications/directorates/",
 
   // services instructions
   GET_PUBLIC_SERVICES_INSTRUCTIONS = "/cms/service-instructions/",
