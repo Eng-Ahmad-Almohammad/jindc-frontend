@@ -27,7 +27,7 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
 
         {dashboards?.data && dashboards.data.length > 0 && (
           <Accordion variant="splitted">
-            {dashboards.data.map((dashboard) => (
+            {dashboards?.data?.map((dashboard) => (
               <AccordionItem
                 key={dashboard?.id}
                 title={localize({ object: dashboard, key: "name", lang }) || ""}
