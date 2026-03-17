@@ -9,7 +9,7 @@ export const calenderAr = {
     print: "طباعة",
     downloadPdf: "تحميل PDF",
     sync: "مزامنة",
-    reminder: "تذكير",
+    reminder: "إضافة تذكير",
   },
   views: {
     month: "شهر",
@@ -74,6 +74,25 @@ export const calenderAr = {
     mainTopic: "الموضوع الرئيسي",
     subTopic: "الموضوع الفرعي",
     noItems: "لا توجد عناصر.",
+  },
+  reminderModal: {
+    title: "اضافة تذكير",
+    pickTime: "اختر وقت التذكير:",
+    options: {
+      beforeDay: "قبل يوم",
+      beforeWeek: "قبل أسبوع",
+    },
+    descriptions: {
+      beforeDay: "تذكير قبل الحدث بيوم",
+      beforeWeek: "تذكير قبل الحدث بأسبوع",
+    },
+    actions: {
+      save: "حفظ التذكير",
+      cancel: "إلغاء",
+    },
+    aria: {
+      close: "إغلاق",
+    },
   },
   tooltip: {
     status: {

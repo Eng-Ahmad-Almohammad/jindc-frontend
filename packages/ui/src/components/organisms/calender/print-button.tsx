@@ -15,10 +15,7 @@ type PrintButtonProps = {
   pdfFilename?: string;
 };
 
-export function PrintButton({
-  label,
-  pdfTargetRef,
-}: PrintButtonProps) {
+export function PrintButton({ label, pdfTargetRef }: PrintButtonProps) {
   const { locale } = useI18n();
   const defaultLabel = locale.common.calender.actions.downloadPdf;
   const [isLoading, setIsLoading] = useState(false);
@@ -27,9 +24,7 @@ export function PrintButton({
     if (!pdfTargetRef?.current) return;
     setIsLoading(true);
     try {
-      await downloadPDF(
-        pdfTargetRef as React.RefObject<HTMLDivElement>,
-      );
+      await downloadPDF(pdfTargetRef as React.RefObject<HTMLDivElement>);
     } catch (err) {
       console.error("Failed to download calendar PDF:", err);
     } finally {

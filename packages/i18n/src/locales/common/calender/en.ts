@@ -79,6 +79,25 @@ export const calenderEn = {
     subTopic: "Sub Topic",
     noItems: "No items available.",
   },
+  reminderModal: {
+    title: "Add reminder",
+    pickTime: "Choose reminder time:",
+    options: {
+      beforeDay: "1 day before",
+      beforeWeek: "1 week before",
+    },
+    descriptions: {
+      beforeDay: "Remind me one day before the event",
+      beforeWeek: "Remind me one week before the event",
+    },
+    actions: {
+      save: "Save reminder",
+      cancel: "Cancel",
+    },
+    aria: {
+      close: "Close",
+    },
+  },
   tooltip: {
     status: {
       startsIn: "Starts in",

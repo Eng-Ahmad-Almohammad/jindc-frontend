@@ -4,7 +4,20 @@ import { Locale } from "@workspace/i18n";
 import { CalendarEvent } from "@workspace/types";
 import React from "react";
 
+
+
 import { EventDetails } from "./event-details";
+
+
+
+
+
+
+
+
+
+
+
 
 export function DayEventsPanel({
   eventsList,
@@ -65,7 +78,12 @@ export function DayEventsPanel({
                 textValue={event.name_ar}
               >
                 <div className="p-4 ">
-                  <EventDetails event={event} locale={locale} lang={lang} />
+                  <EventDetails
+                    event={event}
+                    locale={locale}
+                    lang={lang}
+                    isReadOnly={readOnly}
+                  />
                 </div>
               </AccordionItem>
             ))}
