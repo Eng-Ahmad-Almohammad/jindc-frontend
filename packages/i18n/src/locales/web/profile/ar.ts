@@ -22,6 +22,9 @@ export const profileAr = {
     helperText: "8 أحرف على الأقل، حرف كبير، رقم، رمز خاص (!@#$)",
     mismatch: "كلمة المرور الجديدة وتأكيدها غير متطابقتين",
   },
+  myApplications: {
+    title: "طلباتي",
+  },
   followings: {
     title: "إدارة المتابعة",
     topicName: "اسم الموضوع",

@@ -6,6 +6,7 @@ import {
   refreshAccessToken,
   responseInterceptor,
 } from "@workspace/api";
+import { getLocales } from "@workspace/i18n";
 
 export async function apiDelete<ResType, ReqType = undefined>({
   body,
@@ -49,7 +50,7 @@ export async function apiDelete<ResType, ReqType = undefined>({
         return {
           data: null,
           success: false,
-          message: "ERROR_OCCURRED",
+          message: locale.toasts.ERROR_OCCURRED,
         };
       }
     }
@@ -66,12 +67,13 @@ export async function apiDelete<ResType, ReqType = undefined>({
       success: response.ok,
     };
   } catch (error) {
+    const locale = getLocales(props.lang);
     console.error("Error at apiDelete: ", error);
 
     return {
       data: null,
       success: false,
-      message: "ERROR_OCCURRED",
+      message: locale.toasts.ERROR_OCCURRED,
     };
   }
 }

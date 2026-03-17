@@ -19,7 +19,8 @@ import React, { useEffect, useMemo } from "react";
 const TOTAL_STEPS = 3;
 
 export function TransferToResearcherPage() {
-  const { currentStep, setCurrentStep } = useTransferToResearcherDraftStore();
+  const { currentStep, setCurrentStep, clearDraft } =
+    useTransferToResearcherDraftStore();
   const { locale, lang } = useI18n();
   const { status } = useSession();
   const { push } = useCustomRouter();
@@ -32,7 +33,6 @@ export function TransferToResearcherPage() {
     useGetInstructions();
   const { data: profileData, isPending: isProfilePending } =
     useGetCurrentCitizenProfile();
-
   const { next, previous, cancel } = locale.common.global.buttons;
 
   useEffect(() => {
@@ -41,6 +41,13 @@ export function TransferToResearcherPage() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
+
+  useEffect(() => {
+    if (!isProfilePending && profileData?.data?.is_researcher === true) {
+      push({ href: WebRoutes.HOME_PAGE });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profileData, isProfilePending]);
 
   const transferInstruction = useMemo(
     () =>
@@ -75,10 +82,15 @@ export function TransferToResearcherPage() {
   };
 
   const handleCancel = () => {
+    clearDraft();
     push({ href: WebRoutes.HOME_PAGE });
   };
 
-  if (status !== "authenticated") {
+  if (
+    status !== "authenticated" ||
+    isProfilePending ||
+    profile?.is_researcher === true
+  ) {
     return null;
   }
 

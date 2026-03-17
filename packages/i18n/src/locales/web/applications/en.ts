@@ -112,5 +112,8 @@ export const applicationsEn = {
   applicationDetails: {
     title: "Application Details",
     applicationNumber: "Application Number",
+    reason: "Reason",
+    attachment: "Attachment",
+    downloadAttachment: "Download Attachment",
   },
 };

@@ -6,6 +6,7 @@ import {
   refreshAccessToken,
   responseInterceptor,
 } from "@workspace/api";
+import { getLocales } from "@workspace/i18n";
 
 export async function apiPost<ResType, ReqType>({
   body,
@@ -46,7 +47,7 @@ export async function apiPost<ResType, ReqType>({
         return {
           data: null,
           success: false,
-          message: "ERROR_OCCURRED",
+          message: locale.toasts.ERROR_OCCURRED,
         };
       }
     }
@@ -59,12 +60,13 @@ export async function apiPost<ResType, ReqType>({
       locale,
     });
   } catch (error) {
+    const locale = getLocales(props.lang);
     console.error("Error at apiPost: ", error);
 
     return {
       data: null,
       success: false,
-      message: "ERROR_OCCURRED",
+      message: locale.toasts.ERROR_OCCURRED,
     };
   }
 }
