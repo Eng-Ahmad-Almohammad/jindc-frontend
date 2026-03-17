@@ -24,6 +24,11 @@ export function ApplicationsTable({
   const { locale } = useI18n();
   const { push } = useCustomRouter();
   const { table } = locale.web.applications.myApplications;
+  const { breadcrumbs } = locale.web.applications;
+  const serviceLabels: Record<string, string> = {
+    request_data: breadcrumbs.statisticalDataRequest,
+    researcher: breadcrumbs.transferToResearcher,
+  };
 
   const handleRowPress = (id: string) => {
     push({
@@ -37,9 +42,10 @@ export function ApplicationsTable({
       classNames={{ wrapper: "shadow-none" }}
     >
       <TableHeader>
-        <TableColumn>{table.id}</TableColumn>
-        <TableColumn>{table.status}</TableColumn>
-        <TableColumn>{table.createdAt}</TableColumn>
+        <TableColumn>{table?.id}</TableColumn>
+        <TableColumn>{table?.service ?? "Service"}</TableColumn>
+        <TableColumn>{table?.status}</TableColumn>
+        <TableColumn>{table?.createdAt}</TableColumn>
       </TableHeader>
 
       <TableBody>
@@ -50,6 +56,13 @@ export function ApplicationsTable({
             onClick={() => handleRowPress(app.id)}
           >
             <TableCell>{app?.application_number || "-"}</TableCell>
+
+            <TableCell>
+              {app?.application_type && serviceLabels[app.application_type]
+                ? serviceLabels[app.application_type]
+                : "-"}
+            </TableCell>
+
             <TableCell>
               {app?.status ? (
                 <ApplicationStatusChip status={app.status} />

@@ -1,3 +1,5 @@
+import type { InstructionService } from "./instructions";
+
 export type CitizenApplicationStatus =
   | "draft"
   | "submitted"
@@ -13,6 +15,7 @@ export type CitizenApplication = {
   id: string;
   application_number: string;
   status: CitizenApplicationStatus;
+  service?: InstructionService;
   reason: string;
   terms_accepted: boolean;
   proof_document: string;
@@ -21,6 +24,11 @@ export type CitizenApplication = {
   service_instruction_text_ar: string;
   created_at: string;
   updated_at: string;
+  application_type: "request_data" | "researcher";
+  details: string;
+  directorate: string;
+  directorate_name_en: string;
+  directorate_name_ar: string;
 };
 
 export type MyApplicationsParams = {

@@ -5,6 +5,49 @@ export const applicationsAr = {
     transferToResearcher: "تحويل إلى باحث",
     statisticalDataRequest: "طلب بيانات إحصائية",
   },
+  statisticalDataRequest: {
+    title: "طلب بيانات إحصائية",
+    instructions: "التعليمات",
+    userDetails: "بيانات المستخدم",
+    steps: {
+      step1: "1",
+      step2: "2",
+      step3: "3",
+    },
+    stepDescriptions: {
+      step1: "قراءة تعليمات الخدمة",
+      step2: "مراجعة بيانات المستخدم",
+      step3: "تعبئة النموذج وإرساله",
+    },
+    form: {
+      details: "التفاصيل",
+      detailsPlaceholder: "صف البيانات الإحصائية المطلوبة",
+      reason: "السبب",
+      reasonPlaceholder: "اختر سبب الطلب",
+      directorate: "الإدارة",
+      directoratePlaceholder: "اختر إدارة",
+      confirmation: "أؤكد أنني فهمت التعليمات وأوافق على طلب البيانات",
+      submit: "إرسال",
+      reasonOptions: {
+        research: "بحث",
+        media: "إعلام",
+        government: "حكومة",
+        personal: "شخصي",
+        other: "أخرى",
+      },
+      errorMessages: {
+        detailsRequired: "التفاصيل مطلوبة",
+        detailsMinLength: "يجب أن تكون التفاصيل على الأقل حرفين",
+        reasonRequired: "السبب مطلوب",
+        directorateRequired: "الإدارة مطلوبة",
+        acknowledgementRequired: "يجب الموافقة على التعليمات",
+      },
+    },
+    toast: {
+      success: "تم إرسال الطلب بنجاح",
+      error: "حدث خطأ أثناء إرسال الطلب",
+    },
+  },
   transferToResearcher: {
     title: "تحويل إلى باحث",
     instructions: "التعليمات",
@@ -48,6 +91,7 @@ export const applicationsAr = {
     empty: "لا توجد طلبات",
     table: {
       id: "الرقم",
+      service: "الخدمة",
       status: "الحالة",
       createdAt: "تاريخ الإنشاء",
     },
