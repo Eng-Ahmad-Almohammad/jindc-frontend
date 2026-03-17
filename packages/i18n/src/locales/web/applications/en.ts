@@ -93,6 +93,7 @@ export const applicationsEn = {
     empty: "No applications found",
     table: {
       id: "ID",
+      service: "Service",
       status: "Status",
       createdAt: "Created At",
     },

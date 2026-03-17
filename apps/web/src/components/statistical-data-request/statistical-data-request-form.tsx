@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  useGetPublicDirectorates,
-  useRequestStatisticalData,
-} from "@/hooks";
+import { useGetPublicDirectorates, useRequestStatisticalData } from "@/hooks";
 import {
   StatisticalDataRequestReason,
   StatisticalDataRequestSchema,
@@ -21,19 +18,17 @@ import { CustomCheckbox, CustomDropdown, CustomTextarea } from "@workspace/ui";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
-type StatisticalDataRequestFormProps = {
-  previous?: string;
-  cancel?: string;
-  onPrevious?: () => void;
-  onCancel?: () => void;
-};
-
 export function StatisticalDataRequestForm({
   previous,
   cancel,
   onPrevious,
   onCancel,
-}: StatisticalDataRequestFormProps) {
+}: {
+  previous?: string;
+  cancel?: string;
+  onPrevious?: () => void;
+  onCancel?: () => void;
+}) {
   const { locale, lang } = useI18n();
   const { push } = useCustomRouter();
   const { form, toast } = locale.web.applications.statisticalDataRequest;
@@ -91,24 +86,33 @@ export function StatisticalDataRequestForm({
     setDraft,
   ]);
 
-  const { mutateAsync: submitRequest, isPending } =
-    useRequestStatisticalData();
+  const { mutateAsync: submitRequest, isPending } = useRequestStatisticalData();
 
   const reasonOptions: SelectOption[] = [
-    { id: StatisticalDataRequestReason.RESEARCH, label: form.reasonOptions.research },
+    {
+      id: StatisticalDataRequestReason.RESEARCH,
+      label: form.reasonOptions.research,
+    },
     { id: StatisticalDataRequestReason.MEDIA, label: form.reasonOptions.media },
-    { id: StatisticalDataRequestReason.GOVERNMENT, label: form.reasonOptions.government },
-    { id: StatisticalDataRequestReason.PERSONAL, label: form.reasonOptions.personal },
+    {
+      id: StatisticalDataRequestReason.GOVERNMENT,
+      label: form.reasonOptions.government,
+    },
+    {
+      id: StatisticalDataRequestReason.PERSONAL,
+      label: form.reasonOptions.personal,
+    },
     { id: StatisticalDataRequestReason.OTHER, label: form.reasonOptions.other },
   ];
 
   const directoratesList = (directoratesData?.data || []) as Directorate[];
-  const directorateOptions: SelectOption[] = directoratesList
-    .filter((d) => d.is_active !== false)
-    .map((d) => ({
-      id: d.id || "",
-      label: localize({ lang, key: "name", object: d }) || "",
-    }));
+  const directorateOptions: SelectOption[] =
+    directoratesList
+      ?.filter((d) => d.is_active !== false)
+      ?.map((d) => ({
+        id: d.id || "",
+        label: localize({ lang, key: "name", object: d }) || "",
+      })) || [];
 
   const onSubmit = async () => {
     const data = getValues();

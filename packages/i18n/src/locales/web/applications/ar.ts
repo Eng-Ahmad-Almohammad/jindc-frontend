@@ -91,6 +91,7 @@ export const applicationsAr = {
     empty: "لا توجد طلبات",
     table: {
       id: "الرقم",
+      service: "الخدمة",
       status: "الحالة",
       createdAt: "تاريخ الإنشاء",
     },

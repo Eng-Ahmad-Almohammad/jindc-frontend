@@ -3,21 +3,19 @@
 import { Button, Skeleton } from "@heroui/react";
 import React from "react";
 
-type StatisticalDataRequestStep1Props = {
-  instructions: string;
-  instructionText: string | null | undefined;
-  isPending: boolean;
-  next: string;
-  onNext: () => void;
-};
-
 export function StatisticalDataRequestStep1({
   instructions,
   instructionText,
   isPending,
   next,
   onNext,
-}: StatisticalDataRequestStep1Props) {
+}: {
+  instructions: string;
+  instructionText: string | null | undefined;
+  isPending: boolean;
+  next: string;
+  onNext: () => void;
+}) {
   return (
     <>
       <h2 className="text-lg font-semibold mb-4">{instructions}</h2>
