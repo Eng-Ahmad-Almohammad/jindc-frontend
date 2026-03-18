@@ -168,7 +168,9 @@ export function CreateTrendingKpiHero() {
         </section>
       }
     >
-      <h1 className="text-xl font-bold text-brand-steel">{addNewKPI.title}</h1>
+      <h1 className="text-xl font-bold text-brand-steel">
+        {addNewKPI.addTrendingKPI}
+      </h1>
       <CreateTrendingKpiPreviewBox />
     </HeroCard>
   );

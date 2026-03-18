@@ -2,7 +2,7 @@
 
 import { EmbedDashboard } from "@/components";
 import { useGetSectionDashboards } from "@/hooks";
-import { Accordion, AccordionItem } from "@heroui/react";
+import { Skeleton, Tab, Tabs } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { WebTitle } from "@workspace/ui";
 import React from "react";
@@ -10,9 +10,10 @@ import React from "react";
 export function SectionDashboards({ sectionId }: { sectionId: string }) {
   const { locale, lang } = useI18n();
   const { dashboardTitle } = locale.web.section;
-  const { data: dashboards } = useGetSectionDashboards({
-    sectionId,
-  });
+  const { data: dashboards, isLoading: dashboardsLoading } =
+    useGetSectionDashboards({
+      sectionId,
+    });
 
   const { empty } = locale.common.global;
 
@@ -21,22 +22,38 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
       <WebTitle title={dashboardTitle} />
 
       <section className="w-full flex flex-col gap-4">
-        {dashboards?.data?.length === 0 && (
+        {dashboardsLoading && (
+          <Skeleton
+            className="w-full rounded-2xl"
+            style={{ height: "600px" }}
+          />
+        )}
+
+        {!dashboardsLoading && dashboards?.data?.length === 0 && (
           <p className="mx-auto">{empty?.dashboards}</p>
         )}
 
-        {dashboards?.data && dashboards.data.length > 0 && (
-          <Accordion variant="splitted">
-            {dashboards?.data?.map((dashboard) => (
-              <AccordionItem
-                key={dashboard?.id}
-                title={localize({ object: dashboard, key: "name", lang }) || ""}
-              >
-                <EmbedDashboard dashboardId={dashboard?.id || ""} />
-              </AccordionItem>
-            ))}
-          </Accordion>
-        )}
+        {!dashboardsLoading &&
+          dashboards?.data &&
+          dashboards.data.length > 0 && (
+            <Tabs
+              variant="underlined"
+              color="primary"
+              size="lg"
+              className="w-full"
+            >
+              {dashboards?.data.map((dashboard) => (
+                <Tab
+                  key={dashboard?.id}
+                  title={
+                    localize({ object: dashboard, key: "name", lang }) || ""
+                  }
+                >
+                  <EmbedDashboard dashboardId={dashboard?.id || ""} />
+                </Tab>
+              ))}
+            </Tabs>
+          )}
       </section>
     </div>
   );

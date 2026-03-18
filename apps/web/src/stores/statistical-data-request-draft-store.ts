@@ -1,7 +1,5 @@
-import { PreservedKeys } from "@workspace/constants";
 import type { StatisticalDataRequestSchema } from "@/schemas";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
 
 export interface StatisticalDataRequestDraftStoreState {
   draft: Partial<StatisticalDataRequestSchema>;
@@ -10,7 +8,6 @@ export interface StatisticalDataRequestDraftStoreState {
   setCurrentStep: (step: number | ((prev: number) => number)) => void;
   clearDraft: () => void;
   isHydrated: boolean;
-  setIsHydrated: (value: boolean) => void;
 }
 
 const getInitialState = (set: {
@@ -34,25 +31,8 @@ const getInitialState = (set: {
   clearDraft: () => {
     set((state) => ({ ...state, draft: {}, currentStep: 1 }));
   },
-  isHydrated: false,
-  setIsHydrated: (isHydrated) => {
-    set((state) => ({ ...state, isHydrated }));
-  },
+  isHydrated: true,
 });
 
 export const useStatisticalDataRequestDraftStore =
-  create<StatisticalDataRequestDraftStoreState>()(
-    persist((set) => getInitialState(set), {
-      name: PreservedKeys.STATISTICAL_DATA_REQUEST_DRAFT_STORAGE_KEY,
-      storage: createJSONStorage(() => localStorage),
-      partialize: (state) => ({
-        draft: state.draft,
-        currentStep: state.currentStep,
-      }),
-      onRehydrateStorage: () => (state) => {
-        if (state) {
-          state.setIsHydrated(true);
-        }
-      },
-    }),
-  );
+  create<StatisticalDataRequestDraftStoreState>()((set) => getInitialState(set));

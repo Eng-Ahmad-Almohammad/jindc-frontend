@@ -29,6 +29,7 @@ export const usersSettingsAr = {
     permissionsByRole: "الصلاحيات حسب الدور",
     assignRoles: "تعيين الأدوار",
     noPermissions: "لا توجد صلاحيات",
+    systemAdmin: "مدير النظام",
   },
   assignRolesModal: {
     title: "تعيين الأدوار",
