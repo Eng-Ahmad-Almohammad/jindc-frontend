@@ -1,9 +1,14 @@
 "use client";
 
-import { Select, SelectItem } from "@heroui/react";
+import {
+  Select,
+  SelectItem,
+  SelectedItems,
+  SharedSelection,
+} from "@heroui/react";
 import { ColorPickersPresets } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import React, { useMemo } from "react";
+import React, { useCallback, useMemo } from "react";
 import { UseFormSetValue } from "react-hook-form";
 
 const ColorsItem = ({
@@ -68,6 +73,87 @@ export function ChangeColorPicker({
     return undefined;
   }, [positiveChangeColor, negativeChangeColor]);
 
+  const choices = useMemo(
+    () => [
+      {
+        id: "positive-first",
+        firstLabel: addNewKPI.coloredChange.positiveChange,
+        secondLabel: addNewKPI.coloredChange.negativeChange,
+        firstValue: ColorPickersPresets[0],
+        secondValue: ColorPickersPresets[1],
+      },
+      {
+        id: "positive-second",
+        firstLabel: addNewKPI.coloredChange.negativeChange,
+        secondLabel: addNewKPI.coloredChange.positiveChange,
+        firstValue: ColorPickersPresets[0],
+        secondValue: ColorPickersPresets[1],
+      },
+    ],
+    [addNewKPI],
+  );
+
+  const onSelectionChange = useCallback(
+    (keys: SharedSelection) => {
+      const selectedKey =
+        keys === "all" ? undefined : Array.from(keys)[0]?.toString();
+
+      if (selectedKey === "positive-first") {
+        setValue("positive_change_color", ColorPickersPresets[0] ?? "", {
+          shouldDirty: true,
+          shouldTouch: true,
+        });
+        setValue("negative_change_color", ColorPickersPresets[1] ?? "", {
+          shouldDirty: true,
+          shouldTouch: true,
+        });
+      }
+
+      if (selectedKey === "positive-second") {
+        setValue("positive_change_color", ColorPickersPresets[1] ?? "", {
+          shouldDirty: true,
+          shouldTouch: true,
+        });
+        setValue("negative_change_color", ColorPickersPresets[0] ?? "", {
+          shouldDirty: true,
+          shouldTouch: true,
+        });
+      }
+    },
+    [setValue],
+  );
+
+  const renderValue = useCallback(
+    (items: SelectedItems<{ key: string }>) => {
+      const selectedItem = items.find(
+        (item) => item.key === changeDirectionSelectedKey,
+      );
+
+      const firstValue = ColorPickersPresets[0];
+      const secondValue = ColorPickersPresets[1];
+
+      const firstLabel =
+        selectedItem?.key === "positive-first"
+          ? addNewKPI.coloredChange.positiveChange
+          : addNewKPI.coloredChange.negativeChange;
+
+      const secondLabel =
+        selectedItem?.key === "positive-first"
+          ? addNewKPI.coloredChange.negativeChange
+          : addNewKPI.coloredChange.positiveChange;
+
+      return (
+        <ColorsItem
+          firstLabel={firstLabel}
+          firstValue={firstValue}
+          secondLabel={secondLabel}
+          secondValue={secondValue}
+        />
+      );
+    },
+    [addNewKPI, changeDirectionSelectedKey],
+  );
+
   return (
     <Select
       variant="bordered"
@@ -84,83 +170,10 @@ export function ChangeColorPicker({
       selectedKeys={
         changeDirectionSelectedKey ? [changeDirectionSelectedKey] : []
       }
-      onSelectionChange={(keys) => {
-        const selectedKey =
-          keys === "all" ? undefined : Array.from(keys)[0]?.toString();
-
-        if (selectedKey === "positive-first") {
-          setValue("positive_change_color", ColorPickersPresets[0] ?? "", {
-            shouldDirty: true,
-            shouldTouch: true,
-          });
-          setValue("negative_change_color", ColorPickersPresets[1] ?? "", {
-            shouldDirty: true,
-            shouldTouch: true,
-          });
-        }
-
-        if (selectedKey === "positive-second") {
-          setValue("positive_change_color", ColorPickersPresets[1] ?? "", {
-            shouldDirty: true,
-            shouldTouch: true,
-          });
-          setValue("negative_change_color", ColorPickersPresets[0] ?? "", {
-            shouldDirty: true,
-            shouldTouch: true,
-          });
-        }
-      }}
-      renderValue={(items) => {
-        const selectedItem = items.find(
-          (item) => item.key === changeDirectionSelectedKey,
-        );
-
-        const firstValue =
-          selectedItem?.key === "positive-first"
-            ? ColorPickersPresets[0]
-            : ColorPickersPresets[1];
-
-        const secondValue =
-          selectedItem?.key === "positive-first"
-            ? ColorPickersPresets[1]
-            : ColorPickersPresets[0];
-
-        const firstLabel =
-          selectedItem?.key === "positive-first"
-            ? addNewKPI.coloredChange.positiveChange
-            : addNewKPI.coloredChange.negativeChange;
-
-        const secondLabel =
-          selectedItem?.key === "positive-first"
-            ? addNewKPI.coloredChange.negativeChange
-            : addNewKPI.coloredChange.positiveChange;
-
-        return (
-          <ColorsItem
-            firstLabel={firstLabel}
-            firstValue={firstValue}
-            secondLabel={secondLabel}
-            secondValue={secondValue}
-          />
-        );
-      }}
+      onSelectionChange={onSelectionChange}
+      renderValue={renderValue}
     >
-      {[
-        {
-          id: "positive-first",
-          firstLabel: addNewKPI.coloredChange.positiveChange,
-          secondLabel: addNewKPI.coloredChange.negativeChange,
-          firstValue: ColorPickersPresets[0],
-          secondValue: ColorPickersPresets[1],
-        },
-        {
-          id: "positive-second",
-          firstLabel: addNewKPI.coloredChange.negativeChange,
-          secondLabel: addNewKPI.coloredChange.positiveChange,
-          firstValue: ColorPickersPresets[1],
-          secondValue: ColorPickersPresets[0],
-        },
-      ]?.map((item) => (
+      {choices?.map((item) => (
         <SelectItem key={item.id} textValue={item.firstLabel}>
           <ColorsItem
             firstLabel={item.firstLabel}

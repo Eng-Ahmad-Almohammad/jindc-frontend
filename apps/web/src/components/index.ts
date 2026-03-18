@@ -19,3 +19,4 @@ export * from "./profile";
 export * from "./statistical-data-request";
 export * from "./transfer-to-researcher";
 export * from "./my-applications";
+export * from "./folders";

@@ -84,7 +84,7 @@ export function SectionDashboardsTab({ sectionId }: { sectionId: string }) {
         />
       )}
 
-      <DashboardsListings entityId={sectionId} />
+      <DashboardsListings sectionId={sectionId} />
     </section>
   );
 }

@@ -12,7 +12,6 @@ import { Info } from "lucide-react";
 import React, { useMemo } from "react";
 
 export function KpiViewer({ kpi }: { kpi: ContentDetail }) {
-  console.log("kpi", kpi);
   const { lang } = useI18n();
 
   const getCurrentPeriodValue = useMemo(

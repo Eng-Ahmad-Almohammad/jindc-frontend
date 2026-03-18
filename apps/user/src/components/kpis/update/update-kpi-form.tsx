@@ -104,6 +104,7 @@ export function UpdateKpiForm({
         refreshPeriod={refreshPeriodValue}
         variant="bordered"
         labelPlacement="outside-top"
+        setValue={setValue}
       />
 
       <CustomInput

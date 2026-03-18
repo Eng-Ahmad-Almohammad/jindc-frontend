@@ -91,17 +91,15 @@ export function TrendChartDetailedCard({
     }, [lang, selectedChart]);
 
   const seriesColor = useMemo(() => {
+    const length = topicDetails?.data?.cached_trend_points?.length || 0;
+
     const diff =
-      Number(topicDetails?.data?.cached_trend_points?.[0]?.value) -
-      Number(topicDetails?.data?.cached_trend_points?.[1]?.value);
+      Number(topicDetails?.data?.cached_trend_points?.[length - 1]?.value) -
+      Number(topicDetails?.data?.cached_trend_points?.[length - 2]?.value);
 
-    if (diff > 0) {
-      return topicDetails?.data?.positive_change_color;
-    } else if (diff < 0) {
-      return topicDetails?.data?.negative_change_color;
-    }
-
-    return topicDetails?.data?.cached_trend_color;
+    return diff >= 0
+      ? topicDetails?.data?.positive_change_color
+      : topicDetails?.data?.negative_change_color;
   }, [topicDetails]);
 
   return (

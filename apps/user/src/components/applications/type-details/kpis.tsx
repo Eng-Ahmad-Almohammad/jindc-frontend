@@ -45,6 +45,7 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
   const currentValue = content?.current_value;
   const previousValue = content?.previous_value;
   const LucideIcon = getLucideIconComponent(content?.icon ?? undefined);
+
   const currentValueCard = [
     {
       icon: <Info className="size-4 shrink-0" />,
@@ -159,17 +160,20 @@ export function KPIs({ details }: { details: DetailsWithContent }) {
       ),
     },
   ];
+
   return (
     <div className="space-y-4">
       <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
         <Info className="size-5 shrink-0 text-default-500" />
         {indicatorDetails.title}
       </h3>
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {currentValueCard?.map((card) => {
           return <DetailsCard key={card.title} {...card} />;
         })}
       </div>
+
       <ViewerModal
         isOpen={isOpen}
         onClose={onClose}

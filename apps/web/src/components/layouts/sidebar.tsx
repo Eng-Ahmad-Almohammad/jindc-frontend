@@ -19,7 +19,7 @@ import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
 import { MultilingualLink } from "@workspace/ui";
-import { FileText, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useSession } from "next-auth/react";
 import React, { Fragment } from "react";
 
@@ -197,21 +197,6 @@ export function Sidebar() {
                 >
                   {locale.common.global.sidebar.sendNote}
                 </MultilingualLink>
-
-                {isAuthenticated && (
-                  <>
-                    <Divider />
-                    <MultilingualLink
-                      lang={lang}
-                      href={WebRoutes.PROFILE_MY_APPLICATIONS_PAGE}
-                      className="font-bold px-2 flex items-center gap-2 cursor-pointer"
-                      onClick={onClose}
-                    >
-                      <FileText className="size-4" />
-                      {locale.web.header.sidebar.myApplications}
-                    </MultilingualLink>
-                  </>
-                )}
 
                 <Divider />
 

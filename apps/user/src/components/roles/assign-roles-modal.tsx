@@ -91,11 +91,13 @@ export function AssignRolesModal({
             onValueChange={setSelectedRoleIds}
             className="gap-2"
           >
-            {(roles?.data?.results || [])?.map((role) => (
-              <Checkbox key={role.id} value={role.id}>
-                {role.name}
-              </Checkbox>
-            ))}
+            {(roles?.data?.results || [])
+              ?.filter((role) => role?.name !== "admin")
+              ?.map((role) => (
+                <Checkbox key={role.id} value={role.id}>
+                  {role.name}
+                </Checkbox>
+              ))}
           </CheckboxGroup>
         </ModalBody>
 

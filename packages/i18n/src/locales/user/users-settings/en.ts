@@ -29,6 +29,7 @@ export const usersSettingsEn = {
     permissionsByRole: "Permissions by Role",
     assignRoles: "Assign Roles",
     noPermissions: "No permissions",
+    systemAdmin: "System Admin",
   },
   assignRolesModal: {
     title: "Assign Roles",

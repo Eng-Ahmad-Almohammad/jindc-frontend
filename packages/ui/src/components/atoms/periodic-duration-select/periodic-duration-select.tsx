@@ -2,22 +2,28 @@
 
 import { useI18n } from "@workspace/i18n";
 import { CustomSelect, getYearOptions } from "@workspace/ui";
-import React, { useMemo } from "react";
-import { Control, useWatch } from "react-hook-form";
+import React, { useEffect, useMemo } from "react";
+import {
+  Control,
+  FieldValues,
+  Path,
+  UseFormSetValue,
+  useWatch,
+} from "react-hook-form";
 
-export type PeriodicDurationSelectProps = {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  control: Control<any, any>;
-  name: string;
+export type PeriodicDurationSelectProps<T extends FieldValues = FieldValues> = {
+  control: Control<T>;
+  name: Path<T>;
   refreshPeriod: "year" | "quarter" | undefined;
   onChange?: (value: string) => void;
   className?: string;
   label?: string;
   labelPlacement?: "inside" | "outside" | "outside-left" | "outside-top";
   variant?: "flat" | "bordered" | "faded" | "underlined";
+  setValue?: UseFormSetValue<T>;
 };
 
-export function PeriodicDurationSelect({
+export function PeriodicDurationSelect<T extends FieldValues>({
   control,
   name,
   refreshPeriod,
@@ -26,11 +32,41 @@ export function PeriodicDurationSelect({
   label,
   labelPlacement = "outside-top",
   variant = "bordered",
-}: PeriodicDurationSelectProps) {
+  setValue,
+}: PeriodicDurationSelectProps<T>) {
   const { locale } = useI18n();
-  const value = useWatch({ control, name, defaultValue: "" }) as
-    | string
-    | undefined;
+  const VALID_QUARTER_VALUES = ["1", "2", "3", "4"];
+
+  const periodicDurationValue = useWatch({
+    control,
+    name,
+    defaultValue: "" as T[Path<T>],
+  }) as T[Path<T>] | undefined;
+
+  useEffect(() => {
+    if (refreshPeriod === "year") {
+      const shouldDefaultToYear =
+        !periodicDurationValue ||
+        VALID_QUARTER_VALUES.includes(periodicDurationValue);
+      if (shouldDefaultToYear) {
+        setValue?.(
+          "periodic_duration" as unknown as Path<T>,
+          String(new Date().getFullYear()) as T[Path<T>],
+        );
+      }
+    } else if (refreshPeriod === "quarter") {
+      const shouldDefaultToQuarter =
+        !periodicDurationValue ||
+        !VALID_QUARTER_VALUES.includes(periodicDurationValue);
+      if (shouldDefaultToQuarter) {
+        setValue?.(
+          "periodic_duration" as unknown as Path<T>,
+          "1" as T[Path<T>],
+        );
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [refreshPeriod, setValue, periodicDurationValue]);
 
   const options = useMemo(() => {
     if (refreshPeriod === "quarter") {
@@ -42,17 +78,18 @@ export function PeriodicDurationSelect({
         { id: "4", label: quarter.quarter4 },
       ];
     }
+
     if (refreshPeriod === "year") {
-      const centerYear = value
-        ? Number.parseInt(String(value), 10)
-        : new Date().getFullYear();
+      const centerYear = new Date().getFullYear();
+
       const year = Number.isFinite(centerYear)
         ? centerYear
         : new Date().getFullYear();
+
       return getYearOptions(year);
     }
     return [];
-  }, [refreshPeriod, value, locale.common.forms.select]);
+  }, [refreshPeriod, locale]);
 
   if (!refreshPeriod) {
     return null;

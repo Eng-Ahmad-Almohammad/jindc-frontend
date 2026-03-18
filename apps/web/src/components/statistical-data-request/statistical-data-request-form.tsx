@@ -38,21 +38,20 @@ export function StatisticalDataRequestForm({
 
   const { data: directoratesData } = useGetPublicDirectorates();
 
-  const { control, watch, reset, getValues } =
-    useForm<StatisticalDataRequestSchema>({
-      mode: "all",
-      resolver: zodResolver(
-        statisticalDataRequestSchema({
-          errorMessages: form.errorMessages,
-        }),
-      ),
-      defaultValues: {
-        details: draft.details ?? "",
-        reason: draft.reason ?? "",
-        directorate: draft.directorate ?? "",
-        terms_accepted: draft.terms_accepted ?? false,
-      },
-    });
+  const {
+    control,
+    watch,
+    reset,
+    getValues,
+    formState: { isValid },
+  } = useForm({
+    mode: "all",
+    resolver: zodResolver(
+      statisticalDataRequestSchema({
+        locale,
+      }),
+    ),
+  });
 
   const formValues = watch();
 
@@ -116,7 +115,9 @@ export function StatisticalDataRequestForm({
 
   const onSubmit = async () => {
     const data = getValues();
-    const response = await submitRequest({ data });
+    const response = await submitRequest({
+      data: data as StatisticalDataRequestSchema,
+    });
 
     if (response?.success) {
       clearDraft();
@@ -146,6 +147,8 @@ export function StatisticalDataRequestForm({
         placeholder={form.detailsPlaceholder}
         minRows={4}
         isRequired
+        withCounter
+        description={`${(watch("details") || "").length}/2000`}
       />
 
       <CustomDropdown
@@ -194,7 +197,7 @@ export function StatisticalDataRequestForm({
           onPress={onSubmit}
           color="primary"
           isLoading={isPending}
-          isDisabled={isPending}
+          isDisabled={isPending || !isValid}
         >
           {form.submit}
         </Button>

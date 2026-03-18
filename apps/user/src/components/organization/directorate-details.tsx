@@ -1,5 +1,6 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import {
   DepartmentCard,
   DepartmentFormModal,
@@ -7,20 +8,49 @@ import {
   IsActiveChip,
 } from "@/components";
 import { useGetDepartments, useGetDirectorateDetails } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import { Button, Skeleton } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { Filter, useFilters } from "@js-empire/emperor-ui";
 import { paginationLimit } from "@workspace/constants";
 import { localize, useI18n } from "@workspace/i18n";
 import { Department } from "@workspace/types";
-import { HeroCard, PaginationComponent } from "@workspace/ui";
+import { HeroCard, PaginationComponent, UnauthorizedAlert } from "@workspace/ui";
 import { Building2, Pencil, Plus } from "lucide-react";
 import { useParams } from "next/navigation";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 
 export function DirectorateDetails() {
   const { locale, lang } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
   const { directorateId } = useParams();
+
+  const {
+    canReadDirectorate,
+    canWriteDirectorate,
+    canReadDepartment,
+    canWriteDepartment,
+  } = useMemo(
+    () => ({
+      canReadDirectorate: isAuthorized({
+        permissions: ["applications.directorate.read_directorate"],
+        permissionsMatrix,
+      }),
+      canWriteDirectorate: isAuthorized({
+        permissions: ["applications.directorate.write_directorate"],
+        permissionsMatrix,
+      }),
+      canReadDepartment: isAuthorized({
+        permissions: ["applications.department.read_department"],
+        permissionsMatrix,
+      }),
+      canWriteDepartment: isAuthorized({
+        permissions: ["applications.department.write_department"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
   const [page, setPage] = useState(1);
   const createDeptDisclosure = useDisclosure();
   const editDirectorateDisclosure = useDisclosure();
@@ -60,6 +90,8 @@ export function DirectorateDetails() {
 
   const { empty } = locale.common.global;
 
+  if (!canReadDirectorate && !canReadDepartment) return <UnauthorizedAlert />;
+
   const isActiveOptions = [
     { key: "all", label: locale.common.global.workflowStatus?.label ?? "All" },
     {
@@ -81,15 +113,17 @@ export function DirectorateDetails() {
           <section className="flex items-center gap-2 justify-between w-full">
             <h1 className="text-xl font-bold">{directorateName}</h1>
 
-            <Button
-              size="sm"
-              startContent={<Pencil className="size-4" />}
-              color="primary"
-              variant="bordered"
-              onPress={editDirectorateDisclosure.onOpen}
-            >
-              {locale.common.global.buttons?.edit}
-            </Button>
+            {canWriteDirectorate && (
+              <Button
+                size="sm"
+                startContent={<Pencil className="size-4" />}
+                color="primary"
+                variant="bordered"
+                onPress={editDirectorateDisclosure.onOpen}
+              >
+                {locale.common.global.buttons?.edit}
+              </Button>
+            )}
           </section>
 
           {directorate?.is_active !== undefined && (
@@ -119,14 +153,16 @@ export function DirectorateDetails() {
                 placeholder: locale.user.usersSettings.filters.isActive,
               }}
             />
-            <Button
-              size="sm"
-              startContent={<Plus />}
-              color="primary"
-              onPress={createDeptDisclosure.onOpen}
-            >
-              {createDepartment}
-            </Button>
+            {canWriteDepartment && (
+              <Button
+                size="sm"
+                startContent={<Plus />}
+                color="primary"
+                onPress={createDeptDisclosure.onOpen}
+              >
+                {createDepartment}
+              </Button>
+            )}
           </section>
         </HeroCard>
       )}
@@ -152,14 +188,16 @@ export function DirectorateDetails() {
               <Building2 className="size-8 text-default-500" />
             </div>
             <p className="text-center text-default-500">{empty?.departments}</p>
-            <Button
-              size="sm"
-              startContent={<Plus />}
-              color="primary"
-              onPress={createDeptDisclosure.onOpen}
-            >
-              {createDepartment}
-            </Button>
+            {canWriteDepartment && (
+              <Button
+                size="sm"
+                startContent={<Plus />}
+                color="primary"
+                onPress={createDeptDisclosure.onOpen}
+              >
+                {createDepartment}
+              </Button>
+            )}
           </div>
         )}
 
@@ -169,6 +207,7 @@ export function DirectorateDetails() {
               key={department?.id}
               department={department}
               directorateId={directorateId as string}
+              showEditButton={canWriteDepartment}
             />
           ))}
       </menu>
@@ -180,15 +219,17 @@ export function DirectorateDetails() {
         setPage={setPage}
       />
 
-      <DepartmentFormModal
-        isOpen={createDeptDisclosure.isOpen}
-        onOpenChange={createDeptDisclosure.onOpenChange}
-        onClose={createDeptDisclosure.onClose}
-        directorateId={directorateId as string}
-        action="create"
-      />
+      {canWriteDepartment && (
+        <DepartmentFormModal
+          isOpen={createDeptDisclosure.isOpen}
+          onOpenChange={createDeptDisclosure.onOpenChange}
+          onClose={createDeptDisclosure.onClose}
+          directorateId={directorateId as string}
+          action="create"
+        />
+      )}
 
-      {directorate && (
+      {directorate && canWriteDirectorate && (
         <DirectorateFormModal
           isOpen={editDirectorateDisclosure.isOpen}
           onOpenChange={editDirectorateDisclosure.onOpenChange}

@@ -4,7 +4,7 @@ export const kpisAr = {
   },
   addNewKPI: {
     title: "إضافة مؤشر رئيسي",
-    addTrendingKPI: "إضافة مؤشر رائج",
+    addTrendingKPI: "إضافة مؤشر رسم بياني",
     selectBigNumber: "اختر الرقم",
     selectedBigNumber: "الرقم المختار",
     description: "الوصف",

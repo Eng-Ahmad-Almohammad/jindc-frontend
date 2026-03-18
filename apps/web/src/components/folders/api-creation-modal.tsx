@@ -172,52 +172,49 @@ export function ApiCreationModal({
   const handleCopy = async () => {
     if (!generatedApiUrl) return;
 
-    try {
-      // Check if Clipboard API is available (requires secure context - HTTPS)
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(generatedApiUrl);
-        addToast({
-          title: locale.toasts.COPIED_TO_CLIPBOARD,
-          color: "success",
-        });
-        onApiCopy?.(generatedApiUrl);
-      } else {
-        // Fallback for browsers/environments without Clipboard API
-        // Use the older execCommand method as fallback
-        const textArea = document.createElement("textarea");
-        textArea.value = generatedApiUrl;
-        textArea.style.position = "fixed";
-        textArea.style.left = "-999999px";
-        textArea.style.top = "-999999px";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
+    const showSuccess = () => {
+      addToast({
+        title: locale.toasts.COPIED_TO_CLIPBOARD,
+        color: "success",
+      });
+      onApiCopy?.(generatedApiUrl);
+    };
 
-        try {
-          const successful = document.execCommand("copy");
-          if (successful) {
-            addToast({
-              title: locale.toasts.COPIED_TO_CLIPBOARD,
-              color: "success",
-            });
-            onApiCopy?.(generatedApiUrl);
-          } else {
-            throw new Error("Copy command failed");
-          }
-        } catch (err) {
-          console.error("Fallback copy failed:", err);
-          addToast({
-            title: "Failed to copy to clipboard",
-            color: "danger",
-          });
-        } finally {
-          document.body.removeChild(textArea);
-        }
+    try {
+      // Try Clipboard API first (requires secure context - HTTPS)
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(generatedApiUrl);
+        showSuccess();
+        return;
+      }
+    } catch {
+      // Fall through to execCommand fallback
+    }
+
+    // Fallback: execCommand for older browsers or when Clipboard API fails
+    try {
+      const textArea = document.createElement("textarea");
+      textArea.value = generatedApiUrl;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      textArea.style.top = "-9999px";
+      textArea.setAttribute("readonly", "");
+      document.body.appendChild(textArea);
+      textArea.select();
+      textArea.setSelectionRange(0, generatedApiUrl.length);
+
+      const successful = document.execCommand("copy");
+      document.body.removeChild(textArea);
+
+      if (successful) {
+        showSuccess();
+      } else {
+        throw new Error("Copy command failed");
       }
     } catch (error) {
       console.error("Error copying to clipboard:", error);
       addToast({
-        title: "Failed to copy to clipboard",
+        title: locale.toasts.ERROR_OCCURRED,
         color: "danger",
       });
     }
@@ -316,15 +313,16 @@ export function ApiCreationModal({
                   {create}
                 </Button>
               )}
-              <Button
-                color="primary"
-                variant={isApiGenerated ? "solid" : "bordered"}
-                startContent={<Copy className="size-4" />}
-                onPress={handleCopy}
-                isDisabled={!generatedApiUrl}
-              >
-                {copy}
-              </Button>
+              {generatedApiUrl && (
+                <Button
+                  color="primary"
+                  variant="solid"
+                  startContent={<Copy className="size-4" />}
+                  onPress={handleCopy}
+                >
+                  {copy}
+                </Button>
+              )}
             </ModalFooter>
           </>
         )}
