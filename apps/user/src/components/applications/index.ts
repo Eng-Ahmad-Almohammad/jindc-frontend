@@ -15,5 +15,6 @@ export * from "./card-title";
 export * from "./application-preview";
 export * from "./request-data-view";
 export * from "./department-content";
+export * from "./department-section";
 export * from "./directorate-content";
 export * from "./output-content";

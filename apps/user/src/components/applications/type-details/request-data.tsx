@@ -1,6 +1,6 @@
 "use client";
 import {
-  DepartmentContent,
+  DepartmentSection,
   DetailsCard,
   DirectorateContent,
   OutputContent,
@@ -12,7 +12,6 @@ import {
 import { localize, useI18n } from "@workspace/i18n";
 import type {
   ContentDetail,
-  Department,
   Directorate,
   ReviewPoolItem,
 } from "@workspace/types";
@@ -20,47 +19,6 @@ import { Info } from "lucide-react";
 import React, { useMemo } from "react";
 import type { Control } from "react-hook-form";
 import { useWatch } from "react-hook-form";
-
-function DepartmentSection({
-  canSubmitDepartment,
-  formControl,
-  lang,
-  isDepartmentsPending,
-  departmentsResponse,
-}: {
-  canSubmitDepartment?: boolean;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  formControl?: Control<any, any>;
-  lang: "ar" | "en";
-  isDepartmentsPending: boolean;
-  departmentsResponse: Awaited<
-    ReturnType<typeof useGetPublicApplicationDepartments>
-  >["data"];
-}) {
-  if (!canSubmitDepartment || !formControl) return null;
-
-  const departmentArray: Department[] = (() => {
-    if (!departmentsResponse) return [];
-    const payload = departmentsResponse.data;
-    if (Array.isArray(payload)) return payload as Department[];
-    if (payload && typeof payload === "object" && "data" in payload) {
-      const data = (payload as { data?: unknown }).data;
-      if (Array.isArray(data)) return data as Department[];
-    }
-    return [];
-  })();
-
-  return (
-    <DepartmentContent
-      canSubmitDepartment
-      isDepartmentsPending={isDepartmentsPending}
-      departments={departmentArray}
-      lang={lang}
-      control={formControl}
-      name="department_id"
-    />
-  );
-}
 
 export function RequestData({
   details,
@@ -80,7 +38,8 @@ export function RequestData({
   const { requestDataDetails } = locale.user.applications;
   const content = (details?.content_object_detail ??
     null) as ContentDetail | null;
-
+  console.log("content", content);
+  console.log("details", details);
   const { data: directoratesResponse, isPending: isDirectoratesPending } =
     useGetPublicApplicationDirectorates();
   const directorates = useMemo(() => {
@@ -115,8 +74,6 @@ export function RequestData({
       canSubmitDepartment ? selectedDirectorateId : undefined,
     );
 
-
-
   const currentValueCard = [
     {
       icon: <Info className="size-4 shrink-0" />,
@@ -141,11 +98,11 @@ export function RequestData({
           name="directorate_id"
         />
       ) : (
-        localize({
+        (localize({
           key: "directorate_name",
           object: content,
           lang,
-        }) ?? "—"
+        }) ?? "—")
       ),
       isSpanned: true,
     },
