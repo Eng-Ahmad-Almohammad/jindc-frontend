@@ -77,6 +77,18 @@ export function TrendChartCard({
     };
   }, [lang, card]);
 
+  const seriesColor = useMemo(() => {
+    const length = card?.cached_trend_points?.length || 0;
+
+    const diff =
+      Number(card?.cached_trend_points?.[length - 1]?.value) -
+      Number(card?.cached_trend_points?.[length - 2]?.value);
+
+    return diff >= 0
+      ? card?.positive_change_color
+      : card?.negative_change_color;
+  }, [card]);
+
   return (
     <Card
       key={card?.id}
@@ -163,7 +175,7 @@ export function TrendChartCard({
       <CardFooter className="flex flex-2 p-1 h-fit w-full items-center justify-center">
         <TrendChart
           data={card?.cached_trend_points}
-          seriesColor={card?.cached_trend_color}
+          seriesColor={seriesColor}
           maxHeight={150}
           disableZoom
           showAxisLabels

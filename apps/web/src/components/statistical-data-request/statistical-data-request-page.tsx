@@ -22,7 +22,7 @@ import React, { useEffect, useMemo } from "react";
 const TOTAL_STEPS = 3;
 
 export function StatisticalDataRequestPage() {
-  const { currentStep, setCurrentStep } =
+  const { currentStep, setCurrentStep, clearDraft } =
     useStatisticalDataRequestDraftStore();
   const { locale, lang } = useI18n();
   const { status } = useSession();
@@ -79,6 +79,7 @@ export function StatisticalDataRequestPage() {
   };
 
   const handleCancel = () => {
+    clearDraft();
     push({ href: WebRoutes.HOME_PAGE });
   };
 

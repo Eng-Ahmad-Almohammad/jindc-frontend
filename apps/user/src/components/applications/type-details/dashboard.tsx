@@ -1,12 +1,14 @@
 "use client";
-import { DetailsCard } from "@/components";
+
+import { DetailsCard, EmbedDashboard, ViewerModal } from "@/components";
 import { getPlacementDisplayLabel } from "@/utils";
+import { Button, useDisclosure } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import type {
   Dashboard as DashboardType,
   ReviewPoolItem,
 } from "@workspace/types";
-import { FileText, Info, Pin } from "lucide-react";
+import { FileText, Info, Link, Pin } from "lucide-react";
 import React from "react";
 
 export function Dashboard({ details }: { details: ReviewPoolItem }) {
@@ -16,6 +18,14 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
 
   const content = (details?.content_object_detail ??
     null) as DashboardType | null;
+  const supersetId =
+    lang === "ar"
+      ? content?.superset_dashboard_id_ar
+      : content?.superset_dashboard_id_en;
+  const dashboardId =
+    content?.id ?? details?.object_id ?? supersetId ?? "";
+  const { isOpen, onOpen, onClose } = useDisclosure({ defaultOpen: false });
+  const handleViewDashboard = () => onOpen();
 
   const dashboardCards = [
     {
@@ -62,6 +72,25 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
       ),
       isSpanned: true,
     },
+    {
+      icon: <Link className="size-4 shrink-0" />,
+      title:
+        (dashboardDetails as { viewDashboard?: string }).viewDashboard ??
+        "View Dashboard",
+      content: (
+        <Button
+          size="sm"
+          color="primary"
+          variant="solid"
+          startContent={<Link className="size-4" />}
+          onPress={handleViewDashboard}
+          isDisabled={!dashboardId}
+        >
+          {(dashboardDetails as { viewDashboard?: string }).viewDashboard ??
+            "View Dashboard"}
+        </Button>
+      ),
+    },
   ];
 
   return (
@@ -70,6 +99,7 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
         <Info className="size-5 shrink-0 text-default-500" />
         {dashboardDetails.title}
       </h3>
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {dashboardCards?.map((card) => {
           const { isSpanned, ...cardProps } = card;
@@ -82,6 +112,17 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
           );
         })}
       </div>
+
+      <ViewerModal
+        isOpen={isOpen}
+        onClose={onClose}
+        title={dashboardDetails.title}
+        size="5xl"
+      >
+        {isOpen && dashboardId && (
+          <EmbedDashboard key={dashboardId} dashboardId={dashboardId} />
+        )}
+      </ViewerModal>
     </div>
   );
 }

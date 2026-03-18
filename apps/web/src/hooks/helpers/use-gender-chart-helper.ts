@@ -5,7 +5,7 @@ import { useMemo } from "react";
 
 export function useGenderChartHelper({ selectedDate }: { selectedDate: Date }) {
   const { locale } = useI18n();
-  const { totalPopulation, populationGlobalVariables } =
+  const { totalPopulation, populationGlobalVariables, isPending } =
     usePopulationCalculation(selectedDate);
 
   const chartData = useMemo(() => {
@@ -62,5 +62,6 @@ export function useGenderChartHelper({ selectedDate }: { selectedDate: Date }) {
   return {
     chartData,
     totalPopulationValue: totalPopulation,
+    isPending,
   };
 }

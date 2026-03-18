@@ -7,3 +7,4 @@ export * from "./map";
 export * from "./use-topic-trend-chart-helper";
 export * from "./use-get-search-helper";
 export * from "./use-logout";
+export * from "./use-embed-dashboard-helper";

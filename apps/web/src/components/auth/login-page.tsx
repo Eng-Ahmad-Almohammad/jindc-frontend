@@ -35,7 +35,7 @@ export function LoginPage() {
     const response = await signInWithEmail({ data });
 
     addToast({
-      title: response?.data?.message || authLocale.toasts.signInError,
+      title: response?.message || authLocale.toasts.signInError,
       color: response?.success ? "success" : "danger",
     });
 

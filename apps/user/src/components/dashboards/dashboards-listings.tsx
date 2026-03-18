@@ -8,12 +8,15 @@ import { useI18n } from "@workspace/i18n";
 import React from "react";
 
 interface DashboardsListingsProps {
-  entityId?: string;
+  sectionId?: string;
 }
 
-export function DashboardsListings({ entityId }: DashboardsListingsProps) {
+export function DashboardsListings({ sectionId }: DashboardsListingsProps) {
   const { locale } = useI18n();
-  const { isPending, isRefetching, data } = useGetDashboards({ entityId });
+  const { isPending, isRefetching, data } = useGetDashboards({
+    entityId: sectionId,
+    section_id: sectionId,
+  });
 
   const { empty } = locale.common.global;
 

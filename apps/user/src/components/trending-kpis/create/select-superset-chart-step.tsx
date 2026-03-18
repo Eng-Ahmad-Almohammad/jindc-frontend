@@ -36,7 +36,12 @@ export function SelectSupersetChartStep() {
     mode: "all",
     resolver: zodResolver(createTrendingKPISchema({ locale })),
     defaultValues: {
-      topic_placements: [],
+      topic_placements:
+        trendingKpiDraft?.topic_placements?.map((placement) => ({
+          id: placement.id || "",
+          name: placement.name,
+          place: "topic" as const,
+        })) || [],
       section_placements: [],
     },
   });
@@ -103,6 +108,13 @@ export function SelectSupersetChartStep() {
               topics: placementsData?.data?.topics || [],
             },
           }}
+          defaultValue={
+            trendingKpiDraft?.topic_placements?.map((placement) => ({
+              id: placement.id || "",
+              name: placement.name,
+              place: "topic" as const,
+            })) || []
+          }
           onChange={(value) => {
             if (value && value.length > 0) {
               appendToTrendingKpiDraft({

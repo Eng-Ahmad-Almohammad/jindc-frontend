@@ -11,15 +11,16 @@ import {
   ModalFooter,
   ModalHeader,
   ModalProps,
+  Switch,
   addToast,
 } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { Directorate } from "@workspace/types";
-import { CustomCheckbox, MultilingualInput } from "@workspace/ui";
+import { MultilingualInput } from "@workspace/ui";
 import React, { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 
 const defaultValues: DirectorateFormSchema = {
   name_ar: "",
@@ -79,13 +80,13 @@ export function DirectorateFormModal({
     }
 
     if (response?.success) {
-      props.onClose?.();
-      setTimeout(() => {
-        queryClient.invalidateQueries({ queryKey: ["GetDirectorates"] });
-        queryClient.invalidateQueries({
-          queryKey: ["GetDirectorateDetails", directorate?.id],
+      await queryClient.invalidateQueries({ queryKey: ["GetDirectorates"] });
+      if (directorate?.id) {
+        await queryClient.invalidateQueries({
+          queryKey: ["GetDirectorateDetails", directorate.id],
         });
-      }, 500);
+      }
+      props.onClose?.();
     }
 
     addToast({
@@ -122,13 +123,22 @@ export function DirectorateFormModal({
             withCounter
           />
 
-          <CustomCheckbox
+          <Controller
             control={control}
             name="is_active"
-            isDisabled={isSubmitting}
-          >
-            {form.isActive}
-          </CustomCheckbox>
+            render={({ field: { value, onChange } }) => (
+              <div className="flex items-center gap-2">
+                <Switch
+                  isSelected={value}
+                  onValueChange={onChange}
+                  isDisabled={isSubmitting}
+                />
+                <span className="text-sm text-default-500">
+                  {value ? form.isActive : form.inactive}
+                </span>
+              </div>
+            )}
+          />
         </ModalBody>
 
         <ModalFooter>

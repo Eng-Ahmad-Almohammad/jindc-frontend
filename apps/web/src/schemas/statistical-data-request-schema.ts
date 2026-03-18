@@ -1,3 +1,5 @@
+import { Locale } from "@workspace/i18n";
+import { textFieldSchema } from "@workspace/schemas";
 import * as z from "zod";
 
 export const StatisticalDataRequestReason = {
@@ -11,26 +13,20 @@ export const StatisticalDataRequestReason = {
 export type StatisticalDataRequestReasonType =
   (typeof StatisticalDataRequestReason)[keyof typeof StatisticalDataRequestReason];
 
-export const statisticalDataRequestSchema = ({
-  errorMessages,
-}: {
-  errorMessages: {
-    detailsRequired: string;
-    detailsMinLength: string;
-    reasonRequired: string;
-    directorateRequired: string;
-    acknowledgementRequired: string;
-  };
-}) =>
+export const statisticalDataRequestSchema = ({ locale }: { locale: Locale }) =>
   z.object({
-    details: z
-      .string({ error: errorMessages.detailsRequired })
-      .min(2, errorMessages.detailsMinLength),
-    reason: z.string({ error: errorMessages.reasonRequired }).min(1),
-    directorate: z.string({ error: errorMessages.directorateRequired }).min(1),
-    terms_accepted: z.refine((v) => v === true, {
-      message: errorMessages.acknowledgementRequired,
+    details: textFieldSchema({
+      locale,
+      minLength: 2,
+      maxLength: 2000,
     }),
+    reason: z.string({
+      message: locale.common.global.validation.required,
+    }),
+    directorate: z.string({
+      message: locale.common.global.validation.required,
+    }),
+    terms_accepted: z.boolean(),
     service_instruction: z.string().optional(),
   });
 

@@ -13,6 +13,7 @@ export const organizationAr = {
     nameAr: "الاسم (عربي)",
     nameEn: "الاسم (إنجليزي)",
     isActive: "نشط",
+    inactive: "غير نشط",
   },
   breadcrumbs: {
     organization: "الهيكل التنظيمي",

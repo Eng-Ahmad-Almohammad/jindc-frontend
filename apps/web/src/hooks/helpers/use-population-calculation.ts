@@ -8,7 +8,8 @@ import { useMemo } from "react";
  * Uses exponential growth formula to project population from base year to selected date
  */
 export function usePopulationCalculation(selectedDate: Date) {
-  const { data: populationGlobalVariables } = useGetPopulationGlobalVariables();
+  const { data: populationGlobalVariables, isPending } =
+    useGetPopulationGlobalVariables();
 
   // Calculate total population from API data using Excel-like formula
   const totalPopulation = useMemo(() => {
@@ -139,5 +140,6 @@ export function usePopulationCalculation(selectedDate: Date) {
     totalPopulation,
     populationGlobalVariables:
       populationGlobalVariables as PopulationGlobalVariables | null,
+    isPending,
   };
 }

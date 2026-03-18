@@ -26,19 +26,24 @@ export function UserDetailsPage() {
       user?.data?.effective_permissions?.reduce<
         Record<string, { code: string; description: string }[]>
       >((acc, permission) => {
-        permission?.source?.forEach((source) => {
-          if (!acc[source]) acc[source] = [];
+        const permissionData = {
+          code: permission?.code ?? "",
+          description:
+            localize({ key: "description", lang, object: permission }) ?? "",
+        };
 
-          acc[source].push({
-            code: permission?.code ?? "",
-            description:
-              localize({ key: "description", lang, object: permission }) ?? "",
-          });
+        const sources = permission?.source?.length
+          ? permission.source
+          : [userDetails.systemAdmin];
+
+        sources.forEach((source) => {
+          if (!acc[source]) acc[source] = [];
+          acc[source].push(permissionData);
         });
 
         return acc;
       }, {}) ?? {},
-    [user?.data?.effective_permissions, lang],
+    [user?.data?.effective_permissions, lang, userDetails.systemAdmin],
   );
 
   const hasPermissions = Object.keys(permissionsByRole).length > 0;

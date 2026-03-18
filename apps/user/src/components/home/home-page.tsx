@@ -1,5 +1,7 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
+import { useAuthStore } from "@/stores";
 import { UserRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { HeroCard } from "@workspace/ui";
@@ -42,7 +44,23 @@ interface RouteConfig {
 
 export function HomePage() {
   const { locale } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
   const { title, routes: routeNames } = locale.user.home;
+
+  const canAccessOrganization = useMemo(
+    () =>
+      isAuthorized({
+        permissions: [
+          "applications.directorate.read_directorate",
+          "applications.directorate.write_directorate",
+          "applications.department.read_department",
+          "applications.department.write_department",
+        ],
+        permissionsMatrix,
+        operation: "or",
+      }),
+    [permissionsMatrix],
+  );
 
   const routeConfigs: RouteConfig[] = useMemo(() => {
     const routes: RouteConfig[] = [
@@ -96,15 +114,19 @@ export function HomePage() {
         route: UserRoutes.APPLICATIONS_PAGE,
         icon: Inbox,
       },
-      {
-        key: "organization",
-        route: UserRoutes.ORGANIZATION_PAGE,
-        icon: Building2,
-      },
+      ...(canAccessOrganization
+        ? [
+            {
+              key: "organization" as const,
+              route: UserRoutes.ORGANIZATION_PAGE,
+              icon: Building2,
+            },
+          ]
+        : []),
     ];
 
     return routes;
-  }, []);
+  }, [canAccessOrganization]);
 
   const items: RouterCardItem[] = routeConfigs.map((config) => ({
     key: config.key,

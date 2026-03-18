@@ -1,8 +1,10 @@
 "use client";
 
 import { BreadcrumbItem, Breadcrumbs, cn } from "@heroui/react";
+import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponentProps } from "@workspace/ui";
+import { join } from "path";
 import React from "react";
 
 export function BreadcrumbsComponent({
@@ -11,6 +13,7 @@ export function BreadcrumbsComponent({
   ...props
 }: BreadcrumbsComponentProps) {
   const { lang } = useI18n();
+  const { push } = useCustomRouter();
 
   return (
     <Breadcrumbs
@@ -21,9 +24,20 @@ export function BreadcrumbsComponent({
       {crumbs?.map(({ route, title, isDisabled }) => (
         <BreadcrumbItem
           key={title}
-          href={`/${lang}${route}`}
+          href={join(`/${lang}`, route)}
           className="font-bold"
           isDisabled={isDisabled}
+          onPress={
+            isDisabled
+              ? undefined
+              : (event) =>
+                  push({
+                    href: route,
+                    options: { preserveParams: false },
+                    event,
+                  })
+          }
+          onClick={(e) => !isDisabled && e.preventDefault()}
         >
           {title}
         </BreadcrumbItem>

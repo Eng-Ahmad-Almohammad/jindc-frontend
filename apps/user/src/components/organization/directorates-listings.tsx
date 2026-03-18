@@ -1,22 +1,43 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { DirectorateCard, DirectorateFormModal } from "@/components/";
 import { useGetDirectorates } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import { Button, Skeleton } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { Filter, useFilters } from "@js-empire/emperor-ui";
 import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { Directorate } from "@workspace/types";
-import { HeroCard, PaginationComponent } from "@workspace/ui";
+import {
+  HeroCard,
+  PaginationComponent,
+  UnauthorizedAlert,
+} from "@workspace/ui";
 import { Plus } from "lucide-react";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 
 export function DirectoratesListings() {
   const { locale } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
   const [page, setPage] = useState(1);
   const createDisclosure = useDisclosure();
   const { filters } = useFilters<{ is_active?: boolean; search?: string }>();
+
+  const { canReadDirectorate, canWriteDirectorate } = useMemo(
+    () => ({
+      canReadDirectorate: isAuthorized({
+        permissions: ["applications.directorate.read_directorate"],
+        permissionsMatrix,
+      }),
+      canWriteDirectorate: isAuthorized({
+        permissions: ["applications.directorate.write_directorate"],
+        permissionsMatrix,
+      }),
+    }),
+    [permissionsMatrix],
+  );
 
   const { data, isPending, isRefetching } = useGetDirectorates({
     page,
@@ -31,6 +52,8 @@ export function DirectoratesListings() {
   const results = data?.data?.results ?? [];
   const count = data?.data?.count ?? 0;
   const isEmpty = !isPending && !isRefetching && results.length === 0;
+
+  if (!canReadDirectorate && !canWriteDirectorate) return <UnauthorizedAlert />;
 
   const isActiveOptions = [
     { key: "all", label: locale.common.global.workflowStatus?.label ?? "All" },
@@ -71,14 +94,16 @@ export function DirectoratesListings() {
                 placeholder: locale.user.usersSettings.filters.isActive,
               }}
             />
-            <Button
-              size="sm"
-              startContent={<Plus />}
-              color="primary"
-              onPress={createDisclosure.onOpen}
-            >
-              {createDirectorate}
-            </Button>
+            {canWriteDirectorate && (
+              <Button
+                size="sm"
+                startContent={<Plus />}
+                color="primary"
+                onPress={createDisclosure.onOpen}
+              >
+                {createDirectorate}
+              </Button>
+            )}
           </section>
         }
       >
@@ -104,7 +129,11 @@ export function DirectoratesListings() {
 
         {!isEmpty &&
           results?.map((directorate: Directorate) => (
-            <DirectorateCard key={directorate?.id} directorate={directorate} />
+            <DirectorateCard
+              key={directorate?.id}
+              directorate={directorate}
+              showEditButton={canWriteDirectorate}
+            />
           ))}
       </menu>
 
@@ -115,12 +144,14 @@ export function DirectoratesListings() {
         setPage={setPage}
       />
 
-      <DirectorateFormModal
-        isOpen={createDisclosure.isOpen}
-        onOpenChange={createDisclosure.onOpenChange}
-        onClose={createDisclosure.onClose}
-        action="create"
-      />
+      {canWriteDirectorate && (
+        <DirectorateFormModal
+          isOpen={createDisclosure.isOpen}
+          onOpenChange={createDisclosure.onOpenChange}
+          onClose={createDisclosure.onClose}
+          action="create"
+        />
+      )}
     </div>
   );
 }

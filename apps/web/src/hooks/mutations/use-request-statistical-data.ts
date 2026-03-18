@@ -25,19 +25,14 @@ export function useRequestStatisticalData() {
     }: {
       data: StatisticalDataRequestSchema;
     }): Promise<CustomResponse<unknown>> => {
-      const body = {
-        details: data.details,
-        reason: data.reason,
-        directorate: data.directorate,
-        terms_accepted: data.terms_accepted,
-        service_instruction: statisticalDataRequestInstruction?.id || "",
-      };
-
-      const response = await apiPost<unknown, typeof body>({
+      const response = await apiPost<unknown, StatisticalDataRequestSchema>({
         baseUrl: BASE_BACKEND_API,
         endpoint: BackendEndpoints.CREATE_NEW_APPLICATION,
         lang,
-        body,
+        body: {
+          ...data,
+          service_instruction: statisticalDataRequestInstruction?.id || "",
+        },
         withAuth: true,
         params: { application_type: "request_data" },
       });

@@ -12,8 +12,6 @@ import {
 } from "@heroui/react";
 import { CardProps } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
-import { UserRoutes } from "@workspace/constants";
-import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Department } from "@workspace/types";
 import { cn } from "@workspace/ui";
@@ -35,7 +33,6 @@ export function DepartmentCard({
   className?: string;
 } & Omit<CardProps, "department">) {
   const { locale, lang } = useI18n();
-  const { push } = useCustomRouter();
   const editDisclosure = useDisclosure();
 
   const name = localize({
@@ -55,16 +52,7 @@ export function DepartmentCard({
   return (
     <>
       <Card
-        isPressable
         className={cn("min-h-32 transition-all duration-300", className)}
-        onPress={() =>
-          push({
-            href: UserRoutes.DEPARTMENT_DETAILS_PAGE.replace(
-              "DIRECTORATE_ID",
-              directorateId,
-            ).replace("DEPARTMENT_ID", department?.id ?? ""),
-          })
-        }
         {...props}
       >
         <CardHeader className="flex flex-row justify-between items-center gap-2 w-full">
