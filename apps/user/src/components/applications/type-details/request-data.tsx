@@ -4,6 +4,7 @@ import {
   DetailsCard,
   DirectorateContent,
   OutputContent,
+  OutputReadonly,
 } from "@/components";
 import {
   useGetPublicApplicationDepartments,
@@ -17,7 +18,7 @@ import type {
 } from "@workspace/types";
 import { Info } from "lucide-react";
 import React, { useMemo } from "react";
-import type { Control } from "react-hook-form";
+import type { Control, FieldValues } from "react-hook-form";
 import { useWatch } from "react-hook-form";
 
 export function RequestData({
@@ -31,15 +32,13 @@ export function RequestData({
   canChangeDirectorate?: boolean;
   canSubmitDepartment?: boolean;
   canSubmitOutput?: boolean;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  formControl?: Control<any, any>;
+  formControl?: Control<FieldValues>;
 }) {
   const { locale, lang } = useI18n();
   const { requestDataDetails } = locale.user.applications;
+  const downloadLabel = locale.user.applications.serviceDetails.download;
   const content = (details?.content_object_detail ??
     null) as ContentDetail | null;
-  console.log("content", content);
-  console.log("details", details);
   const { data: directoratesResponse, isPending: isDirectoratesPending } =
     useGetPublicApplicationDirectorates();
   const directorates = useMemo(() => {
@@ -55,8 +54,8 @@ export function RequestData({
       typeof directorates === "object" &&
       "data" in directorates
     ) {
-      const data = (directorates as { data?: unknown }).data;
-      if (Array.isArray(data)) return data as Directorate[];
+      const data = (directorates as { data?: Directorate[] }).data;
+      if (Array.isArray(data)) return data;
     }
 
     return [];
@@ -64,10 +63,9 @@ export function RequestData({
 
   // Don't call hooks conditionally; watch only when we have a form control
   const selectedDirectorateId = useWatch({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    control: (formControl as any) ?? undefined,
+    control: formControl ?? undefined,
     name: "directorate_id",
-  }) as string | undefined;
+  });
 
   const { data: departmentsResponse, isPending: isDepartmentsPending } =
     useGetPublicApplicationDepartments(
@@ -119,45 +117,49 @@ export function RequestData({
       content: content?.service_instruction_text_en ?? "—",
       isSpanned: true,
     },
-    ...(canSubmitDepartment
-      ? [
-          {
-            icon: <Info className="size-4 shrink-0" />,
-            title: requestDataDetails.department,
-            content: (
-              <DepartmentSection
-                canSubmitDepartment={canSubmitDepartment}
-                formControl={formControl}
-                lang={lang}
-                isDepartmentsPending={isDepartmentsPending}
-                departmentsResponse={departmentsResponse}
-              />
-            ),
-            isSpanned: true,
-          },
-        ]
-      : []),
+    {
+      icon: <Info className="size-4 shrink-0" />,
+      title: requestDataDetails.department,
+      content: canSubmitDepartment ? (
+        <DepartmentSection
+          canSubmitDepartment={canSubmitDepartment}
+          formControl={formControl}
+          lang={lang}
+          isDepartmentsPending={isDepartmentsPending}
+          departmentsResponse={departmentsResponse}
+        />
+      ) : (
+        (localize({
+          key: "department_name",
+          object: content,
+          lang,
+        }) ?? "—")
+      ),
+      isSpanned: true,
+    },
 
-    ...(canSubmitOutput
-      ? [
-          {
-            icon: <Info className="size-4 shrink-0" />,
-            title: requestDataDetails.outputText,
-            content: (
-              <OutputContent
-                canSubmitOutput
-                control={formControl}
-                outputTextName="output_text"
-                outputAttachmentsName="output_attachments"
-                outputTextLabel={requestDataDetails.outputText}
-                outputAttachmentsLabel={requestDataDetails.outputAttachments}
-                uploaderLocales={locale.user.applications.uploader}
-              />
-            ),
-            isSpanned: true,
-          },
-        ]
-      : []),
+    {
+      icon: <Info className="size-4 shrink-0" />,
+      title: requestDataDetails.outputText,
+      content: canSubmitOutput ? (
+        <OutputContent
+          canSubmitOutput
+          control={formControl}
+          outputTextName="output_text"
+          outputAttachmentsName="output_attachments"
+          outputTextLabel={requestDataDetails.outputText}
+          outputAttachmentsLabel={requestDataDetails.outputAttachments}
+          uploaderLocales={locale.user.applications.uploader}
+        />
+      ) : (
+        <OutputReadonly
+          content={content}
+          requestDataDetails={requestDataDetails}
+          downloadLabel={downloadLabel}
+        />
+      ),
+      isSpanned: true,
+    },
   ];
   return (
     <div className="space-y-4">

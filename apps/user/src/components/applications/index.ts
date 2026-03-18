@@ -18,3 +18,4 @@ export * from "./department-content";
 export * from "./department-section";
 export * from "./directorate-content";
 export * from "./output-content";
+export * from "./output-readonly";
