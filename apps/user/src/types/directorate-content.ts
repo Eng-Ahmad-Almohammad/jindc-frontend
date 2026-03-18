@@ -7,7 +7,6 @@ export type DirectorateContentProps<
   canChangeDirectorate?: boolean;
   isDirectoratesPending: boolean;
   directorates: Directorate[];
-  lang: "ar" | "en";
   control?: Control<TFieldValues>;
   name?: Path<TFieldValues>;
 };

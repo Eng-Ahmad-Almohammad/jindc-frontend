@@ -91,7 +91,6 @@ export function RequestData({
           canChangeDirectorate={canChangeDirectorate}
           isDirectoratesPending={isDirectoratesPending}
           directorates={directorateArray}
-          lang={lang}
           control={formControl}
           name="directorate_id"
         />
