@@ -61,6 +61,9 @@ export const applicationsEn = {
   notes: "Notes",
   errorMessages: {
     required: "Please enter the notes",
+    departmentRequired: "Please select the department",
+    backendDetail: "There is an error",
+    outputerror: "Please select an attachment or enter the output text",
   },
   indicatorDetails: {
     title: "Indicator Details",
@@ -166,6 +169,19 @@ export const applicationsEn = {
     reason: "Reason for the transfer",
     attachemnts: "Attachments",
     download: "Download Attachement",
-    applicationNumber: "Application Number",  
+    applicationNumber: "Application Number",
+  },
+  requestDataDetails: {
+    title: "Request Data Details",
+    directorate: "Directorate",
+    directorateArabic: "Directorate in Arabic",
+    directorateEnglish: "Directorate in English",
+    dataDescriptionArabic: "Data Description in Arabic",
+    dataDescriptionEnglish: "Data Description in English",
+    purpose: "Purpose",
+    applicationNumber: "Application Number",
+    department: "Department",
+    outputText: "Output text",
+    outputAttachments: "Output attachments",
   },
 };

@@ -6,4 +6,8 @@ export const applicationNotesSchema = ({ locale }: { locale: Locale }) =>
     notes: z
       .string(locale.user.applications.errorMessages.required)
       .min(1, locale.user.applications.errorMessages.required),
+    directorate_id: z.string().optional(),
+    department_id: z.string().optional(),
+    output_text: z.string().optional(),
+    output_attachments: z.any().optional(),
   });

@@ -33,6 +33,8 @@ export interface ReviewPoolAvailableAction {
   action_name_ar?: string;
   action_type?: string;
   action_status?: string;
+  payload_capabilities?: string[] | null;
+  payload_required_fields?: string[] | null;
   next_step_id?: string | null;
   created_at?: string;
   updated_at?: string;
@@ -139,6 +141,15 @@ export type ContentDetail = {
   };
   proof_document?: string | null;
   application_number?: string | null;
+  directorate_name_ar?: string | null;
+  directorate_name_en?: string | null;
+  data_description_ar?: string | null;
+  data_description_en?: string | null;
+  purpose_ar?: string | null;
+  purpose_en?: string | null;
+  service_instruction_text_ar?: string | null;
+  service_instruction_text_en?: string | null;
+  directorate_name?: string | null;
 };
 
 export type DetailsWithContent = ReviewPoolItem & {

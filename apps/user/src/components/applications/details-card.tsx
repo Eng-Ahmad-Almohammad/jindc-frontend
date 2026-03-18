@@ -11,6 +11,9 @@ export function DetailsCard({
   title: string;
   content: React.ReactNode;
 }) {
+  const isPlainText =
+    typeof content === "string" || typeof content === "number";
+
   return (
     <Card className="border border-default-200  shadow-sm">
       <CardBody className="gap-2 p-5">
@@ -18,7 +21,11 @@ export function DetailsCard({
           {icon}
           <span className="text-sm font-medium">{title}</span>
         </div>
-        <p className="text-xl font-medium text-start">{content}</p>
+        {isPlainText ? (
+          <p className="text-xl font-medium text-start">{content}</p>
+        ) : (
+          <div className="text-start">{content}</div>
+        )}
       </CardBody>
     </Card>
   );

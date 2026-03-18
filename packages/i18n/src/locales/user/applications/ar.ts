@@ -61,6 +61,9 @@ export const applicationsAr = {
   notes: "الملاحظات",
   errorMessages: {
     required: "الرجاء إدخال الملاحظة",
+    departmentRequired: "الرجاء إختيار القسم",
+    backendDetail: "هنالك خطأ ما",
+    outputerror: "يجب اختار مرفق او ادخال نص مخرجات",
   },
   indicatorDetails: {
     title: "تفاصيل المؤشر",
@@ -168,5 +171,18 @@ export const applicationsAr = {
     attachemnts: "المرفقات",
     download: "تحميل المرفق",
     applicationNumber: "رقم الطلب",
+  },
+  requestDataDetails: {
+    title: "تفاصيل طلب بيانات إحصائية",
+    directorate: "الجهة المختصة",
+    directorateArabic: "الجهة المختصة بالعربية",
+    directorateEnglish: "الجهة المختصة بالانجليزية",
+    dataDescriptionArabic: "تفاصيل البيانات بالعربية",
+    dataDescriptionEnglish: "تفاصيل البيانات بالانجليزية",
+    purpose: "الغرض من الطلب",
+    applicationNumber: "رقم الطلب",
+    department: "القسم",
+    outputText: "نص المخرجات",
+    outputAttachments: "مرفقات المخرجات",
   },
 };

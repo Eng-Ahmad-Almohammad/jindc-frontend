@@ -6,14 +6,25 @@ import {
   KPIs,
   KPIsTrends,
   MainTopic,
+  RequestData,
   Section,
   Service,
 } from "@/components";
-import { ReviewPoolItem } from "@workspace/types";
+import type { ReviewPoolAvailableAction, ReviewPoolItem } from "@workspace/types";
 import { ClipboardCheck } from "lucide-react";
 import React from "react";
+import type { Control } from "react-hook-form";
 
-export function TypeDetailsCard({ details }: { details: ReviewPoolItem }) {
+export function TypeDetailsCard({
+  details,
+  actions,
+  formControl,
+}: {
+  details: ReviewPoolItem;
+  actions?: ReviewPoolAvailableAction[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  formControl?: Control<any, any>;
+}) {
   const type = details?.content_type_display;
   if (type === "kpi") {
     return <KPIs details={details} />;
@@ -31,6 +42,23 @@ export function TypeDetailsCard({ details }: { details: ReviewPoolItem }) {
     return <Dataset details={details} />;
   } else if (type === "researcherapplication") {
     return <Service details={details} content_type_display={type} />;
+  } else if (type === "requestdataapplication") {
+    const capabilities = actions?.flatMap(
+      (action) => action.payload_capabilities ?? [],
+    );
+    const canChangeDirectorate = capabilities?.includes("can_change_directorate");
+    const canSubmitDepartment = capabilities?.includes("can_submit_department");
+    const canSubmitOutput = capabilities?.includes("can_submit_output");
+
+    return (
+      <RequestData
+        details={details}
+        canChangeDirectorate={canChangeDirectorate}
+        canSubmitDepartment={canSubmitDepartment}
+        canSubmitOutput={canSubmitOutput}
+        formControl={formControl}
+      />
+    );
   }
 
   return (

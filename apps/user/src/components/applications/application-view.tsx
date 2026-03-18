@@ -13,12 +13,13 @@ import {
   ModalContent,
   ModalHeader,
   Skeleton,
+  addToast,
 } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
 import type { ReviewPoolDetail } from "@workspace/types";
 import { CustomTextarea } from "@workspace/ui";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
 
@@ -50,14 +51,26 @@ export function ApplicationView({
   const actions = poolDetails?.data?.available_actions ?? [];
   const formRef = useRef<HTMLFormElement>(null);
   const pendingActionIdRef = useRef<string | null>(null);
-  const { control, handleSubmit, getValues } = useForm<
+  const { control, handleSubmit, getValues, setValue, setError } = useForm<
     z.infer<ReturnType<typeof applicationNotesSchema>>
   >({
     resolver: zodResolver(applicationNotesSchema({ locale })),
     defaultValues: {
       notes: "",
+      directorate_id: "",
     },
   });
+
+  useEffect(() => {
+    const inferred =
+      (contentDetail as Record<string, unknown> | null)?.["directorate_id"] ??
+      (contentDetail as Record<string, unknown> | null)?.["directorate"] ??
+      null;
+    if (typeof inferred !== "string" || !inferred) return;
+    const current = getValues().directorate_id;
+    if (current) return;
+    setValue("directorate_id", inferred);
+  }, [contentDetail, getValues, setValue]);
   const handleClaim = async () => {
     try {
       await claimOrUnclaim({ instanceId: id, action: "claim" });
@@ -82,14 +95,66 @@ export function ApplicationView({
     if (!actionId) return;
     pendingActionIdRef.current = null;
     try {
-      await takeAction({
+      const action = actions.find((a) => a.id === actionId) ?? null;
+      const capabilities = action?.payload_capabilities ?? [];
+      const canChangeDirectorate = capabilities.includes(
+        "can_change_directorate",
+      );
+      const canSubmitDepartment = capabilities.includes(
+        "can_submit_department",
+      );
+      const canSubmitOutput = capabilities.includes("can_submit_output");
+
+      if (canSubmitDepartment && !values.department_id) {
+        setError("department_id", {
+          type: "required",
+          message: locale.user.applications.errorMessages.departmentRequired,
+        });
+        return;
+      }
+
+      const outputAttachments =
+        (values.output_attachments as File[] | undefined) ?? [];
+      const outputText = values.output_text ?? "";
+      if (canSubmitOutput && !outputText && outputAttachments.length === 0) {
+        setError("output_text", {
+          type: "required",
+          message: locale.user.applications.errorMessages.required,
+        });
+        return;
+      }
+
+      const response = await takeAction({
         instanceId: id,
         action_id: actionId,
         notes: values.notes,
+        ...(canChangeDirectorate &&
+          values.directorate_id && { directorate_id: values.directorate_id }),
+        ...(canSubmitDepartment &&
+          values.department_id && { department_id: values.department_id }),
+        ...(canSubmitOutput &&
+          (outputText || outputAttachments.length > 0) && {
+            output_text: outputText,
+            output_attachments: outputAttachments,
+          }),
       });
-      onClose();
+      if (response?.success) {
+        onClose();
+        return;
+      }
+
+      addToast({
+        title:
+          response?.error?.errors?.[0]?.detail ??
+          response?.message ??
+          locale.user.applications.errorMessages.required,
+        color: "danger",
+      });
     } catch {
-      // Error handled by API / toast
+      addToast({
+        title: locale.user.applications.errorMessages.required,
+        color: "danger",
+      });
     }
   });
 
@@ -127,7 +192,11 @@ export function ApplicationView({
                       mainDetails?.content_type_display ?? ""
                     }
                   />
-                  <TypeDetailsCard details={mainDetails as ReviewPoolDetail} />
+                  <TypeDetailsCard
+                    details={mainDetails as ReviewPoolDetail}
+                    actions={actions}
+                    formControl={control}
+                  />
                   <Logs
                     content_type_display={
                       mainDetails?.content_type_display ?? ""
