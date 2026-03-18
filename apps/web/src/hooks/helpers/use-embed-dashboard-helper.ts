@@ -1,10 +1,9 @@
 "use client";
 
+import { useGenerateSupersetEmbedToken } from "@/hooks";
 import { embedDashboard } from "@superset-ui/embedded-sdk";
 import { iframeResizer } from "iframe-resizer";
 import { useCallback, useEffect, useRef, useState } from "react";
-
-import { useGenerateSupersetEmbedToken } from "../queries";
 
 export function useEmbedDashboardHelper({
   dashboardId,

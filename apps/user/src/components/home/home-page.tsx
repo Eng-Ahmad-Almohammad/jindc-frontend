@@ -128,7 +128,7 @@ export function HomePage() {
     return routes;
   }, [canAccessOrganization]);
 
-  const items: RouterCardItem[] = routeConfigs.map((config) => ({
+  const items: RouterCardItem[] = routeConfigs?.map((config) => ({
     key: config.key,
     route: config.route,
     icon: config.icon,

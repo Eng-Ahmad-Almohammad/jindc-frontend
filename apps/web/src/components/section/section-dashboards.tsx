@@ -42,7 +42,7 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
               size="lg"
               className="w-full"
             >
-              {dashboards.data.map((dashboard) => (
+              {dashboards?.data.map((dashboard) => (
                 <Tab
                   key={dashboard?.id}
                   title={
