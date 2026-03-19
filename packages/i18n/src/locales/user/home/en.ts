@@ -18,5 +18,6 @@ export const homeEn = {
     platforms: "Platforms",
     applications: "Applications",
     organization: "Organization",
+    servicesSettings: "Services Settings",
   },
 };

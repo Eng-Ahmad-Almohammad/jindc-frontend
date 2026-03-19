@@ -40,7 +40,7 @@ export function RequestDataView({
     useState<PoolDetailsVariant>(variant);
   const { data: poolDetails, isPending } = useGetPoolDetails({
     id,
-    variant: detailsVariant,
+    variant: detailsVariant as Exclude<PoolDetailsVariant, "inquiries">,
   });
   const { mutateAsync: claimOrUnclaim, isPending: isClaimPending } =
     useClaimApplication();
@@ -113,7 +113,8 @@ export function RequestDataView({
         return;
       }
 
-      const outputAttachments = (values.output_attachments as File[] | undefined) ?? [];
+      const outputAttachments =
+        (values.output_attachments as File[] | undefined) ?? [];
       const outputText = values.output_text ?? "";
       if (canSubmitOutput && !outputText && outputAttachments.length === 0) {
         setError("output_text", {
@@ -144,9 +145,7 @@ export function RequestDataView({
 
       const backendDetail = response?.error?.errors?.[0]?.detail;
       addToast({
-        title:
-          backendDetail ??
-          response?.message,
+        title: backendDetail ?? response?.message,
         color: "danger",
       });
     } catch {

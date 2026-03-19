@@ -5,12 +5,15 @@ import {
   useApplicationsAction,
   useClaimApplication,
   useGetPoolDetails,
+  useGetWorkflowInstanceDetails,
 } from "@/hooks";
 import { applicationNotesSchema } from "@/schemas";
 import {
+  Button,
   Modal,
   ModalBody,
   ModalContent,
+  ModalFooter,
   ModalHeader,
   Skeleton,
   addToast,
@@ -38,10 +41,19 @@ export function ApplicationView({
   const { applixationViewDetails, notes } = locale.user.applications;
   const [detailsVariant, setDetailsVariant] =
     useState<PoolDetailsVariant>(variant);
-  const { data: poolDetails, isPending } = useGetPoolDetails({
-    id,
-    variant: detailsVariant,
-  });
+  const isInquiries = variant === "inquiries";
+  const { data: poolDetailsFromPool, isPending: isPoolPending } =
+    useGetPoolDetails({
+      id,
+      variant: detailsVariant === "inquiries" ? "review-pool" : detailsVariant,
+      enabled: !isInquiries,
+    });
+  const { data: poolDetailsFromInstance, isPending: isInstancePending } =
+    useGetWorkflowInstanceDetails({ id, enabled: isInquiries });
+  const poolDetails = isInquiries
+    ? poolDetailsFromInstance
+    : poolDetailsFromPool;
+  const isPending = isInquiries ? isInstancePending : isPoolPending;
   const { mutateAsync: claimOrUnclaim, isPending: isClaimPending } =
     useClaimApplication();
   const { mutateAsync: takeAction } = useApplicationsAction();
@@ -194,7 +206,7 @@ export function ApplicationView({
                   />
                   <TypeDetailsCard
                     details={mainDetails as ReviewPoolDetail}
-                    actions={actions}
+                    actions={isInquiries ? [] : actions}
                     formControl={control}
                   />
                   <Logs
@@ -203,7 +215,7 @@ export function ApplicationView({
                     }
                     object_id={mainDetails?.object_id ?? ""}
                   />
-                  {isAssigned && (
+                  {isAssigned && !isInquiries && (
                     <CustomTextarea
                       label={notes}
                       control={control}
@@ -212,19 +224,27 @@ export function ApplicationView({
                   )}
                 </ModalBody>
               )}
-              <ActionFooter
-                instanceId={id}
-                isPending={isPending}
-                isAssigned={isAssigned}
-                actions={actions}
-                onClaim={handleClaim}
-                onUnclaim={handleUnClaim}
-                onActionSuccess={onClose}
-                isClaimPending={isClaimPending}
-                isUnclaimPending={isClaimPending}
-                getFormValues={getValues}
-                submitForm={submitFormWithAction}
-              />
+              {!isInquiries ? (
+                <ActionFooter
+                  instanceId={id}
+                  isPending={isPending}
+                  isAssigned={isAssigned}
+                  actions={actions}
+                  onClaim={handleClaim}
+                  onUnclaim={handleUnClaim}
+                  onActionSuccess={onClose}
+                  isClaimPending={isClaimPending}
+                  isUnclaimPending={isClaimPending}
+                  getFormValues={getValues}
+                  submitForm={submitFormWithAction}
+                />
+              ) : (
+                <ModalFooter>
+                  <Button color="primary" variant="solid" onPress={onClose}>
+                    {locale.common.global.buttons.close}
+                  </Button>
+                </ModalFooter>
+              )}
             </>
           )}
         </ModalContent>

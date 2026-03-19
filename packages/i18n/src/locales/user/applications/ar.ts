@@ -3,6 +3,7 @@ export const applicationsAr = {
   tabs: {
     pickApplications: "الطلبات المحجوزة",
     submittedApplications: "الطلبات الجديدة",
+    inquiries: "الاستفسارات",
   },
   applicationName: "الاسم",
   applicationDescription: "الوصف",
@@ -26,6 +27,7 @@ export const applicationsAr = {
   applicant: "مقدم الطلب",
   noDataSubmitted: "لا يوجد طلبات",
   noDataPicked: "لا توجد طلبات محجوزه",
+  noDataInquiries: "لا توجد استفسارات",
   logs: "تسلسل الإجراءات",
   logsEmpty: "لا توجد إجراءات بعد.",
   auditLogActions: {

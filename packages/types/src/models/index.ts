@@ -28,3 +28,4 @@ export * from "./workflow-audit-log";
 export * from "./notification";
 export * from "./citizen-application";
 export * from "./organization";
+export * from "./workflow";

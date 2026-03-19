@@ -117,6 +117,11 @@ export enum UserRoutes {
   // applications
   APPLICATIONS_PAGE = "/applications",
 
+  // services settings
+  SERVICES_SETTINGS_DEFAULT_TIMES_PAGE = "/services-settings",
+  SERVICES_SETTINGS_REOPEN_APPLICATIONS_PAGE = "/services-settings/reopen-applications",
+  WORKFLOW_DETAILS_PAGE = "/workflows/WORKFLOW_ID",
+
   // organization
   ORGANIZATION_PAGE = "/org",
   DIRECTORATE_DETAILS_PAGE = "/org/DIRECTORATE_ID",

@@ -17,4 +17,6 @@ export const paginationLimit = {
   roles: 100,
   reviewPool: 24,
   notifications: 10,
+  workflows: 12,
+  workflowSteps: 12,
 };

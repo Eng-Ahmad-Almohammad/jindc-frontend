@@ -14,13 +14,20 @@ export function ApplicationsList({
   isPending = false,
 }: {
   poolItems: ReviewPoolItem[];
-  variant: "review-pool" | "assigned";
+  variant: "review-pool" | "assigned" | "inquiries";
   isPending?: boolean;
 }) {
   const { locale, lang } = useI18n();
-  const { applicationView, noDataSubmitted, noDataPicked } =
+
+  const { applicationView, noDataSubmitted, noDataPicked, noDataInquiries } =
     locale.user.applications;
-  const noDataMessage = variant === "assigned" ? noDataPicked : noDataSubmitted;
+
+  const noDataMessage =
+    variant === "assigned"
+      ? noDataPicked
+      : variant === "inquiries"
+        ? noDataInquiries
+        : noDataSubmitted;
 
   const [selectedItem, setSelectedItem] = useState<ReviewPoolItem | null>(null);
 
@@ -85,8 +92,10 @@ export function ApplicationsList({
           </Card>
         ))}
       </div>
+
       {selectedItem &&
-        selectedItem.content_type_display === "requestdataapplication" && (
+        selectedItem.content_type_display === "requestdataapplication" &&
+        variant !== "inquiries" && (
           <RequestDataView
             icon={getPoolItemTypeIcon(selectedItem)}
             id={selectedItem.id}
@@ -94,14 +103,17 @@ export function ApplicationsList({
             onClose={() => setSelectedItem(null)}
           />
         )}
-      {selectedItem && (
-        <ApplicationView
-          icon={getPoolItemTypeIcon(selectedItem)}
-          id={selectedItem.id}
-          variant={variant}
-          onClose={() => setSelectedItem(null)}
-        />
-      )}
+
+      {selectedItem &&
+        (variant === "inquiries" ||
+          selectedItem.content_type_display !== "requestdataapplication") && (
+          <ApplicationView
+            icon={getPoolItemTypeIcon(selectedItem)}
+            id={selectedItem.id}
+            variant={variant}
+            onClose={() => setSelectedItem(null)}
+          />
+        )}
     </div>
   );
 }

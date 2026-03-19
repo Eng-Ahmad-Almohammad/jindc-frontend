@@ -23,6 +23,8 @@ export const globalAr = {
     topics: "لا توجد مواضيع رئيسية بعد. أضف أول موضوع للبدء.",
     directorates: "لا توجد إدارات متاحة. أنشئ أول إدارة للبدء.",
     departments: "لا توجد أقسام متاحة. أنشئ أول قسم للبدء.",
+    workflows: "لا توجد سير عمل متاحة.",
+    workflowSteps: "لا توجد خطوات سير عمل متاحة.",
   },
   search: {
     placeholder: "بحث",

@@ -3,6 +3,7 @@ export const applicationsEn = {
   tabs: {
     pickApplications: "Pick Applications",
     submittedApplications: "Submitted Applications",
+    inquiries: "Inquiries",
   },
   applicationName: "Application Name",
   applicationDescription: "Application Description",
@@ -26,6 +27,7 @@ export const applicationsEn = {
   applicant: "Applicant",
   noDataSubmitted: "No applications.",
   noDataPicked: "No picked applications.",
+  noDataInquiries: "No inquiries.",
   logs: "Action Sequence",
   logsEmpty: "No actions yet.",
   auditLogActions: {
