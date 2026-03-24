@@ -11,11 +11,13 @@ import {
   CalendarComponent,
   CalendarProvider,
 } from "@workspace/ui";
+import { useSession } from "next-auth/react";
 import React from "react";
 
 export function CalendarPage() {
   const { locale } = useI18n();
-
+  const { data: session } = useSession();
+  const isLoggedIn = session?.user?.id ? true : false;
   const { breadcrumbs } = locale.common.global;
   const { mutateAsync: createReminder, isPending: isCreating } =
     useCreateReminder();
@@ -51,7 +53,11 @@ export function CalendarPage() {
             mutateAsync: deleteReminder,
           }}
         >
-          <CalendarComponent readOnly calendarFeedUrl={calendarFeedUrl} />
+          <CalendarComponent
+            readOnly
+            calendarFeedUrl={calendarFeedUrl}
+            isLoggedIn={isLoggedIn}
+          />
         </CalendarProvider>
       </section>
     </>

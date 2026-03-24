@@ -54,11 +54,13 @@ export function EventDetails({
   locale,
   lang,
   isReadOnly,
+  isLoggedIn = false,
 }: {
   event: CalendarEvent;
   locale: Locale;
   lang: "ar" | "en";
   isReadOnly?: boolean;
+  isLoggedIn?: boolean;
 }) {
   const { eventDescription } = locale.common.calender.modal;
   const eventFallbackLabel = locale.common.calender.eventFallbackLabel;
@@ -123,7 +125,7 @@ export function EventDetails({
         <p className="text-xl font-medium text-gray-800  mb-2 leading-tight">
           {localize({ lang: lang as Lang, key: "description", object: event })}
         </p>
-        {isReadOnly && (
+        {isReadOnly && isLoggedIn && (
           <ReminderButton
             label={reminder}
             onPress={() => setIsReminderOpen(true)}

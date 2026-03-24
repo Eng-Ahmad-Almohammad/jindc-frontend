@@ -28,9 +28,11 @@ import { createPortal } from "react-dom";
 export function CalendarComponent({
   readOnly = false,
   calendarFeedUrl,
+  isLoggedIn = false,
 }: {
   readOnly?: boolean;
   calendarFeedUrl?: string;
+  isLoggedIn?: boolean;
 }) {
   const { lang, locale } = useI18n();
   const { filters, setFilters } = useCalendarFiltersFromUrl();
@@ -266,6 +268,7 @@ export function CalendarComponent({
             lang={lang}
             locale={locale}
             readOnly={readOnly}
+            isLoggedIn={isLoggedIn}
             isLoading={!!createEvent?.isPending}
           />,
           dayEventsContainer,

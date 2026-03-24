@@ -27,6 +27,7 @@ export function DayEventsPanel({
   lang,
   locale,
   readOnly,
+  isLoggedIn = false,
   isLoading,
 }: {
   eventsList: CalendarEvent[];
@@ -43,6 +44,7 @@ export function DayEventsPanel({
   lang: "ar" | "en";
   locale: Locale;
   readOnly?: boolean;
+  isLoggedIn?: boolean;
   isLoading?: boolean;
 }) {
   return (
@@ -83,6 +85,7 @@ export function DayEventsPanel({
                     locale={locale}
                     lang={lang}
                     isReadOnly={readOnly}
+                    isLoggedIn={isLoggedIn}
                   />
                 </div>
               </AccordionItem>
