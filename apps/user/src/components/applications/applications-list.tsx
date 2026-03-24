@@ -1,11 +1,16 @@
 "use client";
-import { ApplicationView, CardTitle, RequestDataView } from "@/components";
+import {
+  ApplicationReopenModal,
+  ApplicationView,
+  CardTitle,
+  RequestDataView,
+} from "@/components";
 import { getContentTypeObject } from "@/hooks/helpers";
 import { getPoolItemTypeIcon } from "@/utils";
 import { Button, Card, CardBody, CardFooter, Skeleton } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { ReviewPoolItem } from "@workspace/types";
-import { Eye } from "lucide-react";
+import { Eye, RotateCcw } from "lucide-react";
 import React, { useState } from "react";
 
 export function ApplicationsList({
@@ -14,22 +19,31 @@ export function ApplicationsList({
   isPending = false,
 }: {
   poolItems: ReviewPoolItem[];
-  variant: "review-pool" | "assigned" | "inquiries";
+  variant: "review-pool" | "assigned" | "inquiries" | "completed";
   isPending?: boolean;
 }) {
   const { locale, lang } = useI18n();
 
-  const { applicationView, noDataSubmitted, noDataPicked, noDataInquiries } =
-    locale.user.applications;
+  const {
+    applicationView,
+    applicationReopen,
+    noDataSubmitted,
+    noDataPicked,
+    noDataInquiries,
+    noDataCompleted,
+  } = locale.user.applications;
 
   const noDataMessage =
     variant === "assigned"
       ? noDataPicked
       : variant === "inquiries"
         ? noDataInquiries
-        : noDataSubmitted;
+        : variant === "completed"
+          ? noDataCompleted
+          : noDataSubmitted;
 
   const [selectedItem, setSelectedItem] = useState<ReviewPoolItem | null>(null);
+  const [reopenItem, setReopenItem] = useState<ReviewPoolItem | null>(null);
 
   if (isPending) {
     return (
@@ -77,7 +91,7 @@ export function ApplicationsList({
               </div>
             </CardBody>
 
-            <CardFooter className="flex items-center justify-end border-t border-default-100 pt-3">
+            <CardFooter className="flex items-center justify-end gap-2 border-t border-default-100 pt-3">
               <Button
                 size="sm"
                 radius="md"
@@ -88,6 +102,18 @@ export function ApplicationsList({
               >
                 {applicationView}
               </Button>
+              {variant === "completed" && (
+                <Button
+                  size="sm"
+                  radius="md"
+                  color="default"
+                  variant="bordered"
+                  startContent={<RotateCcw className="h-4 w-4" />}
+                  onPress={() => setReopenItem(item)}
+                >
+                  {applicationReopen}
+                </Button>
+              )}
             </CardFooter>
           </Card>
         ))}
@@ -95,7 +121,8 @@ export function ApplicationsList({
 
       {selectedItem &&
         selectedItem.content_type_display === "requestdataapplication" &&
-        variant !== "inquiries" && (
+        variant !== "inquiries" &&
+        variant !== "completed" && (
           <RequestDataView
             icon={getPoolItemTypeIcon(selectedItem)}
             id={selectedItem.id}
@@ -106,6 +133,7 @@ export function ApplicationsList({
 
       {selectedItem &&
         (variant === "inquiries" ||
+          variant === "completed" ||
           selectedItem.content_type_display !== "requestdataapplication") && (
           <ApplicationView
             icon={getPoolItemTypeIcon(selectedItem)}
@@ -114,6 +142,13 @@ export function ApplicationsList({
             onClose={() => setSelectedItem(null)}
           />
         )}
+
+      {reopenItem && (
+        <ApplicationReopenModal
+          item={reopenItem}
+          onClose={() => setReopenItem(null)}
+        />
+      )}
     </div>
   );
 }

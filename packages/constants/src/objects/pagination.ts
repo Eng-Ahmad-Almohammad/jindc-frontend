@@ -16,6 +16,8 @@ export const paginationLimit = {
   users: 24,
   roles: 100,
   reviewPool: 24,
+  /** Reopen workflow modal: target steps per page */
+  workflowReopenTargets: 24,
   notifications: 10,
   workflows: 12,
   workflowSteps: 12,

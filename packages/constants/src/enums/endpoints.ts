@@ -291,6 +291,8 @@ export enum BackendEndpoints {
   GET_ASSIGNED_DETAILS = "/workflow/assigned/INSTANCE_ID/",
   GET_WORKFLOW_INSTANCES = "/workflow/instances/",
   GET_WORKFLOW_INSTANCE_DETAILS = "/workflow/instances/INSTANCE_ID/",
+  GET_WORKFLOW_REOPEN_TARGETS = "/workflow/instances/INSTANCE_ID/reopen-targets/",
+  POST_WORKFLOW_INSTANCE_REOPEN = "/workflow/instances/INSTANCE_ID/reopen/",
   UNCLAIM_APPLICATIONS = "/workflow/assigned/INSTANCE_ID/unclaim/",
   POST_APPLICATIONS_ACTION = "/workflow/assigned/INSTANCE_ID/action/",
   GET_AUDIT_LOG = "/workflow/audit-log/CONTENT_TYPE/OBJECT_ID/",

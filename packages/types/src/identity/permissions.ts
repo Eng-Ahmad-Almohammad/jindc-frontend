@@ -1,19 +1,3 @@
-export interface Permission {
-  id?: string;
-  code?: PermissionCode;
-  description_en?: string;
-  description_ar?: string;
-  group_name_ar?: string;
-  group_name_en?: string;
-  app?: string;
-  model?: string;
-  action?: string;
-  role_count?: number;
-  implies_permission_code?: string | null;
-  created_at?: string;
-  source?: string[];
-}
-
 export type PermissionCode =
   | "calendar_events.calendarevent.write_calendarevent"
   | "config.populationglobalvariables.read_populationglobalvariables"
@@ -49,8 +33,29 @@ export type PermissionCode =
   | "applications.directorate.write_directorate"
   | "applications.department.read_department"
   | "applications.department.write_department"
+  | "audit.auditlog.read_auditlog"
+  | "workflow.workflowstepdeadlineconfig.write_workflowstepdeadlineconfig"
+  | "workflow.workflow.read_workflow"
+  | "workflow.workflowinstance.reopen_workflowinstance"
+  | "workflow.workflowinstance.read_workflowinstance"
 
   // ! ============= not done yet ==============
   | "cms.feedback.export_feedback";
+
+export interface Permission {
+  id?: string;
+  code?: PermissionCode;
+  description_en?: string;
+  description_ar?: string;
+  group_name_ar?: string;
+  group_name_en?: string;
+  app?: string;
+  model?: string;
+  action?: string;
+  role_count?: number;
+  implies_permission_code?: string | null;
+  created_at?: string;
+  source?: string[];
+}
 
 export type PermissionsMatrix = Record<PermissionCode, boolean>;

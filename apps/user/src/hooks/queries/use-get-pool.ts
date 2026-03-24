@@ -26,6 +26,7 @@ export type UseGetPoolParams = {
   content_type?: ReviewPoolContentType;
   search?: string;
   submitted_by?: string;
+  enabled?: boolean;
 };
 
 export function useGetPool({
@@ -35,6 +36,7 @@ export function useGetPool({
   content_type,
   search,
   submitted_by,
+  enabled = true,
 }: UseGetPoolParams = {}) {
   const { lang } = useI18n();
 
@@ -48,6 +50,7 @@ export function useGetPool({
       search,
       submitted_by,
     ],
+    enabled: enabled,
     queryFn: async () => {
       const response = await apiGetPaginated<ReviewPoolItem>({
         baseUrl: BASE_BACKEND_API,

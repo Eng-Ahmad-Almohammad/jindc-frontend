@@ -1,21 +1,41 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { AuditLogListCard } from "@/components/audit-logs/audit-log-list-card";
 import { useGetAuditLogs } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import { Skeleton } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { PaginationComponent } from "@workspace/ui";
-import React, { useState } from "react";
+import { PaginationComponent, UnauthorizedAlert } from "@workspace/ui";
+import React, { useMemo, useState } from "react";
 
 export function AuditLogsListings() {
   const [page, setPage] = useState(1);
   const pageSize = paginationLimit.auditLogs;
   const { locale } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
   const { empty } = locale.common.global;
   const { emptyList } = locale.user.auditLogs;
 
-  const { isPending, isRefetching, data } = useGetAuditLogs({ page, pageSize });
+  const canReadAuditLogs = useMemo(
+    () =>
+      isAuthorized({
+        permissions: ["audit.auditlog.read_auditlog"],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
+
+  const { isPending, isRefetching, data } = useGetAuditLogs({
+    page,
+    pageSize,
+    enabled: canReadAuditLogs,
+  });
+
+  if (!canReadAuditLogs) {
+    return <UnauthorizedAlert />;
+  }
 
   const results = data?.data?.results ?? [];
   const count = data?.data?.count ?? 0;

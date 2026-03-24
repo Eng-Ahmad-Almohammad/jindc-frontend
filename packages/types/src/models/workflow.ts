@@ -28,6 +28,16 @@ export type UpdateWorkflowStepBody = {
   required_days: number;
 };
 
+/** A workflow step execution that can be selected when reopening a completed instance. */
+export type WorkflowReopenTargetStep = {
+  id: string;
+  step_name_en: string;
+  step_name_ar: string;
+  step_order: number;
+  is_initial: boolean;
+  status: string;
+};
+
 export type StepDeadlineConfig = {
   id: string;
   workflow: string;

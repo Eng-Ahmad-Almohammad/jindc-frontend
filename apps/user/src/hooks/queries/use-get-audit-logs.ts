@@ -11,14 +11,17 @@ import { SystemAuditLog } from "@workspace/types";
 export function useGetAuditLogs({
   page = 1,
   pageSize = paginationLimit.auditLogs,
+  enabled = true,
 }: {
   page?: number;
   pageSize?: number;
+  enabled?: boolean;
 } = {}) {
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedSupersetResponse<SystemAuditLog>>({
     queryKey: ["GetAuditLogs", page, pageSize],
+    enabled,
     queryFn: async () => {
       const response = await apiGetPaginated<SystemAuditLog>({
         baseUrl: BASE_BACKEND_API,

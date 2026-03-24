@@ -8,7 +8,11 @@ import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { ReviewPoolDetail } from "@workspace/types";
 
-export type PoolDetailsVariant = "review-pool" | "assigned" | "inquiries";
+export type PoolDetailsVariant =
+  | "review-pool"
+  | "assigned"
+  | "inquiries"
+  | "completed";
 
 export function useGetPoolDetails({
   id,
@@ -16,7 +20,7 @@ export function useGetPoolDetails({
   enabled = true,
 }: {
   id: string;
-  variant?: Exclude<PoolDetailsVariant, "inquiries">;
+  variant?: Exclude<PoolDetailsVariant, "inquiries" | "completed">;
   enabled?: boolean;
 }) {
   const { lang } = useI18n();

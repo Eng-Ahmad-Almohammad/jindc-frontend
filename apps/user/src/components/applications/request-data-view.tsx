@@ -40,7 +40,10 @@ export function RequestDataView({
     useState<PoolDetailsVariant>(variant);
   const { data: poolDetails, isPending } = useGetPoolDetails({
     id,
-    variant: detailsVariant as Exclude<PoolDetailsVariant, "inquiries">,
+    variant: detailsVariant as Exclude<
+      PoolDetailsVariant,
+      "inquiries" | "completed"
+    >,
   });
   const { mutateAsync: claimOrUnclaim, isPending: isClaimPending } =
     useClaimApplication();

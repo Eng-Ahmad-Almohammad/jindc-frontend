@@ -41,19 +41,30 @@ export function ApplicationView({
   const { applixationViewDetails, notes } = locale.user.applications;
   const [detailsVariant, setDetailsVariant] =
     useState<PoolDetailsVariant>(variant);
-  const isInquiries = variant === "inquiries";
+  const usesWorkflowInstanceDetails =
+    variant === "inquiries" || variant === "completed";
+  const isReadOnlyInstanceList =
+    variant === "inquiries" || variant === "completed";
   const { data: poolDetailsFromPool, isPending: isPoolPending } =
     useGetPoolDetails({
       id,
-      variant: detailsVariant === "inquiries" ? "review-pool" : detailsVariant,
-      enabled: !isInquiries,
+      variant:
+        detailsVariant === "inquiries" || detailsVariant === "completed"
+          ? "review-pool"
+          : detailsVariant,
+      enabled: !usesWorkflowInstanceDetails,
     });
   const { data: poolDetailsFromInstance, isPending: isInstancePending } =
-    useGetWorkflowInstanceDetails({ id, enabled: isInquiries });
-  const poolDetails = isInquiries
+    useGetWorkflowInstanceDetails({
+      id,
+      enabled: usesWorkflowInstanceDetails,
+    });
+  const poolDetails = usesWorkflowInstanceDetails
     ? poolDetailsFromInstance
     : poolDetailsFromPool;
-  const isPending = isInquiries ? isInstancePending : isPoolPending;
+  const isPending = usesWorkflowInstanceDetails
+    ? isInstancePending
+    : isPoolPending;
   const { mutateAsync: claimOrUnclaim, isPending: isClaimPending } =
     useClaimApplication();
   const { mutateAsync: takeAction } = useApplicationsAction();
@@ -206,7 +217,7 @@ export function ApplicationView({
                   />
                   <TypeDetailsCard
                     details={mainDetails as ReviewPoolDetail}
-                    actions={isInquiries ? [] : actions}
+                    actions={isReadOnlyInstanceList ? [] : actions}
                     formControl={control}
                   />
                   <Logs
@@ -215,7 +226,7 @@ export function ApplicationView({
                     }
                     object_id={mainDetails?.object_id ?? ""}
                   />
-                  {isAssigned && !isInquiries && (
+                  {isAssigned && !isReadOnlyInstanceList && (
                     <CustomTextarea
                       label={notes}
                       control={control}
@@ -224,7 +235,7 @@ export function ApplicationView({
                   )}
                 </ModalBody>
               )}
-              {!isInquiries ? (
+              {!isReadOnlyInstanceList ? (
                 <ActionFooter
                   instanceId={id}
                   isPending={isPending}

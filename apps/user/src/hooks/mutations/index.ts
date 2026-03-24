@@ -46,6 +46,7 @@ export * from "./use-submit-to-workflow";
 export * from "./calendar";
 export * from "./use-claim";
 export * from "./use-applications-action";
+export * from "./use-reopen-workflow-instance";
 export * from "./use-mark-notifications-read";
 export * from "./use-create-directorate";
 export * from "./use-update-directorate";

@@ -33,6 +33,7 @@ export * from "./use-get-pool";
 export * from "./use-get-pool-details";
 export * from "./use-get-workflow-instances";
 export * from "./use-get-workflow-instance-details";
+export * from "./use-get-workflow-reopen-targets";
 export * from "./use-get-logs";
 export * from "./use-get-notifications";
 export * from "./use-get-unread-notifications-count";

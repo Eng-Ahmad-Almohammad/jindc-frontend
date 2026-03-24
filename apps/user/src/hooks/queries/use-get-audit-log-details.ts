@@ -8,11 +8,18 @@ import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { SystemAuditLog } from "@workspace/types";
 
-export function useGetAuditLogDetails({ logId }: { logId: string }) {
+export function useGetAuditLogDetails({
+  logId,
+  enabled = true,
+}: {
+  logId: string;
+  enabled?: boolean;
+}) {
   const { lang } = useI18n();
 
   return useQuery<CustomResponse<SystemAuditLog>>({
     queryKey: ["GetAuditLogDetails", logId],
+    enabled: Boolean(logId) && enabled,
     queryFn: async () => {
       return apiGet<SystemAuditLog>({
         baseUrl: BASE_BACKEND_API,
@@ -21,6 +28,5 @@ export function useGetAuditLogDetails({ logId }: { logId: string }) {
         endpointReplacements: { LOG_ID: logId },
       });
     },
-    enabled: Boolean(logId),
   });
 }
