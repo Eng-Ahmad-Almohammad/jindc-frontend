@@ -105,6 +105,10 @@ export enum UserRoutes {
   // note management
   NOTE_MANAGEMENT_PAGE = "/note-management",
 
+  // audit logs
+  AUDIT_LOGS_PAGE = "/audit-logs",
+  AUDIT_LOG_DETAILS_PAGE = "/audit-logs/LOG_ID",
+
   // notifications
   NOTIFICATIONS_PAGE = "/notifications",
 

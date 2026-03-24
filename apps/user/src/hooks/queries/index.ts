@@ -47,3 +47,5 @@ export * from "./use-get-workflow-details";
 export * from "./use-get-workflow-steps";
 export * from "./use-get-workflow-step-details";
 export * from "./use-get-workflow-step-deadline-config";
+export * from "./use-get-audit-logs";
+export * from "./use-get-audit-log-details";

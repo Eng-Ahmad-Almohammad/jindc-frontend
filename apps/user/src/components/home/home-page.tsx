@@ -14,6 +14,7 @@ import {
   LayoutTemplate,
   LucideIcon,
   MapPin,
+  ScrollText,
   Settings,
   Shield,
   UserCircle,
@@ -34,7 +35,8 @@ type RouteKey =
   | "platforms"
   | "applications"
   | "organization"
-  | "servicesSettings";
+  | "servicesSettings"
+  | "auditLogs";
 
 interface RouteConfig {
   key: RouteKey;
@@ -107,6 +109,11 @@ export function HomePage() {
         key: "organization" as const,
         route: UserRoutes.ORGANIZATION_PAGE,
         icon: Building2,
+      },
+      {
+        key: "auditLogs",
+        route: UserRoutes.AUDIT_LOGS_PAGE,
+        icon: ScrollText,
       },
     ];
 

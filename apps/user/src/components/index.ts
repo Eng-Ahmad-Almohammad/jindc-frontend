@@ -20,3 +20,4 @@ export * from "./applications";
 export * from "./organization";
 export * from "./notifications";
 export * from "./services-settings";
+export * from "./audit-logs";

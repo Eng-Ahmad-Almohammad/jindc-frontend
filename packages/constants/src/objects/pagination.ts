@@ -19,4 +19,5 @@ export const paginationLimit = {
   notifications: 10,
   workflows: 12,
   workflowSteps: 12,
+  auditLogs: 12,
 };

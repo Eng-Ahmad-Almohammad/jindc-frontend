@@ -25,6 +25,7 @@ export const globalEn = {
     departments: "No departments available. Create your first department.",
     workflows: "No workflows available.",
     workflowSteps: "No workflow steps available.",
+    auditLogs: "No audit logs available.",
   },
   search: {
     placeholder: "Search...",

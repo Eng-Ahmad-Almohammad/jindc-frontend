@@ -25,6 +25,7 @@ export const globalAr = {
     departments: "لا توجد أقسام متاحة. أنشئ أول قسم للبدء.",
     workflows: "لا توجد سير عمل متاحة.",
     workflowSteps: "لا توجد خطوات سير عمل متاحة.",
+    auditLogs: "لا توجد سجلات تدقيق متاحة.",
   },
   search: {
     placeholder: "بحث",

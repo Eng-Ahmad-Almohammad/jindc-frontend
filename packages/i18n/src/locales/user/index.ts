@@ -1,5 +1,6 @@
 "use client";
 import { applicationsAr, applicationsEn } from "./applications";
+import { auditLogsAr, auditLogsEn } from "./audit-logs";
 import { authAr, authEn } from "./auth";
 import {
   calendarManagementAr,
@@ -46,6 +47,7 @@ export const userAr = {
   calendarManagement: calendarManagementAr,
   applications: applicationsAr,
   servicesSettings: servicesSettingsAr,
+  auditLogs: auditLogsAr,
 };
 
 export const userEn = {
@@ -67,4 +69,5 @@ export const userEn = {
   calendarManagement: calendarManagementEn,
   applications: applicationsEn,
   servicesSettings: servicesSettingsEn,
+  auditLogs: auditLogsEn,
 };

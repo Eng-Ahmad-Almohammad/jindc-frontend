@@ -294,6 +294,11 @@ export enum BackendEndpoints {
   UNCLAIM_APPLICATIONS = "/workflow/assigned/INSTANCE_ID/unclaim/",
   POST_APPLICATIONS_ACTION = "/workflow/assigned/INSTANCE_ID/action/",
   GET_AUDIT_LOG = "/workflow/audit-log/CONTENT_TYPE/OBJECT_ID/",
+
+  /** Paginated system audit log list */
+  GET_SYSTEM_AUDIT_LOGS = "/audit/logs/",
+  /** Single system audit log entry */
+  GET_SYSTEM_AUDIT_LOG_DETAIL = "/audit/logs/LOG_ID/",
   GET_WORKFLOWS = "/workflow/workflows/",
   GET_WORKFLOW_DETAILS = "/workflow/workflows/WORKFLOW_ID/",
   GET_WORKFLOW_STEPS = "/workflow/steps/",
