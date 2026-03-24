@@ -56,4 +56,18 @@ export const profileEn = {
     confirmButton: "Yes, delete my account",
     cancelButton: "Cancel",
   },
+  reminders: {
+    title: "Reminders Management",
+    eventName: "Event Name",
+    reminderTime: "Reminder Time",
+    createdAt: "Event Date",
+    actions: "Actions",
+    emptyState: "You don't have any reminders yet.",
+    deleteButton: "Delete reminder",
+    deleteConfirmTitle: "Delete reminder?",
+    deleteConfirmMessage:
+      "Are you sure you want to delete this reminder? This action cannot be undone.",
+    deleteSuccess: "Reminder deleted successfully.",
+    deleteError: "Failed to delete reminder.",
+  },
 };

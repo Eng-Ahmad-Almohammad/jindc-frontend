@@ -10,3 +10,6 @@ export * from "./profile-auth-guard";
 export * from "./profile-loading-skeleton";
 export * from "./follow-component";
 export * from "./following-table-skeleton";
+export * from "./reminder-management";
+export * from "./reminder-table";
+export * from "./reminder-table-skeleton";

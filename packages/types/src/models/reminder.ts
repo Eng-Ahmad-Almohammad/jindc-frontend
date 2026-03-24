@@ -13,3 +13,13 @@ export type Reminder = {
   updated_at?: string;
 };
 
+export type ReminderListItem = Reminder & {
+  calendar_event_detail?: Record<string, unknown> | null;
+  reminder_offset_display?: string;
+};
+
+export type GetMyRemindersParams = {
+  limit?: number;
+  offset?: number;
+};
+

@@ -278,6 +278,7 @@ export enum BackendEndpoints {
 
   // reminders
   CREATE_REMINDER = "/calendar/reminders/",
+  GET_MY_REMINDERS = "/calendar/reminders/",
   GET_REMINDER = "/calendar/reminders/REMINDER_ID/",
   DELETE_REMINDER = "/calendar/reminders/REMINDER_ID/",
 

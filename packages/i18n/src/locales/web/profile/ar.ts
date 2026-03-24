@@ -55,4 +55,18 @@ export const profileAr = {
     confirmButton: "نعم، احذف حسابي",
     cancelButton: "إلغاء",
   },
+  reminders: {
+    title: "إدارة التذكيرات",
+    eventName: "اسم الحدث",
+    reminderTime: "وقت التذكير",
+    createdAt: "تاريخ الحدث",
+    actions: "الإجراءات",
+    emptyState: "لا يوجد لديك تذكيرات حتى الآن.",
+    deleteButton: "حذف التذكير",
+    deleteConfirmTitle: "حذف التذكير؟",
+    deleteConfirmMessage:
+      "هل أنت متأكد من حذف هذا التذكير؟ لا يمكن التراجع عن هذا الإجراء.",
+    deleteSuccess: "تم حذف التذكير بنجاح.",
+    deleteError: "فشل حذف التذكير.",
+  },
 };
