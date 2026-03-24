@@ -17,7 +17,12 @@ import { PaginationComponent } from "@workspace/ui";
 import { Trash2 } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 
-type ReminderTableProps = {
+export function ReminderTable({
+  reminders,
+  isLoading = false,
+  strings,
+  onDeleteRequest,
+}: {
   reminders: ReminderListItem[];
   isLoading?: boolean;
   strings: {
@@ -28,14 +33,7 @@ type ReminderTableProps = {
     emptyState: string;
   };
   onDeleteRequest?: (id: string) => void;
-};
-
-export function ReminderTable({
-  reminders,
-  isLoading = false,
-  strings,
-  onDeleteRequest,
-}: ReminderTableProps) {
+}) {
   const { lang } = useI18n();
   const [page, setPage] = useState(1);
   const pageSize = paginationLimit.followings;

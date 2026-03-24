@@ -2,22 +2,8 @@
 import { Accordion, AccordionItem, Skeleton } from "@heroui/react";
 import { Locale } from "@workspace/i18n";
 import { CalendarEvent } from "@workspace/types";
+import { EventDetails } from "@workspace/ui";
 import React from "react";
-
-
-
-import { EventDetails } from "./event-details";
-
-
-
-
-
-
-
-
-
-
-
 
 export function DayEventsPanel({
   eventsList,

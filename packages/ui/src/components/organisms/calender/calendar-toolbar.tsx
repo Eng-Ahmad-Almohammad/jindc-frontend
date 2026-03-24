@@ -1,49 +1,11 @@
 "use client";
 
-import type { CalendarApi } from "@fullcalendar/core";
 import { Button, ButtonGroup, Select, SelectItem } from "@heroui/react";
-import { Lang } from "@workspace/i18n";
-import {
-  PrintButton,
-  SearchEvent,
-  SyncCalender,
-} from "@workspace/ui";
+import { PrintButton, SearchEvent, SyncCalender } from "@workspace/ui";
+import type { CalendarToolbarProps } from "@workspace/ui";
 import { getMonthName } from "@workspace/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import React, { useCallback, useMemo } from "react";
-
-import type { EventFilters } from "./calendar-types";
-
-type CalendarToolbarProps = {
-  calendarApi: () => CalendarApi | null;
-  currentDate: Date;
-  currentView: "dayGridMonth" | "timeGridWeek";
-  lang: Lang;
-  todayLabel: string;
-  weekLabel: string;
-  monthLabel: string;
-  onDateChange?: (date: Date) => void;
-  onViewChange?: (view: "dayGridMonth" | "timeGridWeek") => void;
-  /** Call before changing view so parent can ignore stale datesSet (e.g. January) until we get the correct range. */
-  onBeforeViewChange?: (date: Date) => void;
-  baseBackendApi: string;
-  filters: EventFilters;
-  onFiltersChange: (filters: EventFilters) => void;
-  ariaYearLabel: string;
-  ariaMonthLabel: string;
-  readOnly?: boolean;
-  /** Labels for read-only toolbar buttons */
-  printLabel?: string;
-  syncLabel?: string;
-  reminderLabel?: string;
-  /** Ref to the calendar section to capture as PDF. Passed to PrintButton when readOnly. */
-  pdfTargetRef?: React.RefObject<HTMLDivElement | null>;
-  /** Filename for the calendar PDF. Default: "calendar.pdf" */
-  pdfFilename?: string;
-  calendarFeedUrl?: string;
-  onSync?: () => void;
-  onReminder?: () => void;
-};
 
 export function CalendarToolbar({
   calendarApi,
@@ -64,7 +26,7 @@ export function CalendarToolbar({
   readOnly,
   printLabel,
   syncLabel,
-  calendarFeedUrl,  
+  calendarFeedUrl,
   pdfTargetRef,
   onSync,
 }: CalendarToolbarProps) {
@@ -172,7 +134,11 @@ export function CalendarToolbar({
             {pdfTargetRef && (
               <PrintButton label={printLabel} pdfTargetRef={pdfTargetRef} />
             )}
-            <SyncCalender label={syncLabel} onPress={onSync} calendarFeedUrl={calendarFeedUrl} />
+            <SyncCalender
+              label={syncLabel}
+              onPress={onSync}
+              calendarFeedUrl={calendarFeedUrl}
+            />
           </ButtonGroup>
         )}
       </div>

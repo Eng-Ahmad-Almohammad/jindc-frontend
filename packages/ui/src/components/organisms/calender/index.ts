@@ -1,5 +1,4 @@
 export * from "./calendar-grid";
-export * from "./calendar-types";
 export * from "./calender";
 export * from "./calendar-toolbar";
 export * from "./edit-event-modal";

@@ -2,13 +2,10 @@
 
 import { Button, addToast } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
-import type { ReminderOffset } from "@workspace/types";
-import type { ReminderButtonProps } from "@workspace/ui";
+import type { CalendarEvent, ReminderOffset } from "@workspace/types";
+import { CalendarContext, ReminderModal } from "@workspace/ui";
 import { Bell } from "lucide-react";
 import React, { useCallback, useContext } from "react";
-
-import { CalendarContext } from "./context/constants";
-import { ReminderModal } from "./reminder-modal";
 
 export function ReminderButton({
   label,
@@ -16,7 +13,13 @@ export function ReminderButton({
   isReminderOpen,
   setIsReminderOpen,
   event,
-}: ReminderButtonProps) {
+}: {
+  label?: string;
+  onPress?: () => void;
+  isReminderOpen: boolean;
+  setIsReminderOpen: (isOpen: boolean) => void;
+  event: CalendarEvent;
+}) {
   const { locale } = useI18n();
   const defaultLabel = locale.common.calender.actions.reminder;
   const toastLocale = locale.common.calender.toasts;
