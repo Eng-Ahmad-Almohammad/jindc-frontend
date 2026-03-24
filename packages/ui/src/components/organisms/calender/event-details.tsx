@@ -2,6 +2,7 @@
 import { Lang, Locale, localize } from "@workspace/i18n";
 import { CalendarEvent } from "@workspace/types";
 import { CountdownTime } from "@workspace/types";
+import { ReminderButton } from "@workspace/ui";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
@@ -52,13 +53,19 @@ export function EventDetails({
   event,
   locale,
   lang,
+  isReadOnly,
+  isLoggedIn = false,
 }: {
   event: CalendarEvent;
   locale: Locale;
   lang: "ar" | "en";
+  isReadOnly?: boolean;
+  isLoggedIn?: boolean;
 }) {
   const { eventDescription } = locale.common.calender.modal;
   const eventFallbackLabel = locale.common.calender.eventFallbackLabel;
+  const { reminder } = locale.common.calender.actions;
+  const [isReminderOpen, setIsReminderOpen] = useState(false);
   const eventDate = event.occurrence_date
     ? new Date(event.occurrence_date)
     : new Date(event.event_date);
@@ -66,7 +73,6 @@ export function EventDetails({
   const countdown = useCountdown(eventDate);
   const { days, hours, minutes, seconds } =
     locale.common.calender.tooltip.countdown;
-
   const countdownItems = [
     {
       label: seconds,
@@ -118,6 +124,15 @@ export function EventDetails({
         <p className="text-xl font-medium text-gray-800  mb-2 leading-tight">
           {localize({ lang: lang as Lang, key: "description", object: event })}
         </p>
+        {isReadOnly && isLoggedIn && (
+          <ReminderButton
+            label={reminder}
+            onPress={() => setIsReminderOpen(true)}
+            isReminderOpen={isReminderOpen}
+            setIsReminderOpen={setIsReminderOpen}
+            event={event}
+          />
+        )}
       </div>
     </div>
   );

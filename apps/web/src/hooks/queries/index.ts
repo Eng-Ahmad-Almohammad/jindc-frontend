@@ -24,3 +24,4 @@ export * from "./use-get-current-citizen-profile";
 export * from "./use-get-my-applications";
 export * from "./use-get-application-details";
 export * from "./use-get-public-directorates";
+export * from "./use-get-my-reminders";

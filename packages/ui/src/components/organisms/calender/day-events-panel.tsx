@@ -2,9 +2,8 @@
 import { Accordion, AccordionItem, Skeleton } from "@heroui/react";
 import { Locale } from "@workspace/i18n";
 import { CalendarEvent } from "@workspace/types";
+import { EventDetails } from "@workspace/ui";
 import React from "react";
-
-import { EventDetails } from "./event-details";
 
 export function DayEventsPanel({
   eventsList,
@@ -14,6 +13,7 @@ export function DayEventsPanel({
   lang,
   locale,
   readOnly,
+  isLoggedIn = false,
   isLoading,
 }: {
   eventsList: CalendarEvent[];
@@ -30,6 +30,7 @@ export function DayEventsPanel({
   lang: "ar" | "en";
   locale: Locale;
   readOnly?: boolean;
+  isLoggedIn?: boolean;
   isLoading?: boolean;
 }) {
   return (
@@ -65,7 +66,13 @@ export function DayEventsPanel({
                 textValue={event.name_ar}
               >
                 <div className="p-4 ">
-                  <EventDetails event={event} locale={locale} lang={lang} />
+                  <EventDetails
+                    event={event}
+                    locale={locale}
+                    lang={lang}
+                    isReadOnly={readOnly}
+                    isLoggedIn={isLoggedIn}
+                  />
                 </div>
               </AccordionItem>
             ))}

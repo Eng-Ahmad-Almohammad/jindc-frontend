@@ -3,10 +3,9 @@
 import { Button, Input, Select, SelectItem } from "@heroui/react";
 import { useGetTopics } from "@workspace/hooks";
 import { LangKey, localize, useI18n } from "@workspace/i18n";
+import type { EventFilters } from "@workspace/ui";
 import { Search, X } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
-
-import type { EventFilters } from "./calendar-types";
 
 const DEBOUNCE_MS = 500;
 

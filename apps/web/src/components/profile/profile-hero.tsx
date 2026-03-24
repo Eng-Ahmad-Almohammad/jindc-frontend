@@ -8,6 +8,7 @@ import { useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent } from "@workspace/ui";
 import {
   Bell,
+  Bookmark,
   FileText,
   LockIcon,
   Mail,
@@ -27,6 +28,7 @@ export function ProfileHero() {
     personalInfo,
     resetPassword,
     followings,
+    reminders,
     myApplications,
     deleteAccount,
     title,
@@ -63,9 +65,14 @@ export function ProfileHero() {
         isVisible: true,
       },
       {
-        icon: <Bell size={20} />,
+        icon: <Bookmark size={20} />,
         key: WebRoutes.PROFILE_FOLLOWINGS_PAGE,
         title: followings.title,
+      },
+      {
+        icon: <Bell size={20} />,
+        key: WebRoutes.PROFILE_REMINDERS_PAGE,
+        title: reminders.title,
       },
       {
         icon: <FileText size={20} />,
@@ -78,7 +85,14 @@ export function ProfileHero() {
         title: deleteAccount.title,
       },
     ],
-    [personalInfo, resetPassword, followings, myApplications, deleteAccount],
+    [
+      personalInfo.title,
+      resetPassword.title,
+      followings.title,
+      reminders.title,
+      myApplications.title,
+      deleteAccount.title,
+    ],
   );
 
   const crumbs = [
@@ -98,6 +112,9 @@ export function ProfileHero() {
     }
     if (pathname?.includes(WebRoutes.PROFILE_FOLLOWINGS_PAGE)) {
       return WebRoutes.PROFILE_FOLLOWINGS_PAGE;
+    }
+    if (pathname?.includes(WebRoutes.PROFILE_REMINDERS_PAGE)) {
+      return WebRoutes.PROFILE_REMINDERS_PAGE;
     }
     if (pathname?.includes(WebRoutes.PROFILE_MY_APPLICATIONS_PAGE)) {
       return WebRoutes.PROFILE_MY_APPLICATIONS_PAGE;

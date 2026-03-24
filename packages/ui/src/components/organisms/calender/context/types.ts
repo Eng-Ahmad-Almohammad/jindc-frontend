@@ -1,5 +1,10 @@
 import { CustomResponse } from "@workspace/api";
-import { CalendarEvent, CreateEventPayload } from "@workspace/types";
+import {
+  CalendarEvent,
+  CreateEventPayload,
+  CreateReminderPayload,
+  Reminder,
+} from "@workspace/types";
 import { Dispatch, SetStateAction } from "react";
 
 export type CreateEvent = {
@@ -25,6 +30,18 @@ export type DeleteEvent = {
   isPending: boolean;
 };
 
+export type CreateReminder = {
+  mutateAsync: (
+    data: CreateReminderPayload,
+  ) => Promise<CustomResponse<Reminder>>;
+  isPending: boolean;
+};
+
+export type DeleteReminder = {
+  mutateAsync: ({ id }: { id: string }) => Promise<CustomResponse<null>>;
+  isPending: boolean;
+};
+
 export type CalendarContextValue = {
   deletionIsOpen: boolean;
   deletionEventId: string | null;
@@ -46,6 +63,8 @@ export type CalendarContextValue = {
   createEvent?: CreateEvent;
   updateEvent?: UpdateEvent;
   deleteEvent?: DeleteEvent;
+  createReminder?: CreateReminder;
+  deleteReminder?: DeleteReminder;
 };
 
 export type CalendarProviderProps = {
@@ -54,4 +73,6 @@ export type CalendarProviderProps = {
   createEvent?: CreateEvent;
   updateEvent?: UpdateEvent;
   deleteEvent?: DeleteEvent;
+  createReminder?: CreateReminder;
+  deleteReminder?: DeleteReminder;
 };

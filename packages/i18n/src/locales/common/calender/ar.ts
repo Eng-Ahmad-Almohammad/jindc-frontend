@@ -7,6 +7,9 @@ export const calenderAr = {
     search: "بحث",
     filter: "تصفية",
     print: "طباعة",
+    downloadPdf: "تحميل PDF",
+    sync: "مزامنة",
+    reminder: "إضافة تذكير",
   },
   views: {
     month: "شهر",
@@ -72,6 +75,25 @@ export const calenderAr = {
     subTopic: "الموضوع الفرعي",
     noItems: "لا توجد عناصر.",
   },
+  reminderModal: {
+    title: "اضافة تذكير",
+    pickTime: "اختر وقت التذكير:",
+    options: {
+      beforeDay: "قبل يوم",
+      beforeWeek: "قبل أسبوع",
+    },
+    descriptions: {
+      beforeDay: "تذكير قبل الحدث بيوم",
+      beforeWeek: "تذكير قبل الحدث بأسبوع",
+    },
+    actions: {
+      save: "حفظ التذكير",
+      cancel: "إلغاء",
+    },
+    aria: {
+      close: "إغلاق",
+    },
+  },
   tooltip: {
     status: {
       startsIn: "يبدأ في",
@@ -101,6 +123,19 @@ export const calenderAr = {
     updateError: "حدث خطأ أثناء التحديث",
     success: "تمت العملية بنجاح",
     error: "حدث خطأ",
+  },
+  syncModal: {
+    title: "مزامنة التقويم",
+    copyLinkPrompt: "انسخ رابط التقويم وأضفه إلى تطبيق التقويم الخاص بك:",
+    copyLinkButton: "نسخ الرابط",
+    howToAdd: "كيفية الإضافة:",
+    googleCalendar: "Google Calendar",
+    googleSteps: "الإعدادات - إضافة تقويم - من الرابط - لصق الرابط",
+    outlookCalendar: "Outlook Calendar",
+    outlookSteps: "إضافة تقويم - الاشتراك من الويب - لصق الرابط",
+    appleCalendar: "Apple Calendar",
+    appleSteps: "ملف - إضافة اشتراك تقويم - لصق الرابط",
+    infoNote: "سيتم تحديث الأحداث تلقائياً عند إضافتها أو تعديلها.",
   },
   aria: {
     addEvent: "إضافة حدث",

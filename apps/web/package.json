@@ -31,7 +31,6 @@
     "framer-motion": "^12.23.26",
     "highcharts": "^12.4.0",
     "highcharts-react-official": "^3.2.3",
-    "html2canvas": "^1.4.1",
     "iframe-resizer": "4",
     "jspdf": "^4.0.0",
     "jwt-decode": "^4.0.0",

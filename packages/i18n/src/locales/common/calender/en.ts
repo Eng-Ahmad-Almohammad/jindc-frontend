@@ -7,6 +7,9 @@ export const calenderEn = {
     search: "Search",
     filter: "Filter",
     print: "Print",
+    downloadPdf: "Download PDF",
+    sync: "Sync",
+    reminder: "Reminder",
   },
   views: {
     month: "Month",
@@ -76,6 +79,25 @@ export const calenderEn = {
     subTopic: "Sub Topic",
     noItems: "No items available.",
   },
+  reminderModal: {
+    title: "Add reminder",
+    pickTime: "Choose reminder time:",
+    options: {
+      beforeDay: "1 day before",
+      beforeWeek: "1 week before",
+    },
+    descriptions: {
+      beforeDay: "Remind me one day before the event",
+      beforeWeek: "Remind me one week before the event",
+    },
+    actions: {
+      save: "Save reminder",
+      cancel: "Cancel",
+    },
+    aria: {
+      close: "Close",
+    },
+  },
   tooltip: {
     status: {
       startsIn: "Starts in",
@@ -105,6 +127,20 @@ export const calenderEn = {
     updateError: "An error occurred while updating",
     success: "Success",
     error: "Error",
+  },
+  syncModal: {
+    title: "Calendar sync",
+    copyLinkPrompt:
+      "Copy the calendar link and add it to your calendar application:",
+    copyLinkButton: "Copy link",
+    howToAdd: "How to add:",
+    googleCalendar: "Google Calendar",
+    googleSteps: "Settings - Add calendar - From URL - Paste link",
+    outlookCalendar: "Outlook Calendar",
+    outlookSteps: "Add calendar - Subscribe from web - Paste link",
+    appleCalendar: "Apple Calendar",
+    appleSteps: "File - New calendar subscription - Paste link",
+    infoNote: "Events will be updated automatically when added or modified.",
   },
   aria: {
     addEvent: "Add event",

@@ -1,34 +1,11 @@
 "use client";
 
-import type { CalendarApi } from "@fullcalendar/core";
 import { Button, ButtonGroup, Select, SelectItem } from "@heroui/react";
-import { Lang } from "@workspace/i18n";
+import { PrintButton, SearchEvent, SyncCalender } from "@workspace/ui";
+import type { CalendarToolbarProps } from "@workspace/ui";
 import { getMonthName } from "@workspace/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import React, { useCallback, useMemo } from "react";
-
-import type { EventFilters } from "./calendar-types";
-import { SearchEvent } from "./search-event";
-
-type CalendarToolbarProps = {
-  calendarApi: () => CalendarApi | null;
-  currentDate: Date;
-  currentView: "dayGridMonth" | "timeGridWeek";
-  lang: Lang;
-  todayLabel: string;
-  weekLabel: string;
-  monthLabel: string;
-  onDateChange?: (date: Date) => void;
-  onViewChange?: (view: "dayGridMonth" | "timeGridWeek") => void;
-  /** Call before changing view so parent can ignore stale datesSet (e.g. January) until we get the correct range. */
-  onBeforeViewChange?: (date: Date) => void;
-  baseBackendApi: string;
-  filters: EventFilters;
-  onFiltersChange: (filters: EventFilters) => void;
-  ariaYearLabel: string;
-  ariaMonthLabel: string;
-  readOnly?: boolean;
-};
 
 export function CalendarToolbar({
   calendarApi,
@@ -46,6 +23,12 @@ export function CalendarToolbar({
   onFiltersChange,
   ariaYearLabel,
   ariaMonthLabel,
+  readOnly,
+  printLabel,
+  syncLabel,
+  calendarFeedUrl,
+  pdfTargetRef,
+  onSync,
 }: CalendarToolbarProps) {
   const monthOptions = useMemo(
     () =>
@@ -144,102 +127,118 @@ export function CalendarToolbar({
   const yearSelectKey = currentDate.getFullYear().toString();
 
   return (
-    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      <ButtonGroup className="me-auto">
-        <Button
-          onPress={handlePrev}
-          color="primary"
-          isIconOnly
-          className={`${lang === "ar" ? "rounded-r-lg!" : "rounded-l-lg!"}`}
-          startContent={
-            <ChevronRight
-              className={`${lang === "en" ? "rotate-180" : ""} size-4`}
+    <div>
+      <div className="flex flex-col gap-3 py-5 lg:flex-row lg:items-center lg:justify-between">
+        {readOnly && (
+          <ButtonGroup>
+            {pdfTargetRef && (
+              <PrintButton label={printLabel} pdfTargetRef={pdfTargetRef} />
+            )}
+            <SyncCalender
+              label={syncLabel}
+              onPress={onSync}
+              calendarFeedUrl={calendarFeedUrl}
             />
-          }
+          </ButtonGroup>
+        )}
+      </div>
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <ButtonGroup className="me-auto">
+          <Button
+            onPress={handlePrev}
+            color="primary"
+            isIconOnly
+            className={`${lang === "ar" ? "rounded-r-lg!" : "rounded-l-lg!"}`}
+            startContent={
+              <ChevronRight
+                className={`${lang === "en" ? "rotate-180" : ""} size-4`}
+              />
+            }
+          />
+
+          <Button
+            type="button"
+            onPress={handleToday}
+            color="primary"
+            className="border-x border-gray-200"
+          >
+            {todayLabel}
+          </Button>
+
+          <Button
+            onPress={handleNext}
+            isIconOnly
+            color="primary"
+            className={`${lang === "ar" ? "rounded-l-lg!" : "rounded-r-lg!"}`}
+            startContent={
+              <ChevronLeft
+                className={`${lang === "en" ? "rotate-180" : ""} size-4`}
+              />
+            }
+          />
+        </ButtonGroup>
+
+        <Select
+          radius="sm"
+          variant="bordered"
+          className="max-w-[120px]"
+          color="primary"
+          selectedKeys={[yearSelectKey]}
+          onSelectionChange={handleYearChange}
+          aria-label={ariaYearLabel}
+        >
+          {yearOptions.map((year) => (
+            <SelectItem key={String(year.value)}>{year.label}</SelectItem>
+          ))}
+        </Select>
+
+        <Select
+          radius="sm"
+          variant="bordered"
+          color="primary"
+          className="max-w-[120px] me-auto"
+          selectedKeys={[monthSelectKey]}
+          onSelectionChange={handleMonthChange}
+          aria-label={ariaMonthLabel}
+        >
+          {monthOptions.map((month) => (
+            <SelectItem key={String(month.value)}>{month.label}</SelectItem>
+          ))}
+        </Select>
+
+        <SearchEvent
+          lang={lang}
+          filters={filters}
+          onFiltersChange={onFiltersChange}
+          baseBackendApi={baseBackendApi}
         />
 
-        <Button
-          type="button"
-          onPress={handleToday}
-          color="primary"
-          className="border-x border-gray-200"
-        >
-          {todayLabel}
-        </Button>
+        <ButtonGroup>
+          <Button
+            radius="sm"
+            onPress={() => handleChangeView("timeGridWeek")}
+            className={`px-3 py-2 rounded-none text-sm ${
+              currentView === "timeGridWeek"
+                ? "bg-primary text-white"
+                : "bg-slate-100 dark:bg-dark-gray-2 border border-primary text-primary dark:text-white hover:bg-slate-200"
+            }`}
+          >
+            {weekLabel}
+          </Button>
 
-        <Button
-          onPress={handleNext}
-          isIconOnly
-          color="primary"
-          className={`${lang === "ar" ? "rounded-l-lg!" : "rounded-r-lg!"}`}
-          startContent={
-            <ChevronLeft
-              className={`${lang === "en" ? "rotate-180" : ""} size-4`}
-            />
-          }
-        />
-      </ButtonGroup>
-
-      <Select
-        radius="sm"
-        variant="bordered"
-        className="max-w-[120px]"
-        color="primary"
-        selectedKeys={[yearSelectKey]}
-        onSelectionChange={handleYearChange}
-        aria-label={ariaYearLabel}
-      >
-        {yearOptions.map((year) => (
-          <SelectItem key={String(year.value)}>{year.label}</SelectItem>
-        ))}
-      </Select>
-
-      <Select
-        radius="sm"
-        variant="bordered"
-        color="primary"
-        className="max-w-[120px] me-auto"
-        selectedKeys={[monthSelectKey]}
-        onSelectionChange={handleMonthChange}
-        aria-label={ariaMonthLabel}
-      >
-        {monthOptions.map((month) => (
-          <SelectItem key={String(month.value)}>{month.label}</SelectItem>
-        ))}
-      </Select>
-
-      <SearchEvent
-        lang={lang}
-        filters={filters}
-        onFiltersChange={onFiltersChange}
-        baseBackendApi={baseBackendApi}
-      />
-
-      <ButtonGroup>
-        <Button
-          radius="sm"
-          onPress={() => handleChangeView("timeGridWeek")}
-          className={`px-3 py-2 rounded-none text-sm ${
-            currentView === "timeGridWeek"
-              ? "bg-primary text-white"
-              : "bg-slate-100 dark:bg-dark-gray-2 border border-primary text-primary dark:text-white hover:bg-slate-200"
-          }`}
-        >
-          {weekLabel}
-        </Button>
-
-        <Button
-          radius="sm"
-          onPress={() => handleChangeView("dayGridMonth")}
-          className={`px-3 py-2 rounded-none text-sm ${
-            currentView === "dayGridMonth"
-              ? "bg-primary text-white"
-              : "bg-slate-100 dark:bg-dark-gray-2 border border-primary text-primary dark:text-white hover:bg-slate-200"
-          }`}
-        >
-          {monthLabel}
-        </Button>
-      </ButtonGroup>
+          <Button
+            radius="sm"
+            onPress={() => handleChangeView("dayGridMonth")}
+            className={`px-3 py-2 rounded-none text-sm ${
+              currentView === "dayGridMonth"
+                ? "bg-primary text-white"
+                : "bg-slate-100 dark:bg-dark-gray-2 border border-primary text-primary dark:text-white hover:bg-slate-200"
+            }`}
+          >
+            {monthLabel}
+          </Button>
+        </ButtonGroup>
+      </div>
     </div>
   );
 }

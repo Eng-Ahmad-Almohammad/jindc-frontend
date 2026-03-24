@@ -1,5 +1,6 @@
 import { Section } from "./sections";
 import { Topic } from "./topics";
+import type { Reminder } from "./reminder";
 
 export type CalendarEvent = {
   id: string;
@@ -20,6 +21,8 @@ export type CalendarEvent = {
   created_at: Date;
   updated_at: Date;
   occurrence_date: Date;
+  /** Citizen reminder (if set) */
+  reminder?: Reminder | null;
 };
 
 export type RecurrenceValue = "no_repeat" | "yearly" | "monthly" | "quarterly";

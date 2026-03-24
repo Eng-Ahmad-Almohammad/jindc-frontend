@@ -34,6 +34,7 @@ export enum WebRoutes {
   PROFILE_MY_APPLICATIONS_PAGE = "/profile/applications",
   PROFILE_APPLICATION_DETAILS_PAGE = "/profile/applications/APPLICATION_ID",
   PROFILE_DELETE_ACCOUNT_PAGE = "/profile/delete-account",
+  PROFILE_REMINDERS_PAGE = "/profile/reminders",
 }
 
 export enum UserRoutes {
