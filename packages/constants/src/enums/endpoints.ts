@@ -276,6 +276,11 @@ export enum BackendEndpoints {
   UPDATE_EVENT = "/calendar/events/admin/EVENT_ID/",
   DELETE_EVENT = "/calendar/events/admin/EVENT_ID/",
 
+  // reminders
+  CREATE_REMINDER = "/calendar/reminders/",
+  GET_REMINDER = "/calendar/reminders/REMINDER_ID/",
+  DELETE_REMINDER = "/calendar/reminders/REMINDER_ID/",
+
   // workflow
   SUBMIT_TOPIC_TO_WORKFLOW = "/content/admin/topics/TOPIC_ID/submit-to-workflow/",
   SUBMIT_SECTION_TO_WORKFLOW = "/content/admin/sections/SECTION_ID/submit-to-workflow/",

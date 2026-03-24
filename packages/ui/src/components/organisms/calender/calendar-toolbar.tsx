@@ -40,6 +40,7 @@ type CalendarToolbarProps = {
   pdfTargetRef?: React.RefObject<HTMLDivElement | null>;
   /** Filename for the calendar PDF. Default: "calendar.pdf" */
   pdfFilename?: string;
+  calendarFeedUrl?: string;
   onSync?: () => void;
   onReminder?: () => void;
 };
@@ -63,7 +64,7 @@ export function CalendarToolbar({
   readOnly,
   printLabel,
   syncLabel,
- 
+  calendarFeedUrl,  
   pdfTargetRef,
   onSync,
 }: CalendarToolbarProps) {
@@ -171,7 +172,7 @@ export function CalendarToolbar({
             {pdfTargetRef && (
               <PrintButton label={printLabel} pdfTargetRef={pdfTargetRef} />
             )}
-            <SyncCalender label={syncLabel} onPress={onSync} />
+            <SyncCalender label={syncLabel} onPress={onSync} calendarFeedUrl={calendarFeedUrl} />
           </ButtonGroup>
         )}
       </div>

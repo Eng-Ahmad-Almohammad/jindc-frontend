@@ -20,3 +20,4 @@ export * from "./reminder-button";
 export * from "./sync-calender";
 export * from "./sync-modal";
 export * from "./reminder-modal";
+export * from "./create-reminder-component";

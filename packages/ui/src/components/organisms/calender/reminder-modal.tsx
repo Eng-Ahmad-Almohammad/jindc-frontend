@@ -23,7 +23,7 @@ export type ReminderModalProps = Omit<ModalProps, "children"> & {
   onSave?: (args: {
     eventId: string | number;
     option: ReminderOptionKey;
-  }) => void;
+  }) => void | Promise<void>;
 };
 
 export function ReminderModal({
@@ -34,6 +34,7 @@ export function ReminderModal({
   const { locale, lang } = useI18n();
   const reminderLocale = locale.common.calender.reminderModal;
   const [selected, setSelected] = useState<ReminderOptionKey>("day");
+  const [isSaving, setIsSaving] = useState(false);
 
   const isRtl = lang === "ar";
 
@@ -62,9 +63,19 @@ export function ReminderModal({
     modalProps.onOpenChange?.(false);
   }, [modalProps]);
 
-  const handleSave = useCallback(() => {
-    onSave?.({ eventId, option: selected });
-    closeModal();
+  const handleSave = useCallback(async () => {
+    if (!onSave) {
+      closeModal();
+      return;
+    }
+
+    setIsSaving(true);
+    try {
+      await onSave({ eventId, option: selected });
+      closeModal();
+    } finally {
+      setIsSaving(false);
+    }
   }, [closeModal, eventId, onSave, selected]);
 
   return (
@@ -134,6 +145,8 @@ export function ReminderModal({
               color="primary"
               className="h-12 flex-1"
               onPress={handleSave}
+              isLoading={isSaving}
+              isDisabled={isSaving}
               startContent={<Save className="size-4" aria-hidden />}
             >
               {reminderLocale.actions.save}
@@ -142,6 +155,7 @@ export function ReminderModal({
               variant="flat"
               className="h-12 flex-1 bg-default-200 text-default-800"
               onPress={closeModal}
+              isDisabled={isSaving}
             >
               {reminderLocale.actions.cancel}
             </Button>

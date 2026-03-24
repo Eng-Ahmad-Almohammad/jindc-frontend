@@ -140,8 +140,7 @@ export const calenderEn = {
     outlookSteps: "Add calendar - Subscribe from web - Paste link",
     appleCalendar: "Apple Calendar",
     appleSteps: "File - New calendar subscription - Paste link",
-    infoNote:
-      "Events will be updated automatically when added or modified.",
+    infoNote: "Events will be updated automatically when added or modified.",
   },
   aria: {
     addEvent: "Add event",

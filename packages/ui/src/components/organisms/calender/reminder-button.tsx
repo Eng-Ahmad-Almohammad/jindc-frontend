@@ -1,20 +1,14 @@
 "use client";
 
-import { Button } from "@heroui/react";
+import { Button, addToast } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
-import { CalendarEvent } from "@workspace/types";
+import type { ReminderOffset } from "@workspace/types";
+import type { ReminderButtonProps } from "@workspace/ui";
 import { Bell } from "lucide-react";
-import React from "react";
+import React, { useCallback, useContext } from "react";
 
+import { CalendarContext } from "./context/constants";
 import { ReminderModal } from "./reminder-modal";
-
-type ReminderButtonProps = {
-  label?: string;
-  onPress?: () => void;
-  isReminderOpen: boolean;
-  setIsReminderOpen: (isOpen: boolean) => void;
-  event: CalendarEvent;
-};
 
 export function ReminderButton({
   label,
@@ -25,6 +19,33 @@ export function ReminderButton({
 }: ReminderButtonProps) {
   const { locale } = useI18n();
   const defaultLabel = locale.common.calender.actions.reminder;
+  const toastLocale = locale.common.calender.toasts;
+
+  const calendarContext = useContext(CalendarContext);
+  const { createReminder } = calendarContext ?? {};
+
+  const handleSave = useCallback(
+    async ({ option }: { option: "day" | "week" }) => {
+      if (!createReminder) {
+        addToast({ title: toastLocale.error, color: "danger" });
+        return;
+      }
+
+      const reminder_offset: ReminderOffset =
+        option === "day" ? "one_day_before" : "one_week_before";
+
+      const response = await createReminder.mutateAsync({
+        calendar_event: String(event.id),
+        reminder_offset,
+      });
+
+      addToast({
+        title: response?.message ?? toastLocale.error,
+        color: response?.success ? "success" : "danger",
+      });
+    },
+    [createReminder, event.id, toastLocale.error],
+  );
 
   return (
     <div className="flex items-center gap-2">
@@ -42,6 +63,7 @@ export function ReminderButton({
         isOpen={isReminderOpen}
         onOpenChange={setIsReminderOpen}
         eventId={event.id}
+        onSave={({ option }) => handleSave({ option })}
       />
     </div>
   );

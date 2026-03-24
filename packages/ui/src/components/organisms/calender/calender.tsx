@@ -27,8 +27,10 @@ import { createPortal } from "react-dom";
 
 export function CalendarComponent({
   readOnly = false,
+  calendarFeedUrl,
 }: {
   readOnly?: boolean;
+  calendarFeedUrl?: string;
 }) {
   const { lang, locale } = useI18n();
   const { filters, setFilters } = useCalendarFiltersFromUrl();
@@ -213,6 +215,7 @@ export function CalendarComponent({
             readOnly={readOnly}
             pdfTargetRef={readOnly ? calendarSectionRef : undefined}
             pdfFilename="calendar.pdf"
+            calendarFeedUrl={calendarFeedUrl}
           />
           <div ref={calendarSectionRef} className="flex flex-col gap-4">
             <CalendarGrid

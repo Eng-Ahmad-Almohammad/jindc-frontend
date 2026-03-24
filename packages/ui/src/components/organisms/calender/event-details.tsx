@@ -71,7 +71,7 @@ export function EventDetails({
   const countdown = useCountdown(eventDate);
   const { days, hours, minutes, seconds } =
     locale.common.calender.tooltip.countdown;
-
+  console.log("event", event);
   const countdownItems = [
     {
       label: seconds,

@@ -126,8 +126,7 @@ export const calenderAr = {
   },
   syncModal: {
     title: "مزامنة التقويم",
-    copyLinkPrompt:
-      "انسخ رابط التقويم وأضفه إلى تطبيق التقويم الخاص بك:",
+    copyLinkPrompt: "انسخ رابط التقويم وأضفه إلى تطبيق التقويم الخاص بك:",
     copyLinkButton: "نسخ الرابط",
     howToAdd: "كيفية الإضافة:",
     googleCalendar: "Google Calendar",
@@ -136,8 +135,7 @@ export const calenderAr = {
     outlookSteps: "إضافة تقويم - الاشتراك من الويب - لصق الرابط",
     appleCalendar: "Apple Calendar",
     appleSteps: "ملف - إضافة اشتراك تقويم - لصق الرابط",
-    infoNote:
-      "سيتم تحديث الأحداث تلقائياً عند إضافتها أو تعديلها.",
+    infoNote: "سيتم تحديث الأحداث تلقائياً عند إضافتها أو تعديلها.",
   },
   aria: {
     addEvent: "إضافة حدث",

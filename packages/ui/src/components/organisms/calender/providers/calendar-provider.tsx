@@ -10,6 +10,8 @@ export function CalendarProvider({
   createEvent,
   updateEvent,
   deleteEvent,
+  createReminder,
+  deleteReminder,
 }: CalendarProviderProps) {
   const [deletionIsOpen, setDeletionIsOpen] = useState(false);
   const [deletionEventId, setDeletionEventId] = useState<string | null>(null);
@@ -45,6 +47,8 @@ export function CalendarProvider({
       createEvent,
       updateEvent,
       deleteEvent,
+      createReminder,
+      deleteReminder,
     }),
     [
       deletionIsOpen,
@@ -60,13 +64,15 @@ export function CalendarProvider({
       setSelectedEvent,
       eventsList,
       setEventsList,
-      selectedDate,
+      selectedDate,                                           
       setSelectedDate,
-      allEvents,
+      allEvents,                                    
       setAllEvents,
       createEvent,
       updateEvent,
       deleteEvent,
+      createReminder,
+      deleteReminder,
     ],
   );
 
