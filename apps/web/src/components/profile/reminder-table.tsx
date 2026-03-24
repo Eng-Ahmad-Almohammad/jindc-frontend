@@ -39,12 +39,12 @@ export function ReminderTable({
   const pageSize = paginationLimit.followings;
 
   const paginatedReminders = useMemo(
-    () => reminders.slice((page - 1) * pageSize, page * pageSize),
+    () => reminders?.slice((page - 1) * pageSize, page * pageSize),
     [reminders, page, pageSize],
   );
 
   useEffect(() => {
-    if (page > 1 && (page - 1) * pageSize >= reminders.length) {
+    if (page > 1 && (page - 1) * pageSize >= reminders?.length) {
       setPage(1);
     }
   }, [reminders.length, page, pageSize]);
@@ -62,7 +62,7 @@ export function ReminderTable({
     <div className="flex flex-col gap-4 overflow-x-auto rounded-large border border-default-200">
       <Table aria-label="My reminders" className="min-w-[500px]">
         <TableHeader>
-          {columns.map((col) => (
+          {columns?.map((col) => (
             <TableColumn key={col.key}>{col.label}</TableColumn>
           ))}
         </TableHeader>
@@ -106,7 +106,7 @@ export function ReminderTable({
         </TableBody>
       </Table>
 
-      {reminders.length > pageSize && (
+      {reminders?.length > pageSize && (
         <PaginationComponent
           totalRecords={reminders.length}
           page={page}

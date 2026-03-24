@@ -35,11 +35,6 @@ export function CreateReminderComponent({
         reminder_offset,
       };
 
-      console.log(
-        "[CreateReminderComponent] create reminder payload:",
-        payload,
-      );
-
       const response = await createReminder.mutateAsync(payload);
 
       addToast({

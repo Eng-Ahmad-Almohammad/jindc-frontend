@@ -4,6 +4,7 @@ import { ReminderTable } from "@/components";
 import { useDeleteReminder, useGetMyReminders } from "@/hooks";
 import { addToast } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
+import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { ConfirmationModal } from "@workspace/ui";
 import { Bell } from "lucide-react";
@@ -13,12 +14,15 @@ export function ReminderManagement() {
   const { locale } = useI18n();
   const { reminders } = locale.web.profile;
   const queryClient = useQueryClient();
-  const { data, isLoading } = useGetMyReminders();
+  const { data, isLoading } = useGetMyReminders({
+    limit: paginationLimit.followings,
+    offset: 0,
+  });
   const { mutateAsync: deleteReminder, isPending: isDeleting } = useDeleteReminder();
   const [selectedReminderId, setSelectedReminderId] = useState<string | null>(null);
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
-  const remindersList = useMemo(() => data?.data ?? [], [data?.data]);
+  const remindersList = useMemo(() => data?.data?.results ?? [], [data?.data]);
 
   const handleDeleteRequest = useCallback((id: string) => {
     if (!id) return;

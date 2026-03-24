@@ -19,7 +19,7 @@ export type ReminderListItem = Reminder & {
 };
 
 export type GetMyRemindersParams = {
-  limit?: number;
-  offset?: number;
+  limit: number;
+  offset: number;
 };
 

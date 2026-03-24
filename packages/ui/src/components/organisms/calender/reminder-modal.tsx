@@ -31,12 +31,10 @@ export function ReminderModal({
   onSave,
   ...modalProps
 }: ReminderModalProps) {
-  const { locale, lang } = useI18n();
+  const { locale } = useI18n();
   const reminderLocale = locale.common.calender.reminderModal;
   const [selected, setSelected] = useState<ReminderOptionKey>("day");
   const [isSaving, setIsSaving] = useState(false);
-
-  const isRtl = lang === "ar";
 
   const options = useMemo(
     () =>
@@ -90,7 +88,7 @@ export function ReminderModal({
           </div>
         </ModalHeader>
 
-        <ModalBody className="pb-6 pt-6 gap-5" dir={isRtl ? "rtl" : "ltr"}>
+        <ModalBody className="pb-6 pt-6 gap-5">
           <div className="space-y-3">
             <p className="text-default-700 font-medium">
               {reminderLocale.pickTime}
@@ -150,7 +148,7 @@ export function ReminderModal({
               startContent={<Save className="size-4" aria-hidden />}
             >
               {reminderLocale.actions.save}
-            </Button>{" "}
+            </Button>
             <Button
               variant="flat"
               className="h-12 flex-1 bg-default-200 text-default-800"
