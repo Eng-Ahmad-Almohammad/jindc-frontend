@@ -48,15 +48,18 @@ export function getBirthdateConstraintsForMinAge(
 }
 
 /**
- * Builds year options centered on the given year (center ± 5).
+ * Builds year options centered on the given year (center ± 5), capped at maxYear
+ * (defaults to the current calendar year so future years are not selectable).
  */
 export function getYearOptions(
   centerYear: number,
+  maxYear: number = new Date().getFullYear(),
 ): { id: string; label: string }[] {
   const start = centerYear - 5;
-  const end = centerYear + 5;
+  const end = Math.min(centerYear + 5, maxYear);
+  const safeStart = Math.min(start, end);
   const options: { id: string; label: string }[] = [];
-  for (let y = start; y <= end; y++) {
+  for (let y = safeStart; y <= end; y++) {
     options.push({ id: String(y), label: String(y) });
   }
   return options;

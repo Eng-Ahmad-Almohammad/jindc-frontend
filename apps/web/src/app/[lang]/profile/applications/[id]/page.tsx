@@ -16,7 +16,5 @@ export default async function ProfileApplicationDetailsPage({
     endpointReplacements: { APPLICATION_ID: id },
   });
 
-  return (
-    <ApplicationDetails application={response?.data ?? null} hideHero />
-  );
+  return <ApplicationDetails application={response?.data ?? null} hideHero />;
 }
