@@ -28,6 +28,7 @@ export function CalendarToolbar({
   syncLabel,
   calendarFeedUrl,
   pdfTargetRef,
+  pdfFilename,
   onSync,
 }: CalendarToolbarProps) {
   const monthOptions = useMemo(
@@ -132,7 +133,16 @@ export function CalendarToolbar({
         {readOnly && (
           <ButtonGroup>
             {pdfTargetRef && (
-              <PrintButton label={printLabel} pdfTargetRef={pdfTargetRef} />
+              <PrintButton
+                label={printLabel}
+                pdfTargetRef={pdfTargetRef}
+                pdfFilename={pdfFilename}
+                getPdfHeaderTitle={() => {
+                  const d = calendarApi()?.getDate() ?? currentDate;
+                  return `${getMonthName(d, lang)} ${d.getFullYear()}`;
+                }}
+                pdfHeaderLang={lang}
+              />
             )}
             <SyncCalender
               label={syncLabel}

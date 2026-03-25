@@ -216,7 +216,6 @@ export function CalendarComponent({
             ariaMonthLabel={calender.aria.month}
             readOnly={readOnly}
             pdfTargetRef={readOnly ? calendarSectionRef : undefined}
-            pdfFilename="calendar.pdf"
             calendarFeedUrl={calendarFeedUrl}
           />
           <div ref={calendarSectionRef} className="flex flex-col gap-4">

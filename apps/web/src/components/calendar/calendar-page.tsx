@@ -35,7 +35,7 @@ export function CalendarPage() {
     },
   ];
 
-  const calendarFeedUrl = `${BASE_BACKEND_API}/api/v1/calendar/events/events/feed.ics/`;
+  const calendarFeedUrl = `${BASE_BACKEND_API}/api/v1/calendar/events/feed.ics/`;
   return (
     <>
       <LandingHero />
