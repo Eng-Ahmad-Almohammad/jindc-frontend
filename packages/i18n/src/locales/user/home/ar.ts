@@ -18,5 +18,7 @@ export const homeAr = {
     platforms: "المنصات",
     applications: "الطلبات",
     organization: "الهيكل التنظيمي",
+    servicesSettings: "إعدادات الخدمات",
+    auditLogs: "سجلات التدقيق",
   },
 };

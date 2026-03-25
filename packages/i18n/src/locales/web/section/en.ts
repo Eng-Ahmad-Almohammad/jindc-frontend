@@ -13,5 +13,6 @@ export const sectionEn = {
   selectedTable: "Selected Table",
   MetadataTitle: "View Metadata",
   dashboardTitle: "Dashboards",
+  trendingKpisTitle: "KPIs with charts",
   loadingDashboard: "Loading dashboard...",
 };

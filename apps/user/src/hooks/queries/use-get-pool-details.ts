@@ -1,26 +1,33 @@
 "use client";
 
+import { apiGet } from "@/api";
 import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
-import { apiGet } from "@/api";
 import { CustomResponse } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { ReviewPoolDetail } from "@workspace/types";
 
-export type PoolDetailsVariant = "review-pool" | "assigned";
+export type PoolDetailsVariant =
+  | "review-pool"
+  | "assigned"
+  | "inquiries"
+  | "completed";
 
 export function useGetPoolDetails({
   id,
   variant = "review-pool",
+  enabled = true,
 }: {
   id: string;
-  variant?: PoolDetailsVariant;
+  variant?: Exclude<PoolDetailsVariant, "inquiries" | "completed">;
+  enabled?: boolean;
 }) {
   const { lang } = useI18n();
 
   return useQuery<CustomResponse<ReviewPoolDetail>>({
     queryKey: ["GetPoolDetails", id, variant],
+    enabled: Boolean(id) && enabled,
     queryFn: async () => {
       const response = await apiGet<ReviewPoolDetail>({
         baseUrl: BASE_BACKEND_API,
@@ -34,6 +41,5 @@ export function useGetPoolDetails({
 
       return response;
     },
-    enabled: Boolean(id),
   });
 }

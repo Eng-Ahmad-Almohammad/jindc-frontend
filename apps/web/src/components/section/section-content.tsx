@@ -6,19 +6,21 @@ import {
   Overview,
   SectionDashboards,
   TopicHero,
+  TrendChartsListings,
 } from "@/components";
 import { WebRoutes } from "@workspace/constants";
 import { Lang, localize, useI18n } from "@workspace/i18n";
 import { Folder, Section, Topic } from "@workspace/types";
-import { BreadcrumbsComponent } from "@workspace/ui";
+import { BreadcrumbsComponent, WebTitle } from "@workspace/ui";
 import { useParams } from "next/navigation";
 import React from "react";
 
 export function SectionContent({ data }: { data?: Section | null }) {
   const { lang, locale } = useI18n();
-  const { sectionId } = useParams();
+  const { sectionId, topicId } = useParams();
 
   const { home } = locale.common.global.breadcrumbs;
+  const { trendingKpisTitle } = locale.web.section;
 
   const bannerTitle =
     localize({
@@ -74,7 +76,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
         description={bannerDescription?.join(", ") ?? ""}
       />
 
-      <section className="lg:w-[83vw] w-full max-w-7xl mx-auto gap-2 justify-between h-full  px-13 lg:px-0  flex flex-col">
+      <section className="lg:w-[83vw] w-full max-w-7xl mx-auto gap-5 justify-between h-full  px-13 lg:px-0  flex flex-col">
         <BreadcrumbsComponent crumbs={crumbs} />
 
         <Overview
@@ -88,6 +90,17 @@ export function SectionContent({ data }: { data?: Section | null }) {
         />
 
         <KpisCarousel place="section" />
+
+        {(data?.id || sectionId) && (topicId || parentId) ? (
+          <div className="flex w-full flex-col gap-2">
+            <WebTitle title={trendingKpisTitle} />
+            <TrendChartsListings
+              resourceId={(data?.id as string) || (sectionId as string)}
+              place="topic"
+              placeId={(topicId as string) || parentId}
+            />
+          </div>
+        ) : null}
 
         <SectionDashboards sectionId={(sectionId as string) || ""} />
 

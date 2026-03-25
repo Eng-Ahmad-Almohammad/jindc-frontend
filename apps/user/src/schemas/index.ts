@@ -22,3 +22,4 @@ export * from "./footer-right-to-access-information-schema";
 export * from "./role-form-schema";
 export * from "./application-notes-schema";
 export * from "./organization-schema";
+export * from "./workflow-step-schema";

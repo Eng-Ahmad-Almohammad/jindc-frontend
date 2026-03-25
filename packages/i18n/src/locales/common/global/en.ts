@@ -23,6 +23,9 @@ export const globalEn = {
     topics: "No main topics yet. Add your first topic to get started.",
     directorates: "No directorates available. Create your first directorate.",
     departments: "No departments available. Create your first department.",
+    workflows: "No workflows available.",
+    workflowSteps: "No workflow steps available.",
+    auditLogs: "No audit logs available.",
   },
   search: {
     placeholder: "Search...",

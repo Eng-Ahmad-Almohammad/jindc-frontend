@@ -26,6 +26,8 @@ export * from "./event";
 export * from "./reminder";
 export * from "./review-pool";
 export * from "./workflow-audit-log";
+export * from "./system-audit-log";
 export * from "./notification";
 export * from "./citizen-application";
 export * from "./organization";
+export * from "./workflow";

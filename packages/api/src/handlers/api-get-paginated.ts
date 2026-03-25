@@ -20,7 +20,7 @@ export async function apiGetPaginated<ResType>(
         // next
       },
     } = await refineRequest(props);
-    
+
     const response = await fetch(refinedUrl, {
       method: "GET",
       headers: refinedHeaders,

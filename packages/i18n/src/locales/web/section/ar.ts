@@ -13,5 +13,6 @@ export const sectionAr = {
   selectedTable: "الجدول المحدد",
   MetadataTitle: "عرض البيانات وصفية",
   dashboardTitle: "لوحة المعلومات",
+  trendingKpisTitle: "مؤشرات الرسومات البيانية",
   loadingDashboard: "جاري تحميل لوحة المعلومات...",
 };

@@ -1,7 +1,5 @@
 "use client";
 
-import { isAuthorized } from "@/auth";
-import { useAuthStore } from "@/stores";
 import { UserRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { HeroCard } from "@workspace/ui";
@@ -16,6 +14,8 @@ import {
   LayoutTemplate,
   LucideIcon,
   MapPin,
+  ScrollText,
+  Settings,
   Shield,
   UserCircle,
 } from "lucide-react";
@@ -34,7 +34,9 @@ type RouteKey =
   | "roles"
   | "platforms"
   | "applications"
-  | "organization";
+  | "organization"
+  | "servicesSettings"
+  | "auditLogs";
 
 interface RouteConfig {
   key: RouteKey;
@@ -44,23 +46,7 @@ interface RouteConfig {
 
 export function HomePage() {
   const { locale } = useI18n();
-  const { permissionsMatrix } = useAuthStore();
   const { title, routes: routeNames } = locale.user.home;
-
-  const canAccessOrganization = useMemo(
-    () =>
-      isAuthorized({
-        permissions: [
-          "applications.directorate.read_directorate",
-          "applications.directorate.write_directorate",
-          "applications.department.read_department",
-          "applications.department.write_department",
-        ],
-        permissionsMatrix,
-        operation: "or",
-      }),
-    [permissionsMatrix],
-  );
 
   const routeConfigs: RouteConfig[] = useMemo(() => {
     const routes: RouteConfig[] = [
@@ -114,19 +100,25 @@ export function HomePage() {
         route: UserRoutes.APPLICATIONS_PAGE,
         icon: Inbox,
       },
-      ...(canAccessOrganization
-        ? [
-            {
-              key: "organization" as const,
-              route: UserRoutes.ORGANIZATION_PAGE,
-              icon: Building2,
-            },
-          ]
-        : []),
+      {
+        key: "servicesSettings",
+        route: UserRoutes.SERVICES_SETTINGS_DEFAULT_TIMES_PAGE,
+        icon: Settings,
+      },
+      {
+        key: "organization" as const,
+        route: UserRoutes.ORGANIZATION_PAGE,
+        icon: Building2,
+      },
+      {
+        key: "auditLogs",
+        route: UserRoutes.AUDIT_LOGS_PAGE,
+        icon: ScrollText,
+      },
     ];
 
     return routes;
-  }, [canAccessOrganization]);
+  }, []);
 
   const items: RouterCardItem[] = routeConfigs?.map((config) => ({
     key: config.key,

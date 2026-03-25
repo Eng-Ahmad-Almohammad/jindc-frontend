@@ -106,6 +106,10 @@ export enum UserRoutes {
   // note management
   NOTE_MANAGEMENT_PAGE = "/note-management",
 
+  // audit logs
+  AUDIT_LOGS_PAGE = "/audit-logs",
+  AUDIT_LOG_DETAILS_PAGE = "/audit-logs/LOG_ID",
+
   // notifications
   NOTIFICATIONS_PAGE = "/notifications",
 
@@ -117,6 +121,11 @@ export enum UserRoutes {
 
   // applications
   APPLICATIONS_PAGE = "/applications",
+
+  // services settings
+  SERVICES_SETTINGS_DEFAULT_TIMES_PAGE = "/services-settings",
+  SERVICES_SETTINGS_REOPEN_APPLICATIONS_PAGE = "/services-settings/reopen-applications",
+  WORKFLOW_DETAILS_PAGE = "/workflows/WORKFLOW_ID",
 
   // organization
   ORGANIZATION_PAGE = "/org",
