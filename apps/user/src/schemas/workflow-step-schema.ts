@@ -7,7 +7,7 @@ export const workflowStepFormSchema = ({ locale }: { locale: Locale }) =>
     required_days: numberSchema({
       locale,
       type: "positiveInteger",
-    }),
+    }).transform((value) => value?.toString()),
   });
 
 export type WorkflowStepFormSchema = z.infer<

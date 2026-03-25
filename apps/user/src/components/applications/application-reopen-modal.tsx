@@ -1,5 +1,6 @@
 "use client";
 
+import { ReopenTargetStepCard } from "@/components/applications/reopen-target-step-card";
 import {
   useGetWorkflowReopenTargets,
   useReopenWorkflowInstance,
@@ -20,8 +21,6 @@ import { useI18n } from "@workspace/i18n";
 import type { ReviewPoolItem } from "@workspace/types";
 import { PaginationComponent } from "@workspace/ui";
 import React, { useEffect, useState } from "react";
-
-import { ReopenTargetStepCard } from "@/components/applications/reopen-target-step-card";
 
 export function ApplicationReopenModal({
   item,
@@ -59,9 +58,8 @@ export function ApplicationReopenModal({
   const { mutateAsync: reopenInstance, isPending: isSubmitting } =
     useReopenWorkflowInstance();
 
-  const results = data?.data?.results ?? [];
-  const count =
-    data?.count ?? data?.data?.results?.length ?? 0;
+  const results = data?.data ?? [];
+  const count = data?.count ?? data?.data?.length ?? 0;
   const showSkeleton = isPending || isRefetching;
   const isEmpty = !showSkeleton && results.length === 0;
 
@@ -122,7 +120,9 @@ export function ApplicationReopenModal({
               </span>
             </ModalHeader>
             <ModalBody className="gap-4 py-4">
-              <p className="text-sm text-default-600">{reopenModal.selectStep}</p>
+              <p className="text-sm text-default-600">
+                {reopenModal.selectStep}
+              </p>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {showSkeleton &&

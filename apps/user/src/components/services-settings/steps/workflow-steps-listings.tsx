@@ -1,5 +1,6 @@
 "use client";
 
+import { WorkflowStepCard } from "@/components";
 import { useGetWorkflowSteps } from "@/hooks";
 import { Skeleton } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
@@ -7,8 +8,6 @@ import { useI18n } from "@workspace/i18n";
 import { WorkflowStep } from "@workspace/types";
 import { PaginationComponent } from "@workspace/ui";
 import React, { useState } from "react";
-
-import { WorkflowStepCard } from "./workflow-step-card";
 
 export function WorkflowStepsListings({
   workflowId,
@@ -37,7 +36,7 @@ export function WorkflowStepsListings({
           <>
             {Array.from({
               length: paginationLimit.workflowSteps,
-            }).map((_, index) => (
+            })?.map((_, index) => (
               <Skeleton key={index} className="min-h-24 rounded-lg" />
             ))}
           </>

@@ -21,7 +21,7 @@ import { WorkflowStep } from "@workspace/types";
 import { CustomInput } from "@workspace/ui";
 import { useParams } from "next/navigation";
 import React, { useEffect } from "react";
-import { Control, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 
 export function WorkflowStepEditModal({
   step,
@@ -72,7 +72,7 @@ export function WorkflowStepEditModal({
       data: {
         workflow: workflowId as string,
         step: step?.id ?? "",
-        required_days: data.required_days,
+        required_days: Number(data.required_days),
       },
       isCreate,
     });
@@ -119,8 +119,8 @@ export function WorkflowStepEditModal({
         <ModalHeader>{workflowStep.editTitle}</ModalHeader>
 
         <ModalBody className="flex flex-col gap-4">
-          <CustomInput<WorkflowStepFormSchema>
-            control={control as unknown as Control<WorkflowStepFormSchema>}
+          <CustomInput
+            control={control}
             name="required_days"
             label={workflowStep.requiredDays}
             isDisabled={isUpdating || isLoadingDeadlineConfig}

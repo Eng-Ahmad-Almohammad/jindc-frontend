@@ -71,7 +71,7 @@ export function ServicesSettingsHero() {
         selectedKey={selectedKey}
         onSelectionChange={handleSelectionChange}
       >
-        {tabItems.map(({ route, title }) => (
+        {tabItems?.map(({ route, title }) => (
           <Tab key={route} title={title} className="font-bold" />
         ))}
       </Tabs>

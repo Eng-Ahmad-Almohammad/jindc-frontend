@@ -39,13 +39,13 @@ export function AuditLogsListings() {
 
   const results = data?.data?.results ?? [];
   const count = data?.data?.count ?? 0;
-  const isEmpty = !isPending && results.length === 0;
+  const isEmpty = !isPending && results?.length === 0;
   const showSkeleton = isPending || isRefetching;
 
   return (
     <div className="grid grid-cols-1 gap-4 p-5 md:grid-cols-2 lg:grid-cols-3">
       {showSkeleton &&
-        Array.from({ length: pageSize }).map((_, index) => (
+        Array.from({ length: pageSize })?.map((_, index) => (
           <Skeleton key={index} className="min-h-28 rounded-xl" />
         ))}
 

@@ -1,13 +1,12 @@
 "use client";
 
+import { WorkflowCard } from "@/components";
 import { useGetWorkflows } from "@/hooks";
 import { Skeleton } from "@heroui/react";
 import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { PaginationComponent } from "@workspace/ui";
 import React, { useState } from "react";
-
-import { WorkflowCard } from "./workflow-card";
 
 export function WorkflowsListings() {
   const { locale } = useI18n();
@@ -26,9 +25,11 @@ export function WorkflowsListings() {
     <menu className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {(isPending || isRefetching) && (
         <>
-          {Array.from({ length: paginationLimit.workflows }).map((_, index) => (
-            <Skeleton key={index} className="min-h-32 rounded-lg" />
-          ))}
+          {Array.from({ length: paginationLimit.workflows })?.map(
+            (_, index) => (
+              <Skeleton key={index} className="min-h-32 rounded-lg" />
+            ),
+          )}
         </>
       )}
 

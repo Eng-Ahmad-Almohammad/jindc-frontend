@@ -19,11 +19,14 @@ export function AuditLogObjectTable({
   rows: { key: string; value: string }[];
 }) {
   const { locale } = useI18n();
-  const { key: keyLabel, value: valueLabel, noEntries } =
-    locale.user.auditLogs.table;
+  const {
+    key: keyLabel,
+    value: valueLabel,
+    noEntries,
+  } = locale.user.auditLogs.table;
 
   const displayRows =
-    rows.length > 0 ? rows : [{ key: "—", value: noEntries }];
+    rows?.length > 0 ? rows : [{ key: "—", value: noEntries }];
 
   return (
     <div className="flex flex-col gap-2">
@@ -36,8 +39,9 @@ export function AuditLogObjectTable({
           <TableColumn align="center">{keyLabel}</TableColumn>
           <TableColumn align="center">{valueLabel}</TableColumn>
         </TableHeader>
+
         <TableBody emptyContent="—">
-          {displayRows.map((row) => (
+          {displayRows?.map((row) => (
             <TableRow key={row.key}>
               <TableCell className="whitespace-nowrap text-center align-middle font-medium">
                 {row.key}
