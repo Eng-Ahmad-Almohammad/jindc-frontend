@@ -19,7 +19,7 @@ import { CardProps } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
-import { useI18n } from "@workspace/i18n";
+import { localize, useI18n } from "@workspace/i18n";
 import { Role } from "@workspace/types";
 import { ConfirmationModal, cn } from "@workspace/ui";
 import { Eye, Pencil, Trash2 } from "lucide-react";
@@ -35,7 +35,7 @@ export function RoleCard({
   onEdit: (role: Role) => void;
   className?: string;
 } & Omit<CardProps, "role">) {
-  const { locale } = useI18n();
+  const { locale, lang } = useI18n();
   const { push } = useCustomRouter();
   const deleteDisclosure = useDisclosure();
   const { mutateAsync: deleteRole, isPending: isDeleting } = useDeleteRole();
@@ -110,7 +110,7 @@ export function RoleCard({
     });
   };
 
-  if (role?.name === "admin") return null;
+  if (role?.name === "admin" || role?.name_ar === "admin") return null;
 
   return (
     <>
@@ -120,7 +120,10 @@ export function RoleCard({
       >
         <CardHeader className="flex flex-row justify-between items-center gap-2 w-full">
           <div className="flex flex-col gap-2">
-            <h3 className="text-start text-xl font-semibold">{role.name}</h3>
+            <h3 className="text-start text-xl font-semibold">
+              {localize({ key: "name", lang, object: role })}
+            </h3>
+
             {role.description && (
               <p className="text-sm text-default-500 line-clamp-2">
                 {role.description}

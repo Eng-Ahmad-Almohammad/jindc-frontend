@@ -3,7 +3,7 @@
 import { isAuthorized } from "@/auth";
 import { useAuthStore } from "@/stores";
 import { Button, Chip } from "@heroui/react";
-import { useI18n } from "@workspace/i18n";
+import { localize, useI18n } from "@workspace/i18n";
 import { Role } from "@workspace/types";
 import { HeroCard } from "@workspace/ui";
 import React, { Fragment, useMemo } from "react";
@@ -19,7 +19,7 @@ export function RolesHero({
   assignPermissionsOnOpen: () => void;
   setEditingRole: (role: Role | null) => void;
 }) {
-  const { locale } = useI18n();
+  const { locale, lang } = useI18n();
   const { permissionsMatrix } = useAuthStore();
 
   const { rolesSettings } = locale.user.usersSettings;
@@ -71,7 +71,9 @@ export function RolesHero({
         }
       >
         <div className="flex items-center gap-2">
-          <h1 className="text-xl font-bold text-brand-steel">{role?.name}</h1>
+          <h1 className="text-xl font-bold text-brand-steel">
+            {localize({ key: "name", lang, object: role })}
+          </h1>
 
           <Chip
             color={role?.is_active ? "success" : "default"}

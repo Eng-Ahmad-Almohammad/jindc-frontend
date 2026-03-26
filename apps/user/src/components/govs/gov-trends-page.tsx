@@ -52,6 +52,7 @@ export function GovTrendsPage() {
       placements: [
         {
           id: governorate?.id,
+          gov_code: governorate?.code,
           name:
             localize({ key: "name", lang, object: governorate }) ?? undefined,
         },

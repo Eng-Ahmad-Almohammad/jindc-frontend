@@ -10,13 +10,15 @@ import { AvailableTrendingKpiPlacement } from "@workspace/types";
 
 export function useGetAvailableTrendingKpiPlacements({
   place_type,
+  gov_code,
 }: {
   place_type?: "main" | "gov" | "topic" | "section";
+  gov_code?: string;
 }) {
   const { lang } = useI18n();
 
   return useQuery<CustomResponse<AvailableTrendingKpiPlacement>>({
-    queryKey: ["GetAvailableTrendingKpiPlacements", place_type],
+    queryKey: ["GetAvailableTrendingKpiPlacements", place_type, gov_code],
     queryFn: async () => {
       const placements = await apiGet<AvailableTrendingKpiPlacement>({
         baseUrl: BASE_BACKEND_API,
@@ -24,6 +26,7 @@ export function useGetAvailableTrendingKpiPlacements({
         lang,
         params: {
           ...(place_type ? { place_type } : {}),
+          ...(gov_code ? { gov_code } : {}),
         },
       });
 

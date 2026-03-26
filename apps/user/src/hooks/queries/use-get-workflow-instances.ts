@@ -17,7 +17,7 @@ export function useGetWorkflowInstances({
 }: {
   limit?: number;
   offset?: number;
-  application_state: "open" | "closed";
+  application_state?: "open" | "closed";
   enabled?: boolean;
 }) {
   const { lang } = useI18n();

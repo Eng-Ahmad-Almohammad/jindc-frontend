@@ -16,7 +16,11 @@ import { useQueryClient } from "@tanstack/react-query";
 import { CustomResponse } from "@workspace/api";
 import { useI18n } from "@workspace/i18n";
 import { Role } from "@workspace/types";
-import { CustomCheckbox, CustomInput, CustomTextarea } from "@workspace/ui";
+import {
+  CustomCheckbox,
+  CustomTextarea,
+  MultilingualInput,
+} from "@workspace/ui";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
@@ -44,6 +48,7 @@ export function RoleFormModal({
     resolver: zodResolver(roleFormSchema({ locale })),
     defaultValues: {
       name: "",
+      name_ar: "",
       description: "",
       is_protected: false,
       is_active: true,
@@ -54,16 +59,17 @@ export function RoleFormModal({
   useEffect(() => {
     if (isOpen && role && action === "update") {
       reset({
-        name: role.name ?? "",
-        description: role.description ?? "",
+        ...role,
         is_protected: role.is_protected ?? false,
         is_active: role.is_active ?? true,
         one_user_only: role.one_user_only ?? false,
       });
     }
+
     if (isOpen && action === "create") {
       reset({
         name: "",
+        name_ar: "",
         description: "",
         is_protected: false,
         is_active: true,
@@ -141,11 +147,18 @@ export function RoleFormModal({
         </ModalHeader>
 
         <ModalBody className="flex flex-col gap-4">
-          <CustomInput
+          <MultilingualInput
             control={control}
-            name="name"
+            nameAr="name_ar"
+            nameEn="name"
             label={roleFormModal.name}
-            isDisabled={isSubmitting}
+            isRequiredAr
+            isRequiredEn
+            inputType="input"
+            inputProps={{
+              maxLength: 255,
+            }}
+            withCounter
           />
 
           <CustomTextarea

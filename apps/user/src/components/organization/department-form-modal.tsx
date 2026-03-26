@@ -11,15 +11,16 @@ import {
   ModalFooter,
   ModalHeader,
   ModalProps,
+  Switch,
   addToast,
 } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { Department } from "@workspace/types";
-import { CustomCheckbox, MultilingualInput } from "@workspace/ui";
+import { MultilingualInput } from "@workspace/ui";
 import React, { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 
 export function DepartmentFormModal({
   department,
@@ -130,13 +131,22 @@ export function DepartmentFormModal({
             withCounter
           />
 
-          <CustomCheckbox
+          <Controller
             control={control}
             name="is_active"
-            isDisabled={isSubmitting}
-          >
-            {form.isActive}
-          </CustomCheckbox>
+            render={({ field: { value, onChange } }) => (
+              <div className="flex items-center gap-2">
+                <Switch
+                  isSelected={value}
+                  onValueChange={onChange}
+                  isDisabled={isSubmitting}
+                />
+                <span className="text-sm text-default-500">
+                  {value ? form.isActive : form.inactive}
+                </span>
+              </div>
+            )}
+          />
         </ModalBody>
 
         <ModalFooter>

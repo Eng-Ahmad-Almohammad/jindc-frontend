@@ -4,7 +4,7 @@ import { isAuthorized } from "@/auth";
 import { AssignRolesModal } from "@/components";
 import { useGetUserDetails } from "@/hooks";
 import { useAuthStore } from "@/stores";
-import { Button, Skeleton } from "@heroui/react";
+import { Button, Divider, Skeleton } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { HeroCard, UnauthorizedAlert } from "@workspace/ui";
@@ -21,8 +21,8 @@ export function UserDetailsPage() {
   const assignRolesDisclosure = useDisclosure();
   const { userDetails } = locale.user.usersSettings;
 
-  const permissionsByRole = useMemo(
-    () =>
+  const { permissionsByRole, roles } = useMemo(() => {
+    const permissionsByRole =
       user?.data?.effective_permissions?.reduce<
         Record<string, { code: string; description: string }[]>
       >((acc, permission) => {
@@ -42,11 +42,13 @@ export function UserDetailsPage() {
         });
 
         return acc;
-      }, {}) ?? {},
-    [user?.data?.effective_permissions, lang, userDetails.systemAdmin],
-  );
+      }, {}) || {};
+
+    return { permissionsByRole, roles: user?.data?.roles ?? [] };
+  }, [user, lang, userDetails]);
 
   const hasPermissions = Object.keys(permissionsByRole).length > 0;
+  const hasRoles = roles.length > 0;
 
   const { canAssignRoles, canReadPermissions, canReadUsers } = useMemo(
     () => ({
@@ -150,6 +152,24 @@ export function UserDetailsPage() {
                 ),
               )}
             </div>
+          )}
+
+          <Divider />
+
+          <h2 className="text-lg font-bold">{userDetails.roles}</h2>
+
+          {!hasRoles && (
+            <p className="text-default-500">{userDetails.noRoles}</p>
+          )}
+
+          {roles.length > 0 && (
+            <ul className="flex flex-col gap-1 list-disc list-inside">
+              {roles.map((role) => (
+                <li key={role?.id} className="text-sm">
+                  {localize({ key: "name", lang, object: role })}
+                </li>
+              ))}
+            </ul>
           )}
         </>
       )}

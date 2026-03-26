@@ -14,7 +14,7 @@ import { UserRoutes } from "@workspace/constants";
 import { useSearchParamsHandler } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent } from "@workspace/ui";
-import { Bookmark, CircleCheck, HelpCircle, Inbox } from "lucide-react";
+import { Bookmark, HelpCircle, Inbox } from "lucide-react";
 import React, { useMemo } from "react";
 
 export function ApplicationLanding() {
@@ -65,10 +65,7 @@ export function ApplicationLanding() {
   });
 
   const { data: inquiriesData, isPending: isInquiriesPending } =
-    useGetWorkflowInstances({ application_state: "open" });
-
-  const { data: completedData, isPending: isCompletedPending } =
-    useGetWorkflowInstances({ application_state: "closed" });
+    useGetWorkflowInstances({});
 
   const submittedCount =
     reviewPoolData?.count ?? reviewPoolData?.data?.results?.length ?? 0;
@@ -76,32 +73,20 @@ export function ApplicationLanding() {
     assignedPoolData?.count ?? assignedPoolData?.data?.results?.length ?? 0;
   const inquiriesCount =
     inquiriesData?.count ?? inquiriesData?.data?.results?.length ?? 0;
-  const completedCount =
-    completedData?.count ?? completedData?.data?.results?.length ?? 0;
 
   const poolItems = useMemo(() => {
     if (selectedTab === ApplicationsStatus.Inquiries) {
       return inquiriesData?.data?.results ?? [];
-    }
-    if (selectedTab === ApplicationsStatus.Completed) {
-      return completedData?.data?.results ?? [];
     }
     const data =
       selectedTab === ApplicationsStatus.Picked
         ? assignedPoolData
         : reviewPoolData;
     return data?.data?.results ?? [];
-  }, [
-    selectedTab,
-    assignedPoolData,
-    reviewPoolData,
-    inquiriesData,
-    completedData,
-  ]);
+  }, [selectedTab, assignedPoolData, reviewPoolData, inquiriesData]);
 
   const variant = useMemo(() => {
     if (selectedTab === ApplicationsStatus.Inquiries) return "inquiries";
-    if (selectedTab === ApplicationsStatus.Completed) return "completed";
     return selectedTab === ApplicationsStatus.Picked
       ? "assigned"
       : "review-pool";
@@ -110,11 +95,9 @@ export function ApplicationLanding() {
   const isPending =
     selectedTab === ApplicationsStatus.Inquiries
       ? isInquiriesPending
-      : selectedTab === ApplicationsStatus.Completed
-        ? isCompletedPending
-        : selectedTab === ApplicationsStatus.Picked
-          ? isAssignedPending
-          : isReviewPoolPending;
+      : selectedTab === ApplicationsStatus.Picked
+        ? isAssignedPending
+        : isReviewPoolPending;
 
   const applicationTypesFilter = useMemo(
     () => [
@@ -156,19 +139,13 @@ export function ApplicationLanding() {
         count: pickedCount,
       },
       {
-        key: ApplicationsStatus.Completed,
-        title: tabs.completedApplications,
-        icon: <CircleCheck className="size-4" />,
-        count: completedCount,
-      },
-      {
         key: ApplicationsStatus.Inquiries,
         title: tabs.inquiries,
         icon: <HelpCircle className="size-4" />,
         count: inquiriesCount,
       },
     ];
-  }, [tabs, submittedCount, pickedCount, inquiriesCount, completedCount]);
+  }, [tabs, submittedCount, pickedCount, inquiriesCount]);
 
   return (
     <div className="p-10">
