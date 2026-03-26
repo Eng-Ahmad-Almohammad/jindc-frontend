@@ -11,6 +11,26 @@ export type CitizenApplicationStatus =
   | "failed"
   | "archived";
 
+export type CitizenApplicationOutputAttachment = {
+  id: string;
+  file: string;
+  created_at: string;
+};
+
+export type CitizenApplicationOutput = {
+  id: string;
+  output_text: string;
+  attachments: CitizenApplicationOutputAttachment[];
+  created_at: string;
+  updated_at: string;
+};
+
+export type CitizenApplicationCreatedBy = {
+  email: string;
+  full_name: string;
+  phone_number: string;
+};
+
 export type CitizenApplication = {
   id: string;
   application_number: string;
@@ -18,7 +38,7 @@ export type CitizenApplication = {
   service?: InstructionService;
   reason: string;
   terms_accepted: boolean;
-  proof_document: string;
+  proof_document?: string | null;
   service_instruction: string;
   service_instruction_text_en: string;
   service_instruction_text_ar: string;
@@ -29,6 +49,11 @@ export type CitizenApplication = {
   directorate: string;
   directorate_name_en: string;
   directorate_name_ar: string;
+  department?: string;
+  department_name_en?: string;
+  department_name_ar?: string;
+  output?: CitizenApplicationOutput | null;
+  created_by?: CitizenApplicationCreatedBy | null;
 };
 
 export type MyApplicationsParams = {

@@ -53,8 +53,6 @@ export function DirectoratesListings() {
   const count = data?.data?.count ?? 0;
   const isEmpty = !isPending && !isRefetching && results.length === 0;
 
-  if (!canReadDirectorate && !canWriteDirectorate) return <UnauthorizedAlert />;
-
   const isActiveOptions = [
     { key: "all", label: locale.common.global.workflowStatus?.label ?? "All" },
     {
@@ -66,6 +64,8 @@ export function DirectoratesListings() {
       label: locale.user.usersSettings.rolesSettings.roleCard.inactive,
     },
   ];
+
+  if (!canReadDirectorate && !canWriteDirectorate) return <UnauthorizedAlert />;
 
   return (
     <div className="flex flex-col gap-4">
@@ -82,6 +82,7 @@ export function DirectoratesListings() {
                 placeholder: locale.common.global.search?.placeholder,
               }}
             />
+
             <Filter
               paramKey="is_active"
               type="select"
@@ -94,6 +95,7 @@ export function DirectoratesListings() {
                 placeholder: locale.user.usersSettings.filters.isActive,
               }}
             />
+
             {canWriteDirectorate && (
               <Button
                 size="sm"

@@ -5,9 +5,14 @@ import { AuditLogListCard } from "@/components/audit-logs/audit-log-list-card";
 import { useGetAuditLogs } from "@/hooks";
 import { useAuthStore } from "@/stores";
 import { Skeleton } from "@heroui/react";
+import { Filter, useFilters } from "@js-empire/emperor-ui";
 import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { PaginationComponent, UnauthorizedAlert } from "@workspace/ui";
+import {
+  HeroCard,
+  PaginationComponent,
+  UnauthorizedAlert,
+} from "@workspace/ui";
 import React, { useMemo, useState } from "react";
 
 export function AuditLogsListings() {
@@ -15,6 +20,7 @@ export function AuditLogsListings() {
   const pageSize = paginationLimit.auditLogs;
   const { locale } = useI18n();
   const { permissionsMatrix } = useAuthStore();
+  const { filters } = useFilters<{ search?: string }>();
   const { empty } = locale.common.global;
   const { emptyList } = locale.user.auditLogs;
 
@@ -31,33 +37,55 @@ export function AuditLogsListings() {
     page,
     pageSize,
     enabled: canReadAuditLogs,
+    search: filters?.search,
   });
-
-  if (!canReadAuditLogs) {
-    return <UnauthorizedAlert />;
-  }
 
   const results = data?.data?.results ?? [];
   const count = data?.data?.count ?? 0;
   const isEmpty = !isPending && results?.length === 0;
   const showSkeleton = isPending || isRefetching;
 
+  if (!canReadAuditLogs) return <UnauthorizedAlert />;
+
   return (
-    <div className="grid grid-cols-1 gap-4 p-5 md:grid-cols-2 lg:grid-cols-3">
-      {showSkeleton &&
-        Array.from({ length: pageSize })?.map((_, index) => (
-          <Skeleton key={index} className="min-h-28 rounded-xl" />
-        ))}
+    <div className="flex flex-col gap-4">
+      <HeroCard
+        endContent={
+          <section className="flex w-full flex-wrap items-end justify-end gap-5">
+            <Filter
+              paramKey="search"
+              type="search"
+              className="w-fit min-w-[180px]"
+              searchProps={{
+                size: "sm",
+                label: locale.common.global.search?.placeholder,
+                placeholder: locale.common.global.search?.placeholder,
+              }}
+            />
+          </section>
+        }
+      >
+        <h1 className="text-xl font-bold text-brand-steel">
+          {locale.user.auditLogs.breadcrumbs.auditLogs}
+        </h1>
+      </HeroCard>
 
-      {!showSkeleton && isEmpty && (
-        <p className="col-span-full mx-auto my-10 text-default-500">
-          {empty?.auditLogs ?? emptyList}
-        </p>
-      )}
+      <div className="grid grid-cols-1 gap-4 p-5 md:grid-cols-2 lg:grid-cols-3">
+        {showSkeleton &&
+          Array.from({ length: pageSize })?.map((_, index) => (
+            <Skeleton key={index} className="min-h-28 rounded-xl" />
+          ))}
 
-      {!showSkeleton &&
-        !isEmpty &&
-        results?.map((log) => <AuditLogListCard key={log.id} log={log} />)}
+        {!showSkeleton && isEmpty && (
+          <p className="col-span-full mx-auto my-10 text-default-500">
+            {empty?.auditLogs ?? emptyList}
+          </p>
+        )}
+
+        {!showSkeleton &&
+          !isEmpty &&
+          results?.map((log) => <AuditLogListCard key={log.id} log={log} />)}
+      </div>
 
       <PaginationComponent
         totalRecords={count}

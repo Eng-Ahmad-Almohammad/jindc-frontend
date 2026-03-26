@@ -1,16 +1,16 @@
 "use client";
 
 import { LandingHero } from "@/components";
-import { getMediaFileDownloadUrl } from "@/constants";
-import { Button } from "@heroui/react";
+import { ApplicationDetailsBody } from "@/components/my-applications/application-details-body";
+import type { WebApplicationDetailsLabels } from "@/types/web-application-details-labels";
+import { Card, CardBody, CardHeader, Divider } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
-import { useI18n } from "@workspace/i18n";
+import { type Lang, localize, useI18n } from "@workspace/i18n";
 import { CitizenApplication } from "@workspace/types";
 import { ApplicationStatusChip, BreadcrumbsComponent } from "@workspace/ui";
-import { Download } from "lucide-react";
 import { useSession } from "next-auth/react";
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 
 export function ApplicationDetails({
   application,
@@ -19,9 +19,10 @@ export function ApplicationDetails({
   application: CitizenApplication | null;
   hideHero?: boolean;
 }) {
-  const { locale } = useI18n();
-  const { breadcrumbs, applicationDetails } = locale.web.applications;
-  const { title, reason, downloadAttachment } = applicationDetails;
+  const { locale, lang, dir } = useI18n();
+  const { breadcrumbs, statisticalDataRequest } = locale.web.applications;
+  const appLabels = locale.web.applications
+    .applicationDetails as WebApplicationDetailsLabels;
 
   const { data: session, status } = useSession();
   const { push } = useCustomRouter();
@@ -47,83 +48,109 @@ export function ApplicationDetails({
     },
   ];
 
+  const reasonDisplay = useMemo(() => {
+    if (!application?.reason) {
+      return null;
+    }
+    const options = statisticalDataRequest.form.reasonOptions;
+    if (application.reason in options) {
+      return options[application.reason as keyof typeof options];
+    }
+    return application.reason;
+  }, [application?.reason, statisticalDataRequest.form.reasonOptions]);
+
+  const { serviceLabel, departmentName, directorateName } = useMemo(() => {
+    return {
+      serviceLabel:
+        localize({
+          lang: lang as Lang,
+          object: application,
+          key: "service_instruction_text",
+        }) || "",
+      directorateName:
+        localize({
+          lang: lang as Lang,
+          object: application,
+          key: "directorate_name",
+        }) || "",
+      departmentName:
+        localize({
+          lang: lang as Lang,
+          object: application,
+          key: "department_name",
+        }) || "",
+    };
+  }, [application, lang]);
+
   if (status !== "authenticated") {
     return null;
   }
 
+  const dateOpts: Intl.DateTimeFormatOptions = {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  };
+
+  const createdAtLabel = locale.web.applications.myApplications.table.createdAt;
+
   const content = (
     <section
+      dir={dir}
+      lang={lang}
       className={
         hideHero
-          ? "flex flex-col gap-6 w-full"
-          : "flex flex-col gap-6 lg:w-[83vw] pb-10 px-13 lg:px-0 mx-auto rounded-lg w-full max-w-7xl"
+          ? "flex w-full flex-col gap-6"
+          : "mx-auto flex w-full max-w-7xl flex-col gap-6 rounded-lg px-13 pb-10 lg:w-[83vw] lg:px-0"
       }
     >
       {!hideHero && <BreadcrumbsComponent crumbs={crumbs} className="my-6" />}
 
-      <div className="rounded-2xl shadow-md bg-white dark:bg-dark-gray-2 p-6">
-        <h1 className="text-xl font-bold mb-6">{title}</h1>
+      <Card
+        dir={dir}
+        className="overflow-hidden border border-default-200 shadow-lg dark:border-default-100"
+      >
+        <CardHeader className="flex flex-col gap-4 bg-linear-to-br from-primary-50/80 to-transparent px-6 py-6 dark:from-primary-950/40 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex flex-col gap-1">
+            <h1 className="text-xl font-bold text-foreground sm:text-2xl">
+              {appLabels.title}
+            </h1>
+            {application ? (
+              <>
+                <p className="text-xs font-medium uppercase tracking-wide text-default-500">
+                  {appLabels.applicationNumber}
+                </p>
+                <p className="font-mono text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                  {application.application_number || "—"}
+                </p>
+              </>
+            ) : null}
+          </div>
+          {application?.status ? (
+            <div className="shrink-0 pt-1">
+              <ApplicationStatusChip status={application.status} />
+            </div>
+          ) : null}
+        </CardHeader>
+
+        <Divider />
 
         {application ? (
-          <div className="flex flex-col gap-2">
-            <p>
-              <span className="font-medium text-default-500">
-                {applicationDetails.applicationNumber}:{" "}
-              </span>
-              {application?.application_number || "-"}
-            </p>
-
-            <p className="flex items-center gap-2">
-              <span className="font-medium text-default-500">
-                {locale.web.applications.myApplications.table.status}:{" "}
-              </span>
-              {application.status ? (
-                <ApplicationStatusChip status={application.status} />
-              ) : (
-                "-"
-              )}
-            </p>
-
-            <p>
-              <span className="font-medium text-default-500">
-                {locale.web.applications.myApplications.table.createdAt}:{" "}
-              </span>
-              {application.created_at
-                ? new Date(application.created_at).toLocaleDateString()
-                : "-"}
-            </p>
-
-            {application.reason && (
-              <p>
-                <span className="font-medium text-default-500">{reason}: </span>
-                {application.reason}
-              </p>
-            )}
-
-            {application.proof_document && (
-              <div className="flex flex-col gap-2">
-                <span className="font-medium text-default-500">
-                  {applicationDetails.attachment}:
-                </span>
-                <Button
-                  size="sm"
-                  color="primary"
-                  variant="solid"
-                  as="a"
-                  href={getMediaFileDownloadUrl(application.proof_document)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  startContent={<Download className="size-4" />}
-                >
-                  {downloadAttachment}
-                </Button>
-              </div>
-            )}
-          </div>
+          <ApplicationDetailsBody
+            application={application}
+            reasonDisplay={reasonDisplay}
+            serviceLabel={serviceLabel}
+            directorateName={directorateName}
+            departmentName={departmentName}
+            createdAtLabel={createdAtLabel}
+            dateOpts={dateOpts}
+          />
         ) : (
-          <p className="text-default-500">-</p>
+          <CardBody className="px-4 py-6 sm:px-6">
+            <p className="py-8 text-center text-default-500">—</p>
+          </CardBody>
         )}
-      </div>
+      </Card>
     </section>
   );
 
@@ -132,7 +159,11 @@ export function ApplicationDetails({
   }
 
   return (
-    <section className="flex w-full flex-col gap-4 items-center">
+    <section
+      dir={dir}
+      lang={lang}
+      className="flex w-full flex-col items-center gap-4"
+    >
       <LandingHero />
       {content}
     </section>

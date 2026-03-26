@@ -76,11 +76,20 @@ export function UpdateKpiModal({ isDetailsKpi }: { isDetailsKpi?: boolean }) {
   const onSubmit = async (
     data: UpdateKPIFormSchema & UpdateDetailsKPIFormSchema,
   ) => {
-    const { placements, ...rest } = data;
+    const { placements, refresh_period, periodic_duration, ...rest } = data;
 
     const response = await updateKPI({
       kpiId: selectedKpi?.id ?? "",
-      data: rest,
+      data: {
+        ...rest,
+        ...(refresh_period === "year"
+          ? {
+              current_year: Number(periodic_duration),
+            }
+          : {
+              current_quarter: Number(periodic_duration),
+            }),
+      },
       isDetailsKpi,
     });
 

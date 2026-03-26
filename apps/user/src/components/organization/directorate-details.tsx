@@ -15,7 +15,11 @@ import { Filter, useFilters } from "@js-empire/emperor-ui";
 import { paginationLimit } from "@workspace/constants";
 import { localize, useI18n } from "@workspace/i18n";
 import { Department } from "@workspace/types";
-import { HeroCard, PaginationComponent, UnauthorizedAlert } from "@workspace/ui";
+import {
+  HeroCard,
+  PaginationComponent,
+  UnauthorizedAlert,
+} from "@workspace/ui";
 import { Building2, Pencil, Plus } from "lucide-react";
 import { useParams } from "next/navigation";
 import React, { useMemo, useState } from "react";
@@ -90,8 +94,6 @@ export function DirectorateDetails() {
 
   const { empty } = locale.common.global;
 
-  if (!canReadDirectorate && !canReadDepartment) return <UnauthorizedAlert />;
-
   const isActiveOptions = [
     { key: "all", label: locale.common.global.workflowStatus?.label ?? "All" },
     {
@@ -103,6 +105,8 @@ export function DirectorateDetails() {
       label: locale.user.usersSettings.rolesSettings.roleCard.inactive,
     },
   ];
+
+  if (!canReadDirectorate && !canReadDepartment) return <UnauthorizedAlert />;
 
   return (
     <div className="flex flex-col gap-4 p-5">

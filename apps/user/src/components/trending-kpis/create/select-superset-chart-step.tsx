@@ -18,6 +18,7 @@ export function SelectSupersetChartStep() {
   const {
     appendToTrendingKpiDraft,
     trendingKpiDraft,
+    isSafeToNavigate,
     setIsSafeToNavigate,
     removeFromTrendingKpiDraft,
   } = useTrendingKPIsStore();
@@ -32,7 +33,7 @@ export function SelectSupersetChartStep() {
         trendingKpiDraft?.place === "gov" ? "topic" : trendingKpiDraft?.place,
     });
 
-  const { control, watch } = useForm({
+  const { control } = useForm({
     mode: "all",
     resolver: zodResolver(createTrendingKPISchema({ locale })),
     defaultValues: {
@@ -46,12 +47,9 @@ export function SelectSupersetChartStep() {
     },
   });
 
-  const supersetChartId = watch("superset_chart_id");
-  const supersetChartName = watch("superset_chart_name");
-  const sectionPlacements = watch("section_placements");
-  const topicPlacements = watch("topic_placements");
-
   const { addNewKPI } = locale.user.kpis;
+
+  const firstTopicPlacementId = trendingKpiDraft?.topic_placements?.[0]?.id;
 
   useEffect(() => {
     const hasSelectedPlacePlacement =
@@ -59,17 +57,25 @@ export function SelectSupersetChartStep() {
         ? (trendingKpiDraft?.topic_placements?.length || 0) > 0
         : true;
 
-    if (
-      trendingKpiDraft?.superset_chart_id &&
-      trendingKpiDraft?.superset_chart_name &&
-      hasSelectedPlacePlacement
-    ) {
-      setIsSafeToNavigate(true);
-    } else {
-      setIsSafeToNavigate(false);
+    const nextSafe =
+      Boolean(
+        trendingKpiDraft?.superset_chart_id &&
+          trendingKpiDraft?.superset_chart_name &&
+          hasSelectedPlacePlacement,
+      );
+
+    if (nextSafe !== isSafeToNavigate) {
+      setIsSafeToNavigate(nextSafe);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [supersetChartId, supersetChartName, sectionPlacements, topicPlacements]);
+  }, [
+    trendingKpiDraft?.superset_chart_id,
+    trendingKpiDraft?.superset_chart_name,
+    trendingKpiDraft?.place,
+    trendingKpiDraft?.topic_placements?.length,
+    firstTopicPlacementId,
+    isSafeToNavigate,
+    setIsSafeToNavigate,
+  ]);
 
   return (
     <section className="w-full flex flex-col gap-5">

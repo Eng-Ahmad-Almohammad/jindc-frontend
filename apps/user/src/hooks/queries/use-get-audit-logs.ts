@@ -7,20 +7,25 @@ import { CustomPaginatedSupersetResponse } from "@workspace/api";
 import { BackendEndpoints, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { SystemAuditLog } from "@workspace/types";
+import { useSearchParams } from "next/navigation";
 
 export function useGetAuditLogs({
   page = 1,
   pageSize = paginationLimit.auditLogs,
   enabled = true,
+  search,
 }: {
   page?: number;
   pageSize?: number;
   enabled?: boolean;
+  search?: string;
 } = {}) {
   const { lang } = useI18n();
+  const searchParams = useSearchParams();
+  const searchParam = search ?? searchParams.get("search") ?? undefined;
 
   return useQuery<CustomPaginatedSupersetResponse<SystemAuditLog>>({
-    queryKey: ["GetAuditLogs", page, pageSize],
+    queryKey: ["GetAuditLogs", page, pageSize, searchParam],
     enabled,
     queryFn: async () => {
       const response = await apiGetPaginated<SystemAuditLog>({
@@ -30,6 +35,7 @@ export function useGetAuditLogs({
         params: {
           limit: pageSize,
           offset: (page - 1) * pageSize,
+          ...(searchParam ? { search: searchParam } : {}),
         },
       });
 
