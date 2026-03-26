@@ -4,7 +4,7 @@ import { useGetCategories } from "@/hooks";
 import { Button, DatePicker, Input, Select, SelectItem } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { Category } from "@workspace/types";
-import { RotateCcw, Search } from "lucide-react";
+import { FileSpreadsheet, RotateCcw, Search } from "lucide-react";
 import React, { ComponentProps, useState } from "react";
 
 export type SearchItems = {
@@ -17,13 +17,17 @@ export type SearchItems = {
 
 export function SearchBanner({
   onSearch,
+  onExportExcel,
+  isExportDisabled,
 }: {
   onSearch: (items: SearchItems) => void;
+  onExportExcel?: () => void;
+  isExportDisabled?: boolean;
 }) {
   const { data: categoriesData } = useGetCategories();
   const categories = categoriesData?.data || [];
   const { locale, lang } = useI18n();
-  const { search, status } = locale.user.noteManagement;
+  const { search, status, exportToExcel } = locale.user.noteManagement;
 
   const [searchItems, setSearchItems] = useState<SearchItems>({
     textSearch: "",
@@ -165,6 +169,18 @@ export function SearchBanner({
           startContent={<RotateCcw className="size-5" />}
           isIconOnly
         />
+
+        {onExportExcel && (
+          <Button
+            color="secondary"
+            size="md"
+            onPress={onExportExcel}
+            isDisabled={isExportDisabled}
+            startContent={<FileSpreadsheet className="size-5" />}
+            isIconOnly
+            aria-label={exportToExcel}
+          />
+        )}
       </div>
     </div>
   );

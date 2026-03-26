@@ -7,14 +7,16 @@ import { useAuthStore } from "@/stores";
 import { UserRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent, UnauthorizedAlert } from "@workspace/ui";
+import { exportNotesToExcel } from "@/utils";
 import { formatDateForAPI } from "@workspace/utils";
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 
 export function NotesLanding() {
   const [page, setPage] = useState(1);
   const { locale } = useI18n();
   const { permissionsMatrix } = useAuthStore();
-  const { breadcrumbs } = locale.user.noteManagement;
+  const { breadcrumbs, tableHeader } = locale.user.noteManagement;
+  const statusLabels = locale.user.noteManagement.status;
 
   const crumbs = [
     {
@@ -58,13 +60,28 @@ export function NotesLanding() {
     category: activeSearchFilters.typeSearch || undefined,
   });
 
-  const notes = feedback?.data?.results || [];
+  const feedbackResults = feedback?.data?.results;
+  const notes = useMemo(
+    () => feedbackResults ?? [],
+    [feedbackResults],
+  );
   const count = feedback?.data?.count ?? 0;
 
   const handleSearch = (items: SearchItems) => {
     setActiveSearchFilters(items);
     setPage(1);
   };
+
+  const handleExportExcel = useCallback(() => {
+    exportNotesToExcel({
+      notes,
+      headers: tableHeader,
+      getStatusLabel: (s) =>
+        s in statusLabels
+          ? statusLabels[s as keyof typeof statusLabels]
+          : s,
+    });
+  }, [notes, statusLabels, tableHeader]);
 
   const canReadFeedback = useMemo(
     () =>
@@ -87,7 +104,11 @@ export function NotesLanding() {
 
       {canReadFeedback && (
         <div className="items-center space-y-4  rounded-2xl  shadow-md bg-white dark:bg-dark-gray-2">
-          <SearchBanner onSearch={handleSearch} />
+          <SearchBanner
+            onSearch={handleSearch}
+            onExportExcel={handleExportExcel}
+            isExportDisabled={notes.length === 0}
+          />
 
           <NotesTable
             notes={notes}

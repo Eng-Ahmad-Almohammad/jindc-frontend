@@ -4,6 +4,7 @@ export const noteManagementAr = {
     home: "الصفحة الرئيسية",
     noteManagement: "إدارة الملاحظات",
   },
+  exportToExcel: "تصدير إلى Excel",
   tableHeader: {
     id: " رقم الملاحظة",
     category: "نوع الملاحظة ",
@@ -12,6 +13,7 @@ export const noteManagementAr = {
     date: "تاريخ الارسال",
     status: "حالة الملاحظة",
     email: "البريد الإلكتروني",
+    reply: "الرد",
   },
   sendNote: {
     noteText: "نص الملاحظة",
