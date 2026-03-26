@@ -17,6 +17,8 @@ export const authEn = {
     password: "Password",
     passwordConfirmation: "Confirm Password",
     captcha: "I'm not a robot",
+    captchaValue: "Captcha code",
+    refreshCaptcha: "Refresh captcha",
     acceptTerms: "I accept the terms and conditions and privacy policy",
     passwordStrengthLabel: "Password strength",
     passwordStrengthLevels: {

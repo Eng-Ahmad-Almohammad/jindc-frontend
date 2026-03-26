@@ -17,6 +17,8 @@ export const authAr = {
     password: "كلمة المرور",
     passwordConfirmation: "تأكيد كلمة المرور",
     captcha: "أنا لست روبوتاً",
+    captchaValue: "رمز التحقق",
+    refreshCaptcha: "تحديث رمز التحقق",
     acceptTerms: "أوافق على الشروط والأحكام وسياسة الخصوصية",
     passwordStrengthLabel: "قوة كلمة المرور",
     passwordStrengthLevels: {
