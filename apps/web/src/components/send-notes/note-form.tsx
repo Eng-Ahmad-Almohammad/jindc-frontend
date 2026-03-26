@@ -9,19 +9,38 @@ import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { SelectOption } from "@workspace/types";
 import { CustomDropdown, CustomInput, CustomTextarea } from "@workspace/ui";
-import React from "react";
+import { useSession } from "next-auth/react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 export function NoteForm() {
   const { locale, lang } = useI18n();
   const { push } = useCustomRouter();
-
+  const { data: session } = useSession();
+  const user = session?.user;
   const { errorMessages, toastMessages } = locale.web.sendNotes;
 
-  const { control, handleSubmit, watch } = useForm<NotesSchema>({
+  const { control, handleSubmit, watch, reset } = useForm<NotesSchema>({
     mode: "all",
     resolver: zodResolver(notesSchema({ errorMessages })),
+    defaultValues: {
+      name: "",
+      email: "",
+      subject: "",
+      feedback: "",
+      category: "",
+    },
   });
+
+  useEffect(() => {
+    if (!user) return;
+
+    reset((prev) => ({
+      ...prev,
+      name: user.full_name ?? prev.name,
+      email: user.email ?? prev.email,
+    }));
+  }, [user, reset]);
   const { data: categories } = useGetCategories();
   const { name, email, subject, noteText, send, cancel, subjectType } =
     locale.web.sendNotes;
