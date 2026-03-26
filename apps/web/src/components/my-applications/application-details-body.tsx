@@ -184,7 +184,7 @@ export function ApplicationDetailsBody({
               </div>
             ) : null}
 
-            {application.output.attachments &&
+            {application?.output?.attachments &&
             application.output.attachments.length > 0 ? (
               <div className="flex w-full flex-col items-start gap-2">
                 <p className="w-full text-start text-xs font-semibold uppercase tracking-wide text-default-500">
