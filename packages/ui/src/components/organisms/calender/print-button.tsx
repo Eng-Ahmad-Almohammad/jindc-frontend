@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@heroui/react";
+import type { Lang } from "@workspace/i18n";
 import { useI18n } from "@workspace/i18n";
 import { downloadPDF } from "@workspace/utils";
 import { FileDown } from "lucide-react";
@@ -13,9 +14,21 @@ type PrintButtonProps = {
   pdfTargetRef?: RefObject<HTMLDivElement | null>;
   /** Filename for the downloaded PDF. Default: "calendar.pdf" */
   pdfFilename?: string;
+  /** Static title for the PDF header (drawn only in the exported file). */
+  pdfHeaderTitle?: string;
+  /** Called when download starts — prefer this so the title matches the calendar (e.g. FullCalendar date). */
+  getPdfHeaderTitle?: () => string;
+  pdfHeaderLang?: Lang;
 };
 
-export function PrintButton({ label, pdfTargetRef }: PrintButtonProps) {
+export function PrintButton({
+  label,
+  pdfTargetRef,
+  pdfFilename = "calendar.pdf",
+  pdfHeaderTitle,
+  getPdfHeaderTitle,
+  pdfHeaderLang,
+}: PrintButtonProps) {
   const { locale } = useI18n();
   const defaultLabel = locale.common.calender.actions.downloadPdf;
   const [isLoading, setIsLoading] = useState(false);
@@ -24,7 +37,21 @@ export function PrintButton({ label, pdfTargetRef }: PrintButtonProps) {
     if (!pdfTargetRef?.current) return;
     setIsLoading(true);
     try {
-      await downloadPDF(pdfTargetRef as React.RefObject<HTMLDivElement>);
+      const headerTitle = (
+        getPdfHeaderTitle?.() ??
+        pdfHeaderTitle ??
+        ""
+      ).trim();
+      await downloadPDF(
+        pdfTargetRef as React.RefObject<HTMLDivElement>,
+        pdfFilename,
+        headerTitle
+          ? {
+              headerTitle,
+              headerLang: pdfHeaderLang ?? "en",
+            }
+          : undefined,
+      );
     } catch (err) {
       console.error("Failed to download calendar PDF:", err);
     } finally {
