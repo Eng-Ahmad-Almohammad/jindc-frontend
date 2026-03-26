@@ -31,7 +31,13 @@ export function getApplicationTypeIcon(typeValue: string): React.ReactElement {
     case "folder":
       return <Folder className={TAB_ICON_CLASS} />;
     case "kpiwithtrend":
+    case "kpiwithtrends":
       return <FileChartPie className={TAB_ICON_CLASS} />;
+    case "researcher_application":
+    case "researcherapplication":
+    case "request_data_application":
+    case "requestdataapplication":
+      return <Pin className={TAB_ICON_CLASS} />;
     default:
       return <Pin className={TAB_ICON_CLASS} />;
   }
@@ -50,6 +56,11 @@ export function getPoolItemTypeIcon(item: ReviewPoolItem): React.ReactElement {
     case "section":
     case "folder":
       return <Folder className={`${TYPE_ICON_CLASS} bg-green-1`} />;
+    case "researcher_application":
+    case "researcherapplication":
+    case "request_data_application":
+    case "requestdataapplication":
+      return <ChartLine className={`${TYPE_ICON_CLASS} bg-green-3`} />;
 
     default:
       return <ChartLine className={`${TYPE_ICON_CLASS} bg-green-3`} />;

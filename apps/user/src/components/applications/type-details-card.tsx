@@ -28,7 +28,6 @@ export function TypeDetailsCard({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   formControl?: Control<any, any>;
 }) {
-  console.log("details", details);
   const type = details?.content_type_display;
   if (type === "kpi") {
     return <KPIs details={details} />;
@@ -44,9 +43,15 @@ export function TypeDetailsCard({
     return <Dashboard details={details} />;
   } else if (type === "dataset") {
     return <Dataset details={details} />;
-  } else if (type === "researcherapplication") {
+  } else if (
+    type === "researcherapplication" ||
+    type === "researcher_application"
+  ) {
     return <Service details={details} content_type_display={type} />;
-  } else if (type === "requestdataapplication") {
+  } else if (
+    type === "requestdataapplication" ||
+    type === "request_data_application"
+  ) {
     const capabilities = actions?.flatMap(
       (action) => action.payload_capabilities ?? [],
     );

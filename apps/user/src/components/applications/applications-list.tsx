@@ -5,6 +5,7 @@ import {
   CardTitle,
   RequestDataView,
 } from "@/components";
+import { matchesApplicationContentTypeFilter } from "@/constants";
 import { getContentTypeObject } from "@/hooks/helpers";
 import { getPoolItemTypeIcon } from "@/utils";
 import { Button, Card, CardBody, CardFooter, Skeleton } from "@heroui/react";
@@ -120,7 +121,10 @@ export function ApplicationsList({
       </div>
 
       {selectedItem &&
-        selectedItem.content_type_display === "requestdataapplication" &&
+        matchesApplicationContentTypeFilter(
+          selectedItem.content_type_display,
+          "request_data_application",
+        ) &&
         variant !== "inquiries" &&
         variant !== "completed" && (
           <RequestDataView
@@ -134,7 +138,10 @@ export function ApplicationsList({
       {selectedItem &&
         (variant === "inquiries" ||
           variant === "completed" ||
-          selectedItem.content_type_display !== "requestdataapplication") && (
+          !matchesApplicationContentTypeFilter(
+            selectedItem.content_type_display,
+            "request_data_application",
+          )) && (
           <ApplicationView
             icon={getPoolItemTypeIcon(selectedItem)}
             id={selectedItem.id}
