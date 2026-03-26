@@ -45,6 +45,7 @@ export function RequestData({
     if (!canChangeDirectorate) return [];
     return directoratesResponse?.data ?? [];
   }, [canChangeDirectorate, directoratesResponse?.data]);
+  console.log(content);
 
   const directorateArray: Directorate[] = useMemo(() => {
     if (Array.isArray(directorates)) return directorates;

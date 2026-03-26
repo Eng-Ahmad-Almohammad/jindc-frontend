@@ -22,6 +22,7 @@ export const applicationsAr = {
     datasets: "الجداول الاحصائية",
     kpiwithtrends: "المؤشرات مع رسم بياني",
     researcherapplication: "خدمة تحويل حساب باحث",
+    requestdataapplication: "طلب بيانات إحصائية",
   },
   applicationView: "معاينة",
   applicationReopen: "إعادة فتح",

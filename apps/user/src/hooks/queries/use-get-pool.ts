@@ -15,7 +15,9 @@ export type ReviewPoolContentType =
   | "dashboard"
   | "topic"
   | "section"
-  | "folder";
+  | "folder"
+  | "researcher_application"
+  | "request_data_application";
 
 export type PoolVariant = "review-pool" | "assigned";
 

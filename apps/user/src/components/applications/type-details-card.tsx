@@ -10,7 +10,10 @@ import {
   Section,
   Service,
 } from "@/components";
-import type { ReviewPoolAvailableAction, ReviewPoolItem } from "@workspace/types";
+import type {
+  ReviewPoolAvailableAction,
+  ReviewPoolItem,
+} from "@workspace/types";
 import { ClipboardCheck } from "lucide-react";
 import React from "react";
 import type { Control } from "react-hook-form";
@@ -40,13 +43,21 @@ export function TypeDetailsCard({
     return <Dashboard details={details} />;
   } else if (type === "dataset") {
     return <Dataset details={details} />;
-  } else if (type === "researcherapplication") {
+  } else if (
+    type === "researcherapplication" ||
+    type === "researcher_application"
+  ) {
     return <Service details={details} content_type_display={type} />;
-  } else if (type === "requestdataapplication") {
+  } else if (
+    type === "requestdataapplication" ||
+    type === "request_data_application"
+  ) {
     const capabilities = actions?.flatMap(
       (action) => action.payload_capabilities ?? [],
     );
-    const canChangeDirectorate = capabilities?.includes("can_change_directorate");
+    const canChangeDirectorate = capabilities?.includes(
+      "can_change_directorate",
+    );
     const canSubmitDepartment = capabilities?.includes("can_submit_department");
     const canSubmitOutput = capabilities?.includes("can_submit_output");
 
