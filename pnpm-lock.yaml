@@ -200,6 +200,9 @@ importers:
       tailwindcss:
         specifier: ^4.1.18
         version: 4.2.1
+      xlsx:
+        specifier: ^0.18.5
+        version: 0.18.5
     devDependencies:
       '@types/iframe-resizer':
         specifier: ^4.0.0

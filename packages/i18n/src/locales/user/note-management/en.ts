@@ -4,6 +4,7 @@ export const noteManagementEn = {
     home: "Home page",
     noteManagement: "Feedback Management",
   },
+  exportToExcel: "Export to Excel",
   tableHeader: {
     id: "Note ID",
     category: "Feedback Type",
@@ -12,6 +13,7 @@ export const noteManagementEn = {
     date: "Sending Date",
     status: "Feedback Status",
     email: "Email",
+    reply: "Reply",
   },
   sendNote: {
     noteText: "Note Text",
