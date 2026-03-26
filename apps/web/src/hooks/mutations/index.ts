@@ -12,4 +12,5 @@ export * from "./use-request-statistical-data";
 export * from "./use-request-transfer-to-researcher";
 export * from "./use-follow-topic";
 export * from "./use-unfollow-topic";
+export * from "./use-get-captcha";
 export * from "./calendar";
