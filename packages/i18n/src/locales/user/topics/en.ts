@@ -14,14 +14,23 @@ export const topicsEn = {
   deleteTopic: {
     title: "Delete the topic",
     description: "Are you sure you want to delete this topic?",
+    childrenHeading: "This will also delete the following:",
+    childrenDisclosure:
+      "And this includes all nested descendants under them (folders, datasets, dashboards, and KPIs).",
   },
   deleteSection: {
     title: "Delete the section",
     description: "Are you sure you want to delete this section?",
+    childrenHeading: "This will also delete the following:",
+    childrenDisclosure:
+      "And this includes all nested descendants under them (folders, datasets, dashboards, and KPIs).",
   },
   deleteFolder: {
     title: "Delete the folder",
     description: "Are you sure you want to delete this folder?",
+    childrenHeading: "This will also delete the following:",
+    childrenDisclosure:
+      "And this includes all nested descendants under them (folders, datasets, dashboards, and KPIs).",
   },
   addNewTopicForm: {
     name: "Name",

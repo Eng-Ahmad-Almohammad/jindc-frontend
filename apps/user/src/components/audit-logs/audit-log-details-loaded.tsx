@@ -69,28 +69,8 @@ export function AuditLogDetailsLoaded({ log }: { log: SystemAuditLog }) {
           ) : null}
           <AuditLogDetailRow label={t.fields.module} value={log.module} />
           <AuditLogDetailRow
-            label={t.fields.contentType}
-            value={
-              log.content_type === null || log.content_type === undefined
-                ? "—"
-                : String(log.content_type)
-            }
-          />
-          <AuditLogDetailRow
-            label={t.fields.contentTypeModel}
-            value={log.content_type_model ?? "—"}
-          />
-          <AuditLogDetailRow
-            label={t.fields.objectId}
-            value={log.object_id || "—"}
-          />
-          <AuditLogDetailRow
             label={t.fields.sourceIp}
             value={log.source_ip ?? "—"}
-          />
-          <AuditLogDetailRow
-            label={t.fields.userAgent}
-            value={log.user_agent ?? "—"}
           />
           {log.additional_data &&
           Object.keys(log.additional_data).length > 0 ? (
