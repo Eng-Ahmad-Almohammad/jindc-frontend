@@ -27,6 +27,7 @@ export const createTrendingKPISchema = ({ locale }: { locale: Locale }) =>
     placements: z.array(
       z.object({
         id: z.string().optional(),
+        gov_code: z.string().optional(),
         name: z.string().optional(),
       }),
     ),

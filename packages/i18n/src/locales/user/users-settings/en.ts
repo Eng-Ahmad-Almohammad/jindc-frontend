@@ -27,8 +27,10 @@ export const usersSettingsEn = {
     identityNumber: "Identity Number",
     status: "Status",
     permissionsByRole: "Permissions by Role",
+    roles: "Roles",
     assignRoles: "Assign Roles",
     noPermissions: "No permissions",
+    noRoles: "No roles",
     systemAdmin: "System Admin",
   },
   assignRolesModal: {

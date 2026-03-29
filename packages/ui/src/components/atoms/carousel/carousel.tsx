@@ -42,6 +42,7 @@ export function Carousel({
   classNames,
   selectedKey,
   setSelectedKey,
+  onIndexChange,
   ...props
 }: CarouselProps) {
   const {
@@ -58,7 +59,7 @@ export function Carousel({
     index,
     transition,
     currentSlides,
-  } = useCarouselHelper(props);
+  } = useCarouselHelper({ ...props, onIndexChange });
   if (count === 0) return null;
 
   return (

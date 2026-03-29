@@ -17,6 +17,8 @@ export type CarouselProps = CarouselContextValue & {
   };
   visibleSlides?: number;
   step?: number;
+  /** Called when the active slide index changes (navigation, swipe, keyboard). */
+  onIndexChange?: (index: number) => void;
 };
 
 export type CarouselSlideProps = {

@@ -29,8 +29,8 @@ export function SelectSupersetChartStep() {
 
   const { data: placementsData, isPending: placementsIsPending } =
     useGetAvailableTrendingKpiPlacements({
-      place_type:
-        trendingKpiDraft?.place === "gov" ? "topic" : trendingKpiDraft?.place,
+      place_type: trendingKpiDraft?.place,
+      gov_code: trendingKpiDraft?.placements?.[0]?.gov_code,
     });
 
   const { control } = useForm({
@@ -57,12 +57,11 @@ export function SelectSupersetChartStep() {
         ? (trendingKpiDraft?.topic_placements?.length || 0) > 0
         : true;
 
-    const nextSafe =
-      Boolean(
-        trendingKpiDraft?.superset_chart_id &&
-          trendingKpiDraft?.superset_chart_name &&
-          hasSelectedPlacePlacement,
-      );
+    const nextSafe = Boolean(
+      trendingKpiDraft?.superset_chart_id &&
+      trendingKpiDraft?.superset_chart_name &&
+      hasSelectedPlacePlacement,
+    );
 
     if (nextSafe !== isSafeToNavigate) {
       setIsSafeToNavigate(nextSafe);
@@ -111,7 +110,7 @@ export function SelectSupersetChartStep() {
           data={{
             success: placementsData?.success || false,
             data: {
-              topics: placementsData?.data?.topics || [],
+              topics: placementsData?.data?.governorates?.[0]?.topics || [],
             },
           }}
           defaultValue={

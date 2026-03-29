@@ -11,6 +11,6 @@ export const localize = ({
   object?: Record<string, any> | null;
 }): string | null | undefined =>
   ({
-    ar: object?.[key + "_ar"],
-    en: object?.[key + "_en"],
+    ar: object?.[key + "_ar"] ?? object?.[key] ?? "",
+    en: object?.[key + "_en"] ?? object?.[key] ?? "",
   })[lang] || null;

@@ -1,18 +1,23 @@
 "use client";
 
-import { useI18n } from "@workspace/i18n";
-import React from "react";
+import { ApplicationsList } from "@/components";
+import { useGetWorkflowInstances } from "@/hooks";
+import React, { useMemo } from "react";
 
 export function ReopenApplicationsTab() {
-  const { locale } = useI18n();
-  const { title } = locale.user.servicesSettings.reopenApplications;
+  const { data: completedData, isPending: isCompletedPending } =
+    useGetWorkflowInstances({ application_state: "closed" });
+
+  const poolItems = useMemo(
+    () => completedData?.data?.results ?? [],
+    [completedData],
+  );
 
   return (
-    <section className="flex flex-col gap-4 px-5">
-      <h2 className="text-lg font-semibold">{title}</h2>
-      <p className="text-muted-foreground">
-        Content for Reopen Applications settings.
-      </p>
-    </section>
+    <ApplicationsList
+      poolItems={poolItems}
+      variant="completed"
+      isPending={isCompletedPending}
+    />
   );
 }

@@ -27,8 +27,10 @@ export const usersSettingsAr = {
     identityNumber: "رقم الهوية",
     status: "الحالة",
     permissionsByRole: "الصلاحيات حسب الدور",
+    roles: "الأدوار",
     assignRoles: "تعيين الأدوار",
     noPermissions: "لا توجد صلاحيات",
+    noRoles: "لا توجد أدوار",
     systemAdmin: "مدير النظام",
   },
   assignRolesModal: {

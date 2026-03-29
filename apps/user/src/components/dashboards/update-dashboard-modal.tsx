@@ -5,7 +5,7 @@ import {
   useGetAvailableSections,
   useUpdateDashboard,
 } from "@/hooks";
-import { UpdateDashboardFormSchema, updateDashboardSchema } from "@/schemas";
+import { updateDashboardSchema } from "@/schemas";
 import { useDashboardStore } from "@/stores";
 import {
   Button,
@@ -54,13 +54,14 @@ export function UpdateDashboardModal() {
     selectEnglishDashboard: string;
   };
 
-  const { control, handleSubmit, reset } = useForm({
+  const { control, reset, getValues } = useForm({
     mode: "all",
     resolver: zodResolver(updateDashboardSchema({ locale })),
   });
 
   useEffect(() => {
     if (!selectedDashboard || !isEditModalOpen) return;
+
     reset({
       name_ar: selectedDashboard.name_ar ?? "",
       name_en: selectedDashboard.name_en ?? "",
@@ -74,19 +75,14 @@ export function UpdateDashboardModal() {
     });
   }, [selectedDashboard, isEditModalOpen, reset]);
 
-  const onSubmit = async (data: UpdateDashboardFormSchema) => {
+  const onSubmit = async () => {
     if (!selectedDashboard?.id) return;
+
+    const data = getValues();
+
     const response = await updateDashboard({
       dashboardId: selectedDashboard.id,
-      data: {
-        name_en: data.name_en,
-        name_ar: data.name_ar,
-        description_en: data.description_en,
-        description_ar: data.description_ar,
-        entity_id: data.entity_id,
-        superset_dashboard_id_en: data.superset_dashboard_id_en,
-        superset_dashboard_id_ar: data.superset_dashboard_id_ar,
-      },
+      data,
     });
 
     addToast({
@@ -120,11 +116,7 @@ export function UpdateDashboardModal() {
       onOpenChange={setIsEditModalOpen}
       scrollBehavior="inside"
     >
-      <ModalContent
-        className="px-4 py-2"
-        as="form"
-        onSubmit={handleSubmit(onSubmit)}
-      >
+      <ModalContent className="px-4 py-2">
         <ModalHeader>{editDashboard.title}</ModalHeader>
 
         <Divider />
@@ -186,9 +178,10 @@ export function UpdateDashboardModal() {
 
         <ModalFooter>
           <Button
-            type="submit"
+            type="button"
             size="sm"
             color="primary"
+            onPress={onSubmit}
             isLoading={isUpdating}
           >
             {buttons?.save}

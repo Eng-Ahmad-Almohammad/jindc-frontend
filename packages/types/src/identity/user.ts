@@ -18,6 +18,7 @@ export interface User {
 export interface Role {
   id?: string;
   name?: string;
+  name_ar?: string;
   description?: string;
   is_protected?: boolean;
   is_active?: boolean;
