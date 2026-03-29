@@ -2,10 +2,20 @@
 
 import { EmbedDashboard } from "@/components";
 import { useGetSectionDashboards } from "@/hooks";
-import { Skeleton, Tab, Tabs } from "@heroui/react";
+import { Skeleton, Tooltip } from "@heroui/react";
+import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
-import { WebTitle } from "@workspace/ui";
-import React from "react";
+import { Carousel, CarouselSlide, WebTitle, cn } from "@workspace/ui";
+import React, { useEffect, useMemo, useState } from "react";
+
+const visibleSlides: Record<WindowSize, number> = {
+  base: 1,
+  sm: 2,
+  md: 3,
+  lg: 4,
+  xl: 4,
+  "2xl": 5,
+};
 
 export function SectionDashboards({ sectionId }: { sectionId: string }) {
   const { locale, lang } = useI18n();
@@ -16,6 +26,31 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
     });
 
   const { empty } = locale.common.global;
+  const { currentScreen } = useWindowSize();
+
+  const items = useMemo(
+    () => dashboards?.data ?? [],
+    [dashboards?.data],
+  );
+
+  const [selectedDashboardId, setSelectedDashboardId] = useState<string | null>(
+    null,
+  );
+
+  const carouselKey = useMemo(
+    () => `${sectionId}|${items.map((d) => d.id).join("|")}`,
+    [sectionId, items],
+  );
+
+  useEffect(() => {
+    setSelectedDashboardId(null);
+  }, [sectionId]);
+
+  useEffect(() => {
+    if (items?.length && !selectedDashboardId && items?.[0]?.id) {
+      setSelectedDashboardId(items[0].id);
+    }
+  }, [items, selectedDashboardId]);
 
   return (
     <div className="bg-gray-4 rounded-lg py-5 w-full">
@@ -33,27 +68,67 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
           <p className="mx-auto">{empty?.dashboards}</p>
         )}
 
-        {!dashboardsLoading &&
-          dashboards?.data &&
-          dashboards.data.length > 0 && (
-            <Tabs
-              variant="underlined"
-              color="primary"
-              size="lg"
-              className="w-full"
+        {!dashboardsLoading && items.length > 0 && (
+          <>
+            <Carousel
+              key={carouselKey}
+              visibleSlides={visibleSlides[currentScreen]}
+              step={1}
+              className="w-full py-3"
+              selectedKey={selectedDashboardId}
+              setSelectedKey={(key) => {
+                if (key === null && selectedDashboardId) {
+                  return;
+                }
+                setSelectedDashboardId(key);
+              }}
+              classNames={{
+                innerWrapper: "gap-0",
+              }}
             >
-              {dashboards?.data.map((dashboard) => (
-                <Tab
+              {items.map((dashboard) => (
+                <CarouselSlide
                   key={dashboard?.id}
-                  title={
-                    localize({ object: dashboard, key: "name", lang }) || ""
-                  }
+                  id={dashboard?.id || ""}
+                  className={cn(
+                    "text-black-1 dark:text-gray-2 w-full h-full",
+                    "after:absolute after:-bottom-3 after:left-0",
+                    "after:h-0.5 after:w-full after:bg-green-2 after:rounded-lg",
+                    "after:scale-x-0 after:transition-transform",
+                    "before:absolute before:-bottom-3 before:left-0",
+                    "before:h-0.5 before:w-full before:bg-gray-12 before:rounded-lg",
+                  )}
+                  activeClassName={cn(
+                    "text-green-2 dark:text-green-2",
+                    "after:scale-x-100",
+                  )}
                 >
-                  <EmbedDashboard dashboardId={dashboard?.id || ""} />
-                </Tab>
+                  <div className="flex w-full h-full items-start justify-between gap-1">
+                    <Tooltip
+                      content={
+                        <div className="max-w-xs whitespace-normal wrap-break-word">
+                          {localize({ lang, object: dashboard, key: "name" })}
+                        </div>
+                      }
+                    >
+                      <h3 className="text-start text-xl font-bold line-clamp-2">
+                        {localize({ object: dashboard, key: "name", lang }) ||
+                          ""}
+                      </h3>
+                    </Tooltip>
+                  </div>
+                </CarouselSlide>
               ))}
-            </Tabs>
-          )}
+            </Carousel>
+
+            {selectedDashboardId ? (
+              <EmbedDashboard
+                key={selectedDashboardId}
+                dashboardId={selectedDashboardId}
+              />
+            ) : null}
+          </>
+        )}
       </section>
     </div>
   );

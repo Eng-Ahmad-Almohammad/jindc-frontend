@@ -1,4 +1,4 @@
-import { Governorate } from "./governorate";
+import { Governorate } from "@workspace/types";
 
 export type AvailablePlacementObject = {
   id: string;

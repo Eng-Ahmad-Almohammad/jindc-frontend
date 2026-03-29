@@ -22,10 +22,16 @@ export function useCarouselHelper({
   children,
   visibleSlides = 1,
   step = 1,
+  onIndexChange,
 }: CarouselProps) {
   const Slides = Children.toArray(children) as ReactNode[];
 
   const [index, setIndex] = useState(0);
+  const onIndexChangeRef = useRef(onIndexChange);
+
+  useEffect(() => {
+    onIndexChangeRef.current = onIndexChange;
+  }, [onIndexChange]);
 
   const dir = useMemo<"ltr" | "rtl">(() => {
     if (typeof document === "undefined") return "rtl";
@@ -58,6 +64,12 @@ export function useCarouselHelper({
   useEffect(() => {
     countRef.current = count;
   }, [count]);
+
+  useEffect(() => {
+    if (count > 0) {
+      onIndexChangeRef.current?.(index);
+    }
+  }, [count, index]);
 
   const goTo = useCallback(
     (next: number) => {

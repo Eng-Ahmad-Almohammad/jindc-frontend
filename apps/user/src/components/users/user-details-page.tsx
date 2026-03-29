@@ -162,9 +162,9 @@ export function UserDetailsPage() {
             <p className="text-default-500">{userDetails.noRoles}</p>
           )}
 
-          {roles.length > 0 && (
+          {roles?.length > 0 && (
             <ul className="flex flex-col gap-1 list-disc list-inside">
-              {roles.map((role) => (
+              {roles?.map((role) => (
                 <li key={role?.id} className="text-sm">
                   {localize({ key: "name", lang, object: role })}
                 </li>
