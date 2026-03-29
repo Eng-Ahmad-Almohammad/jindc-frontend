@@ -1,0 +1,31 @@
+/** Supported `module` values for `GET /logs/` (audit logs). */
+export const AUDIT_LOG_MODULES = [
+  "researcher_application",
+  "request_data_applications",
+  "organization",
+  "calendar_events",
+  "contact_us",
+  "faq",
+  "feedback",
+  "help_center",
+  "platforms",
+  "policies",
+  "right_to_access_information",
+  "service_instruction",
+  "social_media",
+  "population_clock",
+  "topic",
+  "section",
+  "folder",
+  "users",
+  "roles",
+  "kpi",
+  "kpi_with_trends",
+  "governorate_kpi",
+  "dataset",
+  "dataset_configuration",
+  "dashboard",
+  "workflow_actions",
+] as const;
+
+export type AuditLogModule = (typeof AUDIT_LOG_MODULES)[number];
