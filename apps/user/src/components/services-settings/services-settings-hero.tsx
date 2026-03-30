@@ -1,6 +1,9 @@
 "use client";
 
-import { Tab, Tabs } from "@heroui/react";
+import { isAuthorized } from "@/auth";
+import { useExportWorkflowStepDeadlineConfigCsv } from "@/hooks";
+import { useAuthStore } from "@/stores";
+import { Button, Tab, Tabs, addToast } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
@@ -8,11 +11,29 @@ import { BreadcrumbsComponent, HeroCard } from "@workspace/ui";
 import { usePathname } from "next/navigation";
 import React, { Key, useMemo } from "react";
 
+function triggerCsvDownload({
+  base64,
+  filename,
+}: {
+  base64: string;
+  filename: string;
+}) {
+  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+  const blob = new Blob([bytes], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
+
 export function ServicesSettingsHero() {
   const { locale } = useI18n();
   const { push } = useCustomRouter();
   const { isSmallDevice } = useWindowSize();
   const pathname = usePathname();
+  const { permissionsMatrix } = useAuthStore();
 
   const { title, breadcrumbs, tabs } = locale.user.servicesSettings;
   const { home } = locale.common.global.breadcrumbs;
@@ -55,11 +76,70 @@ export function ServicesSettingsHero() {
     push({ href: key as string });
   };
 
+  const { buttons } = locale.common.global;
+
+  const { mutateAsync: exportCsv, isPending: isExporting } =
+    useExportWorkflowStepDeadlineConfigCsv();
+
+  const canExportWorkflowStepDeadlineConfig = useMemo(
+    () =>
+      isAuthorized({
+        permissions: [
+          "workflow.workflowstepdeadlineconfig.export_workflowstepdeadlineconfig",
+        ],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
+
+  const onExportCsv = async () => {
+    try {
+      const result = await exportCsv();
+
+      if (result.success) {
+        triggerCsvDownload({
+          base64: result.data,
+          filename: result.filename,
+        });
+        addToast({
+          title: locale.toasts.SUCCEEDED,
+          color: "success",
+        });
+      } else {
+        addToast({
+          title: result.message,
+          color: "danger",
+        });
+      }
+    } catch {
+      addToast({
+        title: locale.toasts.ERROR_OCCURRED,
+        color: "danger",
+      });
+    }
+  };
+
   return (
     <section className="flex flex-col gap-4">
       <BreadcrumbsComponent crumbs={crumbs} />
 
-      <HeroCard>
+      <HeroCard
+        endContent={
+          canExportWorkflowStepDeadlineConfig ? (
+            <div className="flex w-full justify-end">
+              <Button
+                size="sm"
+                color="primary"
+                variant="flat"
+                isLoading={isExporting}
+                onPress={onExportCsv}
+              >
+                {buttons.exportCsv}
+              </Button>
+            </div>
+          ) : undefined
+        }
+      >
         <h1 className="text-xl font-bold text-brand-steel">{title}</h1>
       </HeroCard>
 

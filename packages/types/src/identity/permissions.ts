@@ -34,10 +34,11 @@ export type PermissionCode =
   | "applications.department.read_department"
   | "applications.department.write_department"
   | "audit.auditlog.read_auditlog"
-  | "workflow.workflowstepdeadlineconfig.write_workflowstepdeadlineconfig"
   | "workflow.workflow.read_workflow"
   | "workflow.workflowinstance.reopen_workflowinstance"
   | "workflow.workflowinstance.read_workflowinstance"
+  | "workflow.workflowstepdeadlineconfig.write_workflowstepdeadlineconfig"
+  | "workflow.workflowstepdeadlineconfig.export_workflowstepdeadlineconfig"
 
   // ! ============= not done yet ==============
   | "cms.feedback.export_feedback";

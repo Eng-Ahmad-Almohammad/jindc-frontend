@@ -315,6 +315,7 @@ export enum BackendEndpoints {
   GET_WORKFLOW_STEP_DEADLINE_CONFIGS = "/workflow/step-deadline-config/",
   CREATE_WORKFLOW_STEP_DEADLINE_CONFIG = "/workflow/step-deadline-config/",
   UPDATE_WORKFLOW_STEP_DEADLINE_CONFIG = "/workflow/step-deadline-config/STEP_DEADLINE_CONFIG_ID/",
+  EXPORT_WORKFLOW_STEP_DEADLINE_CONFIG_CSV = "/workflow/step-deadline-config/export/csv/",
 
   // notifications
   GET_NOTIFICATIONS = "/notifications/",

@@ -1,4 +1,5 @@
 "use client";
+import { isAuthorized } from "@/auth";
 import {
   ApplicationReopenModal,
   ApplicationView,
@@ -6,12 +7,13 @@ import {
   RequestDataView,
 } from "@/components";
 import { getContentTypeObject } from "@/hooks/helpers";
+import { useAuthStore } from "@/stores";
 import { getPoolItemTypeIcon } from "@/utils";
 import { Button, Card, CardBody, CardFooter, Skeleton } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { ReviewPoolItem } from "@workspace/types";
 import { Eye, RotateCcw } from "lucide-react";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 
 export function ApplicationsList({
   poolItems,
@@ -23,6 +25,18 @@ export function ApplicationsList({
   isPending?: boolean;
 }) {
   const { locale, lang } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
+
+  const canReopenWorkflowInstance = useMemo(
+    () =>
+      isAuthorized({
+        permissions: [
+          "workflow.workflowinstance.reopen_workflowinstance",
+        ],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
 
   const {
     applicationView,
@@ -102,7 +116,7 @@ export function ApplicationsList({
               >
                 {applicationView}
               </Button>
-              {variant === "completed" && (
+              {variant === "completed" && canReopenWorkflowInstance && (
                 <Button
                   size="sm"
                   radius="md"

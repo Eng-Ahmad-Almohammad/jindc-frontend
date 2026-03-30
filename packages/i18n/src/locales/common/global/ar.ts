@@ -101,6 +101,7 @@ export const globalAr = {
     add: "إضافة",
     reset: "إعادة تعيين",
     submit: "إرسال",
+    exportCsv: "تصدير CSV",
   },
   numbers: {
     billion: "مليار",

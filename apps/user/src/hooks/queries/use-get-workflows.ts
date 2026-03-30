@@ -11,14 +11,17 @@ import { Workflow } from "@workspace/types";
 export function useGetWorkflows({
   page = 1,
   pageSize = paginationLimit.workflows,
+  enabled = true,
 }: {
   page?: number;
   pageSize?: number;
+  enabled?: boolean;
 } = {}) {
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedSupersetResponse<Workflow>>({
     queryKey: ["GetWorkflows", page, pageSize],
+    enabled,
     queryFn: async () => {
       const response = await apiGetPaginated<Workflow>({
         baseUrl: BASE_BACKEND_API,

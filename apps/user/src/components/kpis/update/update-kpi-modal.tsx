@@ -82,12 +82,14 @@ export function UpdateKpiModal({ isDetailsKpi }: { isDetailsKpi?: boolean }) {
       kpiId: selectedKpi?.id ?? "",
       data: {
         ...rest,
+        refresh_period,
         ...(refresh_period === "year"
           ? {
               current_year: Number(periodic_duration),
             }
           : {
               current_quarter: Number(periodic_duration),
+              current_year: new Date().getFullYear(),
             }),
       },
       isDetailsKpi,
