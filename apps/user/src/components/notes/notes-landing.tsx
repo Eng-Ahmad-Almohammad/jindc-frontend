@@ -2,12 +2,12 @@
 
 import { isAuthorized } from "@/auth";
 import { NotesTable, SearchBanner, SearchItems } from "@/components";
+import { useExportFeedbackToExcel } from "@/hooks";
 import { useGetFeedback } from "@/hooks/queries";
 import { useAuthStore } from "@/stores";
 import { UserRoutes } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { BreadcrumbsComponent, UnauthorizedAlert } from "@workspace/ui";
-import { exportNotesToExcel } from "@/utils";
 import { formatDateForAPI } from "@workspace/utils";
 import React, { useCallback, useMemo, useState } from "react";
 
@@ -15,8 +15,7 @@ export function NotesLanding() {
   const [page, setPage] = useState(1);
   const { locale } = useI18n();
   const { permissionsMatrix } = useAuthStore();
-  const { breadcrumbs, tableHeader } = locale.user.noteManagement;
-  const statusLabels = locale.user.noteManagement.status;
+  const { breadcrumbs } = locale.user.noteManagement;
 
   const crumbs = [
     {
@@ -61,11 +60,11 @@ export function NotesLanding() {
   });
 
   const feedbackResults = feedback?.data?.results;
-  const notes = useMemo(
-    () => feedbackResults ?? [],
-    [feedbackResults],
-  );
+  const notes = useMemo(() => feedbackResults ?? [], [feedbackResults]);
   const count = feedback?.data?.count ?? 0;
+
+  const { mutate: exportFeedback, isPending: isExportPending } =
+    useExportFeedbackToExcel();
 
   const handleSearch = (items: SearchItems) => {
     setActiveSearchFilters(items);
@@ -73,15 +72,29 @@ export function NotesLanding() {
   };
 
   const handleExportExcel = useCallback(() => {
-    exportNotesToExcel({
-      notes,
-      headers: tableHeader,
-      getStatusLabel: (s) =>
-        s in statusLabels
-          ? statusLabels[s as keyof typeof statusLabels]
-          : s,
+    exportFeedback({
+      status:
+        (activeSearchFilters.statusSearch as "open" | "closed" | "") ||
+        undefined,
+      category: activeSearchFilters.typeSearch || undefined,
+      search: activeSearchFilters.textSearch || undefined,
+      created_after: formatDateForAPI(
+        activeSearchFilters.fromDate as {
+          year: number;
+          month: number;
+          day: number;
+        } | null,
+      ),
+      created_before: formatDateForAPI(
+        activeSearchFilters.toDate as {
+          year: number;
+          month: number;
+          day: number;
+        } | null,
+        true,
+      ),
     });
-  }, [notes, statusLabels, tableHeader]);
+  }, [activeSearchFilters, exportFeedback]);
 
   const canReadFeedback = useMemo(
     () =>
@@ -107,7 +120,7 @@ export function NotesLanding() {
           <SearchBanner
             onSearch={handleSearch}
             onExportExcel={handleExportExcel}
-            isExportDisabled={notes.length === 0}
+            isExportDisabled={notes.length === 0 || isExportPending}
           />
 
           <NotesTable
