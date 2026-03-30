@@ -27,6 +27,8 @@ export const topicsEn = {
     name: "Name",
     description: "Description",
     icon: "Icon",
+    sectionRoleMinistryPlanning: "Designate as Ministry of Planning indicator",
+    ministryPlanningIndicatorBadge: "Ministry of Planning indicator",
   },
   chips: {
     mainTopic: "Main Topic",

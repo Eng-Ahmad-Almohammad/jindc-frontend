@@ -19,6 +19,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { Department } from "@workspace/types";
 import { MultilingualInput } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 
@@ -46,7 +47,14 @@ export function DepartmentFormModal({
     is_active: true,
   };
 
-  const { control, handleSubmit, reset, setValue } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    setValue,
+    formState: { isDirty, isValid },
+  } = useForm({
+    mode: "all",
     resolver: zodResolver(departmentFormSchema({ locale })),
     defaultValues: { ...defaultValues, directorate: directorateId },
   });
@@ -105,6 +113,13 @@ export function DepartmentFormModal({
 
   const isSubmitting = action === "create" ? isCreating : isUpdating;
 
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: action === "update",
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: isSubmitting,
+  });
+
   return (
     <Modal size="2xl" placement="center" isDismissable={false} {...props}>
       <ModalContent
@@ -155,6 +170,7 @@ export function DepartmentFormModal({
             type="submit"
             size="sm"
             color="primary"
+            isDisabled={saveDisabled}
           >
             {buttons?.save}
           </Button>

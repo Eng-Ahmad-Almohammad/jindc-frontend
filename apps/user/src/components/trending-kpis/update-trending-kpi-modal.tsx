@@ -25,6 +25,7 @@ import {
   IconPicker,
   MultilingualInput,
 } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
@@ -46,7 +47,14 @@ export function UpdateTrendingKpiModal() {
   const { mutateAsync: updateTrendingKPIRequest, isPending: isUpdating } =
     useUpdateTrendingKPI();
 
-  const { control, handleSubmit, reset, watch, setValue } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    watch,
+    setValue,
+    formState: { isDirty, isValid },
+  } = useForm({
     mode: "all",
     resolver: zodResolver(updateTrendingKPISchema({ locale })),
     defaultValues: {
@@ -92,6 +100,13 @@ export function UpdateTrendingKpiModal() {
     setIsUpdateModalOpen(false);
     reset();
   };
+
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: true,
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: isUpdating,
+  });
 
   return (
     <Modal
@@ -227,6 +242,7 @@ export function UpdateTrendingKpiModal() {
             size="sm"
             color="primary"
             isLoading={isUpdating}
+            isDisabled={saveDisabled}
           >
             {buttons?.save}
           </Button>

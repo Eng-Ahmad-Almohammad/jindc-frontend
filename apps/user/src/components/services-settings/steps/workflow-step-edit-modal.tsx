@@ -19,6 +19,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { WorkflowStep } from "@workspace/types";
 import { CustomInput } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import { useParams } from "next/navigation";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -51,7 +52,13 @@ export function WorkflowStepEditModal({
 
   const existingRecord = deadlineConfigData?.data?.results?.[0];
 
-  const { control, handleSubmit, reset } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm({
+    mode: "all",
     resolver: zodResolver(workflowStepFormSchema({ locale })),
     defaultValues: {
       required_days: "0",
@@ -106,6 +113,15 @@ export function WorkflowStepEditModal({
   const { workflowStep } = locale.user.servicesSettings;
   const { buttons } = locale.common.global;
 
+  const isPatchUpdate = Boolean(existingRecord);
+
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: isPatchUpdate,
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: isUpdating,
+  });
+
   return (
     <Modal
       isOpen={isOpen}
@@ -149,7 +165,9 @@ export function WorkflowStepEditModal({
             type="submit"
             color="primary"
             isLoading={isUpdating}
-            isDisabled={isUpdating || isLoadingDeadlineConfig || !canWrite}
+            isDisabled={
+              saveDisabled || isLoadingDeadlineConfig || !canWrite
+            }
           >
             {buttons.save}
           </Button>

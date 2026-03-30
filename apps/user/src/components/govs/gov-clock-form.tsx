@@ -13,6 +13,7 @@ import {
   FeatureBlockedMessage,
   UnauthorizedAlert,
 } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
@@ -43,33 +44,29 @@ export function GovClockForm() {
   const { clock } = locale.user.govs;
   const { buttons } = locale.common.global;
 
-  const { control, handleSubmit, setValue, formState } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm({
     mode: "all",
     resolver: zodResolver(governorateClockSchema({ locale })),
     defaultValues: {
-      number_of_population_in_end_of_year: undefined,
-      growth_rate_of_population: undefined,
+      number_of_population_in_end_of_year: "",
+      growth_rate_of_population: "",
     },
   });
 
   useEffect(() => {
-    if (governorate) {
-      const data = governorate;
-      Object.entries(data).forEach(([key, value]) => {
-        if (
-          value !== undefined &&
-          (key === "number_of_population_in_end_of_year" ||
-            key === "growth_rate_of_population")
-        ) {
-          setValue(
-            key as keyof GovernorateClockSchema,
-            value?.toString() || "",
-          );
-        }
-      });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [governorate]);
+    if (!governorate) return;
+    reset({
+      number_of_population_in_end_of_year:
+        governorate.number_of_population_in_end_of_year?.toString() ?? "",
+      growth_rate_of_population:
+        governorate.growth_rate_of_population?.toString() ?? "",
+    });
+  }, [governorate, reset]);
 
   const onSubmit = async (data: GovernorateClockSchema) => {
     const response = await updateGovernorate({
@@ -91,6 +88,13 @@ export function GovClockForm() {
   };
 
   if (!canRead && !canWrite) return <UnauthorizedAlert />;
+
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: true,
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending,
+  });
 
   return (
     <form
@@ -126,7 +130,7 @@ export function GovClockForm() {
           color="primary"
           size="sm"
           isLoading={isPending}
-          isDisabled={isPending || !formState.isValid}
+          isDisabled={saveDisabled}
           className="ms-auto col-span-full"
         >
           {buttons.save}

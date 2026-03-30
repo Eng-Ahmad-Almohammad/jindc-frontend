@@ -46,6 +46,8 @@ interface EventFormContentProps {
   cancelLabel?: string;
   isEditMode?: boolean;
   isLoading?: boolean;
+  /** Disables submit when the edit form matches loaded values (e.g. no RHF dirty state). */
+  isSubmitDisabled?: boolean;
   onDeleteImage?: () => void;
   getImageDownloadUrl?: (image: string) => string;
 }
@@ -63,6 +65,7 @@ export function EventFormContent({
   cancelLabel,
   isEditMode = false,
   isLoading = false,
+  isSubmitDisabled = false,
   onDeleteImage,
   getImageDownloadUrl,
 }: EventFormContentProps) {
@@ -255,7 +258,12 @@ export function EventFormContent({
       </div>
 
       <ModalFooter>
-        <Button color="primary" type="submit" isLoading={isLoading}>
+        <Button
+          color="primary"
+          type="submit"
+          isLoading={isLoading}
+          isDisabled={isSubmitDisabled}
+        >
           {submitLabel ?? (isEditMode ? modal.buttons.edit : modal.buttons.add)}
         </Button>
 

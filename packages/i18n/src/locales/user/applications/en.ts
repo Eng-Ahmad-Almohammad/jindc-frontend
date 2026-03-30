@@ -30,6 +30,13 @@ export const applicationsEn = {
   noDataSubmitted: "No applications.",
   noDataPicked: "No picked applications.",
   noDataInquiries: "No inquiries.",
+  inquiriesFilters: {
+    applicationState: "Application state",
+    applicationStateOpen: "Open",
+    applicationStateClose: "Close",
+    fromDate: "From date",
+    endDate: "End date",
+  },
   noDataCompleted: "No completed applications.",
   logs: "Action Sequence",
   logsEmpty: "No actions yet.",
@@ -147,6 +154,7 @@ export const applicationsEn = {
     createdBy: "Created By",
     mainTopic: "Linked Main Topic",
     icon: "Icon",
+    ministryPlanningIndicator: "Ministry of Planning indicator",
   },
   folderDetails: {
     title: "Folder Details",

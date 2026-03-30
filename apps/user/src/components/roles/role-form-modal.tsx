@@ -21,6 +21,7 @@ import {
   CustomTextarea,
   MultilingualInput,
 } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
@@ -44,7 +45,13 @@ export function RoleFormModal({
   const { roleFormModal } = locale.user.usersSettings.rolesSettings;
   const { buttons } = locale.common.global;
 
-  const { control, handleSubmit, reset } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm({
+    mode: "all",
     resolver: zodResolver(roleFormSchema({ locale })),
     defaultValues: {
       name: "",
@@ -110,6 +117,13 @@ export function RoleFormModal({
   };
 
   const isSubmitting = action === "create" ? isCreating : isUpdating;
+
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: action === "update",
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: isSubmitting,
+  });
 
   const handleFormKeyDown = (e: React.KeyboardEvent) => {
     if (e.key !== "Enter") return;
@@ -196,7 +210,7 @@ export function RoleFormModal({
             type="submit"
             color="primary"
             isLoading={isSubmitting}
-            isDisabled={isSubmitting}
+            isDisabled={saveDisabled}
           >
             {buttons.save}
           </Button>

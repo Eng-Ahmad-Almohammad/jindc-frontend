@@ -121,6 +121,7 @@ export enum UserRoutes {
 
   // applications
   APPLICATIONS_PAGE = "/applications",
+  EXTERNAL_ENTITIES_FORMS_PAGE = "/external-entities-forms",
 
   // services settings
   SERVICES_SETTINGS_DEFAULT_TIMES_PAGE = "/services-settings",

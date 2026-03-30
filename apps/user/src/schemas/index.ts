@@ -23,3 +23,4 @@ export * from "./role-form-schema";
 export * from "./application-notes-schema";
 export * from "./organization-schema";
 export * from "./workflow-step-schema";
+export * from "./external-entities-forms-schema";

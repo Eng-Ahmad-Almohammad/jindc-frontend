@@ -1,5 +1,6 @@
 "use client";
 import { ApplicationsList } from "@/components";
+import { ApplicationInquiriesFiltersBar } from "@/components/applications/application-inquiries-filters-bar";
 import { SELECTED_TYPE_TO_CONTENT_TYPE } from "@/constants";
 import {
   type ApplicationTypeKey,
@@ -10,16 +11,24 @@ import {
 import { useGetPool, useGetWorkflowInstances } from "@/hooks";
 import { getApplicationTypeIcon } from "@/utils";
 import { Select, SelectItem, Tab, Tabs } from "@heroui/react";
+import { useFilters } from "@js-empire/emperor-ui";
 import { UserRoutes } from "@workspace/constants";
 import { useSearchParamsHandler } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { BreadcrumbsComponent } from "@workspace/ui";
+import { BreadcrumbsComponent, parseDateValueFromString } from "@workspace/ui";
 import { Bookmark, HelpCircle, Inbox } from "lucide-react";
 import React, { useMemo } from "react";
 
 export function ApplicationLanding() {
   const { locale } = useI18n();
-  const { tabs, applicationType, applicationTypes } = locale.user.applications;
+  const { tabs, applicationType, applicationTypes, inquiriesFilters } =
+    locale.user.applications;
+  const { filters } = useFilters<{
+    search?: string;
+    application_state?: string;
+    from_date?: string;
+    end_date?: string;
+  }>();
   const { searchParams, replaceQueryString } = useSearchParamsHandler();
 
   const tabParam = searchParams.get("tab");
@@ -64,8 +73,42 @@ export function ApplicationLanding() {
     enabled: selectedTab === ApplicationsStatus.AllApplications,
   });
 
+  const applicationStateForApi = useMemo((): "open" | "closed" | undefined => {
+    const raw = filters?.application_state;
+    if (!raw || raw === "all") return undefined;
+    if (raw === "open") return "open";
+    if (raw === "close") return "closed";
+    return undefined;
+  }, [filters?.application_state]);
+
+  const endDateValue = useMemo(
+    () => parseDateValueFromString(filters?.end_date),
+    [filters?.end_date],
+  );
+  const fromDateValue = useMemo(
+    () => parseDateValueFromString(filters?.from_date),
+    [filters?.from_date],
+  );
+
+  const applicationStateOptions = useMemo(
+    () => [
+      { key: "all", label: applicationTypes.all },
+      { key: "open", label: inquiriesFilters.applicationStateOpen },
+      { key: "close", label: inquiriesFilters.applicationStateClose },
+    ],
+    [applicationTypes.all, inquiriesFilters],
+  );
+
+  const isInquiriesTab = selectedTab === ApplicationsStatus.Inquiries;
+
   const { data: inquiriesData, isPending: isInquiriesPending } =
-    useGetWorkflowInstances({});
+    useGetWorkflowInstances({
+      enabled: isInquiriesTab,
+      search: isInquiriesTab ? filters?.search : undefined,
+      application_state: isInquiriesTab ? applicationStateForApi : undefined,
+      from_date: isInquiriesTab ? filters?.from_date : undefined,
+      end_date: isInquiriesTab ? filters?.end_date : undefined,
+    });
 
   const submittedCount =
     reviewPoolData?.count ?? reviewPoolData?.data?.results?.length ?? 0;
@@ -200,6 +243,19 @@ export function ApplicationLanding() {
           ))}
         </Select>
       </div>
+
+      {isInquiriesTab && (
+        <ApplicationInquiriesFiltersBar
+          applicationStateOptions={applicationStateOptions}
+          searchLabel={locale.common.global.search.placeholder}
+          searchPlaceholder={locale.common.global.search.placeholder}
+          applicationStateLabel={inquiriesFilters.applicationState}
+          fromDateLabel={inquiriesFilters.fromDate}
+          endDateLabel={inquiriesFilters.endDate}
+          endDateValue={endDateValue}
+          fromDateValue={fromDateValue}
+        />
+      )}
 
       <ApplicationsList
         poolItems={poolItems}

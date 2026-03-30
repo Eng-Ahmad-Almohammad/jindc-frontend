@@ -10,7 +10,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { CustomInput } from "@workspace/ui";
-import React from "react";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 type RightToAccessInformationFormProps = {
@@ -27,15 +28,31 @@ export function RightToAccessInformationForm({
   const { locale } = useI18n();
   const queryClient = useQueryClient();
 
-  const { control, handleSubmit } =
-    useForm<FooterRightToAccessInformationSchema>({
-      resolver: zodResolver(footerRightToAccessInformationSchema({ locale })),
-      defaultValues: {
-        url,
-      },
-    });
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm<FooterRightToAccessInformationSchema>({
+    mode: "all",
+    resolver: zodResolver(footerRightToAccessInformationSchema({ locale })),
+    defaultValues: {
+      url: url ?? "",
+    },
+  });
+
+  useEffect(() => {
+    reset({ url: url ?? "" });
+  }, [url, id, reset]);
 
   const { mutateAsync, isPending } = useUpdateRightToAccessInformation();
+
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: true,
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending,
+  });
 
   const onSubmit = async (values: FooterRightToAccessInformationSchema) => {
     const response = await mutateAsync({
@@ -68,7 +85,7 @@ export function RightToAccessInformationForm({
         color="primary"
         className="w-fit ms-auto mt-5"
         isLoading={isPending}
-        isDisabled={isPending}
+        isDisabled={saveDisabled}
       >
         {saveLabel}
       </Button>

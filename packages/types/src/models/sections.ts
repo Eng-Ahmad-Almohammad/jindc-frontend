@@ -14,6 +14,7 @@ export type Section = {
   description_ar?: string;
   topic_metadata?: SectionMetadata;
   parent?: Topic;
+  section_metadata?: SectionMetadata;
   metadata?: SectionMetadata;
   children_hierarchy?: Folder[];
   folders?: Folder[];
@@ -26,5 +27,7 @@ export type Section = {
 export type SectionMetadata = {
   id?: string;
   icon?: string;
+  /** When set, this section is designated as a Ministry of Planning indicator section */
+  section_role?: string;
   quality_standards_file?: string;
 };

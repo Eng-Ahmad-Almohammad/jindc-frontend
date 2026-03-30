@@ -16,7 +16,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { Faq } from "@workspace/types";
 import { MultilingualInput } from "@workspace/ui";
-import React from "react";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
+import React, { useEffect } from "react";
 import { Control, useForm } from "react-hook-form";
 
 type FaqModalProps = {
@@ -25,6 +26,13 @@ type FaqModalProps = {
   onClose: () => void;
   faq?: Faq;
   action: "create" | "update";
+};
+
+const EMPTY_FAQ: FaqFooterSchema = {
+  question_ar: "",
+  question_en: "",
+  answer_ar: "",
+  answer_en: "",
 };
 
 export function FaqModal({
@@ -40,10 +48,30 @@ export function FaqModal({
   const { mutateAsync: createFaq, isPending: isCreating } = useCreateFaq();
   const { mutateAsync: updateFaq, isPending: isUpdating } = useUpdateFaq();
 
-  const { control, handleSubmit, reset } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm({
+    mode: "all",
     resolver: zodResolver(faqFooterSchema({ locale })),
-    defaultValues: faq as FaqFooterSchema,
+    defaultValues: EMPTY_FAQ,
   });
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (action === "update" && faq) {
+      reset({
+        question_ar: faq.question_ar ?? "",
+        question_en: faq.question_en ?? "",
+        answer_ar: faq.answer_ar ?? "",
+        answer_en: faq.answer_en ?? "",
+      });
+    } else if (action === "create") {
+      reset(EMPTY_FAQ);
+    }
+  }, [isOpen, action, faq, reset]);
 
   const { buttons } = locale.common.global;
   const { addFaq, editFaq, question, answer } = locale.user.footer;
@@ -112,6 +140,13 @@ export function FaqModal({
   };
 
   const isSubmitting = action === "create" ? isCreating : isUpdating;
+
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: action === "update",
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: isSubmitting,
+  });
 
   return (
     <Modal
@@ -182,7 +217,7 @@ export function FaqModal({
             color="primary"
             size="sm"
             isLoading={isSubmitting}
-            isDisabled={isSubmitting}
+            isDisabled={saveDisabled}
           >
             {buttons?.save}
           </Button>

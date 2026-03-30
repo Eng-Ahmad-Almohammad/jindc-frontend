@@ -20,5 +20,6 @@ export const homeEn = {
     organization: "Organization",
     servicesSettings: "Services Settings",
     auditLogs: "Audit Logs",
+    externalEntitiesForms: "External entities forms",
   },
 };

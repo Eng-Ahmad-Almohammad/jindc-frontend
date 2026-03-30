@@ -1,7 +1,8 @@
 "use client";
 
-import { Card, CardBody, CardFooter, CardHeader } from "@heroui/react";
+import { Card, CardBody, CardFooter, CardHeader, Chip } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
+import { Section } from "@workspace/types";
 import {
   ContentCardProps,
   ContentNodeChip,
@@ -18,7 +19,7 @@ export function ContentCard({
   resourceType,
   ...props
 }: ContentCardProps) {
-  const { lang } = useI18n();
+  const { lang, locale } = useI18n();
 
   const { title, name, description } = useMemo(() => {
     return {
@@ -31,6 +32,20 @@ export function ContentCard({
 
   const LucideIcon =
     getLucideIconComponent(resource?.topic_metadata?.icon || "") || null;
+
+  const sectionResource =
+    resourceType === "section" ? (resource as Section | undefined) : undefined;
+
+  const sectionRole =
+    sectionResource?.section_metadata?.section_role ??
+    sectionResource?.metadata?.section_role;
+
+  const isMinistryPlanningSection =
+    resourceType === "section" &&
+    sectionRole === "ministry_planning_indicators";
+
+  const ministryPlanningBadgeLabel =
+    locale.user.topics.addNewTopicForm?.ministryPlanningIndicatorBadge;
 
   return (
     <Card
@@ -51,8 +66,20 @@ export function ContentCard({
           {title || name}
         </h3>
 
-        <ContentNodeChip type={resourceType} className="col-span-2" />
-        <WorkflowStatusChip status={resource?.status} className="col-span-2" />
+        <section className="flex items-center gap-2 flex-wrap">
+          <ContentNodeChip type={resourceType} className="col-span-2" />
+
+          {isMinistryPlanningSection && ministryPlanningBadgeLabel && (
+            <Chip size="sm" color="primary" className="col-span-2 w-fit">
+              {ministryPlanningBadgeLabel}
+            </Chip>
+          )}
+
+          <WorkflowStatusChip
+            status={resource?.status}
+            className="col-span-2"
+          />
+        </section>
       </CardHeader>
 
       <CardBody>

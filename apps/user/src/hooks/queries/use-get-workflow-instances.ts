@@ -13,17 +13,31 @@ export function useGetWorkflowInstances({
   limit = paginationLimit.reviewPool,
   offset = 0,
   application_state,
+  search,
+  from_date,
+  end_date,
   enabled = true,
 }: {
   limit?: number;
   offset?: number;
   application_state?: "open" | "closed";
+  search?: string;
+  from_date?: string;
+  end_date?: string;
   enabled?: boolean;
 }) {
   const { lang } = useI18n();
 
   return useQuery<CustomPaginatedResponse<ReviewPoolItem>>({
-    queryKey: ["GetWorkflowInstances", limit, offset, application_state],
+    queryKey: [
+      "GetWorkflowInstances",
+      limit,
+      offset,
+      application_state,
+      search,
+      from_date,
+      end_date,
+    ],
     enabled,
     queryFn: async () => {
       const response = await apiGetPaginated<ReviewPoolItem>({
@@ -34,6 +48,9 @@ export function useGetWorkflowInstances({
           limit,
           offset,
           ...(application_state ? { application_state } : {}),
+          ...(search ? { search } : {}),
+          ...(from_date ? { from_date } : {}),
+          ...(end_date ? { end_date } : {}),
         },
       });
 

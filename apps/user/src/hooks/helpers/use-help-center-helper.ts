@@ -7,7 +7,8 @@ import { useUploader } from "@js-empire/emperor-ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { HelpCenterCard } from "@workspace/types";
-import { useEffect } from "react";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
+import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
 import { useCreateHelpCenter, useUpdateHelpCenter } from "../mutations";
@@ -42,7 +43,13 @@ export function useHelpCenterHelper({
 
   const { files, setFiles, handleClearFile } = uploaderProps;
 
-  const { control, handleSubmit, reset } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm({
+    mode: "all",
     resolver: zodResolver(footerHelpCenterSchema({ locale })),
     defaultValues: {
       name_ar: "",
@@ -164,6 +171,17 @@ export function useHelpCenterHelper({
     onClose();
   };
 
+  const saveDisabled = useMemo(
+    () =>
+      isUpdateSubmitDisabled({
+        isEditMode: action === "update",
+        hasUnsavedChanges: isDirty || (files?.length ?? 0) > 0,
+        isValid,
+        isPending: action === "create" ? isCreating : isUpdating,
+      }),
+    [action, files?.length, isCreating, isDirty, isUpdating, isValid],
+  );
+
   return {
     handleCancel,
     handleSubmit,
@@ -174,5 +192,6 @@ export function useHelpCenterHelper({
     uploaderProps,
     isCreating,
     isUpdating,
+    saveDisabled,
   };
 }

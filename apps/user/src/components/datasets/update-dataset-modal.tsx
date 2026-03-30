@@ -17,6 +17,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { DatasetColumnsPicker, MultilingualInput } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
@@ -44,7 +45,12 @@ export function UpdateDatasetModal() {
     enabled: isEditModalOpen && !!selectedDataset?.superset_dataset_id,
   });
 
-  const { control, handleSubmit, reset } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm({
     mode: "all",
     resolver: zodResolver(updateDatasetSchema({ locale })),
   });
@@ -96,6 +102,13 @@ export function UpdateDatasetModal() {
     reset();
   };
 
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: true,
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: isUpdating,
+  });
+
   return (
     <Modal
       size="5xl"
@@ -143,6 +156,7 @@ export function UpdateDatasetModal() {
             size="sm"
             color="primary"
             isLoading={isUpdating}
+            isDisabled={saveDisabled}
           >
             {buttons?.save}
           </Button>

@@ -1,10 +1,15 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useTopicProcess } from "@/hooks";
-import { ContentSchema, contentSchema, folderSchema } from "@/schemas";
+import {
+  ContentSchema,
+  FolderSchema,
+  contentSchema,
+  folderSchema,
+} from "@/schemas";
 import {
   Button,
+  Checkbox,
   Divider,
   Modal,
   ModalBody,
@@ -19,8 +24,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { localize, useI18n } from "@workspace/i18n";
 import { Folder, Section, Topic } from "@workspace/types";
 import { ContentNodeChip, IconPicker, MultilingualInput } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect, useMemo } from "react";
-import { useForm } from "react-hook-form";
+import { Control, Controller, useForm } from "react-hook-form";
 
 const defaultFormValues: ContentSchema = {
   name_ar: "",
@@ -29,6 +35,57 @@ const defaultFormValues: ContentSchema = {
   description_en: "",
   metadata: { icon: "smile" },
 };
+
+const emptyFolderValues: FolderSchema = {
+  name_ar: "",
+  name_en: "",
+};
+
+function buildContentModalDefaults({
+  resourceType,
+  resource,
+}: {
+  resourceType: "topic" | "section" | "folder";
+  resource: Topic | Folder | Section;
+}): ContentSchema | FolderSchema {
+  if (resourceType === "folder") {
+    const f = resource as Folder;
+    return {
+      name_ar: f.name_ar ?? "",
+      name_en: f.name_en ?? "",
+    };
+  }
+  if (resourceType === "section") {
+    const s = resource as Section;
+    const icon =
+      s.topic_metadata?.icon ??
+      s.section_metadata?.icon ??
+      s.metadata?.icon ??
+      "smile";
+    return {
+      name_ar: s.name_ar ?? "",
+      name_en: s.name_en ?? "",
+      description_ar: s.description_ar ?? "",
+      description_en: s.description_en ?? "",
+      metadata: {
+        icon,
+        isMinistryPlanningIndicator:
+          s.section_metadata?.section_role ===
+          "ministry_planning_indicators",
+      },
+    };
+  }
+  const t = resource as Topic;
+  const icon =
+    t.topic_metadata?.icon ?? t.metadata?.icon ?? "smile";
+  return {
+    name_ar: t.name_ar ?? "",
+    name_en: t.name_en ?? "",
+    description_ar: t.description_ar ?? "",
+    description_en: t.description_en ?? "",
+    metadata: { icon },
+  };
+}
 
 export function ContentModal({
   resourceType,
@@ -48,7 +105,12 @@ export function ContentModal({
   const { addNewTopic, addNewSubTopic, addNewFolder, addNewTopicForm } =
     locale.user.topics;
 
-  const { control, reset, setValue, getValues } = useForm({
+  const {
+    control,
+    reset,
+    getValues,
+    formState: { isDirty, isValid },
+  } = useForm({
     mode: "all",
     resolver: zodResolver(
       resourceType === "folder"
@@ -60,16 +122,23 @@ export function ContentModal({
 
   useEffect(() => {
     if (resource) {
-      Object.entries(resource).forEach(([key, value]) => {
-        if (key === "topic_metadata")
-          setValue("metadata.icon" as any, value?.icon);
-        else setValue(key as any, value);
-      });
+      reset(
+        buildContentModalDefaults({ resourceType, resource }) as
+          | ContentSchema
+          | FolderSchema,
+      );
     } else {
-      reset(defaultFormValues);
+      reset(resourceType === "folder" ? emptyFolderValues : defaultFormValues);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resource]);
+  }, [resource, resourceType, reset]);
+
+  const isEditMode = Boolean(resource?.id);
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode,
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending,
+  });
 
   const title = useMemo(() => {
     if (resource?.id) {
@@ -88,7 +157,22 @@ export function ContentModal({
   }, [resource, lang, resourceType, addNewTopic, addNewSubTopic, addNewFolder]);
 
   const handleTreeProcess = async () => {
-    const data = getValues();
+    const data: Partial<ContentSchema> | Partial<FolderSchema> =
+      resourceType === "folder"
+        ? (getValues() as FolderSchema)
+        : (() => {
+            const values = getValues() as ContentSchema;
+
+            const metadata = {
+              icon: values.metadata.icon,
+              ...(resourceType === "section" &&
+              values?.metadata?.isMinistryPlanningIndicator
+                ? { section_role: "ministry_planning_indicators" }
+                : {}),
+            };
+
+            return { ...values, metadata };
+          })();
 
     const response = await mutateAsync({
       data,
@@ -198,6 +282,23 @@ export function ContentModal({
               />
             </>
           )}
+
+          {resourceType === "section" && (
+            <Controller
+              control={control as unknown as Control<ContentSchema>}
+              name="metadata.isMinistryPlanningIndicator"
+              render={({ field: { value, onChange } }) => (
+                <Checkbox
+                  size="lg"
+                  className="mt-4"
+                  isSelected={value}
+                  onValueChange={onChange}
+                >
+                  {addNewTopicForm?.sectionRoleMinistryPlanning}
+                </Checkbox>
+              )}
+            />
+          )}
         </ModalBody>
 
         <ModalFooter>
@@ -207,6 +308,7 @@ export function ContentModal({
             onPress={handleTreeProcess}
             size="sm"
             color="primary"
+            isDisabled={saveDisabled}
           >
             {buttons?.save}
           </Button>
