@@ -130,8 +130,15 @@ export function RequestDataView({
 
       const outputAttachments =
         (values.output_attachments as File[] | undefined) ?? [];
+      const outputExistingAttachments =
+        (values.output_existing_attachments as string[] | undefined) ?? [];
       const outputText = values.output_text ?? "";
-      if (canSubmitOutput && !outputText && outputAttachments.length === 0) {
+      if (
+        canSubmitOutput &&
+        !outputText &&
+        outputAttachments.length === 0 &&
+        outputExistingAttachments.length === 0
+      ) {
         setError("output_text", {
           type: "required",
           message: locale.user.applications.errorMessages.required,
@@ -148,9 +155,12 @@ export function RequestDataView({
         ...(canSubmitDepartment &&
           values.department_id && { department_id: values.department_id }),
         ...(canSubmitOutput &&
-          (outputText || outputAttachments.length > 0) && {
+          (outputText ||
+            outputAttachments.length > 0 ||
+            outputExistingAttachments.length > 0) && {
             output_text: outputText,
             output_attachments: outputAttachments,
+            output_existing_attachments: outputExistingAttachments,
           }),
       });
       if (response?.success) {

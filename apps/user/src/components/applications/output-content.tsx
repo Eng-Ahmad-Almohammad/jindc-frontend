@@ -12,9 +12,12 @@ export function OutputContent<TFieldValues extends FieldValues = FieldValues>({
   control,
   outputTextName,
   outputAttachmentsName,
+  outputExistingAttachmentsName,
   outputTextLabel,
   outputAttachmentsLabel,
   uploaderLocales,
+  existingOutput,
+  downloadLabel,
 }: OutputContentProps<TFieldValues>) {
   if (
     !canSubmitOutput ||
@@ -24,15 +27,20 @@ export function OutputContent<TFieldValues extends FieldValues = FieldValues>({
   ) {
     return null;
   }
-
   return (
     <OutputContentInner
       control={control}
       outputTextName={outputTextName}
       outputAttachmentsName={outputAttachmentsName}
+      outputExistingAttachmentsName={
+        outputExistingAttachmentsName ?? ("output_existing_attachments" as never)
+      }
       outputTextLabel={outputTextLabel}
       outputAttachmentsLabel={outputAttachmentsLabel}
       uploaderLocales={uploaderLocales}
+      existingOutput={existingOutput}
+      canSubmitOutput={canSubmitOutput}
+      downloadLabel={downloadLabel}
     />
   );
 }

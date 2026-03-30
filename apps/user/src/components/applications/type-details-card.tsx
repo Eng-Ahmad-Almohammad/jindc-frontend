@@ -54,12 +54,14 @@ export function TypeDetailsCard({
   ) {
     const capabilities = actions?.flatMap(
       (action) => action.payload_capabilities ?? [],
-    );
-    const canChangeDirectorate = capabilities?.includes(
-      "can_change_directorate",
-    );
-    const canSubmitDepartment = capabilities?.includes("can_submit_department");
-    const canSubmitOutput = capabilities?.includes("can_submit_output");
+    ) ?? [];
+
+    const hasCapability = (capability: string) =>
+      capabilities.some((c) => typeof c === "string" && c.trim() === capability);
+
+    const canChangeDirectorate = hasCapability("can_change_directorate");
+    const canSubmitDepartment = hasCapability("can_submit_department");
+    const canSubmitOutput = hasCapability("can_submit_output");
 
     return (
       <RequestData

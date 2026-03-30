@@ -39,13 +39,23 @@ export function RequestData({
   const downloadLabel = locale.user.applications.serviceDetails.download;
   const content = (details?.content_object_detail ??
     null) as ContentDetail | null;
+  const existingOutput = useMemo(() => {
+    const output = (content as unknown as { output?: unknown })?.output;
+    if (!output || typeof output !== "object") return null;
+
+    const outputObj = output as {
+      output_text?: unknown;
+      attachments?: unknown;
+    };
+    return outputObj;
+  }, [content]);
   const { data: directoratesResponse, isPending: isDirectoratesPending } =
     useGetPublicApplicationDirectorates();
   const directorates = useMemo(() => {
     if (!canChangeDirectorate) return [];
     return directoratesResponse?.data ?? [];
   }, [canChangeDirectorate, directoratesResponse?.data]);
-  console.log(content);
+  // NOTE: content comes from backend and can include output payloads.
 
   const directorateArray: Directorate[] = useMemo(() => {
     if (Array.isArray(directorates)) return directorates;
@@ -72,7 +82,7 @@ export function RequestData({
     useGetPublicApplicationDepartments(
       canSubmitDepartment ? selectedDirectorateId : undefined,
     );
-
+  // NOTE: content comes from backend and can include output payloads.
   const currentValueCard = [
     {
       icon: <Info className="size-4 shrink-0" />,
@@ -108,15 +118,10 @@ export function RequestData({
     {
       icon: <Info className="size-4 shrink-0" />,
       title: requestDataDetails.dataDescriptionArabic,
-      content: content?.service_instruction_text_ar ?? "—",
+      content: content?.details ?? "—",
       isSpanned: true,
     },
-    {
-      icon: <Info className="size-4 shrink-0" />,
-      title: requestDataDetails.dataDescriptionEnglish,
-      content: content?.service_instruction_text_en ?? "—",
-      isSpanned: true,
-    },
+    
     {
       icon: <Info className="size-4 shrink-0" />,
       title: requestDataDetails.department,
@@ -150,6 +155,9 @@ export function RequestData({
           outputTextLabel={requestDataDetails.outputText}
           outputAttachmentsLabel={requestDataDetails.outputAttachments}
           uploaderLocales={locale.user.applications.uploader}
+          existingOutput={existingOutput}
+          canSubmitDepartment={canSubmitDepartment}
+          downloadLabel={downloadLabel}
         />
       ) : (
         <OutputReadonly

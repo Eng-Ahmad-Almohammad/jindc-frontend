@@ -10,4 +10,5 @@ export const applicationNotesSchema = ({ locale }: { locale: Locale }) =>
     department_id: z.string().optional(),
     output_text: z.string().optional(),
     output_attachments: z.any().optional(),
+    output_existing_attachments: z.array(z.string()).optional(),
   });

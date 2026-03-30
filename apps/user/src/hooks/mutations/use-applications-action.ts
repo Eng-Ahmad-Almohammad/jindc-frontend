@@ -1,11 +1,27 @@
 "use client";
 
+import { downloadOutputAttachmentBlobBytes } from "@/actions/download-output-attachment";
 import { apiPost } from "@/api";
 import { BASE_BACKEND_API } from "@/constants";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import { ReviewPoolAssignmentResponse } from "@workspace/types";
+import { fileNameFromApplicationDownloadPath } from "@workspace/utils";
+
+async function downloadAttachmentAsFile(
+  href: string,
+  lang: string,
+): Promise<File> {
+  const result = await downloadOutputAttachmentBlobBytes(href, lang);
+  if (!result.ok) {
+    throw new Error(result.message);
+  }
+  const copy = Uint8Array.from(result.bytes);
+  const blob = new Blob([copy], { type: result.contentType });
+  const filename = fileNameFromApplicationDownloadPath(href) || "attachment";
+  return new File([blob], filename, { type: result.contentType });
+}
 
 export type ApplicationsActionBody = {
   action_id: string;
@@ -14,6 +30,7 @@ export type ApplicationsActionBody = {
   department_id?: string;
   output_text?: string;
   output_attachments?: File[];
+  output_existing_attachments?: string[];
 };
 
 export type UseApplicationsActionParams = {
@@ -24,6 +41,7 @@ export type UseApplicationsActionParams = {
   department_id?: string;
   output_text?: string;
   output_attachments?: File[];
+  output_existing_attachments?: string[];
 };
 
 export function useApplicationsAction() {
@@ -39,10 +57,12 @@ export function useApplicationsAction() {
       department_id,
       output_text,
       output_attachments,
+      output_existing_attachments,
     }: UseApplicationsActionParams) => {
       const hasFiles = (output_attachments?.length ?? 0) > 0;
+      const hasExisting = (output_existing_attachments?.length ?? 0) > 0;
 
-      if (hasFiles) {
+      if (hasFiles || hasExisting) {
         const formData = new FormData();
         formData.append("action_id", action_id);
         if (notes !== undefined && notes !== "") formData.append("notes", notes);
@@ -52,6 +72,16 @@ export function useApplicationsAction() {
           formData.append("department_id", department_id);
         if (output_text !== undefined && output_text !== "")
           formData.append("output_text", output_text);
+        if (output_existing_attachments?.length) {
+          const existingFiles = await Promise.all(
+            output_existing_attachments
+              .filter(Boolean)
+              .map((href) => downloadAttachmentAsFile(href, lang)),
+          );
+          existingFiles.forEach((file) => {
+            formData.append("output_attachments", file);
+          });
+        }
         output_attachments?.forEach((file) => {
           formData.append("output_attachments", file);
         });
