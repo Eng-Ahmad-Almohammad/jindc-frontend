@@ -13,6 +13,8 @@ export async function apiGet<ResType>(
   props: ApiClientProps<null>,
 ): Promise<CustomResponse<ResType>> {
   try {
+    const responseType = props.responseType;
+
     const {
       refinedUrl,
       refinedHeaders,
@@ -49,16 +51,40 @@ export async function apiGet<ResType>(
       };
     }
 
-    const parsedResponse = await response?.json();
+    const contentTypeHeader = response?.headers.get("content-type") ?? "";
+    const isJsonResponse =
+      contentTypeHeader.includes("application/json") ||
+      contentTypeHeader.includes("+json");
+    const shouldParseAsJson = responseType === "json" || (!responseType && isJsonResponse);
 
-    return await responseInterceptor<ResType, null>({
-      response: parsedResponse,
-      request: {
-        withToast: false,
-        ...props,
-      },
-      locale,
-    });
+    if (shouldParseAsJson) {
+      const parsedResponse = await response?.json();
+
+      return await responseInterceptor<ResType, null>({
+        response: parsedResponse,
+        request: {
+          withToast: false,
+          ...props,
+        },
+        locale,
+      });
+    }
+
+    // Non-JSON endpoints (e.g. CSV exports) - return raw text.
+    const textResponse = await response?.text();
+
+    if (response?.ok) {
+      return {
+        data: textResponse as ResType,
+        success: true,
+      };
+    }
+
+    return {
+      data: null,
+      success: false,
+      message: locale.toasts.ERROR_OCCURRED,
+    };
   } catch (error) {
     const locale = getLocales(props.lang);
     console.error("Error at apiGet: ", error);
