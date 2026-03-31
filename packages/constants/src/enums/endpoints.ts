@@ -5,6 +5,7 @@ export enum BackendEndpoints {
   LOGIN_SANAD = "/auth/accounts/oidc/sanad/login/",
   LOGIN_EMAIL = "/auth/login/",
   REGISTER = "/auth/register/",
+  CAPTCHA = "/auth/captcha/",
   VERIFY_OTP = "/auth/verify-otp/",
   RESEND_OTP = "/auth/resend-otp/",
   RESET_PASSWORD = "/auth/reset-password/",

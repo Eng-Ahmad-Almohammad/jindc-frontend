@@ -1,3 +1,5 @@
+import { normalizeApplicationContentTypeForLabels } from "@/constants";
+
 export const CONTENT_TYPE_LABELS = {
   kpi: {
     name_en: "KPIs",
@@ -38,8 +40,9 @@ export const CONTENT_TYPE_LABELS = {
 } as const;
 
 export function getContentTypeObject(type: string) {
+  const key = normalizeApplicationContentTypeForLabels(type);
   return (
-    CONTENT_TYPE_LABELS[type as keyof typeof CONTENT_TYPE_LABELS] ?? {
+    CONTENT_TYPE_LABELS[key as keyof typeof CONTENT_TYPE_LABELS] ?? {
       name_en: type,
       name_ar: type,
     }

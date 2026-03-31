@@ -1,6 +1,6 @@
 "use client";
 
-import { useRegister } from "@/hooks";
+import { useRegister, useRegisterCaptcha } from "@/hooks";
 import { SignUpApiPayload, SignUpSchema, signUpSchema } from "@/schemas";
 import { AuthPurpose } from "@/types";
 import { PasswordStrengthLevel, getPasswordStrength } from "@/utils";
@@ -19,10 +19,9 @@ import {
   PasswordInput,
   getBirthdateConstraintsForMinAge,
 } from "@workspace/ui";
-import { useTheme } from "next-themes";
 import React, { useMemo } from "react";
-import ReCAPTCHA from "react-google-recaptcha";
 import { useForm } from "react-hook-form";
+import Image from "next/image";
 import {
   getCountries,
   getCountryCallingCode,
@@ -36,8 +35,7 @@ const PasswordStrengthStyles: Record<PasswordStrengthLevel, string> = {
 } as const;
 
 export function RegisterPage() {
-  const { locale, lang } = useI18n();
-  const { theme } = useTheme();
+  const { locale } = useI18n();
   const { push } = useCustomRouter();
   const { mutateAsync: register, isPending } = useRegister();
 
@@ -74,36 +72,27 @@ export function RegisterPage() {
     },
   });
 
-  const captchaToken = watch("captcha_token");
+  const {
+    captchaImageSrc,
+    captchaKey,
+    isCaptchaPending,
+    regenerateCaptcha,
+  } = useRegisterCaptcha({
+    setCaptchaValue: (value) =>
+      setValue("captcha_value", value, { shouldValidate: false, shouldDirty: false }),
+  });
   const password = watch("password") || "";
   const passwordStrength = getPasswordStrength({ password });
   const passwordStrengthLabel =
-    passwordStrength.level === "weak"
-      ? authLocale.signUpPage.passwordStrengthLevels.weak
-      : passwordStrength.level === "medium"
-        ? authLocale.signUpPage.passwordStrengthLevels.medium
-        : passwordStrength.level === "strong"
-          ? authLocale.signUpPage.passwordStrengthLevels.strong
-          : authLocale.signUpPage.passwordStrengthLevels.empty;
-
-  const handleVerificationSuccess = async (token: string | null) => {
-    if (!token) {
-      addToast({
-        title: authLocale.toasts.captchaError,
-        color: "danger",
-      });
-      return;
-    }
-
-    setValue("captcha_token", token);
-  };
+    authLocale.signUpPage.passwordStrengthLevels[passwordStrength.level];
 
   const onSubmit = async (data: SignUpSchema) => {
-    if (!captchaToken) {
+    if (!captchaKey) {
       addToast({
         title: authLocale.toasts.captchaError,
         color: "danger",
       });
+      await regenerateCaptcha();
       return;
     }
 
@@ -113,29 +102,40 @@ export function RegisterPage() {
     );
     const apiPayload: SignUpApiPayload = {
       ...rest,
+      captcha_key: captchaKey,
       phone_number: `+${callingCode}${phoneNumber}`,
     };
 
-    const response = await register({ data: apiPayload });
+    try {
+      const response = await register({ data: apiPayload });
 
-    addToast({
-      title: response?.message || authLocale.toasts.registerError,
-      color: response?.success ? "success" : "danger",
-    });
+      addToast({
+        title: response?.message || authLocale.toasts.registerError,
+        color: response?.success ? "success" : "danger",
+      });
 
-    if (response?.success) {
-      setTimeout(() => {
-        push({
-          href: WebRoutes.OTP_PAGE,
-          options: {
-            params: {
-              email: data.email,
-              [PreservedKeys.AUTH_PURPOSE]: AuthPurpose.REGISTER,
+      if (response?.success) {
+        setTimeout(() => {
+          push({
+            href: WebRoutes.OTP_PAGE,
+            options: {
+              params: {
+                email: data.email,
+                [PreservedKeys.AUTH_PURPOSE]: AuthPurpose.REGISTER,
+              },
+              preserveParams: true,
             },
-            preserveParams: true,
-          },
-        });
-      }, 500);
+          });
+        }, 500);
+      } else {
+        await regenerateCaptcha();
+      }
+    } catch {
+      addToast({
+        title: authLocale.toasts.registerError,
+        color: "danger",
+      });
+      await regenerateCaptcha();
     }
   };
 
@@ -232,15 +232,49 @@ export function RegisterPage() {
           {authLocale.signUpPage.acceptTerms}
         </CustomCheckbox>
 
-        <ReCAPTCHA
-          sitekey={process.env.NEXT_PUBLIC_GOOGLE_CAPTCHA_SITEKEY || ""}
-          onChange={handleVerificationSuccess}
-          hl={lang}
-          theme={theme === "light" ? "light" : "dark"}
-        />
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between gap-4">
+            {captchaImageSrc ? (
+              <Image
+                src={captchaImageSrc}
+                alt={authLocale.signUpPage.captchaValue}
+                width={160}
+                height={56}
+                unoptimized
+                className="w-40 h-14 object-contain rounded border border-default-200 bg-default-50"
+              />
+            ) : (
+              <div className="w-40 h-14 rounded bg-default-100 animate-pulse" />
+            )}
+
+            <Button
+              variant="light"
+              size="sm"
+              isDisabled={isCaptchaPending}
+              onPress={() => void regenerateCaptcha()}
+            >
+              {authLocale.signUpPage.refreshCaptcha}
+            </Button>
+          </div>
+
+          <CustomInput
+            control={control}
+            name="captcha_value"
+            label={authLocale.signUpPage.captchaValue}
+            placeholder={authLocale.signUpPage.captchaValue}
+            isRequired
+            dir="ltr"
+          />
+        </div>
 
         <div className="flex flex-col gap-2">
-          <Button type="submit" color="primary" size="lg" isLoading={isPending}>
+          <Button
+            type="submit"
+            color="primary"
+            size="lg"
+            isLoading={isPending}
+            isDisabled={!captchaKey || isCaptchaPending}
+          >
             {authLocale.signUpPage.register}
           </Button>
 

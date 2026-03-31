@@ -46,7 +46,7 @@ export function AuditLogObjectTable({
               <TableCell className="whitespace-nowrap text-center align-middle font-medium">
                 {row.key}
               </TableCell>
-              <TableCell className="text-center align-middle">
+              <TableCell className="text-center align-middle w-3xl">
                 <pre className="mx-auto max-h-48 max-w-full overflow-auto whitespace-pre-wrap break-all text-center text-sm font-sans">
                   {row.value}
                 </pre>

@@ -61,6 +61,7 @@ export function RequestDataView({
     defaultValues: {
       notes: "",
       directorate_id: "",
+      department_id: "",
     },
   });
 
@@ -73,6 +74,17 @@ export function RequestDataView({
     const current = getValues().directorate_id;
     if (current) return;
     setValue("directorate_id", inferred);
+  }, [contentDetail, getValues, setValue]);
+
+  useEffect(() => {
+    const inferred =
+      (contentDetail as Record<string, unknown> | null)?.["department_id"] ??
+      (contentDetail as Record<string, unknown> | null)?.["department"] ??
+      null;
+    if (typeof inferred !== "string" || !inferred) return;
+    const current = getValues().department_id;
+    if (current) return;
+    setValue("department_id", inferred);
   }, [contentDetail, getValues, setValue]);
   const handleClaim = async () => {
     try {

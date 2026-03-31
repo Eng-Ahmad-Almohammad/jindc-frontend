@@ -1,7 +1,10 @@
 "use client";
 import { ApplicationsList } from "@/components";
 import { ApplicationInquiriesFiltersBar } from "@/components/applications/application-inquiries-filters-bar";
-import { SELECTED_TYPE_TO_CONTENT_TYPE } from "@/constants";
+import {
+  SELECTED_TYPE_TO_CONTENT_TYPE,
+  matchesApplicationContentTypeFilter,
+} from "@/constants";
 import {
   type ApplicationTypeKey,
   ApplicationsStatus,
@@ -117,7 +120,7 @@ export function ApplicationLanding() {
   const inquiriesCount =
     inquiriesData?.count ?? inquiriesData?.data?.results?.length ?? 0;
 
-  const poolItems = useMemo(() => {
+  const poolItemsRaw = useMemo(() => {
     if (selectedTab === ApplicationsStatus.Inquiries) {
       return inquiriesData?.data?.results ?? [];
     }
@@ -127,6 +130,16 @@ export function ApplicationLanding() {
         : reviewPoolData;
     return data?.data?.results ?? [];
   }, [selectedTab, assignedPoolData, reviewPoolData, inquiriesData]);
+
+  const poolItems = useMemo(() => {
+    if (selectedType === "all") return poolItemsRaw;
+    return poolItemsRaw.filter((item) =>
+      matchesApplicationContentTypeFilter(
+        item.content_type_display,
+        selectedType,
+      ),
+    );
+  }, [poolItemsRaw, selectedType]);
 
   const variant = useMemo(() => {
     if (selectedTab === ApplicationsStatus.Inquiries) return "inquiries";
@@ -152,6 +165,14 @@ export function ApplicationLanding() {
       { lable: applicationTypes.folders, value: "folder" },
       { lable: applicationTypes.datasets, value: "dataset" },
       { lable: applicationTypes.kpiwithtrends, value: "kpiwithtrends" },
+      {
+        lable: applicationTypes.researcherapplication,
+        value: "researcher_application",
+      },
+      {
+        lable: applicationTypes.requestdataapplication,
+        value: "request_data_application",
+      },
     ],
     [applicationTypes],
   );

@@ -1,3 +1,5 @@
+import { normalizeApplicationContentTypeForLabels } from "@/constants";
+
 export const SERVICE_TYPE_LABELS = {
   researcherapplication: {
     name_en: "Researcher Application",
@@ -10,8 +12,9 @@ export const SERVICE_TYPE_LABELS = {
 } as const;
 
 export function getServiceTypeObject(type: string) {
+  const key = normalizeApplicationContentTypeForLabels(type);
   return (
-    SERVICE_TYPE_LABELS[type as keyof typeof SERVICE_TYPE_LABELS] ?? {
+    SERVICE_TYPE_LABELS[key as keyof typeof SERVICE_TYPE_LABELS] ?? {
       name_en: type,
       name_ar: type,
     }

@@ -22,6 +22,7 @@ export const applicationsEn = {
     datasets: "Datasets",
     kpiwithtrends: "KPIs with Trends",
     researcherapplication: "Researcher Application",
+    requestdataapplication: "Request Data Application",
   },
   applicationView: "View",
   applicationReopen: "Reopen",

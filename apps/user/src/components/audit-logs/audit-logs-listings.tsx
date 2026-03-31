@@ -6,23 +6,35 @@ import { useGetAuditLogs } from "@/hooks";
 import { useAuthStore } from "@/stores";
 import { Skeleton } from "@heroui/react";
 import { Filter, useFilters } from "@js-empire/emperor-ui";
-import { paginationLimit } from "@workspace/constants";
+import { AUDIT_LOG_MODULES, paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import {
   HeroCard,
   PaginationComponent,
   UnauthorizedAlert,
 } from "@workspace/ui";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 export function AuditLogsListings() {
   const [page, setPage] = useState(1);
   const pageSize = paginationLimit.auditLogs;
   const { locale } = useI18n();
   const { permissionsMatrix } = useAuthStore();
-  const { filters } = useFilters<{ search?: string }>();
+  const { filters } = useFilters<{ search?: string; module?: string }>();
   const { empty } = locale.common.global;
-  const { emptyList } = locale.user.auditLogs;
+  const { emptyList, filters: filterLabels, modules: moduleLabels } =
+    locale.user.auditLogs;
+
+  const moduleOptions = useMemo(
+    () => [
+      { key: "all", label: filterLabels.allModules },
+      ...AUDIT_LOG_MODULES.map((key) => ({
+        key,
+        label: moduleLabels[key],
+      })),
+    ],
+    [filterLabels.allModules, moduleLabels],
+  );
 
   const canReadAuditLogs = useMemo(
     () =>
@@ -38,7 +50,12 @@ export function AuditLogsListings() {
     pageSize,
     enabled: canReadAuditLogs,
     search: filters?.search,
+    module: filters?.module,
   });
+
+  useEffect(() => {
+    setPage(1);
+  }, [filters?.search, filters?.module]);
 
   const results = data?.data?.results ?? [];
   const count = data?.data?.count ?? 0;
@@ -60,6 +77,19 @@ export function AuditLogsListings() {
                 size: "sm",
                 label: locale.common.global.search?.placeholder,
                 placeholder: locale.common.global.search?.placeholder,
+              }}
+            />
+
+            <Filter
+              paramKey="module"
+              type="select"
+              options={moduleOptions}
+              className="w-fit"
+              selectProps={{
+                size: "sm",
+                className: "max-w-[220px]",
+                label: filterLabels.module,
+                placeholder: filterLabels.module,
               }}
             />
           </section>

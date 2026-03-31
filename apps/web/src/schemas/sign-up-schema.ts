@@ -57,7 +57,10 @@ export const signUpSchema = ({ locale }: { locale: Locale }) =>
       password_confirmation: z.string({
         error: locale.common.global.validation.required,
       }),
-      captcha_token: z.string().optional(),
+      captcha_key: z.string().optional(),
+      captcha_value: z
+        .string({ error: locale.web.auth.validation.captchaRequired })
+        .min(1, locale.web.auth.validation.captchaRequired),
       accept_policy: z.boolean().refine((v) => v === true, {
         message: locale.web.auth.validation.acceptTermsRequired,
       }),

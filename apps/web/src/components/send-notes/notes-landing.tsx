@@ -11,7 +11,7 @@ export function NotesLanding() {
 
   const crumbs = [
     {
-      title: breadcrumbs.home,
+      title: breadcrumbs.home, 
       route: WebRoutes.HOME_PAGE,
     },
     {

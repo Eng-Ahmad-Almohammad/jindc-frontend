@@ -24,18 +24,52 @@ export function SyncModal({ calendarFeedUrl, ...modalProps }: SyncModalProps) {
   const sync = locale.common.calender.syncModal;
 
   const handleCopyLink = useCallback(async () => {
+    const url = calendarFeedUrl.replace(/^webcal:\/\//i, "https://");
+
+    const showSuccess = () => {
+      addToast({
+        title: locale.toasts.COPIED_TO_CLIPBOARD,
+        color: "success",
+      });
+    };
+
     try {
-      const url = calendarFeedUrl.replace(/^webcal:\/\//i, "https://");
-      await navigator.clipboard.writeText(url);
-      addToast({ title: sync.copyLinkButton, color: "success" });
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        showSuccess();
+        return;
+      }
     } catch {
-      addToast({ title: locale.common.calender.toasts.error, color: "danger" });
+      // Fall through to execCommand fallback
     }
-  }, [
-    calendarFeedUrl,
-    sync.copyLinkButton,
-    locale.common.calender.toasts.error,
-  ]);
+
+    try {
+      const textArea = document.createElement("textarea");
+      textArea.value = url;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      textArea.style.top = "-9999px";
+      textArea.setAttribute("readonly", "");
+      document.body.appendChild(textArea);
+      textArea.select();
+      textArea.setSelectionRange(0, url.length);
+
+      const successful = document.execCommand("copy");
+      document.body.removeChild(textArea);
+
+      if (successful) {
+        showSuccess();
+      } else {
+        throw new Error("Copy command failed");
+      }
+    } catch (error) {
+      console.error("Error copying calendar feed URL:", error);
+      addToast({
+        title: locale.toasts.ERROR_OCCURRED,
+        color: "danger",
+      });
+    }
+  }, [calendarFeedUrl, locale.toasts.COPIED_TO_CLIPBOARD, locale.toasts.ERROR_OCCURRED]);
 
   return (
     <Modal placement="center" size="xl" {...modalProps}>

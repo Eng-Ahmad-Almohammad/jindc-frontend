@@ -14,18 +14,25 @@ export function useGetAuditLogs({
   pageSize = paginationLimit.auditLogs,
   enabled = true,
   search,
+  module,
 }: {
   page?: number;
   pageSize?: number;
   enabled?: boolean;
   search?: string;
+  module?: string;
 } = {}) {
   const { lang } = useI18n();
   const searchParams = useSearchParams();
   const searchParam = search ?? searchParams.get("search") ?? undefined;
+  const rawModule = module ?? searchParams.get("module") ?? undefined;
+  const moduleParam =
+    rawModule === "all" || rawModule === undefined || rawModule === ""
+      ? undefined
+      : rawModule;
 
   return useQuery<CustomPaginatedSupersetResponse<SystemAuditLog>>({
-    queryKey: ["GetAuditLogs", page, pageSize, searchParam],
+    queryKey: ["GetAuditLogs", page, pageSize, searchParam, moduleParam],
     enabled,
     queryFn: async () => {
       const response = await apiGetPaginated<SystemAuditLog>({
@@ -36,6 +43,7 @@ export function useGetAuditLogs({
           limit: pageSize,
           offset: (page - 1) * pageSize,
           ...(searchParam ? { search: searchParam } : {}),
+          ...(moduleParam ? { module: moduleParam } : {}),
         },
       });
 

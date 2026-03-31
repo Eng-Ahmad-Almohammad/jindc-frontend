@@ -1,8 +1,7 @@
-import type { ReviewPoolContentType } from "@/hooks";
+import type { ReviewPoolContentType } from "@/hooks/queries/use-get-pool";
 
 /**
- * Map UI type filter value to API content_type.
- * API expects one of: kpi, kpiwithtrends, dataset, dashboard, topic, section, folder.
+ * Map UI type filter value to API content_type (review / assigned pool).
  */
 export const SELECTED_TYPE_TO_CONTENT_TYPE: Record<
   string,
@@ -16,4 +15,30 @@ export const SELECTED_TYPE_TO_CONTENT_TYPE: Record<
   folder: "folder",
   dataset: "dataset",
   kpiwithtrends: "kpiwithtrends",
+  researcher_application: "researcher_application",
+  request_data_application: "request_data_application",
 };
+
+/** Some responses still use legacy display strings; pool filter uses snake_case keys. */
+const APPLICATION_TYPE_LEGACY_DISPLAY: Record<string, string> = {
+  researcher_application: "researcherapplication",
+  request_data_application: "requestdataapplication",
+};
+
+export function matchesApplicationContentTypeFilter(
+  contentTypeDisplay: string | undefined,
+  selectedFilterType: string,
+): boolean {
+  if (selectedFilterType === "all") return true;
+  if (!contentTypeDisplay) return false;
+  if (contentTypeDisplay === selectedFilterType) return true;
+  const legacy = APPLICATION_TYPE_LEGACY_DISPLAY[selectedFilterType];
+  return legacy === contentTypeDisplay;
+}
+
+/** Map API display (snake_case or legacy) to keys in SERVICE_TYPE_LABELS / CONTENT_TYPE_LABELS. */
+export function normalizeApplicationContentTypeForLabels(type: string): string {
+  if (type === "researcher_application") return "researcherapplication";
+  if (type === "request_data_application") return "requestdataapplication";
+  return type;
+}
