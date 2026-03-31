@@ -1,20 +1,17 @@
 "use client";
 
-import { isAuthorized } from "@/auth";
-import { useAuthStore, useDatasetStore } from "@/stores";
-import { Button } from "@heroui/react";
+import { FolderDetailsActions } from "@/components";
+import { Tab, Tabs } from "@heroui/react";
 import { UserRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Folder } from "@workspace/types";
 import {
   ContentNodeChip,
-  FeatureBlockedMessage,
   HeroCard,
   WorkflowStatusChip,
 } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
-import { Plus } from "lucide-react";
 import { useParams, usePathname } from "next/navigation";
 import React, { useMemo } from "react";
 
@@ -26,42 +23,15 @@ export function FolderDetailsLayout({
   children: React.ReactNode;
 }) {
   const { lang, locale } = useI18n();
-  const { folderId } = useParams();
+  const { topicId, sectionId, folderId } = useParams();
   const { push } = useCustomRouter();
   const pathname = usePathname();
-  const { permissionsMatrix } = useAuthStore();
-
-  const { setHref, setIsNodeLocked, appendToDatasetDraft, clearDatasetDraft } =
-    useDatasetStore();
-
-  const isFolderUnpublished = !folder?.status || folder?.status !== "completed";
-  const { addNewDataset } = locale.user.datasets;
-  const { disabledReasons } = locale.user.topics;
-
-  const { canWriteDataset } = useMemo(
-    () => ({
-      canWriteDataset: isAuthorized({
-        permissions: ["superset_integration.dataset.write_dataset"],
-        permissionsMatrix,
-      }),
-    }),
-    [permissionsMatrix],
-  );
-
-  const handleAddNewDataset = () => {
-    const hrefToNavigate = pathname?.slice(3);
-
-    clearDatasetDraft();
-    appendToDatasetDraft({
-      node: folderId as string,
-      node_name_en: folder?.name_en || "",
-      node_name_ar: folder?.name_ar || "",
-    });
-    setIsNodeLocked(true);
-    setHref(hrefToNavigate);
-
-    push({ href: UserRoutes.DATASETS_CREATE_PAGE_STEP_1 });
-  };
+  const folderTabs = (
+    locale.user.datasets as {
+      folderTabs?: { datasets?: string; metadata?: string };
+    }
+  ).folderTabs;
+  const isMetadataPage = pathname?.includes("/metadata");
 
   const { folderName, folderDescription, LucideIcon } = useMemo(() => {
     return {
@@ -72,6 +42,36 @@ export function FolderDetailsLayout({
         getLucideIconComponent(folder?.topic_metadata?.icon || "") || null,
     };
   }, [folder, lang]);
+
+  const folderDetailsHref = useMemo(() => {
+    if (
+      typeof folderId !== "string" ||
+      typeof topicId !== "string" ||
+      typeof sectionId !== "string"
+    ) {
+      return "";
+    }
+
+    return UserRoutes.FOLDER_DETAILS_PAGE.replace("TOPIC_ID", topicId)
+      .replace("SECTION_ID", sectionId)
+      .replace("FOLDER_ID", folderId);
+  }, [folderId, topicId, sectionId]);
+
+  const folderMetadataHref = useMemo(() => {
+    if (
+      typeof folderId !== "string" ||
+      typeof topicId !== "string" ||
+      typeof sectionId !== "string"
+    ) {
+      return "";
+    }
+
+    return UserRoutes.FOLDER_METADATA_PAGE.replace("TOPIC_ID", topicId)
+      .replace("SECTION_ID", sectionId)
+      .replace("FOLDER_ID", folderId);
+  }, [folderId, topicId, sectionId]);
+
+  const selectedTabKey = isMetadataPage ? "metadata" : "details";
 
   return (
     <div className="flex flex-col gap-4 p-5">
@@ -87,24 +87,26 @@ export function FolderDetailsLayout({
         <p className="text-start opacity-60">{folderDescription}</p>
       </HeroCard>
 
-      {!isFolderUnpublished && canWriteDataset && (
-        <Button
-          size="sm"
-          color="primary"
-          startContent={<Plus className="size-4" />}
-          className="ms-auto"
-          onPress={handleAddNewDataset}
-        >
-          {addNewDataset.addNewDataset}
-        </Button>
-      )}
-
-      {isFolderUnpublished && (
-        <FeatureBlockedMessage
-          feature={disabledReasons.cannotCreateDatasetUnpublishedFolder}
-          onlyProvidedMessage
+      <Tabs
+        color="primary"
+        variant="underlined"
+        selectedKey={selectedTabKey}
+        onSelectionChange={(key) => {
+          if (key === "metadata") {
+            push({ href: folderMetadataHref });
+            return;
+          }
+          push({ href: folderDetailsHref });
+        }}
+      >
+        <Tab key="details" title={folderTabs?.datasets ?? locale.user.datasets.hero.title} />
+        <Tab
+          key="metadata"
+          title={folderTabs?.metadata ?? "Metadata"}
         />
-      )}
+      </Tabs>
+
+      {!isMetadataPage && <FolderDetailsActions folder={folder} />}
 
       {children}
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Input, Textarea } from "@heroui/react";
+import { cn, Input, Textarea } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import { FieldsSharedProps, MultilingualInputProps } from "@workspace/ui";
 import React from "react";
@@ -15,6 +15,8 @@ export function EnglishFields({
   onChangeEn,
   defaultValueEn,
   isRequiredEn,
+  inputPropsEn,
+  textareaPropsEn,
   getCounterDescription,
   inputSharedProps,
   textareaSharedProps,
@@ -29,6 +31,7 @@ export function EnglishFields({
       : locale?.common?.forms?.shared?.optionalFiled,
     label: locale?.common?.global?.lang.english,
     ...(inputType === "input" ? inputSharedProps : textareaSharedProps),
+    ...(inputType === "input" ? inputPropsEn : textareaPropsEn),
   };
 
   const handleEnglishInputChange = (
@@ -56,12 +59,13 @@ export function EnglishFields({
       name={nameEn}
       render={({
         field: { onChange: fieldOnChange, value: fieldValue, ...field },
-        fieldState: { invalid },
+        fieldState: { invalid, error },
       }) =>
         inputType === "input" ? (
           <Input
             type="text"
             isInvalid={invalid}
+            errorMessage={error?.message}
             value={fieldValue || ""}
             onValueChange={(inputValue) => {
               const effectiveValue = handleEnglishInputChange(inputValue, fieldOnChange);
@@ -73,11 +77,19 @@ export function EnglishFields({
             description={getCounterDescription(fieldValue || "")}
             {...field}
             {...enSharedProps}
+            classNames={{
+              ...enSharedProps.classNames,
+              helperWrapper: cn(
+                enSharedProps.classNames?.helperWrapper,
+                invalid ? "!flex" : undefined,
+              ),
+            }}
           />
         ) : (
           <Textarea
             isInvalid={invalid}
             isClearable={false}
+            errorMessage={error?.message}
             value={fieldValue || ""}
             onValueChange={(inputValue) => {
               const effectiveValue = handleEnglishInputChange(inputValue, fieldOnChange);
@@ -89,6 +101,13 @@ export function EnglishFields({
             description={getCounterDescription(fieldValue || "")}
             {...field}
             {...enSharedProps}
+            classNames={{
+              ...enSharedProps.classNames,
+              helperWrapper: cn(
+                enSharedProps.classNames?.helperWrapper,
+                invalid ? "!flex" : undefined,
+              ),
+            }}
           />
         )
       }
