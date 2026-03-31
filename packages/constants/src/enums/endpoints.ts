@@ -198,6 +198,7 @@ export enum BackendEndpoints {
   CREATE_REPLY_FEEDBACK = "/cms/feedback/admin/FEEDBACK_ID/reply/",
   CREATE_FEEDBACK = "/cms/feedback/",
   GET_CATEGORIES = "/cms/feedback/categories/",
+  EXPORT_FEEDBACK_CSV = "/cms/feedback/admin/export/csv/",
 
   // governorate indicators
   GET_GOV_INDICATORS = "",

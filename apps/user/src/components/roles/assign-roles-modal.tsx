@@ -93,6 +93,7 @@ export function AssignRolesModal({
       placement="center"
       isOpen={isOpen}
       onOpenChange={onOpenChange}
+      scrollBehavior="inside"
     >
       <ModalContent>
         <ModalHeader>{assignRolesModal.title}</ModalHeader>

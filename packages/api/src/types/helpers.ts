@@ -28,4 +28,9 @@ export type ApiClientProps<ReqType> = SharedProps & {
   body?: ReqType;
   withToast?: boolean;
   isFormData?: boolean;
+  /**
+   * Response parsing mode. Defaults to "json" for backward compatibility.
+   * Use "text" for endpoints like CSV exports.
+   */
+  responseType?: "json" | "text";
 };

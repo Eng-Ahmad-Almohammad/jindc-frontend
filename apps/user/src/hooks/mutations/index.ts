@@ -55,3 +55,4 @@ export * from "./use-update-department";
 export * from "./use-handle-workflow-step-deadline";
 export * from "./use-export-workflow-step-deadline-config-csv";
 export * from "./use-submit-external-entities-form";
+export * from "./use-export-feedback-to-excel";

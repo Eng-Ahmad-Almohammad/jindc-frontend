@@ -150,6 +150,7 @@ export type ContentDetail = {
   service_instruction_text_ar?: string | null;
   service_instruction_text_en?: string | null;
   directorate_name?: string | null;
+  details?: string | null;
 };
 
 export type DetailsWithContent = ReviewPoolItem & {
