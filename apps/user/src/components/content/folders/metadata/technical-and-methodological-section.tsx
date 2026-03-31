@@ -9,10 +9,12 @@ import { useI18n } from "@workspace/i18n";
 export function TechnicalAndMethodologicalSection({
   control,
   folderMetadataForm,
+  isDisabled = false,
 }: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   control: Control<any, any>;
   folderMetadataForm?: FolderMetadataFormLocale;
+  isDisabled?: boolean;
 }) {
   const { lang ,locale } = useI18n();
   return (
@@ -32,6 +34,8 @@ export function TechnicalAndMethodologicalSection({
           label={folderMetadataForm?.keywordsAr ?? "Keywords (Arabic)"}
           placeholder={folderMetadataForm?.placeholders?.keywordsAr ?? ""}
           maxCount={7}
+          isDisabled={isDisabled}
+          folderMetadataForm={folderMetadataForm}
         />
         <KeywordsInput
           control={control}
@@ -39,6 +43,8 @@ export function TechnicalAndMethodologicalSection({
           label={folderMetadataForm?.keywordsEn ?? "Keywords (English)"}
           placeholder={folderMetadataForm?.placeholders?.keywordsEn ?? ""}
           maxCount={7}
+          isDisabled={isDisabled}
+          folderMetadataForm={folderMetadataForm}
         />
       </div>
 
@@ -55,6 +61,7 @@ export function TechnicalAndMethodologicalSection({
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.objectivesAr ?? "" : folderMetadataForm?.placeholders?.objectivesEn ?? "",
           minRows: 4,
           maxLength: 500,
+          isDisabled,
         }}
       />
 
@@ -72,6 +79,7 @@ export function TechnicalAndMethodologicalSection({
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.characteristicsAr ?? "" : folderMetadataForm?.placeholders?.characteristicsEn ?? "",
           minRows: 4,
           maxLength: 500,
+          isDisabled,
         }}
       />
 
@@ -86,6 +94,7 @@ export function TechnicalAndMethodologicalSection({
         inputProps={{
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.methodologyNameAr ?? "" : folderMetadataForm?.placeholders?.methodologyNameEn ?? "",
           maxLength: 500,
+          isDisabled,
         }}
       />
 
@@ -101,6 +110,7 @@ export function TechnicalAndMethodologicalSection({
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.calculationMethodAr ?? "" : folderMetadataForm?.placeholders?.calculationMethodEn ?? "",
           minRows: 4,
           maxLength: 500,
+          isDisabled,
         }}
       />
 
@@ -115,6 +125,7 @@ export function TechnicalAndMethodologicalSection({
         inputProps={{
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.periodicityAr ?? "" : folderMetadataForm?.placeholders?.periodicityEn ?? "",
           maxLength: 500,
+          isDisabled,
         }}
       />
 
@@ -129,6 +140,7 @@ export function TechnicalAndMethodologicalSection({
         inputProps={{
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.baseYearAr ?? "" : folderMetadataForm?.placeholders?.baseYearEn ?? "",
           maxLength: 500,
+          isDisabled,
         }}
       />
 
@@ -145,6 +157,7 @@ export function TechnicalAndMethodologicalSection({
             lang === "ar" ? folderMetadataForm?.placeholders?.classificationsUsedAr ?? "" : folderMetadataForm?.placeholders?.classificationsUsedEn ?? "",
           minRows: 4,
           maxLength: 500,
+          isDisabled,
         }}
       />
 
@@ -159,6 +172,7 @@ export function TechnicalAndMethodologicalSection({
         inputProps={{
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.contactPersonAr ?? "" : folderMetadataForm?.placeholders?.contactPersonEn ?? "",
           maxLength: 500,
+          isDisabled,
         }}
       />
 
@@ -173,6 +187,7 @@ export function TechnicalAndMethodologicalSection({
         inputProps={{
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.marginOfErrorAr ?? "" : folderMetadataForm?.placeholders?.marginOfErrorEn ?? "",
           maxLength: 500,
+          isDisabled,
         }}
       />
 
@@ -188,6 +203,7 @@ export function TechnicalAndMethodologicalSection({
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.additionalNotesAr ?? "" : folderMetadataForm?.placeholders?.additionalNotesEn ?? "",
           minRows: 4,
           maxLength: 500,
+          isDisabled,
         }}
       />
     </section>

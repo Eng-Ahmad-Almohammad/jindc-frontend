@@ -48,6 +48,8 @@ export const datasetsAr = {
     dataSourceType: "نوع مصدر البيانات",
     keywordsAr: "الكلمات المفتاحية (عربي) - حتى 7 كلمات",
     keywordsEn: "الكلمات المفتاحية (إنجليزي) - حتى 7 كلمات",
+    keywordMaxWordsError: "لا يمكن أن تتجاوز الكلمة المفتاحية NUMBER كلمات",
+    keywordWordsLabel: "كلمات",
     objectives: "أهداف الجدول",
     characteristics: "خصائص الجدول",
     methodologyName: "اسم المنهجية",

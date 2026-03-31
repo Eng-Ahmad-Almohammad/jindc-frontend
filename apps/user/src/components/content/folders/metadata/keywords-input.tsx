@@ -1,9 +1,9 @@
 "use client";
 
 import { Chip, Input } from "@heroui/react";
-import { useI18n } from "@workspace/i18n";
 import React, { useState } from "react";
 import { Control, useController } from "react-hook-form";
+import type { FolderMetadataFormLocale } from "@/types/folder-metadata";
 
 export function KeywordsInput({
   control,
@@ -11,6 +11,8 @@ export function KeywordsInput({
   label,
   placeholder,
   maxCount = 7,
+  isDisabled = false,
+  folderMetadataForm,
 }: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   control: Control<any, any>;
@@ -18,9 +20,10 @@ export function KeywordsInput({
   label: string;
   placeholder?: string;
   maxCount?: number;
+  isDisabled?: boolean;
+  folderMetadataForm?: FolderMetadataFormLocale;
 }) {
   const MAX_KEYWORD_WORDS = 7;
-  const { lang } = useI18n();
   const { field } = useController({ control, name });
   const current: string[] = Array.isArray(field.value) ? field.value : [];
 
@@ -34,13 +37,16 @@ export function KeywordsInput({
   );
   const draftWordCount = countWords(draft);
   const totalWordCount = currentKeywordsWordCount + draftWordCount;
-  const wordsLabel = lang === "ar" ? "كلمات" : "words";
+  const wordsLabel =
+    folderMetadataForm?.keywordWordsLabel;
   const maxWordsErrorText =
-    lang === "ar"
-      ? `لا يمكن أن تتجاوز الكلمة المفتاحية ${MAX_KEYWORD_WORDS} كلمات`
-      : `Keyword cannot exceed ${MAX_KEYWORD_WORDS} words`;
+    folderMetadataForm?.keywordMaxWordsError?.replace(
+      "NUMBER",
+      String(MAX_KEYWORD_WORDS),
+    ) ??
+    `Keyword cannot exceed ${MAX_KEYWORD_WORDS} words`;
 
-  const canAddMore = current.length < maxCount;
+  const canAddMore = !isDisabled && current.length < maxCount;
 
   const addKeyword = () => {
     const next = draft.trim();
@@ -58,6 +64,7 @@ export function KeywordsInput({
   };
 
   const removeKeyword = (keyword: string) => {
+    if (isDisabled) return;
     field.onChange(current.filter((k) => k !== keyword));
   };
 
@@ -94,7 +101,7 @@ export function KeywordsInput({
           {current.map((k) => (
             <Chip
               key={k}
-              onClose={() => removeKeyword(k)}
+              onClose={isDisabled ? undefined : () => removeKeyword(k)}
               variant="flat"
               color="primary"
             >

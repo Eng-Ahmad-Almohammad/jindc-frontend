@@ -23,6 +23,8 @@ export type FolderMetadataFormLocale = {
   dataSourceType?: string;
   keywordsAr?: string;
   keywordsEn?: string;
+  keywordMaxWordsError?: string;
+  keywordWordsLabel?: string;
   objectives?: string;
   characteristics?: string;
   methodologyName?: string;

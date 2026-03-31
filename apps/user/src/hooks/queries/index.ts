@@ -51,3 +51,4 @@ export * from "./use-get-workflow-step-deadline-config";
 export * from "./use-get-audit-logs";
 export * from "./use-get-audit-log-details";
 export * from "./use-get-tree-range";
+export * from "./use-get-table-metadata";

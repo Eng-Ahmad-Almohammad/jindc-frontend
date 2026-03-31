@@ -12,9 +12,11 @@ import { useI18n } from "@workspace/i18n";
 export function EntitiesAndSourcesSection({
   control,
   folderMetadataForm,
+  isDisabled = false,
 }: {
   control: Control<MetadataFormInput>;
   folderMetadataForm?: FolderMetadataFormLocale;
+  isDisabled?: boolean;
 }) {
   const { locale ,lang } = useI18n();
   return (
@@ -37,6 +39,7 @@ export function EntitiesAndSourcesSection({
         inputProps={{
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.collectingEntityAr ?? "" : folderMetadataForm?.placeholders?.collectingEntityEn ?? "",
           maxLength: 500,
+          isDisabled,
         }}
       />
 
@@ -54,6 +57,7 @@ export function EntitiesAndSourcesSection({
         inputProps={{
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.calculatingEntityAr ?? "" : folderMetadataForm?.placeholders?.calculatingEntityEn ?? "",
           maxLength: 500,
+          isDisabled,
         }}
       />
 
@@ -70,6 +74,7 @@ export function EntitiesAndSourcesSection({
         inputProps={{
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.publishingEntityAr ?? "" : folderMetadataForm?.placeholders?.publishingEntityEn ?? "",
           maxLength: 500,
+          isDisabled,
         }}
       />
 
@@ -84,6 +89,7 @@ export function EntitiesAndSourcesSection({
         inputProps={{
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.dataSourceNameAr ?? "" : folderMetadataForm?.placeholders?.dataSourceNameEn ?? "",
           maxLength: 500,
+          isDisabled,
         }}
       />
 
@@ -100,6 +106,7 @@ export function EntitiesAndSourcesSection({
         inputProps={{
           placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.dataSourceTypeAr ?? "" : folderMetadataForm?.placeholders?.dataSourceTypeEn ?? "",
           maxLength: 500,
+          isDisabled,
         }}
       />
     </section>

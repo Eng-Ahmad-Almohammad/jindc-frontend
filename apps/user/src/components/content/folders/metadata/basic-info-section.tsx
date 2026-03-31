@@ -9,10 +9,12 @@ import { useI18n } from "@workspace/i18n";
 export function BasicInfoSection({
   control,
   folderMetadataForm,
+  isDisabled = false,
 }: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   control: Control<any, any>;
   folderMetadataForm?: FolderMetadataFormLocale;
+  isDisabled?: boolean;
 }) {
   const { locale } = useI18n(); // Get the current locale
   return (
@@ -34,7 +36,7 @@ export function BasicInfoSection({
         label={folderMetadataForm?.name ?? "Table name"}
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
-        inputProps={{ maxLength: 499 }}
+        inputProps={{ maxLength: 500, isDisabled }}
         inputPropsAr={{ placeholder: folderMetadataForm?.placeholders?.nameAr ?? "" }}
         inputPropsEn={{ placeholder: folderMetadataForm?.placeholders?.nameEn ?? "" }}
       />
@@ -47,7 +49,7 @@ export function BasicInfoSection({
         label={folderMetadataForm?.definition ?? "Table definition"}
         inputType="textarea"
         containerClassName="flex flex-col gap-4"
-        textareaProps={{ minRows: 4, maxLength: 499 }}
+        textareaProps={{ minRows: 4, maxLength: 500, isDisabled }}
         textareaPropsAr={{
           placeholder: folderMetadataForm?.placeholders?.definitionAr ?? "",
         }}
@@ -66,7 +68,7 @@ export function BasicInfoSection({
         label={folderMetadataForm?.topic ?? "Topic name"}
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
-        inputProps={{ maxLength: 499 }}
+        inputProps={{ maxLength: 500, isDisabled }}
         inputPropsAr={{ placeholder: folderMetadataForm?.placeholders?.topicAr ?? "" }}
         inputPropsEn={{ placeholder: folderMetadataForm?.placeholders?.topicEn ?? "" }}
       />

@@ -49,6 +49,8 @@ export const datasetsEn = {
     dataSourceType: "Data source type",
     keywordsAr: "Keywords (Arabic)",
     keywordsEn: "Keywords (English)",
+    keywordMaxWordsError: "Keyword cannot exceed NUMBER words",
+    keywordWordsLabel: "words",
     objectives: "Table objectives",
     characteristics: "Table characteristics",
     methodologyName: "Methodology name",

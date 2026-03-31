@@ -99,10 +99,11 @@ export function FolderDetailsLayout({
           push({ href: folderDetailsHref });
         }}
       >
-        <Tab key="details" title={folderTabs?.datasets ?? locale.user.datasets.hero.title} />
+        <Tab key="details" title={folderTabs?.datasets ?? locale.user.datasets.hero.title} className="font-bold" />
         <Tab
           key="metadata"
           title={folderTabs?.metadata ?? "Metadata"}
+          className="font-bold"
         />
       </Tabs>
 
