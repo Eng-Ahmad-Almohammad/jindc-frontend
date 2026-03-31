@@ -9,11 +9,12 @@ import {
   ExternalEntitiesFormsSchema,
   externalEntitiesFormsSchema,
 } from "@/schemas";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, addToast } from "@heroui/react";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Uploader, useUploader } from "@js-empire/emperor-ui";
 import { UserRoutes } from "@workspace/constants";
 import { localize, useI18n } from "@workspace/i18n";
+import { Directorate, Role } from "@workspace/types";
 import {
   BreadcrumbsComponent,
   CustomSelect,
@@ -21,15 +22,18 @@ import {
   HeroCard,
   cn,
 } from "@workspace/ui";
-import { Directorate, Role } from "@workspace/types";
 import { UploadCloudIcon } from "lucide-react";
 import React, { useEffect, useMemo } from "react";
-import { useForm, useController } from "react-hook-form";
+import { useController, useForm } from "react-hook-form";
 
 export function ExternalEntitiesFormsPage() {
   const { locale, lang } = useI18n();
-  const { title, breadcrumbs, form, toast: toastLocale } =
-    locale.user.externalEntitiesForms;
+  const {
+    title,
+    breadcrumbs,
+    form,
+    toast: toastLocale,
+  } = locale.user.externalEntitiesForms;
 
   const {
     control,
@@ -60,8 +64,7 @@ export function ExternalEntitiesFormsPage() {
   });
 
   useEffect(() => {
-    const files =
-      uploaderProps.files?.map((f) => f.file).filter(Boolean) ?? [];
+    const files = uploaderProps.files?.map((f) => f.file).filter(Boolean) ?? [];
     filesField.onChange(files);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uploaderProps.files]);
@@ -87,15 +90,17 @@ export function ExternalEntitiesFormsPage() {
 
   const directorateOptions = useMemo(() => {
     const list = (directoratesResponse?.data?.results ?? []) as Directorate[];
-    return list.map((d) => ({
-      id: d.id ?? "",
-      label:
-        localize({
-          key: "name",
-          lang,
-          object: { name_ar: d.name_ar, name_en: d.name_en },
-        }) ?? "",
-    })).filter((o) => o.id !== "");
+    return list
+      ?.map((d) => ({
+        id: d.id ?? "",
+        label:
+          localize({
+            key: "name",
+            lang,
+            object: { name_ar: d.name_ar, name_en: d.name_en },
+          }) ?? "",
+      }))
+      .filter((o) => o.id !== "");
   }, [directoratesResponse?.data?.results, lang]);
 
   const crumbs = useMemo(

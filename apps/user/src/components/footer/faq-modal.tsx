@@ -28,13 +28,6 @@ type FaqModalProps = {
   action: "create" | "update";
 };
 
-const EMPTY_FAQ: FaqFooterSchema = {
-  question_ar: "",
-  question_en: "",
-  answer_ar: "",
-  answer_en: "",
-};
-
 export function FaqModal({
   isOpen,
   onOpenChange,
@@ -56,7 +49,12 @@ export function FaqModal({
   } = useForm({
     mode: "all",
     resolver: zodResolver(faqFooterSchema({ locale })),
-    defaultValues: EMPTY_FAQ,
+    defaultValues: {
+      question_ar: "",
+      question_en: "",
+      answer_ar: "",
+      answer_en: "",
+    },
   });
 
   useEffect(() => {
@@ -69,7 +67,12 @@ export function FaqModal({
         answer_en: faq.answer_en ?? "",
       });
     } else if (action === "create") {
-      reset(EMPTY_FAQ);
+      reset({
+        question_ar: "",
+        question_en: "",
+        answer_ar: "",
+        answer_en: "",
+      });
     }
   }, [isOpen, action, faq, reset]);
 

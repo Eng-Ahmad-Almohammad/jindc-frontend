@@ -1,5 +1,6 @@
 "use client";
 
+import { useCreateHelpCenter, useUpdateHelpCenter } from "@/hooks";
 import { FooterHelpCenterSchema, footerHelpCenterSchema } from "@/schemas";
 import { addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,8 +11,6 @@ import { HelpCenterCard } from "@workspace/types";
 import { isUpdateSubmitDisabled } from "@workspace/utils";
 import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
-
-import { useCreateHelpCenter, useUpdateHelpCenter } from "../mutations";
 
 export function useHelpCenterHelper({
   isOpen,
