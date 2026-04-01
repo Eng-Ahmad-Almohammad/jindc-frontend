@@ -15,4 +15,6 @@ export const sectionEn = {
   dashboardTitle: "Dashboards",
   trendingKpisTitle: "KPIs with charts",
   loadingDashboard: "Loading dashboard...",
+  dashboardLoadError:
+    "Unable to load this dashboard. Please try refreshing the page.",
 };

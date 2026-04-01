@@ -7,7 +7,6 @@ export * from "./use-get-search-results";
 export * from "./use-get-population-global-variables";
 export * from "./use-get-governorate-by-code";
 export * from "./use-get-section-dashboards";
-export * from "./use-generate-superset-embed-token";
 export * from "./use-get-search-suggestions";
 export * from "./use-get-my-follows";
 export * from "./use-get-category";

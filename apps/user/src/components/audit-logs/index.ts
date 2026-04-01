@@ -4,5 +4,6 @@ export * from "./audit-log-details-loaded";
 export * from "./audit-log-details-view";
 export * from "./audit-log-list-card";
 export * from "./audit-log-object-table";
+export * from "./audit-log-table-cell-value";
 export * from "./audit-logs-listings";
 export * from "./audit-logs-page-breadcrumbs";

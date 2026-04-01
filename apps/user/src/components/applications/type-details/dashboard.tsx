@@ -1,6 +1,7 @@
 "use client";
 
-import { DetailsCard, EmbedDashboard, ViewerModal } from "@/components";
+import { DetailsCard, ViewerModal } from "@/components";
+import { BASE_BACKEND_API } from "@/constants";
 import { getPlacementDisplayLabel } from "@/utils";
 import { Button, useDisclosure } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
@@ -8,6 +9,7 @@ import type {
   Dashboard as DashboardType,
   ReviewPoolItem,
 } from "@workspace/types";
+import { EmbedDashboard } from "@workspace/ui";
 import { FileText, Info, Link, Pin } from "lucide-react";
 import React from "react";
 
@@ -22,8 +24,7 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
     lang === "ar"
       ? content?.superset_dashboard_id_ar
       : content?.superset_dashboard_id_en;
-  const dashboardId =
-    content?.id ?? details?.object_id ?? supersetId ?? "";
+  const dashboardId = content?.id ?? details?.object_id ?? supersetId ?? "";
   const { isOpen, onOpen, onClose } = useDisclosure({ defaultOpen: false });
   const handleViewDashboard = () => onOpen();
 
@@ -120,7 +121,10 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
         size="5xl"
       >
         {isOpen && dashboardId && (
-          <EmbedDashboard key={dashboardId} dashboardId={dashboardId} />
+          <EmbedDashboard
+            dashboardId={dashboardId}
+            BASE_BACKEND_API={BASE_BACKEND_API}
+          />
         )}
       </ViewerModal>
     </div>

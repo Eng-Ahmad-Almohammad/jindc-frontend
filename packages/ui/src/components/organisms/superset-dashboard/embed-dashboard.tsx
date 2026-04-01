@@ -1,26 +1,25 @@
 "use client";
 
-import { useEmbedDashboardHelper } from "@/hooks";
 import { Skeleton, Spinner } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
+import { useEmbedDashboardHelper } from "@workspace/ui";
 import { AlertCircle } from "lucide-react";
 import React from "react";
 
 interface EmbedDashboardProps {
   dashboardId: string;
   height?: string;
+  BASE_BACKEND_API: string;
 }
 
-/** Embeds a Superset dashboard matching the web app's public viewer display. */
 export function EmbedDashboard({
   dashboardId,
   height = "600px",
+  BASE_BACKEND_API,
 }: EmbedDashboardProps) {
   const { locale } = useI18n();
   const { empty } = locale.common.global;
-  const loadingDashboard =
-    (locale as { web?: { section?: { loadingDashboard?: string } } }).web
-      ?.section?.loadingDashboard ?? "Loading dashboard...";
+  const { loadingDashboard, dashboardLoadError } = locale.web.section;
 
   const {
     isEmbedding,
@@ -30,7 +29,7 @@ export function EmbedDashboard({
     tokenError,
     tokenData,
     finalContainerId,
-  } = useEmbedDashboardHelper({ dashboardId });
+  } = useEmbedDashboardHelper({ dashboardId, BASE_BACKEND_API });
 
   if (tokenLoading) {
     return (
@@ -45,9 +44,7 @@ export function EmbedDashboard({
       <div className="w-full bg-white rounded-2xl p-6 z-50">
         <div className="flex items-center gap-2 text-red-600">
           <AlertCircle className="h-5 w-5" />
-          <p className="text-sm">
-            Unable to load this dashboard. Please try refreshing the page.
-          </p>
+          <p className="text-sm">{dashboardLoadError}</p>
         </div>
       </div>
     );
@@ -75,10 +72,9 @@ export function EmbedDashboard({
 
         <div
           id={finalContainerId}
-          className="w-full min-h-[600px]"
+          className="w-full"
           style={{
             width: "100%",
-            minHeight: height,
           }}
         />
 

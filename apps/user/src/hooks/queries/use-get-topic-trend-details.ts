@@ -1,11 +1,11 @@
 "use client";
 
+import { apiGet } from "@/api";
 import { BASE_BACKEND_API } from "@/constants";
 import { useQuery } from "@tanstack/react-query";
-import { apiGet } from "@workspace/api";
+import type { CustomResponse } from "@workspace/api";
 import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import type { CustomResponse } from "@workspace/api";
 import type { TrendingKpi } from "@workspace/types";
 
 export const useGetTopicTrendDetails = ({
@@ -24,7 +24,7 @@ export const useGetTopicTrendDetails = ({
       const response = await apiGet<TrendingKpi>({
         baseUrl: BASE_BACKEND_API,
         lang,
-        endpoint: BackendEndpoints.GET_TREND_DETAILS,
+        endpoint: BackendEndpoints.GET_TREND_DETAILS_ADMIN,
         endpointReplacements: {
           CHART_ID: chartId,
         },

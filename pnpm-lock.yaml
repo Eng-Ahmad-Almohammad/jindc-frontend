@@ -52,18 +52,27 @@ importers:
       '@lucide/lab':
         specifier: ^0.1.2
         version: 0.1.2
+      '@superset-ui/embedded-sdk':
+        specifier: ^0.3.0
+        version: 0.3.0
       '@tailwindcss/postcss':
         specifier: ^4.1.18
         version: 4.2.2
       '@tanstack/react-query':
         specifier: ^5.90.12
         version: 5.96.1(react@19.2.4)
+      '@types/iframe-resizer':
+        specifier: ^4.0.0
+        version: 4.0.0
       date-fns:
         specifier: ^4.1.0
         version: 4.1.0
       husky:
         specifier: ^9.1.7
         version: 9.1.7
+      iframe-resizer:
+        specifier: '4'
+        version: 4.4.5
       jwt-decode:
         specifier: ^4.0.0
         version: 4.0.0

@@ -38,18 +38,30 @@ export function ServicesSettingsHero() {
   const { title, breadcrumbs, tabs } = locale.user.servicesSettings;
   const { home } = locale.common.global.breadcrumbs;
 
+  const canReadWorkflowInstances = useMemo(
+    () =>
+      isAuthorized({
+        permissions: ["workflow.workflowinstance.read_workflowinstance"],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
+
   const tabItems = useMemo(
-    () => [
-      {
-        route: UserRoutes.SERVICES_SETTINGS_DEFAULT_TIMES_PAGE,
-        title: tabs.defaultTimes,
-      },
-      {
-        route: UserRoutes.SERVICES_SETTINGS_REOPEN_APPLICATIONS_PAGE,
-        title: tabs.reopenApplications,
-      },
-    ],
-    [tabs],
+    () =>
+      [
+        {
+          route: UserRoutes.SERVICES_SETTINGS_DEFAULT_TIMES_PAGE,
+          title: tabs.defaultTimes,
+        },
+        canReadWorkflowInstances
+          ? {
+              route: UserRoutes.SERVICES_SETTINGS_REOPEN_APPLICATIONS_PAGE,
+              title: tabs.reopenApplications,
+            }
+          : null,
+      ].filter(Boolean) as { route: string; title: string }[],
+    [tabs, canReadWorkflowInstances],
   );
 
   const crumbs = useMemo(
@@ -65,12 +77,13 @@ export function ServicesSettingsHero() {
 
   const selectedKey = useMemo(() => {
     if (
+      canReadWorkflowInstances &&
       pathname?.includes(UserRoutes.SERVICES_SETTINGS_REOPEN_APPLICATIONS_PAGE)
     )
       return UserRoutes.SERVICES_SETTINGS_REOPEN_APPLICATIONS_PAGE;
 
     return UserRoutes.SERVICES_SETTINGS_DEFAULT_TIMES_PAGE;
-  }, [pathname]);
+  }, [pathname, canReadWorkflowInstances]);
 
   const handleSelectionChange = (key: Key) => {
     push({ href: key as string });

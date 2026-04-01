@@ -1,20 +1,16 @@
 "use client";
-import { isAuthorized } from "@/auth";
 import {
   ApplicationReopenModal,
   ApplicationView,
-  CardTitle,
   RequestDataView,
 } from "@/components";
+import { ApplicationCard } from "@/components";
 import { matchesApplicationContentTypeFilter } from "@/constants";
-import { getContentTypeObject } from "@/hooks/helpers";
-import { useAuthStore } from "@/stores";
 import { getPoolItemTypeIcon } from "@/utils";
-import { Button, Card, CardBody, CardFooter, Skeleton } from "@heroui/react";
-import { localize, useI18n } from "@workspace/i18n";
+import { Skeleton } from "@heroui/react";
+import { useI18n } from "@workspace/i18n";
 import { ReviewPoolItem } from "@workspace/types";
-import { Eye, RotateCcw } from "lucide-react";
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 
 export function ApplicationsList({
   poolItems,
@@ -25,28 +21,10 @@ export function ApplicationsList({
   variant: "review-pool" | "assigned" | "inquiries" | "completed";
   isPending?: boolean;
 }) {
-  const { locale, lang } = useI18n();
-  const { permissionsMatrix } = useAuthStore();
+  const { locale } = useI18n();
 
-  const canReopenWorkflowInstance = useMemo(
-    () =>
-      isAuthorized({
-        permissions: [
-          "workflow.workflowinstance.reopen_workflowinstance",
-        ],
-        permissionsMatrix,
-      }),
-    [permissionsMatrix],
-  );
-
-  const {
-    applicationView,
-    applicationReopen,
-    noDataSubmitted,
-    noDataPicked,
-    noDataInquiries,
-    noDataCompleted,
-  } = locale.user.applications;
+  const { noDataSubmitted, noDataPicked, noDataInquiries, noDataCompleted } =
+    locale.user.applications;
 
   const noDataMessage =
     variant === "assigned"
@@ -82,55 +60,13 @@ export function ApplicationsList({
     <div>
       <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {poolItems?.map((item) => (
-          <Card
+          <ApplicationCard
             key={item.id}
-            className="rounded-2xl shadow-sm border border-default-200"
-          >
-            <CardBody className="flex flex-col gap-4">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  {getPoolItemTypeIcon(item)}
-                  <div className="flex item-start flex-col gap-1">
-                    <CardTitle item={item} />
-                    <span className="text-xs w-fit px-2 p-1 rounded-full text-start bg-orange-1-50 text-orange-1 font-medium">
-                      {localize({
-                        key: "name",
-                        lang,
-                        object: getContentTypeObject(
-                          item.content_type_display ?? "",
-                        ),
-                      })}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </CardBody>
-
-            <CardFooter className="flex items-center justify-end gap-2 border-t border-default-100 pt-3">
-              <Button
-                size="sm"
-                radius="md"
-                color="primary"
-                variant="solid"
-                startContent={<Eye className="h-4 w-4" />}
-                onPress={() => setSelectedItem(item)}
-              >
-                {applicationView}
-              </Button>
-              {variant === "completed" && canReopenWorkflowInstance && (
-                <Button
-                  size="sm"
-                  radius="md"
-                  color="default"
-                  variant="bordered"
-                  startContent={<RotateCcw className="h-4 w-4" />}
-                  onPress={() => setReopenItem(item)}
-                >
-                  {applicationReopen}
-                </Button>
-              )}
-            </CardFooter>
-          </Card>
+            item={item}
+            setSelectedItem={setSelectedItem}
+            setReopenItem={setReopenItem}
+            variant={variant}
+          />
         ))}
       </div>
 

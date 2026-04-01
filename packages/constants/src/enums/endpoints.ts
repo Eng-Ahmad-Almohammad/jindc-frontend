@@ -63,6 +63,11 @@ export enum BackendEndpoints {
   GET_TREND_CHARTS = "/kpis/with-trends/public/topic-kpis/",
   GET_TREND_DETAILS = "/kpis/with-trends/public/CHART_ID/",
 
+  // trends (admin)
+  GET_TRENDS_ADMIN = "/kpis/with-trends/admin/topics/",
+  GET_TREND_CHARTS_ADMIN = "/kpis/with-trends/admin/topic-kpis/",
+  GET_TREND_DETAILS_ADMIN = "/kpis/with-trends/admin/CHART_ID/",
+
   // topics (public)
   GET_TOPIC_DETAILS = "/content/topics/TOPIC_ID/",
   GET_TOPICS = "/content/topics/",

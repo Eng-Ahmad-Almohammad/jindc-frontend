@@ -2,7 +2,11 @@
 
 import { AuditLogDetailRow } from "@/components/audit-logs/audit-log-detail-row";
 import { AuditLogObjectTable } from "@/components/audit-logs/audit-log-object-table";
-import { formatAuditKeyValueCell, getSortedObjectKeyValueRows } from "@/utils";
+import {
+  filterAuditLogDataObjectForDisplay,
+  formatAuditKeyValueCell,
+  getSortedObjectKeyValueRows,
+} from "@/utils";
 import { Card, CardBody, CardHeader, Chip } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import { SystemAuditLog } from "@workspace/types";
@@ -32,14 +36,14 @@ export function AuditLogDetailsLoaded({ log }: { log: SystemAuditLog }) {
     [log.data_before],
   );
 
-  const afterRows = useMemo(
-    () =>
-      getSortedObjectKeyValueRows({
-        obj: log.data_after as Record<string, unknown> | undefined,
-        formatValue: formatAuditKeyValueCell,
-      }),
-    [log.data_after],
-  );
+  const afterRows = useMemo(() => {
+    const raw = log.data_after as Record<string, unknown> | undefined;
+    const obj = filterAuditLogDataObjectForDisplay(raw, log.module);
+    return getSortedObjectKeyValueRows({
+      obj,
+      formatValue: formatAuditKeyValueCell,
+    });
+  }, [log.data_after, log.module]);
 
   return (
     <div className="w-full mx-auto flex flex-col gap-8 p-4 md:p-7">

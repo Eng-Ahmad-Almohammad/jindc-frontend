@@ -1,10 +1,7 @@
 "use client";
 
 import { isAuthorized } from "@/auth";
-import {
-  WorkflowStepEditModal,
-  WorkflowStepsListings,
-} from "@/components";
+import { WorkflowStepEditModal, WorkflowStepsListings } from "@/components";
 import { useAuthStore } from "@/stores";
 import { WorkflowStep } from "@workspace/types";
 import { useParams } from "next/navigation";
@@ -26,9 +23,7 @@ export function WorkflowDetailsPage() {
     [permissionsMatrix],
   );
 
-  const [editingStep, setEditingStep] = useState<WorkflowStep | null>(
-    null,
-  );
+  const [editingStep, setEditingStep] = useState<WorkflowStep | null>(null);
 
   const handleEditStep = (step: WorkflowStep) => {
     if (!canWriteWorkflowStepDeadlineConfig) return;
@@ -41,11 +36,7 @@ export function WorkflowDetailsPage() {
 
   return (
     <section className="flex flex-col gap-4 p-5">
-      <WorkflowStepsListings
-        workflowId={workflowId}
-        canEditDeadline={canWriteWorkflowStepDeadlineConfig}
-        onEdit={handleEditStep}
-      />
+      <WorkflowStepsListings workflowId={workflowId} onEdit={handleEditStep} />
 
       <WorkflowStepEditModal
         step={editingStep}

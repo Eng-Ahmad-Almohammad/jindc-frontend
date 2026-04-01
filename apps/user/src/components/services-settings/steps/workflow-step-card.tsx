@@ -1,24 +1,36 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
+import { useAuthStore } from "@/stores";
 import { Card, CardFooter, CardHeader } from "@heroui/react";
 import { Button, Chip } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import { WorkflowStep } from "@workspace/types";
 import { Pencil } from "lucide-react";
-import React from "react";
+import React, { useMemo } from "react";
 
 export function WorkflowStepCard({
   step,
-  canEdit = false,
   onEdit,
 }: {
   step: WorkflowStep;
-  canEdit?: boolean;
   onEdit: () => void;
 }) {
   const { locale, lang } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
   const { buttons } = locale.common.global;
   const { initial } = locale.user.servicesSettings.workflowStep;
+
+  const canEditDeadlineConfig = useMemo(
+    () =>
+      isAuthorized({
+        permissions: [
+          "workflow.workflowstepdeadlineconfig.write_workflowstepdeadlineconfig",
+        ],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
 
   return (
     <Card className="transition-all hover:shadow-md">
@@ -38,7 +50,7 @@ export function WorkflowStepCard({
         <p className="text-sm text-default-500"></p>
       </CardHeader>
 
-      {canEdit && (
+      {canEditDeadlineConfig && (
         <CardFooter className="pt-0">
           <Button
             size="sm"

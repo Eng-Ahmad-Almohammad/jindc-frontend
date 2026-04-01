@@ -39,6 +39,8 @@ export type PermissionCode =
   | "workflow.workflowinstance.read_workflowinstance"
   | "workflow.workflowstepdeadlineconfig.write_workflowstepdeadlineconfig"
   | "workflow.workflowstepdeadlineconfig.export_workflowstepdeadlineconfig"
+  | "applications.external_entity_excel.read_externalentityexcelapplication"
+  | "applications.external_entity_excel.write_externalentityexcelapplication"
 
   // ! ============= not done yet ==============
   | "cms.feedback.export_feedback";

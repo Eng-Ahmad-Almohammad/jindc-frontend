@@ -1,10 +1,10 @@
 "use client";
 
 import { TrendChart } from "@/components/applications/application-preview/trend-chart";
+import { Card, CardBody, CardFooter } from "@heroui/react";
 import { localize, useI18n } from "@workspace/i18n";
 import type { TrendingKpi } from "@workspace/types";
 import { getLucideIconComponent } from "@workspace/utils";
-import { Card, CardBody, CardFooter } from "@heroui/react";
 import { useTheme } from "next-themes";
 import React, { useMemo } from "react";
 

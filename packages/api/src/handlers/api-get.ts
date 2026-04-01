@@ -55,7 +55,8 @@ export async function apiGet<ResType>(
     const isJsonResponse =
       contentTypeHeader.includes("application/json") ||
       contentTypeHeader.includes("+json");
-    const shouldParseAsJson = responseType === "json" || (!responseType && isJsonResponse);
+    const shouldParseAsJson =
+      responseType === "json" || (!responseType && isJsonResponse);
 
     if (shouldParseAsJson) {
       const parsedResponse = await response?.json();

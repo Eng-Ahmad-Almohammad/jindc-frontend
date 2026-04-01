@@ -1,15 +1,16 @@
 "use client";
 
 import { embedDashboard } from "@superset-ui/embedded-sdk";
+import { useGenerateSupersetEmbedToken } from "@workspace/ui";
 import { iframeResizer } from "iframe-resizer";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { useGenerateSupersetEmbedToken } from "../queries";
-
 export function useEmbedDashboardHelper({
   dashboardId,
+  BASE_BACKEND_API,
 }: {
   dashboardId: string;
+  BASE_BACKEND_API: string;
 }) {
   const [isEmbedding, setIsEmbedding] = useState(false);
   const [isEmbedded, setIsEmbedded] = useState(false);
@@ -26,11 +27,13 @@ export function useEmbedDashboardHelper({
     isLoading: tokenLoading,
     error: tokenError,
     refetch: refetchToken,
-  } = useGenerateSupersetEmbedToken({ dashboardId });
+  } = useGenerateSupersetEmbedToken({ dashboardId, BASE_BACKEND_API });
 
+  // Refs to store latest values without causing re-renders
   const tokenDataRef = useRef(tokenData);
   const refetchTokenRef = useRef(refetchToken);
 
+  // Keep refs in sync with latest values
   useEffect(() => {
     tokenDataRef.current = tokenData;
   }, [tokenData]);
@@ -39,11 +42,14 @@ export function useEmbedDashboardHelper({
     refetchTokenRef.current = refetchToken;
   }, [refetchToken]);
 
+  // Dynamic token fetcher - always returns a fresh token when SDK requests it
+  // Using refs to avoid dependency on tokenData which causes re-renders
   const getFreshToken = useCallback(async (): Promise<string> => {
     const currentTokenData = tokenDataRef.current;
     const currentRefetch = refetchTokenRef.current;
 
     try {
+      // If we have cached token data, check if it's still valid
       if (currentTokenData?.data?.token && currentTokenData?.data?.expires_at) {
         try {
           const expirationTime = new Date(
@@ -52,10 +58,12 @@ export function useEmbedDashboardHelper({
           const now = Date.now();
           const timeUntilExpiration = expirationTime - now;
 
+          // If token is still valid for more than 30 seconds, use it
           if (timeUntilExpiration > 30 * 1000) {
             return currentTokenData?.data?.token;
           }
         } catch (parseError) {
+          // If parsing fails, proceed to fetch fresh token
           console.warn(
             `Failed to parse token expiration for dashboard ${dashboardId}:`,
             parseError,
@@ -63,51 +71,47 @@ export function useEmbedDashboardHelper({
         }
       }
 
+      // Fetch a fresh token
       if (!currentRefetch) {
         throw new Error("Refetch function not available");
       }
       const result = await currentRefetch();
-      const token =
-        (result?.data as { token?: string; data?: { token?: string } })
-          ?.token ??
-        (result?.data as { token?: string; data?: { token?: string } })
-          ?.data?.token;
-      if (!token) {
+      if (!result?.data?.data?.token) {
         throw new Error("Failed to fetch fresh token: no token in response");
       }
-      return token;
+      return result?.data?.data?.token;
     } catch (error) {
       console.error(
         `Failed to fetch fresh token for dashboard ${dashboardId}:`,
         error,
       );
+      // Last resort: fallback to cached token if available (even if expired)
       if (currentTokenData?.data?.token) {
+        console.warn(
+          `Using cached token as fallback for dashboard ${dashboardId}`,
+        );
         return currentTokenData?.data?.token;
       }
       throw error;
     }
   }, [dashboardId]);
 
-  const embedSupersetDashboard = useCallback(async (): Promise<boolean> => {
+  const embedSupersetDashboard = useCallback(async () => {
     const currentTokenData = tokenDataRef.current;
-    if (!currentTokenData) return false;
-
-    const mountPoint = document.getElementById(finalContainerId);
-    if (!mountPoint) {
-      return false;
-    }
+    if (!currentTokenData) return;
 
     try {
       setIsEmbedding(true);
       setEmbedError(null);
 
+      // Use dashboard_id from token response as embed_uuid
       const embedUuid = currentTokenData?.data?.dashboard_id || "";
 
       await embedDashboard({
         id: embedUuid,
         supersetDomain: process.env.NEXT_PUBLIC_BASE_SUPERSET_API || "",
-        mountPoint,
-        fetchGuestToken: getFreshToken,
+        mountPoint: document.getElementById(finalContainerId)!,
+        fetchGuestToken: getFreshToken, // ✅ Dynamic token fetching
         dashboardUiConfig: {
           hideTitle: true,
           filters: { expanded: false },
@@ -122,39 +126,22 @@ export function useEmbedDashboardHelper({
       });
       isEmbeddedRef.current = true;
       setIsEmbedded(true);
-      return true;
     } catch (error) {
       console.error(`Failed to embed dashboard ${dashboardId}:`, error);
       setEmbedError("Failed to load dashboard. Please try again.");
       isEmbeddedRef.current = false;
       setIsEmbedding(false);
-      return false;
     }
   }, [getFreshToken, finalContainerId, dashboardId]);
 
   useEffect(() => {
-    if (!tokenData || isEmbedding || isEmbeddedRef.current) return;
-
-    const MODAL_MOUNT_DELAY_MS = 400;
-    const MAX_RETRIES = 15;
-    const RETRY_INTERVAL_MS = 150;
-
-    const attemptEmbed = (retryCount = 0) => {
-      if (isEmbeddedRef.current) return;
-
-      embedSupersetDashboard().then((success) => {
-        if (success) return;
-        if (retryCount < MAX_RETRIES) {
-          setTimeout(() => attemptEmbed(retryCount + 1), RETRY_INTERVAL_MS);
-        }
-      });
-    };
-
-    const timer = setTimeout(attemptEmbed, MODAL_MOUNT_DELAY_MS);
-
-    return () => clearTimeout(timer);
+    // Only embed once - prevent re-embedding when token refreshes
+    if (tokenData && !isEmbedding && !isEmbeddedRef.current) {
+      embedSupersetDashboard();
+    }
   }, [tokenData, isEmbedding, embedSupersetDashboard]);
 
+  // Cleanup on unmount
   useEffect(() => {
     return () => {
       isEmbeddedRef.current = false;
@@ -165,38 +152,58 @@ export function useEmbedDashboardHelper({
     };
   }, []);
 
+  // Proactive token refresh - refresh token before it expires
+  // This only updates the token in React Query cache, doesn't trigger re-embedding
   useEffect(() => {
+    // Clear any existing timeout
     if (refreshTimeoutRef.current) {
       clearTimeout(refreshTimeoutRef.current);
       refreshTimeoutRef.current = null;
     }
 
-    if (!tokenData?.data?.expires_at) return;
+    if (!tokenData?.data?.expires_at) {
+      return;
+    }
 
     try {
+      // Parse expiration time
       const expirationTime = new Date(tokenData?.data?.expires_at).getTime();
       const now = Date.now();
       const timeUntilExpiration = expirationTime - now;
-      const refreshBuffer = 2 * 60 * 1000;
+
+      // Refresh buffer: 2 minutes before expiration
+      const refreshBuffer = 2 * 60 * 1000; // 2 minutes in milliseconds
       const refreshTime = timeUntilExpiration - refreshBuffer;
 
+      // If token expires soon or already expired, refresh immediately
       if (timeUntilExpiration <= refreshBuffer) {
         refetchToken();
         return;
       }
 
+      // Set up automatic refresh before expiration
       if (refreshTime > 0) {
         refreshTimeoutRef.current = setTimeout(() => {
+          // This will update tokenDataRef.current via the useEffect above
+          // The SDK will use the fresh token via getFreshToken when needed
           refetchToken();
         }, refreshTime);
       }
-    } catch {
+    } catch (error) {
+      console.error(
+        `Failed to parse token expiration for dashboard ${dashboardId}:`,
+        error,
+      );
+      // If parsing fails, refresh after a conservative time (10 minutes)
       refreshTimeoutRef.current = setTimeout(
-        () => refetchToken(),
+        () => {
+          refetchToken();
+        },
         10 * 60 * 1000,
       );
     }
 
+    // Cleanup function
     return () => {
       if (refreshTimeoutRef.current) {
         clearTimeout(refreshTimeoutRef.current);
@@ -205,6 +212,7 @@ export function useEmbedDashboardHelper({
     };
   }, [tokenData, refetchToken, dashboardId]);
 
+  // Initialize iframe-resizer after dashboard is embedded; hide loading when resize completes
   useEffect(() => {
     if (!isEmbedded) return;
 
@@ -241,7 +249,7 @@ export function useEmbedDashboardHelper({
       try {
         iframeResizer(
           {
-            log: false,
+            log: true,
             checkOrigin: false,
             heightCalculationMethod: "max",
             onResized: () => {

@@ -15,4 +15,6 @@ export const sectionAr = {
   dashboardTitle: "لوحة المعلومات",
   trendingKpisTitle: "مؤشرات الرسومات البيانية",
   loadingDashboard: "جاري تحميل لوحة المعلومات...",
+  dashboardLoadError:
+    "تعذر تحميل لوحة المعلومات هذه. يرجى محاولة تحديث الصفحة.",
 };

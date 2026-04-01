@@ -1,7 +1,7 @@
 "use client";
 
 import { useGetRoles, useUpdateUserRoles } from "@/hooks";
-import { addToast } from "@heroui/react";
+import { Spinner, addToast } from "@heroui/react";
 import {
   Button,
   Checkbox,
@@ -13,20 +13,14 @@ import {
   ModalHeader,
 } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useI18n } from "@workspace/i18n";
+import { paginationLimit } from "@workspace/constants";
+import { localize, useI18n } from "@workspace/i18n";
+import { PaginationComponent } from "@workspace/ui";
 import {
   areStringIdArraysEqualAsSets,
   isUpdateSubmitDisabled,
 } from "@workspace/utils";
-import React, { useEffect, useState } from "react";
-
-interface AssignRolesModalProps {
-  isOpen: boolean;
-  onOpenChange: (open: boolean) => void;
-  userId: string;
-  currentRoleIds: string[];
-  onSuccess?: () => void;
-}
+import React, { useEffect, useMemo, useState } from "react";
 
 export function AssignRolesModal({
   isOpen,
@@ -34,12 +28,30 @@ export function AssignRolesModal({
   userId,
   currentRoleIds,
   onSuccess,
-}: AssignRolesModalProps) {
-  const { locale } = useI18n();
+}: {
+  isOpen: boolean;
+  onOpenChange: (open: boolean) => void;
+  userId: string;
+  currentRoleIds: string[];
+  onSuccess?: () => void;
+}) {
+  const { locale, lang } = useI18n();
   const queryClient = useQueryClient();
   const [selectedRoleIds, setSelectedRoleIds] = useState<string[]>([]);
-  const { data: roles } = useGetRoles();
+  const [rolesPage, setRolesPage] = useState(1);
   const { mutateAsync: updateRoles, isPending } = useUpdateUserRoles();
+
+  const { data: roles, isPending: isRolesPending } = useGetRoles();
+
+  const assignableRoles = useMemo(
+    () => (roles?.data?.results ?? []).filter((role) => role?.name !== "admin"),
+    [roles?.data?.results],
+  );
+
+  const paginatedRoles = useMemo(() => {
+    const start = (rolesPage - 1) * paginationLimit.localRoles;
+    return assignableRoles.slice(start, start + paginationLimit.localRoles);
+  }, [assignableRoles, rolesPage]);
 
   const { assignRolesModal } = locale.user.usersSettings;
   const { buttons } = locale.common.global;
@@ -59,6 +71,7 @@ export function AssignRolesModal({
   useEffect(() => {
     if (isOpen) {
       setSelectedRoleIds([...currentRoleIds]);
+      setRolesPage(1);
     }
   }, [isOpen, currentRoleIds]);
 
@@ -103,19 +116,31 @@ export function AssignRolesModal({
             {assignRolesModal.description}
           </p>
 
+          {isRolesPending && <Spinner color="primary" size="lg" />}
+
           <CheckboxGroup
             value={selectedRoleIds}
             onValueChange={setSelectedRoleIds}
             className="gap-2"
           >
-            {(roles?.data?.results || [])
-              ?.filter((role) => role?.name !== "admin")
-              ?.map((role) => (
-                <Checkbox key={role.id} value={role.id}>
-                  {role.name}
-                </Checkbox>
-              ))}
+            {paginatedRoles.map((role) => (
+              <Checkbox key={role.id} value={role.id}>
+                {localize({
+                  key: "name",
+                  lang,
+                  object: role,
+                })}
+              </Checkbox>
+            ))}
           </CheckboxGroup>
+
+          <PaginationComponent
+            totalRecords={assignableRoles.length}
+            page={rolesPage}
+            pageSize={paginationLimit.localRoles}
+            setPage={setRolesPage}
+            className="my-4"
+          />
         </ModalBody>
 
         <ModalFooter>
