@@ -19,6 +19,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { SocialMediaLink } from "@workspace/types";
 import { CustomInput, IconPicker } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
@@ -45,21 +46,34 @@ export function SocialMediaLinkModal({
   const { mutateAsync: updateLink, isPending: isUpdating } =
     useUpdateSocialMediaLink();
 
-  const { control, handleSubmit, reset, setValue } =
-    useForm<FooterSocialMediaLinkSchema>({
-      resolver: zodResolver(footerSocialMediaLinkSchema({ locale })),
-      defaultValues: {
-        icon: link?.icon ?? "link",
-        url: link?.url ?? "",
-      },
-    });
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm<FooterSocialMediaLinkSchema>({
+    mode: "all",
+    resolver: zodResolver(footerSocialMediaLinkSchema({ locale })),
+    defaultValues: {
+      icon: "link",
+      url: "",
+    },
+  });
 
   useEffect(() => {
-    if (link) {
-      setValue("icon", link.icon ?? "link");
-      setValue("url", link.url ?? "");
+    if (!isOpen) return;
+    if (action === "update" && link) {
+      reset({
+        icon: link.icon ?? "link",
+        url: link.url ?? "",
+      });
+    } else if (action === "create") {
+      reset({
+        icon: "link",
+        url: "",
+      });
     }
-  }, [link, setValue]);
+  }, [isOpen, action, link, reset]);
 
   const { buttons } = locale.common.global;
   const {
@@ -116,6 +130,13 @@ export function SocialMediaLinkModal({
     onClose();
   };
 
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: action === "update",
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: action === "create" ? isCreating : isUpdating,
+  });
+
   return (
     <Modal
       isOpen={isOpen}
@@ -170,6 +191,7 @@ export function SocialMediaLinkModal({
             type="submit"
             color="primary"
             isLoading={action === "create" ? isCreating : isUpdating}
+            isDisabled={saveDisabled}
           >
             {buttons?.save}
           </Button>

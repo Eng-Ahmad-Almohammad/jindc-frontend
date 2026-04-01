@@ -26,6 +26,7 @@ export const contentSchema = ({ locale }: { locale: Locale }) =>
     }),
     metadata: z.object({
       icon: z.string().min(1),
+      isMinistryPlanningIndicator: z.boolean().optional(),
     }),
   });
 

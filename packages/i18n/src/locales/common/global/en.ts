@@ -101,6 +101,7 @@ export const globalEn = {
     add: "Add",
     reset: "Reset",
     submit: "Submit",
+    exportCsv: "Export CSV",
   },
   numbers: {
     billion: "Billion",

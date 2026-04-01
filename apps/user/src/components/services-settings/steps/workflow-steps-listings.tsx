@@ -11,9 +11,11 @@ import React, { useState } from "react";
 
 export function WorkflowStepsListings({
   workflowId,
+  canEditDeadline = false,
   onEdit,
 }: {
   workflowId: string;
+  canEditDeadline?: boolean;
   onEdit: (step: WorkflowStep) => void;
 }) {
   const { locale } = useI18n();
@@ -53,6 +55,7 @@ export function WorkflowStepsListings({
             <WorkflowStepCard
               key={step.id}
               step={step}
+              canEdit={canEditDeadline}
               onEdit={() => onEdit(step)}
             />
           ))}

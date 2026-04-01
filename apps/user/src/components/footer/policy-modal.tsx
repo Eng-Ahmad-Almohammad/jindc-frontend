@@ -17,6 +17,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { Policy } from "@workspace/types";
 import { MultilingualInput } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { Dispatch, SetStateAction, useEffect } from "react";
 import { useForm } from "react-hook-form";
 
@@ -43,7 +44,13 @@ export function PolicyModal({
   const { mutateAsync: updatePolicy, isPending: isUpdating } =
     useUpdatePolicy();
 
-  const { control, handleSubmit, reset } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm({
+    mode: "all",
     resolver: zodResolver(footerPolicySchema({ locale })),
     defaultValues: EMPTY_POLICY_FORM,
   });
@@ -68,6 +75,13 @@ export function PolicyModal({
     locale.user.footer;
 
   const action = currentPolicy ? "update" : "create";
+
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: action === "update",
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: action === "create" ? isCreating : isUpdating,
+  });
 
   const onCreate = async (data: FooterPolicySchema) => {
     const response = await createPolicy({ data });
@@ -182,6 +196,7 @@ export function PolicyModal({
             type="submit"
             color="primary"
             isLoading={action === "create" ? isCreating : isUpdating}
+            isDisabled={saveDisabled}
           >
             {buttons?.save}
           </Button>

@@ -321,6 +321,7 @@ export enum BackendEndpoints {
   GET_WORKFLOW_STEP_DEADLINE_CONFIGS = "/workflow/step-deadline-config/",
   CREATE_WORKFLOW_STEP_DEADLINE_CONFIG = "/workflow/step-deadline-config/",
   UPDATE_WORKFLOW_STEP_DEADLINE_CONFIG = "/workflow/step-deadline-config/STEP_DEADLINE_CONFIG_ID/",
+  EXPORT_WORKFLOW_STEP_DEADLINE_CONFIG_CSV = "/workflow/step-deadline-config/export/csv/",
 
   // notifications
   GET_NOTIFICATIONS = "/notifications/",
@@ -330,6 +331,8 @@ export enum BackendEndpoints {
   // organization (applications admin)
   GET_DIRECTORATES = "/applications/admin/directorates/",
   GET_PUBLIC_APPLICATION_DIRECTORATES = "/applications/directorates/",
+  /** Placeholder until backend implements external-entities forms submission */
+  POST_EXTERNAL_ENTITIES_FORMS = "/applications/external-entities-forms/",
   GET_DIRECTORATE_DETAILS = "/applications/admin/directorates/DIRECTORATE_ID/",
   CREATE_DIRECTORATE = "/applications/admin/directorates/",
   UPDATE_DIRECTORATE = "/applications/admin/directorates/DIRECTORATE_ID/",

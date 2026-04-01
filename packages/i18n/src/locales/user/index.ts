@@ -8,6 +8,10 @@ import {
 } from "./calendar-management";
 import { clockManagementAr, clockManagementEn } from "./clock-management";
 import { dashboardsAr, dashboardsEn } from "./dashboards";
+import {
+  externalEntitiesFormsAr,
+  externalEntitiesFormsEn,
+} from "./external-entities-forms";
 import { datasetsAr, datasetsEn } from "./datasets";
 import { footerAr, footerEn } from "./footer";
 import { govsAr, govsEn } from "./govs";
@@ -48,6 +52,7 @@ export const userAr = {
   applications: applicationsAr,
   servicesSettings: servicesSettingsAr,
   auditLogs: auditLogsAr,
+  externalEntitiesForms: externalEntitiesFormsAr,
 };
 
 export const userEn = {
@@ -70,4 +75,5 @@ export const userEn = {
   applications: applicationsEn,
   servicesSettings: servicesSettingsEn,
   auditLogs: auditLogsEn,
+  externalEntitiesForms: externalEntitiesFormsEn,
 };

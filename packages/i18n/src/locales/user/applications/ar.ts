@@ -31,6 +31,13 @@ export const applicationsAr = {
   noDataSubmitted: "لا يوجد طلبات",
   noDataPicked: "لا توجد طلبات محجوزه",
   noDataInquiries: "لا توجد استفسارات",
+  inquiriesFilters: {
+    applicationState: "حالة الطلب",
+    applicationStateOpen: "مفتوح",
+    applicationStateClose: "مغلق",
+    fromDate: "من تاريخ",
+    endDate: "إلى تاريخ",
+  },
   noDataCompleted: "لا توجد طلبات مكتملة",
   logs: "تسلسل الإجراءات",
   logsEmpty: "لا توجد إجراءات بعد.",
@@ -148,6 +155,7 @@ export const applicationsAr = {
     createdBy: "منشئ الموضوع الفرعي",
     mainTopic: "الموضوع الرئيسي المرتبط",
     icon: "الأيقونة",
+    ministryPlanningIndicator: "مؤشر وزارة التخطيط",
   },
   folderDetails: {
     title: "تفاصيل المجلد",

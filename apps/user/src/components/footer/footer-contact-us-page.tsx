@@ -16,6 +16,7 @@ import {
   MultilingualInput,
   UnauthorizedAlert,
 } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 
@@ -44,7 +45,15 @@ export function FooterContactUsPage() {
   const { mutateAsync: updateContactUs, isPending: isUpdating } =
     useUpdateContactUs();
 
-  const { control, handleSubmit, reset, watch, trigger } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    watch,
+    trigger,
+    formState: { isDirty, isValid },
+  } = useForm({
+    mode: "all",
     resolver: zodResolver(footerContactUsSchema({ locale })),
     defaultValues: {
       dayFrom: Object.keys(locale.common.global.days)[0],
@@ -165,6 +174,13 @@ export function FooterContactUsPage() {
     return <UnauthorizedAlert />;
   }
 
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: true,
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: isUpdating,
+  });
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -256,6 +272,7 @@ export function FooterContactUsPage() {
         color="primary"
         className="w-fit mt-10 ms-auto col-span-full"
         isLoading={isUpdating}
+        isDisabled={saveDisabled}
       >
         {buttons?.save}
       </Button>

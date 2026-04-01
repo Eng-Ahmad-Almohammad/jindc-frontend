@@ -1,10 +1,12 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import { ReopenTargetStepCard } from "@/components/applications/reopen-target-step-card";
 import {
   useGetWorkflowReopenTargets,
   useReopenWorkflowInstance,
 } from "@/hooks";
+import { useAuthStore } from "@/stores";
 import {
   Button,
   Modal,
@@ -20,7 +22,7 @@ import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import type { ReviewPoolItem } from "@workspace/types";
 import { PaginationComponent } from "@workspace/ui";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 export function ApplicationReopenModal({
   item,
@@ -30,7 +32,28 @@ export function ApplicationReopenModal({
   onClose: () => void;
 }) {
   const { locale } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
   const { reopenModal } = locale.user.applications;
+
+  const canReadWorkflowInstance = useMemo(
+    () =>
+      isAuthorized({
+        permissions: ["workflow.workflowinstance.read_workflowinstance"],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
+
+  const canReopenWorkflowInstance = useMemo(
+    () =>
+      isAuthorized({
+        permissions: [
+          "workflow.workflowinstance.reopen_workflowinstance",
+        ],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
   const pageSize = paginationLimit.workflowReopenTargets;
   const [page, setPage] = useState(1);
   const [selectedStepId, setSelectedStepId] = useState<string | null>(null);
@@ -52,7 +75,7 @@ export function ApplicationReopenModal({
     instanceId: item.id,
     limit: pageSize,
     offset,
-    enabled: Boolean(item.id),
+    enabled: Boolean(item.id) && canReadWorkflowInstance,
   });
 
   const { mutateAsync: reopenInstance, isPending: isSubmitting } =
@@ -64,6 +87,14 @@ export function ApplicationReopenModal({
   const isEmpty = !showSkeleton && results.length === 0;
 
   const handleSubmit = async () => {
+    if (!canReopenWorkflowInstance) {
+      addToast({
+        title: reopenModal.errorToast,
+        color: "danger",
+      });
+      return;
+    }
+
     if (!selectedStepId) {
       addToast({
         title: reopenModal.selectStepError,
@@ -169,7 +200,11 @@ export function ApplicationReopenModal({
               </Button>
               <Button
                 color="primary"
-                isDisabled={!selectedStepId || isSubmitting}
+                isDisabled={
+                  !canReopenWorkflowInstance ||
+                  !selectedStepId ||
+                  isSubmitting
+                }
                 isLoading={isSubmitting}
                 onPress={() => void handleSubmit()}
               >

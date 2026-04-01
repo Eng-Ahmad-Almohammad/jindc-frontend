@@ -24,6 +24,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { ColorPickersPresets } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React from "react";
 import {
   Control,
@@ -56,7 +57,9 @@ export function UpdateKpiModal({ isDetailsKpi }: { isDetailsKpi?: boolean }) {
     watch: kpiWatch,
     handleSubmit: kpiHandleSubmit,
     setValue: kpiSetValue,
+    formState: kpiFormState,
   } = useForm({
+    mode: "all",
     resolver: zodResolver(updateKPISchema({ locale })),
     defaultValues: {
       positive_change_color: ColorPickersPresets[0],
@@ -68,6 +71,7 @@ export function UpdateKpiModal({ isDetailsKpi }: { isDetailsKpi?: boolean }) {
     control: detailedKpiControl,
     reset: detailedKpiReset,
     handleSubmit: detailedKpiHandleSubmit,
+    formState: detailedKpiFormState,
   } = useForm({
     mode: "all",
     resolver: zodResolver(updateDetailsKPISchema({ locale })),
@@ -82,12 +86,14 @@ export function UpdateKpiModal({ isDetailsKpi }: { isDetailsKpi?: boolean }) {
       kpiId: selectedKpi?.id ?? "",
       data: {
         ...rest,
+        refresh_period,
         ...(refresh_period === "year"
           ? {
               current_year: Number(periodic_duration),
             }
           : {
               current_quarter: Number(periodic_duration),
+              current_year: new Date().getFullYear(),
             }),
       },
       isDetailsKpi,
@@ -112,6 +118,15 @@ export function UpdateKpiModal({ isDetailsKpi }: { isDetailsKpi?: boolean }) {
       detailedKpiReset();
     }
   };
+
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: true,
+    hasUnsavedChanges: isDetailsKpi
+      ? detailedKpiFormState.isDirty
+      : kpiFormState.isDirty,
+    isValid: isDetailsKpi ? detailedKpiFormState.isValid : kpiFormState.isValid,
+    isPending: isUpdating,
+  });
 
   return (
     <Modal
@@ -164,6 +179,7 @@ export function UpdateKpiModal({ isDetailsKpi }: { isDetailsKpi?: boolean }) {
             size="sm"
             color="primary"
             isLoading={isUpdating}
+            isDisabled={saveDisabled}
           >
             {buttons?.save}
           </Button>

@@ -20,5 +20,6 @@ export const homeAr = {
     organization: "الهيكل التنظيمي",
     servicesSettings: "إعدادات الخدمات",
     auditLogs: "سجلات التدقيق",
+    externalEntitiesForms: "نماذج الجهات الخارجية",
   },
 };

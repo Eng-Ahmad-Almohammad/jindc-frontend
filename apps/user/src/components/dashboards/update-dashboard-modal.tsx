@@ -25,6 +25,7 @@ import {
   DashboardPlacementPicker,
   MultilingualInput,
 } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
@@ -54,7 +55,12 @@ export function UpdateDashboardModal() {
     selectEnglishDashboard: string;
   };
 
-  const { control, reset, getValues } = useForm({
+  const {
+    control,
+    reset,
+    getValues,
+    formState: { isDirty, isValid },
+  } = useForm({
     mode: "all",
     resolver: zodResolver(updateDashboardSchema({ locale })),
   });
@@ -107,6 +113,13 @@ export function UpdateDashboardModal() {
     setSelectedDashboard(null);
     reset();
   };
+
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: true,
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: isUpdating,
+  });
 
   return (
     <Modal
@@ -183,6 +196,7 @@ export function UpdateDashboardModal() {
             color="primary"
             onPress={onSubmit}
             isLoading={isUpdating}
+            isDisabled={saveDisabled}
           >
             {buttons?.save}
           </Button>

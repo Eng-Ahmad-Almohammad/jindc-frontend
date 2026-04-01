@@ -1,4 +1,7 @@
+"use client";
+
 import { DetailsCard } from "@/components";
+import { Chip } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import { ContentDetail, ReviewPoolItem } from "@workspace/types";
 import { getLucideIconComponent } from "@workspace/utils";
@@ -14,6 +17,9 @@ export function Section({ details }: { details: ReviewPoolItem }) {
   const LucideIcon = getLucideIconComponent(
     content?.metadata?.icon ?? undefined,
   );
+  const sectionRole = content?.metadata?.section_role;
+  const ministryPlanningBadgeLabel =
+    locale.user.topics.addNewTopicForm?.ministryPlanningIndicatorBadge;
 
   const sectionDetailsCard = [
     {
@@ -38,6 +44,21 @@ export function Section({ details }: { details: ReviewPoolItem }) {
       ) : (
         <span className="text-default-500">—</span>
       ),
+    },
+    {
+      icon: <FileText className="size-4 shrink-0" />,
+      title: sectionDetails.ministryPlanningIndicator,
+      content:
+        sectionRole === "ministry_planning_indicators" &&
+        ministryPlanningBadgeLabel ? (
+          <Chip size="sm" variant="flat" color="primary" className="w-fit">
+            {ministryPlanningBadgeLabel}
+          </Chip>
+        ) : sectionRole ? (
+          <span className="text-xl font-medium">{String(sectionRole)}</span>
+        ) : (
+          <span className="text-default-500">—</span>
+        ),
     },
     {
       icon: <FileText className="size-4 shrink-0" />,

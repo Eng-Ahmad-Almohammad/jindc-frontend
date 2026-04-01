@@ -10,7 +10,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { Instruction } from "@workspace/types";
 import { FeatureBlockedMessage, MultilingualInput } from "@workspace/ui";
-import React, { useMemo } from "react";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
+import React, { useEffect, useMemo } from "react";
 import { Control, useForm } from "react-hook-form";
 
 type FooterInstructionFormProps = {
@@ -29,10 +30,27 @@ export function FooterInstructionForm({
   const { mutateAsync: updateInstruction, isPending: isUpdating } =
     useUpdateInstructions();
 
-  const { control, handleSubmit } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm({
+    mode: "all",
     resolver: zodResolver(footerInstructionSchema({ locale })),
-    defaultValues: instruction || undefined,
+    defaultValues: {
+      text_ar: "",
+      text_en: "",
+    },
   });
+
+  useEffect(() => {
+    if (!instruction) return;
+    reset({
+      text_ar: instruction.text_ar ?? "",
+      text_en: instruction.text_en ?? "",
+    });
+  }, [instruction, reset]);
 
   const { buttons } = locale.common.global;
 
@@ -67,6 +85,13 @@ export function FooterInstructionForm({
     return <FeatureBlockedMessage feature={feature || ""} />;
   }
 
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: true,
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: isUpdating,
+  });
+
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <MultilingualInput
@@ -100,7 +125,7 @@ export function FooterInstructionForm({
             size="sm"
             color="primary"
             className="w-fit ms-auto"
-            isDisabled={isUpdating}
+            isDisabled={saveDisabled}
             isLoading={isUpdating}
           >
             {buttons?.save}

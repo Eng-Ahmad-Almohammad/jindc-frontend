@@ -19,6 +19,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { Directorate } from "@workspace/types";
 import { MultilingualInput } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 
@@ -43,7 +44,12 @@ export function DirectorateFormModal({
   const { mutateAsync: updateDirectorate, isPending: isUpdating } =
     useUpdateDirectorate();
 
-  const { control, handleSubmit, reset } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm({
     mode: "all",
     resolver: zodResolver(directorateFormSchema({ locale })),
     defaultValues,
@@ -97,6 +103,13 @@ export function DirectorateFormModal({
 
   const isSubmitting = action === "create" ? isCreating : isUpdating;
 
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: action === "update",
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: isSubmitting,
+  });
+
   return (
     <Modal size="2xl" placement="center" isDismissable={false} {...props}>
       <ModalContent
@@ -147,6 +160,7 @@ export function DirectorateFormModal({
             type="submit"
             size="sm"
             color="primary"
+            isDisabled={saveDisabled}
           >
             {buttons?.save}
           </Button>

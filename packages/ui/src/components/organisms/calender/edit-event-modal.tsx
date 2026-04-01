@@ -19,6 +19,7 @@ import {
   RecurrenceValue,
 } from "@workspace/types";
 import { EventFormContent } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect, useState } from "react";
 import {
   Control,
@@ -50,7 +51,14 @@ export function EditEventModal({
   const { locale } = useI18n();
   const { modal, toasts } = locale.common.calender;
 
-  const { control, handleSubmit, setValue, watch, reset } = useForm({
+  const {
+    control,
+    handleSubmit,
+    setValue,
+    watch,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm({
     mode: "all",
     resolver: zodResolver(eventSchema({ locale })),
     defaultValues: {
@@ -190,6 +198,16 @@ export function EditEventModal({
   if (!event) return null;
   const eventForForm = removeImage ? { ...event, image: "" } : event;
 
+  const hasImageChange =
+    removeImage || Boolean(uploaderProps.files?.[0]?.file);
+
+  const submitDisabled = isUpdateSubmitDisabled({
+    isEditMode: true,
+    hasUnsavedChanges: isDirty || hasImageChange,
+    isValid,
+    isPending: false,
+  });
+
   return (
     <Modal
       placement="center"
@@ -219,6 +237,7 @@ export function EditEventModal({
               onSubmit={onSubmit}
               onCancel={handleClose}
               isEditMode={true}
+              isSubmitDisabled={submitDisabled}
               submitLabel={modal.buttons.edit}
               cancelLabel={modal.buttons.cancel}
               onDeleteImage={() => {

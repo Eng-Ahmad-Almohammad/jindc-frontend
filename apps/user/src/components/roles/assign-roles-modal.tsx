@@ -14,6 +14,10 @@ import {
 } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
+import {
+  areStringIdArraysEqualAsSets,
+  isUpdateSubmitDisabled,
+} from "@workspace/utils";
 import React, { useEffect, useState } from "react";
 
 interface AssignRolesModalProps {
@@ -39,6 +43,18 @@ export function AssignRolesModal({
 
   const { assignRolesModal } = locale.user.usersSettings;
   const { buttons } = locale.common.global;
+
+  const rolesUnchanged = areStringIdArraysEqualAsSets(
+    selectedRoleIds,
+    currentRoleIds,
+  );
+
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: true,
+    hasUnsavedChanges: !rolesUnchanged,
+    isValid: true,
+    isPending,
+  });
 
   useEffect(() => {
     if (isOpen) {
@@ -77,6 +93,7 @@ export function AssignRolesModal({
       placement="center"
       isOpen={isOpen}
       onOpenChange={onOpenChange}
+      scrollBehavior="inside"
     >
       <ModalContent>
         <ModalHeader>{assignRolesModal.title}</ModalHeader>
@@ -116,6 +133,7 @@ export function AssignRolesModal({
             size="sm"
             onPress={handleSave}
             isLoading={isPending}
+            isDisabled={saveDisabled}
           >
             {assignRolesModal.save}
           </Button>

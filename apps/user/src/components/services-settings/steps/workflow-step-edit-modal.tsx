@@ -19,6 +19,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@workspace/i18n";
 import { WorkflowStep } from "@workspace/types";
 import { CustomInput } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import { useParams } from "next/navigation";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -26,10 +27,12 @@ import { useForm } from "react-hook-form";
 export function WorkflowStepEditModal({
   step,
   isOpen,
+  canWrite = true,
   onOpenChange,
 }: {
   step: WorkflowStep | null;
   isOpen: boolean;
+  canWrite?: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
   const { locale } = useI18n();
@@ -49,7 +52,13 @@ export function WorkflowStepEditModal({
 
   const existingRecord = deadlineConfigData?.data?.results?.[0];
 
-  const { control, handleSubmit, reset } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm({
+    mode: "all",
     resolver: zodResolver(workflowStepFormSchema({ locale })),
     defaultValues: {
       required_days: "0",
@@ -65,6 +74,8 @@ export function WorkflowStepEditModal({
   }, [isSuccess, step, existingRecord?.required_days, reset]);
 
   const onSubmit = async (data: WorkflowStepFormSchema) => {
+    if (!canWrite) return;
+
     const isCreate = !existingRecord;
 
     const response = await handleWorkflowStepDeadline({
@@ -102,6 +113,15 @@ export function WorkflowStepEditModal({
   const { workflowStep } = locale.user.servicesSettings;
   const { buttons } = locale.common.global;
 
+  const isPatchUpdate = Boolean(existingRecord);
+
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: isPatchUpdate,
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: isUpdating,
+  });
+
   return (
     <Modal
       isOpen={isOpen}
@@ -123,7 +143,7 @@ export function WorkflowStepEditModal({
             control={control}
             name="required_days"
             label={workflowStep.requiredDays}
-            isDisabled={isUpdating || isLoadingDeadlineConfig}
+            isDisabled={isUpdating || isLoadingDeadlineConfig || !canWrite}
             isRequired={false}
           />
         </ModalBody>
@@ -145,7 +165,9 @@ export function WorkflowStepEditModal({
             type="submit"
             color="primary"
             isLoading={isUpdating}
-            isDisabled={isUpdating || isLoadingDeadlineConfig}
+            isDisabled={
+              saveDisabled || isLoadingDeadlineConfig || !canWrite
+            }
           >
             {buttons.save}
           </Button>

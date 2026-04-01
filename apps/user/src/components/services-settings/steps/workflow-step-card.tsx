@@ -9,9 +9,11 @@ import React from "react";
 
 export function WorkflowStepCard({
   step,
+  canEdit = false,
   onEdit,
 }: {
   step: WorkflowStep;
+  canEdit?: boolean;
   onEdit: () => void;
 }) {
   const { locale, lang } = useI18n();
@@ -36,18 +38,20 @@ export function WorkflowStepCard({
         <p className="text-sm text-default-500"></p>
       </CardHeader>
 
-      <CardFooter className="pt-0">
-        <Button
-          size="sm"
-          variant="ghost"
-          color="primary"
-          className="w-fit ms-auto"
-          startContent={<Pencil className="size-4" />}
-          onPress={onEdit}
-        >
-          {buttons?.edit}
-        </Button>
-      </CardFooter>
+      {canEdit && (
+        <CardFooter className="pt-0">
+          <Button
+            size="sm"
+            variant="ghost"
+            color="primary"
+            className="w-fit ms-auto"
+            startContent={<Pencil className="size-4" />}
+            onPress={onEdit}
+          >
+            {buttons?.edit}
+          </Button>
+        </CardFooter>
+      )}
     </Card>
   );
 }

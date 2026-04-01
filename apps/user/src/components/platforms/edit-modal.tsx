@@ -14,6 +14,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
 import { Platform } from "@workspace/types";
 import { CustomInput, MultilingualInput } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
@@ -29,11 +30,23 @@ export function EditModal({
   const { locale } = useI18n();
   const { buttons } = locale.common.global;
 
-  const { mutateAsync: updatePlatform } = useUpdatePlatform();
+  const { mutateAsync: updatePlatform, isPending } = useUpdatePlatform();
 
-  const { control, handleSubmit, reset } = useForm({
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isDirty, isValid },
+  } = useForm({
     mode: "all",
     resolver: zodResolver(platformSchema({ locale })),
+  });
+
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: true,
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending,
   });
 
   const { editTitle, url, name } = locale.user.platformManagement.platformModal;
@@ -117,7 +130,13 @@ export function EditModal({
         </ModalBody>
 
         <ModalFooter>
-          <Button type="submit" size="sm" color="primary">
+          <Button
+            type="submit"
+            size="sm"
+            color="primary"
+            isLoading={isPending}
+            isDisabled={saveDisabled}
+          >
             {buttons?.save}
           </Button>
 

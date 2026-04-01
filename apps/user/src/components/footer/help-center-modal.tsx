@@ -44,6 +44,7 @@ export function HelpCenterModal({
     uploaderProps,
     isCreating,
     isUpdating,
+    saveDisabled,
   } = useHelpCenterHelper({
     isOpen,
     action,
@@ -170,6 +171,7 @@ export function HelpCenterModal({
             type="submit"
             color="primary"
             isLoading={action === "create" ? isCreating : isUpdating}
+            isDisabled={saveDisabled}
           >
             {buttons?.save}
           </Button>

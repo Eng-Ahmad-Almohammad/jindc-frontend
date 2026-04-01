@@ -9,6 +9,7 @@ import {
   Calendar,
   Crown,
   ExternalLink,
+  FileSpreadsheet,
   FileText,
   Inbox,
   LayoutTemplate,
@@ -36,7 +37,8 @@ type RouteKey =
   | "applications"
   | "organization"
   | "servicesSettings"
-  | "auditLogs";
+  | "auditLogs"
+  | "externalEntitiesForms";
 
 interface RouteConfig {
   key: RouteKey;
@@ -114,6 +116,11 @@ export function HomePage() {
         key: "auditLogs",
         route: UserRoutes.AUDIT_LOGS_PAGE,
         icon: ScrollText,
+      },
+      {
+        key: "externalEntitiesForms",
+        route: UserRoutes.EXTERNAL_ENTITIES_FORMS_PAGE,
+        icon: FileSpreadsheet,
       },
     ];
 
