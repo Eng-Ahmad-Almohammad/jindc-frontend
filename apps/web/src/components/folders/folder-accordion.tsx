@@ -31,7 +31,7 @@ export function FolderAccordion({ data }: { data: Folder[] }) {
             aria-label="Accordion 1"
             title={localize({ lang: lang, object: item, key: "name" })}
           >
-            <FolderTable data={item.datasets} />
+            <FolderTable data={item.datasets} folderId={item.id} />
           </AccordionItem>
         ))}
       </Accordion>

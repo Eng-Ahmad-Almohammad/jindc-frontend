@@ -25,3 +25,4 @@ export * from "./use-get-my-applications";
 export * from "./use-get-application-details";
 export * from "./use-get-public-directorates";
 export * from "./use-get-my-reminders";
+export * from "./use-get-table-metadata";

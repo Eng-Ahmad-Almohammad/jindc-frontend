@@ -2,7 +2,7 @@ export type {
   MetadataFormInput,
   MetadataFormValues,
   MetadataTermEntry,
-} from "@/schemas/folder-metadata-form-schema";
+} from "@workspace/types";
 
 export type FolderMetadataFormLocale = {
   basicInfo?: string;

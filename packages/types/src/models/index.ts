@@ -31,3 +31,5 @@ export * from "./notification";
 export * from "./citizen-application";
 export * from "./organization";
 export * from "./workflow";
+export * from "./folder-metadata";
+export * from "./table-metadata";

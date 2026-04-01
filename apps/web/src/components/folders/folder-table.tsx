@@ -16,7 +16,13 @@ import { localize, useI18n } from "@workspace/i18n";
 import { Dataset } from "@workspace/types";
 import React, { useState } from "react";
 
-export function FolderTable({ data }: { data: Dataset[] }) {
+export function FolderTable({
+  data,
+  folderId,
+}: {
+  data: Dataset[];
+  folderId?: string;
+}) {
   const { locale, lang } = useI18n();
   const { push } = useCustomRouter();
   const {
@@ -130,13 +136,7 @@ export function FolderTable({ data }: { data: Dataset[] }) {
               localize({ lang: lang, object: selectedItem, key: "name" }) ||
               datasets
             }
-            descriptionData={
-              localize({
-                lang: lang,
-                object: selectedItem,
-                key: "description",
-              }) || ""
-            }
+            folderId={selectedItem.node || folderId}
           />
 
           <ApiCreationModal

@@ -15,8 +15,9 @@ export async function downloadPDF(
   if (!pdfRef.current) return;
 
   const canvas = await html2canvas(pdfRef.current, {
-    scale: CAPTURE_SCALE, 
+    scale: CAPTURE_SCALE,
     useCORS: true,
+    backgroundColor: options?.backgroundColor,
   });
 
   const finalCanvas =
@@ -33,8 +34,28 @@ export async function downloadPDF(
   const pdf = new jsPDF("p", "mm", "a4");
 
   const pdfWidth = pdf.internal.pageSize.getWidth();
-  const pdfHeight = (finalCanvas.height * pdfWidth) / finalCanvas.width;
-  pdf.addImage(imgData, "PNG", 10, 10, pdfWidth - 20, pdfHeight);
+  const pageHeight = pdf.internal.pageSize.getHeight();
+  const imgWidth = pdfWidth - 20;
+  const imgHeight = (finalCanvas.height * imgWidth) / finalCanvas.width;
+
+  if (!options?.multiPage) {
+    pdf.addImage(imgData, "PNG", 10, 10, imgWidth, imgHeight);
+    pdf.save(filename);
+    return;
+  }
+
+  let heightLeft = imgHeight;
+  let position = 10;
+
+  pdf.addImage(imgData, "PNG", 10, position, imgWidth, imgHeight);
+  heightLeft -= pageHeight - 20;
+
+  while (heightLeft > 0) {
+    position = heightLeft - imgHeight + 10;
+    pdf.addPage();
+    pdf.addImage(imgData, "PNG", 10, position, imgWidth, imgHeight);
+    heightLeft -= pageHeight - 20;
+  }
 
   pdf.save(filename);
 }

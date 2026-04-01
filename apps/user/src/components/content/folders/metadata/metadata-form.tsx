@@ -24,7 +24,7 @@ import {
   RelatedConceptsTermsSection,
   TechnicalAndMethodologicalSection,
 } from "@/components";
-import { folderMetadataFormSchema } from "@/schemas/folder-metadata-form-schema";
+import { folderMetadataFormSchema } from "@workspace/schemas";
 import type {
   FolderMetadataFormLocale,
   MetadataFormInput,
@@ -54,7 +54,7 @@ export function MetadataForm() {
     unknown,
     MetadataFormValues
   >({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(schema) as never,
     defaultValues: emptyMetadataFormValues,
   });
 
