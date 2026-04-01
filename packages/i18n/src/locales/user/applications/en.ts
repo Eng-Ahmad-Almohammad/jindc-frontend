@@ -215,4 +215,21 @@ export const applicationsEn = {
     outputText: "Output text",
     outputAttachments: "Output attachments",
   },
+  externalExcelDetails: {
+    title: "External Excel Details",
+    name_ar: "External Excel Name in Arabic",
+    name_en: "External Excel Name in English",
+    applicationNumber: "Application Number",
+    note: "Note",
+    directorateArabic: "Directorate in Arabic",
+    directorateEnglish: "Directorate in English",
+    liaisonOfficerRoleAr: "Liaison Officer Role in Arabic",
+    liaisonOfficerRoleEn: "Liaison Officer Role in English",
+    templateFile: "Models Manager Files",
+    officerFiles: "Liaison Officer Files",
+    uploader: {
+      mainText: "Select a file or drag and drop here",
+      helpText: "xls, xlsx, file size no more than 5MB",
+    },
+  },
 };

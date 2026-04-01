@@ -22,3 +22,6 @@ export * from "./output-content";
 export * from "./output-readonly";
 export * from "./application-card";
 export * from "./application-inquiries-filters-bar";
+export * from "./models-files-content"
+export * from "./officer-files-content"
+

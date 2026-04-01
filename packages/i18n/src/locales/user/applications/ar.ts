@@ -216,4 +216,21 @@ export const applicationsAr = {
     outputText: "نص المخرجات",
     outputAttachments: "مرفقات المخرجات",
   },
+  externalExcelDetails: {
+    title: "تفاصيل الملف الخارجي",
+    name_ar: "اسم الملف الخارجي بالعربية",
+    name_en: "اسم الملف الخارجي بالانجليزية",
+    applicationNumber: "رقم الطلب",   
+    note: "ملاحظات",
+    directorateArabic: "الجهة المختصة بالعربية",
+    directorateEnglish: "الجهة المختصة بالانجليزية",
+    liaisonOfficerRoleAr: "ضابط الارتباط",
+    liaisonOfficerRoleEn: "Liaison Officer Role",
+    templateFile: "ملفات مدير النماذج",
+    officerFiles: "ملفات ضابط الارتباط",
+    uploader: {
+      mainText: "حدد ملفًا أو اسحبه وأفلته هنا",
+      helpText: "xls، xlsx، حجم الملف لا يزيد عن 5MB",
+    },
+  },
 };
