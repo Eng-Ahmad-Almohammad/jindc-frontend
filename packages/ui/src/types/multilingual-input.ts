@@ -22,7 +22,11 @@ export type MultilingualInputProps = {
   onChangeAr?: (value: string) => void;
   onChangeEn?: (value: string) => void;
   inputProps?: InputProps;
+  inputPropsAr?: InputProps;
+  inputPropsEn?: InputProps;
   textareaProps?: TextAreaProps;
+  textareaPropsAr?: TextAreaProps;
+  textareaPropsEn?: TextAreaProps;
   withCounter?: boolean;
   endContent?: ReactNode;
   containerClassName?: string;

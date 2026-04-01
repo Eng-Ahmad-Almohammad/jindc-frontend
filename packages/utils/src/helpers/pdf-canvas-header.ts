@@ -7,6 +7,10 @@ export type DownloadPdfOptions = {
   /** Drawn above the capture in the PDF only (never touches the live DOM). */
   headerTitle?: string;
   headerLang?: "ar" | "en";
+  /** When true, split long captures across multiple A4 pages. */
+  multiPage?: boolean;
+  /** Force a background color for capture if needed. */
+  backgroundColor?: string;
 };
 
 export function composeCanvasWithHeader(

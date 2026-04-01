@@ -22,7 +22,8 @@
     "../../packages/hooks/src/data/use-get-topics.ts",
     "../../packages/schemas/src/index.ts",
     "../../packages/schemas/src/event-schema.ts",
-    "../../packages/schemas/src/shared.ts"
+    "../../packages/schemas/src/shared.ts",
+    "../../packages/schemas/src/folder-metadata-form-schema.ts"
 , "../../packages/constants/src/variables/color-pickers.ts", "src/components/applications/request-data-viewtsx"  ],
   "exclude": ["node_modules"],
   "references": [
