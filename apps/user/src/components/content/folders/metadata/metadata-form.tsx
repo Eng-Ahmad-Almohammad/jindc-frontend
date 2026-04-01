@@ -20,7 +20,6 @@ import {
 import { useAuthStore } from "@/stores/auth-store";
 import type {
   FolderMetadataFormLocale,
-  MetadataFormInput,
   MetadataFormValues,
 } from "@/types/folder-metadata";
 import { Button, addToast } from "@heroui/react";
@@ -47,8 +46,8 @@ export function MetadataForm() {
   const schema = useMemo(() => folderMetadataFormSchema({ locale }), [locale]);
   const { permissionsMatrix } = useAuthStore();
 
-  const { control, handleSubmit, reset } = useForm<MetadataFormInput>({
-    resolver: zodResolver(schema) as Resolver<MetadataFormInput>,
+  const { control, handleSubmit, reset } = useForm<MetadataFormValues>({
+    resolver: zodResolver(schema) as Resolver<MetadataFormValues>,
     defaultValues: emptyMetadataFormValues,
   });
 

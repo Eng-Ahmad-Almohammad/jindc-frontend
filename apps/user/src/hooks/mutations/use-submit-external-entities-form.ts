@@ -7,10 +7,10 @@ import { BackendEndpoints } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 
 export type SubmitExternalEntitiesFormParams = {
-  notes: string;
-  files: File[];
-  role_id: string;
-  directorate_id: string;
+  note: string;
+  template_files: File[];
+  liaison_officer_role: string;
+  directorate: string;
 };
 
 export function useSubmitExternalEntitiesForm() {
@@ -18,22 +18,22 @@ export function useSubmitExternalEntitiesForm() {
 
   return useMutation({
     mutationFn: async ({
-      notes,
-      files,
-      role_id,
-      directorate_id,
+      note,
+      template_files,
+      liaison_officer_role,
+      directorate,
     }: SubmitExternalEntitiesFormParams) => {
       const formData = new FormData();
-      formData.append("notes", notes);
-      formData.append("role_id", role_id);
-      formData.append("directorate_id", directorate_id);
-      files.forEach((file) => {
-        formData.append("files", file);
+      formData.append("note", note);
+      formData.append("liaison_officer_role", liaison_officer_role);
+      formData.append("directorate", directorate);
+      template_files.forEach((file) => {
+        formData.append("template_files", file);
       });
 
       return apiPost<unknown, FormData>({
         baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.POST_EXTERNAL_ENTITIES_FORMS,
+        endpoint: BackendEndpoints.CREATE_EXTERNAL_ENTITY,
         lang,
         body: formData,
         isFormData: true,

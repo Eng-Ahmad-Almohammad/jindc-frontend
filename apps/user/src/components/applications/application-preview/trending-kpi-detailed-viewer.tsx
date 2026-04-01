@@ -107,8 +107,6 @@ export function TrendingKpiDetailedViewer({
     trendingKpi?.cached_trend_points ??
     [];
 
-  console.log(topicDetails);
-
   const displayValue =
     topicDetails?.data?.cached_value != null
       ? (() => {

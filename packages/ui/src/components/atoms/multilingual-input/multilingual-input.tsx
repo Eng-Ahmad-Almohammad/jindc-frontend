@@ -71,21 +71,21 @@ export function MultilingualInput<T extends FieldValues = FieldValues>(
       )}
 
       <section className={cn("flex flex-col gap-5", containerClassName)}>
-        <ArabicFields
+        <ArabicFields<T>
           {...props}
           inputSharedProps={inputSharedProps}
           textareaSharedProps={textareaSharedProps}
           getCounterDescription={getCounterDescription}
         />
 
-        <EnglishFields
+        <EnglishFields<T>
           {...props}
           inputSharedProps={inputSharedProps}
           textareaSharedProps={textareaSharedProps}
           getCounterDescription={getCounterDescription}
         />
 
-        <FieldDescription {...props} />
+        <FieldDescription<T> {...props} />
 
         {endContent}
       </section>

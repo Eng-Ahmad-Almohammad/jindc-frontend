@@ -1,33 +1,49 @@
 "use client";
 
+import { isAuthorized } from "@/auth";
 import {
   useGetDirectorates,
-  useGetRoles,
+  useGetLiaisonRoles,
   useSubmitExternalEntitiesForm,
 } from "@/hooks";
 import {
   ExternalEntitiesFormsSchema,
   externalEntitiesFormsSchema,
 } from "@/schemas";
+import { useAuthStore } from "@/stores";
 import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Uploader, useUploader } from "@js-empire/emperor-ui";
 import { UserRoutes } from "@workspace/constants";
 import { localize, useI18n } from "@workspace/i18n";
-import { Directorate, Role } from "@workspace/types";
+import { Directorate } from "@workspace/types";
 import {
   BreadcrumbsComponent,
   CustomSelect,
   CustomTextarea,
   HeroCard,
+  UnauthorizedAlert,
   cn,
 } from "@workspace/ui";
 import { UploadCloudIcon } from "lucide-react";
-import React, { useEffect, useMemo } from "react";
-import { useController, useForm } from "react-hook-form";
+import React, { useMemo } from "react";
+import { useForm } from "react-hook-form";
 
 export function ExternalEntitiesFormsPage() {
   const { locale, lang } = useI18n();
+  const { permissionsMatrix } = useAuthStore();
+
+  const canReadExternalEntityExcelApplication = useMemo(
+    () =>
+      isAuthorized({
+        permissions: [
+          "applications.external_entity_excel.write_externalentityexcelapplication",
+        ],
+        permissionsMatrix,
+      }),
+    [permissionsMatrix],
+  );
+
   const {
     title,
     breadcrumbs,
@@ -40,19 +56,14 @@ export function ExternalEntitiesFormsPage() {
     handleSubmit,
     reset,
     formState: { isSubmitting },
-  } = useForm<ExternalEntitiesFormsSchema>({
+  } = useForm({
     resolver: zodResolver(externalEntitiesFormsSchema({ locale })),
     defaultValues: {
-      notes: "",
-      files: [],
-      role_id: "",
-      directorate_id: "",
+      note: "",
+      template_files: [],
+      liaison_officer_role: "",
+      directorate: "",
     },
-  });
-
-  const { field: filesField } = useController({
-    control,
-    name: "files",
   });
 
   const uploaderProps = useUploader({
@@ -60,30 +71,38 @@ export function ExternalEntitiesFormsPage() {
     fileTypes: ["sheet"],
     isRequired: true,
     isMulti: true,
-    maxCount: 10,
+    maxCount: 20,
   });
 
-  useEffect(() => {
-    const files = uploaderProps.files?.map((f) => f.file).filter(Boolean) ?? [];
-    filesField.onChange(files);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [uploaderProps.files]);
+  const { data: rolesResponse, isPending: isRolesPending } = useGetLiaisonRoles(
+    {
+      enabled: canReadExternalEntityExcelApplication,
+    },
+  );
 
-  const { data: rolesResponse, isPending: isRolesPending } = useGetRoles();
   const { data: directoratesResponse, isPending: isDirectoratesPending } =
     useGetDirectorates({
       page: 1,
       limit: 200,
       is_active: true,
+      enabled: canReadExternalEntityExcelApplication,
     });
 
   const roleOptions = useMemo(() => {
-    const list = (rolesResponse?.data?.results ?? []) as Role[];
+    const list = rolesResponse?.data?.results ?? [];
+
     return list
-      .filter((role) => role?.name !== "admin")
-      .map((role) => ({
-        id: role.id ?? "",
-        label: localize({ key: "name", lang, object: role }) ?? role.name ?? "",
+      .filter(
+        (liaisonRole) => liaisonRole?.liaison_officer_role?.name !== "admin",
+      )
+      .map((liaisonRole) => ({
+        id: liaisonRole.id ?? "",
+        label:
+          localize({
+            key: "name",
+            lang,
+            object: liaisonRole.liaison_officer_role,
+          }) ?? "",
       }))
       .filter((o) => o.id !== "");
   }, [rolesResponse?.data?.results, lang]);
@@ -118,11 +137,21 @@ export function ExternalEntitiesFormsPage() {
     useSubmitExternalEntitiesForm();
 
   const onSubmit = async (data: ExternalEntitiesFormsSchema) => {
+    const templateFiles =
+      (uploaderProps?.files?.map((f) => f.file).filter(Boolean) as File[]) ??
+      [];
+
+    if (templateFiles.length === 0) {
+      addToast({
+        title: locale.user.externalEntitiesForms.errorMessages.filesRequired,
+        color: "danger",
+      });
+      return;
+    }
+
     const response = await submitForm({
-      notes: data.notes,
-      files: data.files,
-      role_id: data.role_id,
-      directorate_id: data.directorate_id,
+      ...data,
+      template_files: templateFiles,
     });
 
     if (response?.success) {
@@ -131,10 +160,10 @@ export function ExternalEntitiesFormsPage() {
         color: "success",
       });
       reset({
-        notes: "",
-        files: [],
-        role_id: "",
-        directorate_id: "",
+        note: "",
+        template_files: [],
+        liaison_officer_role: "",
+        directorate: "",
       });
       uploaderProps.setFiles([]);
     } else {
@@ -147,6 +176,10 @@ export function ExternalEntitiesFormsPage() {
 
   const isLoadingOptions = isRolesPending || isDirectoratesPending;
 
+  if (!canReadExternalEntityExcelApplication) {
+    return <UnauthorizedAlert />;
+  }
+
   return (
     <div className="flex flex-col gap-6 p-6 md:p-10">
       <BreadcrumbsComponent crumbs={crumbs} />
@@ -156,20 +189,22 @@ export function ExternalEntitiesFormsPage() {
       </HeroCard>
 
       <form
-        className="mx-auto flex w-full max-w-2xl flex-col gap-6"
+        className="grid md:grid-cols-2 w-full gap-6"
         onSubmit={handleSubmit(onSubmit)}
       >
         <CustomTextarea
           control={control}
-          name="notes"
+          name="note"
           label={form.notes}
           minRows={4}
           variant="bordered"
           labelPlacement="outside-top"
+          className="col-span-full"
         />
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 col-span-full">
           <p className="text-sm font-bold">{form.excelFiles}</p>
+
           <Uploader
             {...uploaderProps}
             hideErrorMessage
@@ -190,7 +225,7 @@ export function ExternalEntitiesFormsPage() {
 
         <CustomSelect
           control={control}
-          name="role_id"
+          name="liaison_officer_role"
           label={form.role}
           placeholder={form.selectRole}
           variant="bordered"
@@ -202,7 +237,7 @@ export function ExternalEntitiesFormsPage() {
 
         <CustomSelect
           control={control}
-          name="directorate_id"
+          name="directorate"
           label={form.directorate}
           placeholder={form.selectDirectorate}
           variant="bordered"
@@ -215,6 +250,7 @@ export function ExternalEntitiesFormsPage() {
         <Button
           type="submit"
           color="primary"
+          className="col-span-full ms-auto px-10"
           isLoading={isSubmitting || isMutationPending}
         >
           {form.submit}

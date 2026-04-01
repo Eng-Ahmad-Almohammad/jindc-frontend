@@ -23,7 +23,10 @@ export function KeywordsInput<T extends FieldValues = FieldValues>({
   folderMetadataForm?: FolderMetadataFormLocale;
 }) {
   const MAX_KEYWORD_WORDS = 7;
-  const { field } = useController({ control, name });
+  const { field } = useController({
+    control,
+    name: name as Path<T>,
+  });
   const current: string[] = Array.isArray(field.value) ? field.value : [];
 
   const [draft, setDraft] = useState("");

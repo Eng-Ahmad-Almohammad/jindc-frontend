@@ -5,12 +5,12 @@ export const externalEntitiesFormsSchema = ({ locale }: { locale: Locale }) => {
   const { errorMessages } = locale.user.externalEntitiesForms;
 
   return z.object({
-    notes: z.string(),
-    files: z
-      .array(z.instanceof(File))
-      .min(1, { message: errorMessages.filesRequired }),
-    role_id: z.string().min(1, { message: errorMessages.roleRequired }),
-    directorate_id: z
+    note: z.string(),
+    template_files: z.array(z.instanceof(File)),
+    liaison_officer_role: z
+      .string()
+      .min(1, { message: errorMessages.roleRequired }),
+    directorate: z
       .string()
       .min(1, { message: errorMessages.directorateRequired }),
   });

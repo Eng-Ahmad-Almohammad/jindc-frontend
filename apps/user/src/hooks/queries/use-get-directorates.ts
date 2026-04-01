@@ -14,11 +14,13 @@ export function useGetDirectorates({
   limit = paginationLimit.directorates,
   is_active,
   search,
+  enabled = true,
 }: {
   page?: number;
   limit?: number;
   is_active?: boolean | string;
   search?: string;
+  enabled?: boolean;
 }) {
   const { lang } = useI18n();
   const searchParams = useSearchParams();
@@ -36,6 +38,7 @@ export function useGetDirectorates({
 
   return useQuery<CustomPaginatedSupersetResponse<Directorate>>({
     queryKey: ["GetDirectorates", page, limit, isActiveParam, searchParam],
+    enabled,
     queryFn: async () => {
       const response = await apiGetPaginated<Directorate>({
         baseUrl: BASE_BACKEND_API,

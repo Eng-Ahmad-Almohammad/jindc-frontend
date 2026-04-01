@@ -336,11 +336,13 @@ export enum BackendEndpoints {
   // organization (applications admin)
   GET_DIRECTORATES = "/applications/admin/directorates/",
   GET_PUBLIC_APPLICATION_DIRECTORATES = "/applications/directorates/",
-  /** Placeholder until backend implements external-entities forms submission */
-  POST_EXTERNAL_ENTITIES_FORMS = "/applications/external-entities-forms/",
   GET_DIRECTORATE_DETAILS = "/applications/admin/directorates/DIRECTORATE_ID/",
   CREATE_DIRECTORATE = "/applications/admin/directorates/",
   UPDATE_DIRECTORATE = "/applications/admin/directorates/DIRECTORATE_ID/",
+
+  // external entity excel application
+  CREATE_EXTERNAL_ENTITY = "/applications/employee/external-entity-excel/",
+  GET_LIAISON_OFFICER_ROLES = "/applications/employee/external-entity-excel/",
 
   GET_DEPARTMENTS = "/applications/admin/departments/",
   GET_PUBLIC_APPLICATION_DEPARTMENTS = "/applications/departments/",
