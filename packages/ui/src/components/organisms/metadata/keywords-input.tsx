@@ -1,11 +1,11 @@
 "use client";
 
 import { Chip, Input } from "@heroui/react";
-import React, { useState } from "react";
-import { Control, useController } from "react-hook-form";
 import type { FolderMetadataFormLocale } from "@workspace/types";
+import React, { useState } from "react";
+import { Control, FieldValues, Path, useController } from "react-hook-form";
 
-export function KeywordsInput({
+export function KeywordsInput<T extends FieldValues = FieldValues>({
   control,
   name,
   label,
@@ -14,9 +14,8 @@ export function KeywordsInput({
   isDisabled = false,
   folderMetadataForm,
 }: {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  control: Control<any, any>;
-  name: string;
+  control: Control<T>;
+  name: Path<T>;
   label: string;
   placeholder?: string;
   maxCount?: number;
@@ -37,14 +36,12 @@ export function KeywordsInput({
   );
   const draftWordCount = countWords(draft);
   const totalWordCount = currentKeywordsWordCount + draftWordCount;
-  const wordsLabel =
-    folderMetadataForm?.keywordWordsLabel;
+  const wordsLabel = folderMetadataForm?.keywordWordsLabel;
   const maxWordsErrorText =
     folderMetadataForm?.keywordMaxWordsError?.replace(
       "NUMBER",
       String(MAX_KEYWORD_WORDS),
-    ) ??
-    `Keyword cannot exceed ${MAX_KEYWORD_WORDS} words`;
+    ) ?? `Keyword cannot exceed ${MAX_KEYWORD_WORDS} words`;
 
   const canAddMore = !isDisabled && current.length < maxCount;
 
@@ -79,7 +76,10 @@ export function KeywordsInput({
         placeholder={placeholder}
         onValueChange={(value) => {
           setDraft(value);
-          if (currentKeywordsWordCount + countWords(value) > MAX_KEYWORD_WORDS) {
+          if (
+            currentKeywordsWordCount + countWords(value) >
+            MAX_KEYWORD_WORDS
+          ) {
             setLengthError(maxWordsErrorText);
           } else if (lengthError) {
             setLengthError(null);
@@ -113,4 +113,3 @@ export function KeywordsInput({
     </div>
   );
 }
-

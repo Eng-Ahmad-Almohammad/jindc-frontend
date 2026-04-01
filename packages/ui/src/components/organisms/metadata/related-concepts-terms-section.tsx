@@ -29,7 +29,7 @@ export function RelatedConceptsTermsSection({
   const { lang ,locale } = useI18n();
   return (
     <section className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-1 border-default-200 pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-default-200 pb-2">
         
         <div className="flex items-center gap-2 "><h3 className="min-w-0 text-lg font-bold">
           {folderMetadataForm?.relatedConceptsTerms ?? "Related concepts and terms"}

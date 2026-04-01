@@ -19,9 +19,9 @@ import {
 import { getLucideIconComponent } from "@workspace/utils";
 import { Search, SquareDashedMousePointer } from "lucide-react";
 import React, { useState } from "react";
-import { Controller } from "react-hook-form";
+import { Controller, FieldValues } from "react-hook-form";
 
-export function IconPicker({
+export function IconPicker<T extends FieldValues = FieldValues>({
   control,
   name,
   label,
@@ -31,7 +31,7 @@ export function IconPicker({
   triggerProps,
   onChange,
   ...modalProps
-}: IconPickerProps) {
+}: IconPickerProps<T>) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [searchTerm, setSearchTerm] = useState("");
   const { filteredIcons, isEmpty } = useIconPicker({

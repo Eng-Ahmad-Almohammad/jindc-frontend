@@ -3,12 +3,14 @@
 import { SharedSelection, cn } from "@heroui/react";
 import { Select, SelectItem, SelectProps } from "@heroui/react";
 import React from "react";
-import { Control, Controller } from "react-hook-form";
+import { Control, Controller, FieldValues, Path } from "react-hook-form";
 
-type CustomSelectProps = Omit<SelectProps, "children" | "onChange"> & {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  control: Control<any, any>;
-  name: string;
+type CustomSelectProps<T extends FieldValues = FieldValues> = Omit<
+  SelectProps,
+  "children" | "onChange"
+> & {
+  control: Control<T>;
+  name: Path<T>;
   options: {
     id: string;
     label: string;
@@ -23,7 +25,7 @@ type CustomSelectProps = Omit<SelectProps, "children" | "onChange"> & {
   renderValue?: SelectProps["renderValue"];
 };
 
-export function CustomSelect({
+export function CustomSelect<T extends FieldValues = FieldValues>({
   control,
   name,
   className,
@@ -33,7 +35,7 @@ export function CustomSelect({
   renderItem,
   renderValue,
   ...props
-}: CustomSelectProps) {
+}: CustomSelectProps<T>) {
   return (
     <Controller
       control={control}

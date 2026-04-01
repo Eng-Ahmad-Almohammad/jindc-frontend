@@ -1,13 +1,12 @@
 import { ButtonProps, InputProps, ModalProps } from "@heroui/react";
-import { Control } from "react-hook-form";
+import { Control, FieldValues, Path } from "react-hook-form";
 
-export type IconPickerProps = Omit<
+export type IconPickerProps<T extends FieldValues = FieldValues> = Omit<
   ModalProps,
   "children" | "isOpen" | "onOpenChange" | "onChange"
 > & {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  control: Control<any, any>;
-  name: string;
+  control: Control<T>;
+  name: Path<T>;
   label?: string;
   defaultIcon?: LucidIconKey;
   className?: string;

@@ -1,11 +1,10 @@
 import { InputProps, TextAreaProps } from "@heroui/react";
 import { ReactNode } from "react";
-import { Control } from "react-hook-form";
+import { Control, FieldValues } from "react-hook-form";
 
-export type MultilingualInputProps = {
+export type MultilingualInputProps<T extends FieldValues = FieldValues> = {
   withTitle?: boolean;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  control: Control<any, any>;
+  control: Control<T>;
   nameAr: string;
   nameEn: string;
   label?: string;

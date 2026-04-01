@@ -1,29 +1,34 @@
 "use client";
 
+import { useI18n } from "@workspace/i18n";
+import type {
+  FolderMetadataFormLocale,
+  MetadataFormInput,
+} from "@workspace/types";
 import { MultilingualInput } from "@workspace/ui";
 import React from "react";
 import { Control } from "react-hook-form";
-import type { FolderMetadataFormLocale } from "@workspace/types";
-import { useI18n } from "@workspace/i18n";
 
 export function BasicInfoSection({
   control,
   folderMetadataForm,
   isDisabled = false,
 }: {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  control: Control<any, any>;
+  control: Control<MetadataFormInput>;
   folderMetadataForm?: FolderMetadataFormLocale;
   isDisabled?: boolean;
 }) {
   const { locale } = useI18n(); // Get the current locale
   return (
     <section className="flex flex-col gap-4">
-      <div className="flex items-center gap-2 border-b-1 border-default-200 pb-2">
+      <div className="flex items-center gap-2 border-b border-default-200 pb-2">
         <h3 className="text-lg font-bold">
           {folderMetadataForm?.basicInfo ?? "Basic information"}
         </h3>
-       <p className="text-sm text-gray-500"> {locale.user.datasets.folderMetadataForm.required}</p>
+        <p className="text-sm text-gray-500">
+          {" "}
+          {locale.user.datasets.folderMetadataForm.required}
+        </p>
       </div>
 
       <MultilingualInput
@@ -37,8 +42,12 @@ export function BasicInfoSection({
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
         inputProps={{ maxLength: 500, isDisabled }}
-        inputPropsAr={{ placeholder: folderMetadataForm?.placeholders?.nameAr ?? "" }}
-        inputPropsEn={{ placeholder: folderMetadataForm?.placeholders?.nameEn ?? "" }}
+        inputPropsAr={{
+          placeholder: folderMetadataForm?.placeholders?.nameAr ?? "",
+        }}
+        inputPropsEn={{
+          placeholder: folderMetadataForm?.placeholders?.nameEn ?? "",
+        }}
       />
 
       <MultilingualInput
@@ -69,10 +78,13 @@ export function BasicInfoSection({
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
         inputProps={{ maxLength: 500, isDisabled }}
-        inputPropsAr={{ placeholder: folderMetadataForm?.placeholders?.topicAr ?? "" }}
-        inputPropsEn={{ placeholder: folderMetadataForm?.placeholders?.topicEn ?? "" }}
+        inputPropsAr={{
+          placeholder: folderMetadataForm?.placeholders?.topicAr ?? "",
+        }}
+        inputPropsEn={{
+          placeholder: folderMetadataForm?.placeholders?.topicEn ?? "",
+        }}
       />
     </section>
   );
 }
-

@@ -3,16 +3,16 @@
 import { cn } from "@heroui/react";
 import { MultilingualInputProps } from "@workspace/ui";
 import React from "react";
-import { useFormState } from "react-hook-form";
+import { FieldValues, useFormState } from "react-hook-form";
 
-export function FieldDescription({
+export function FieldDescription<T extends FieldValues = FieldValues>({
   control,
   nameAr,
   nameEn,
   errorMessage,
   classNames,
   description,
-}: MultilingualInputProps) {
+}: MultilingualInputProps<T>) {
   const formState = useFormState({ control });
 
   const errorAr = formState.errors[nameAr]?.message as string | undefined;

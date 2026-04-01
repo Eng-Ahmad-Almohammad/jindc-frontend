@@ -4,12 +4,15 @@ import { InputProps, TextAreaProps } from "@heroui/react";
 import { cn } from "@heroui/react";
 import { MultilingualInputProps } from "@workspace/ui";
 import React from "react";
+import { FieldValues } from "react-hook-form";
 
 import { ArabicFields } from "./arabic-fields";
 import { EnglishFields } from "./english-fields";
 import { FieldDescription } from "./field-description";
 
-export function MultilingualInput(props: MultilingualInputProps) {
+export function MultilingualInput<T extends FieldValues = FieldValues>(
+  props: MultilingualInputProps<T>,
+) {
   const {
     withTitle = true,
     className,
