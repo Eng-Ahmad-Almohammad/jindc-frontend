@@ -54,3 +54,5 @@ export * from "./use-create-department";
 export * from "./use-update-department";
 export * from "./use-handle-workflow-step-deadline";
 export * from "./use-export-feedback-to-excel"
+export * from "./use-create-table-metadata";
+export * from "./use-update-table-metadata";

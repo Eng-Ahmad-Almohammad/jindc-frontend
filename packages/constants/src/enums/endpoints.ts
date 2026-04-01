@@ -142,6 +142,10 @@ export enum BackendEndpoints {
   UPDATE_FOLDER_METADATA_ADMIN = "/content/admin/folders/FOLDER_ID/metadata/METADATA_ID/",
   CREATE_FOLDER_METADATA_ADMIN = "/content/admin/folders/FOLDER_ID/metadata/",
   DELETE_FOLDER_METADATA_ADMIN = "/content/admin/folders/FOLDER_ID/metadata/METADATA_ID/",
+  GET_TABLE_METADATA = "/content/table-metadata/",
+  GET_TABLE_METADATA_ADMIN = "/content/admin/table-metadata/",
+  CREATE_TABLE_METADATA_ADMIN = "/content/admin/table-metadata/",
+  UPDATE_TABLE_METADATA_ADMIN = "/content/admin/table-metadata/TABLE_METADATA_ID/",
 
   // others
   GET_SEARCH = "/search/",

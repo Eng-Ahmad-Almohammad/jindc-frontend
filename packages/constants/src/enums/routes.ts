@@ -82,6 +82,7 @@ export enum UserRoutes {
   SECTION_DASHBOARDS_PAGE = "/topics/TOPIC_ID/SECTION_ID/dashboards",
 
   FOLDER_DETAILS_PAGE = "/topics/TOPIC_ID/SECTION_ID/FOLDER_ID",
+  FOLDER_METADATA_PAGE = "/topics/TOPIC_ID/SECTION_ID/FOLDER_ID/metadata",
 
   // charts
   LINEAR_DASHBOARDS_PAGE = "/linear",
