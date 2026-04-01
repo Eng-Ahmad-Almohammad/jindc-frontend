@@ -1,6 +1,6 @@
 "use client";
 
-import { Uploader, useUploader } from "@js-empire/emperor-ui";
+import { FileType, Uploader, useUploader } from "@js-empire/emperor-ui";
 import { BASE_BACKEND_API } from "@/constants";
 import { Button } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
@@ -26,7 +26,7 @@ export function OfficerFilesContent({
 
   const uploaderProps = useUploader({
     labelId: "external-excel-officer-files",
-    fileTypes: ["pdf", "doc", "image"],
+    fileTypes: ["pdf", "doc", "xls", "xlsx"] as unknown as FileType[],
     isRequired: false,
     isMulti: true,
     maxCount: 5,

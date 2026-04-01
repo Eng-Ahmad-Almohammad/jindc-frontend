@@ -17,7 +17,8 @@ export type ReviewPoolContentType =
   | "section"
   | "folder"
   | "researcher_application"
-  | "request_data_application";
+  | "request_data_application"
+  | "external_entity_excel_application";
 
 export type PoolVariant = "review-pool" | "assigned";
 
