@@ -1,6 +1,7 @@
 "use client";
 
 import { isAuthorized } from "@/auth";
+import { CardTitle } from "@/components";
 import { getContentTypeObject } from "@/hooks";
 import { useAuthStore } from "@/stores";
 import { getPoolItemTypeIcon } from "@/utils";
@@ -9,8 +10,6 @@ import { localize, useI18n } from "@workspace/i18n";
 import { ReviewPoolItem } from "@workspace/types";
 import { Eye, RotateCcw } from "lucide-react";
 import React, { useMemo } from "react";
-
-import { CardTitle } from "./card-title";
 
 export function ApplicationCard({
   item,

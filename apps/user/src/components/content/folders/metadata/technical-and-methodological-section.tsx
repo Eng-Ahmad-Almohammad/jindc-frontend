@@ -1,5 +1,6 @@
 "use client";
 
+import { KeywordsInput } from "@/components";
 import type {
   FolderMetadataFormLocale,
   MetadataFormInput,
@@ -8,8 +9,6 @@ import { useI18n } from "@workspace/i18n";
 import { MultilingualInput } from "@workspace/ui";
 import React from "react";
 import { Control } from "react-hook-form";
-
-import { KeywordsInput } from "./keywords-input";
 
 export function TechnicalAndMethodologicalSection({
   control,
