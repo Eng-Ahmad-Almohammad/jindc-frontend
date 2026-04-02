@@ -189,6 +189,18 @@ export const applicationsAr = {
     download: "تحميل المرفق",
     applicationNumber: "رقم الطلب",
   },
+  workflowInstanceStatuses: {
+    closed: "مغلق",
+    open: "مفتوح",
+    completed: "مكتمل",
+    cancelled: "ملغى",
+    draft: "مسودة",
+    submitted: "مُقدَّم",
+    active: "نشط",
+    paused: "متوقف مؤقتاً",
+    failed: "فشل",
+    rejected: "مرفوض",
+  },
   reopenModal: {
     title: "إعادة فتح الطلب",
     subtitle: "اختر مرحلة سير العمل التي تريد إرجاع الطلب إليها.",

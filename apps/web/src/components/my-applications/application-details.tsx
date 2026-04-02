@@ -110,7 +110,7 @@ export function ApplicationDetails({
         dir={dir}
         className="overflow-hidden border border-default-200 shadow-lg dark:border-default-100"
       >
-        <CardHeader className="flex flex-col gap-4 bg-linear-to-br from-primary-50/80 to-transparent px-6 py-6 dark:from-primary-950/40 sm:flex-row sm:items-start sm:justify-between">
+        <CardHeader className="flex flex-col gap-4 bg-linear-to-br from-primary/30 to-transparent px-6 py-6 dark:from-primary-950/40 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex flex-col gap-1">
             <h1 className="text-xl font-bold text-foreground sm:text-2xl">
               {appLabels.title}

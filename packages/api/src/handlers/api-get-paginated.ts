@@ -65,7 +65,7 @@ export async function apiGetPaginated<ResType>(
       locale,
     });
 
-    return { ...refinedResponse } as CustomPaginatedResponse<ResType>;
+    return refinedResponse as CustomPaginatedResponse<ResType>;
   } catch (error) {
     const locale = getLocales(props.lang);
     console.error("Error at apiGetPaginated: ", error);

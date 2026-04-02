@@ -23,9 +23,10 @@ export class RSAEncryption {
         this.publicKeyPem,
       ) as forge.pki.rsa.PublicKey;
     } catch (error) {
-      throw new Error(
+      console.error(
         `Failed to parse public key: ${error instanceof Error ? error?.message : String(error)}`,
       );
+      return;
     }
   }
 
@@ -36,7 +37,8 @@ export class RSAEncryption {
    */
   encrypt(data: string): string {
     if (!this?.publicKey) {
-      throw new Error("Public key not initialized");
+      console.error("Public key not initialized");
+      return "";
     }
 
     try {
@@ -50,9 +52,10 @@ export class RSAEncryption {
       const base64 = forge?.util?.encode64(encrypted);
       return `ENC:${base64}`;
     } catch (error) {
-      throw new Error(
+      console.error(
         `Encryption failed: ${error instanceof Error ? error?.message : String(error)}`,
       );
+      return "";
     }
   }
 

@@ -13,8 +13,6 @@ export async function apiGet<ResType>(
   props: ApiClientProps<null>,
 ): Promise<CustomResponse<ResType>> {
   try {
-    const responseType = props.responseType;
-
     const {
       refinedUrl,
       refinedHeaders,
@@ -55,41 +53,18 @@ export async function apiGet<ResType>(
       };
     }
 
-    const contentTypeHeader = response?.headers.get("content-type") ?? "";
-    const isJsonResponse =
-      contentTypeHeader.includes("application/json") ||
-      contentTypeHeader.includes("+json");
-    const shouldParseAsJson =
-      responseType === "json" || (!responseType && isJsonResponse);
+    const parsedResponse = await response?.json();
 
-    if (shouldParseAsJson) {
-      const parsedResponse = await response?.json();
+    const refinedResponse = await responseInterceptor<ResType, null>({
+      response: parsedResponse,
+      request: {
+        withToast: false,
+        ...props,
+      },
+      locale,
+    });
 
-      return await responseInterceptor<ResType, null>({
-        response: parsedResponse,
-        request: {
-          withToast: false,
-          ...props,
-        },
-        locale,
-      });
-    }
-
-    // Non-JSON endpoints (e.g. CSV exports) - return raw text.
-    const textResponse = await response?.text();
-
-    if (response?.ok) {
-      return {
-        data: textResponse as ResType,
-        success: true,
-      };
-    }
-
-    return {
-      data: null,
-      success: false,
-      message: locale.toasts.ERROR_OCCURRED,
-    };
+    return refinedResponse;
   } catch (error) {
     const locale = getLocales(props.lang);
     console.error("Error at apiGet: ", error);
