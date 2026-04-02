@@ -1,9 +1,12 @@
 "use client";
 
+import type {
+  FolderMetadataFormLocale,
+  MetadataFormInput,
+} from "@/types/folder-metadata";
 import { Chip, Input } from "@heroui/react";
 import React, { useState } from "react";
-import { Control, useController } from "react-hook-form";
-import type { FolderMetadataFormLocale } from "@/types/folder-metadata";
+import { Control, Path, useController } from "react-hook-form";
 
 export function KeywordsInput({
   control,
@@ -14,8 +17,7 @@ export function KeywordsInput({
   isDisabled = false,
   folderMetadataForm,
 }: {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  control: Control<any, any>;
+  control: Control<MetadataFormInput>;
   name: string;
   label: string;
   placeholder?: string;
@@ -24,7 +26,10 @@ export function KeywordsInput({
   folderMetadataForm?: FolderMetadataFormLocale;
 }) {
   const MAX_KEYWORD_WORDS = 7;
-  const { field } = useController({ control, name });
+  const { field } = useController({
+    control,
+    name: name as Path<MetadataFormInput>,
+  });
   const current: string[] = Array.isArray(field.value) ? field.value : [];
 
   const [draft, setDraft] = useState("");
@@ -37,14 +42,12 @@ export function KeywordsInput({
   );
   const draftWordCount = countWords(draft);
   const totalWordCount = currentKeywordsWordCount + draftWordCount;
-  const wordsLabel =
-    folderMetadataForm?.keywordWordsLabel;
+  const wordsLabel = folderMetadataForm?.keywordWordsLabel;
   const maxWordsErrorText =
     folderMetadataForm?.keywordMaxWordsError?.replace(
       "NUMBER",
       String(MAX_KEYWORD_WORDS),
-    ) ??
-    `Keyword cannot exceed ${MAX_KEYWORD_WORDS} words`;
+    ) ?? `Keyword cannot exceed ${MAX_KEYWORD_WORDS} words`;
 
   const canAddMore = !isDisabled && current.length < maxCount;
 
@@ -79,7 +82,10 @@ export function KeywordsInput({
         placeholder={placeholder}
         onValueChange={(value) => {
           setDraft(value);
-          if (currentKeywordsWordCount + countWords(value) > MAX_KEYWORD_WORDS) {
+          if (
+            currentKeywordsWordCount + countWords(value) >
+            MAX_KEYWORD_WORDS
+          ) {
             setLengthError(maxWordsErrorText);
           } else if (lengthError) {
             setLengthError(null);
@@ -113,4 +119,3 @@ export function KeywordsInput({
     </div>
   );
 }
-

@@ -12,3 +12,7 @@ export const applicationNotesSchema = ({ locale }: { locale: Locale }) =>
     output_attachments: z.any().optional(),
     output_existing_attachments: z.array(z.string()).optional(),
   });
+
+export type ApplicationNotesSchema = z.infer<
+  ReturnType<typeof applicationNotesSchema>
+>;

@@ -39,6 +39,7 @@ export function useClaimApplication() {
       queryClient.invalidateQueries({ queryKey: ["GetPool"] });
       queryClient.invalidateQueries({ queryKey: ["GetPoolDetails"] });
       queryClient.invalidateQueries({ queryKey: ["GetAuditLog"] });
+      queryClient.invalidateQueries({ queryKey: ["GetWorkflowInstances"] });
     },
   });
 }

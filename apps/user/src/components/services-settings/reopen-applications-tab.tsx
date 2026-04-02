@@ -10,7 +10,7 @@ import React, { useMemo } from "react";
 export function ReopenApplicationsTab() {
   const { permissionsMatrix } = useAuthStore();
 
-  const canReadWorkflowInstance = useMemo(
+  const canReadWorkflowInstances = useMemo(
     () =>
       isAuthorized({
         permissions: ["workflow.workflowinstance.read_workflowinstance"],
@@ -22,7 +22,7 @@ export function ReopenApplicationsTab() {
   const { data: completedData, isPending: isCompletedPending } =
     useGetWorkflowInstances({
       application_state: "closed",
-      enabled: canReadWorkflowInstance,
+      enabled: canReadWorkflowInstances,
     });
 
   const poolItems = useMemo(
@@ -30,7 +30,7 @@ export function ReopenApplicationsTab() {
     [completedData],
   );
 
-  if (!canReadWorkflowInstance) {
+  if (!canReadWorkflowInstances) {
     return <UnauthorizedAlert />;
   }
 

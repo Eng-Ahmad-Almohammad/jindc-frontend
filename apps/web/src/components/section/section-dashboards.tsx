@@ -1,10 +1,11 @@
 "use client";
 
-import { EmbedDashboard } from "@/components";
+import { BASE_BACKEND_API } from "@/constants";
 import { useGetSectionDashboards } from "@/hooks";
 import { Skeleton, Tooltip } from "@heroui/react";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
+import { EmbedDashboard } from "@workspace/ui";
 import { Carousel, CarouselSlide, WebTitle, cn } from "@workspace/ui";
 import React, { useEffect, useMemo, useState } from "react";
 
@@ -28,10 +29,7 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
   const { empty } = locale.common.global;
   const { currentScreen } = useWindowSize();
 
-  const items = useMemo(
-    () => dashboards?.data ?? [],
-    [dashboards?.data],
-  );
+  const items = useMemo(() => dashboards?.data ?? [], [dashboards?.data]);
 
   const [selectedDashboardId, setSelectedDashboardId] = useState<string | null>(
     null,
@@ -123,8 +121,8 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
 
             {selectedDashboardId ? (
               <EmbedDashboard
-                key={selectedDashboardId}
                 dashboardId={selectedDashboardId}
+                BASE_BACKEND_API={BASE_BACKEND_API}
               />
             ) : null}
           </>

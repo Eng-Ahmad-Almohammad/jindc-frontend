@@ -10,6 +10,7 @@ import {
   useGetPublicApplicationDepartments,
   useGetPublicApplicationDirectorates,
 } from "@/hooks";
+import { ApplicationNotesSchema } from "@/schemas";
 import { localize, useI18n } from "@workspace/i18n";
 import type {
   ContentDetail,
@@ -18,7 +19,7 @@ import type {
 } from "@workspace/types";
 import { Info } from "lucide-react";
 import React, { useMemo } from "react";
-import type { Control, FieldValues } from "react-hook-form";
+import type { Control } from "react-hook-form";
 import { useWatch } from "react-hook-form";
 
 export function RequestData({
@@ -32,7 +33,7 @@ export function RequestData({
   canChangeDirectorate?: boolean;
   canSubmitDepartment?: boolean;
   canSubmitOutput?: boolean;
-  formControl?: Control<FieldValues>;
+  formControl?: Control<ApplicationNotesSchema>;
 }) {
   const { locale, lang } = useI18n();
   const { requestDataDetails } = locale.user.applications;
@@ -121,7 +122,7 @@ export function RequestData({
       content: content?.details ?? "—",
       isSpanned: true,
     },
-    
+
     {
       icon: <Info className="size-4 shrink-0" />,
       title: requestDataDetails.department,

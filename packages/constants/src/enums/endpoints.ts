@@ -63,6 +63,11 @@ export enum BackendEndpoints {
   GET_TREND_CHARTS = "/kpis/with-trends/public/topic-kpis/",
   GET_TREND_DETAILS = "/kpis/with-trends/public/CHART_ID/",
 
+  // trends (admin)
+  GET_TRENDS_ADMIN = "/kpis/with-trends/admin/topics/",
+  GET_TREND_CHARTS_ADMIN = "/kpis/with-trends/admin/topic-kpis/",
+  GET_TREND_DETAILS_ADMIN = "/kpis/with-trends/admin/CHART_ID/",
+
   // topics (public)
   GET_TOPIC_DETAILS = "/content/topics/TOPIC_ID/",
   GET_TOPICS = "/content/topics/",
@@ -331,11 +336,13 @@ export enum BackendEndpoints {
   // organization (applications admin)
   GET_DIRECTORATES = "/applications/admin/directorates/",
   GET_PUBLIC_APPLICATION_DIRECTORATES = "/applications/directorates/",
-  /** Placeholder until backend implements external-entities forms submission */
-  POST_EXTERNAL_ENTITIES_FORMS = "/applications/external-entities-forms/",
   GET_DIRECTORATE_DETAILS = "/applications/admin/directorates/DIRECTORATE_ID/",
   CREATE_DIRECTORATE = "/applications/admin/directorates/",
   UPDATE_DIRECTORATE = "/applications/admin/directorates/DIRECTORATE_ID/",
+
+  // external entity excel application
+  CREATE_EXTERNAL_ENTITY = "/applications/employee/external-entity-excel/",
+  GET_LIAISON_OFFICER_ROLES = "/applications/employee/external-entity-excel/",
 
   GET_DEPARTMENTS = "/applications/admin/departments/",
   GET_PUBLIC_APPLICATION_DEPARTMENTS = "/applications/departments/",

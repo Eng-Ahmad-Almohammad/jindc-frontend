@@ -14,7 +14,8 @@ export const paginationLimit = {
   notes: 25,
   policies: 24,
   users: 24,
-  roles: 100,
+  roles: 1000,
+  localRoles: 12,
   reviewPool: 24,
   /** Reopen workflow modal: target steps per page */
   workflowReopenTargets: 24,

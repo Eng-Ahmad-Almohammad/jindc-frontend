@@ -2,9 +2,6 @@
 
 import { TrendChart } from "@/components/applications/application-preview/trend-chart";
 import { useGetTopicTrendDetails } from "@/hooks";
-import { localize, useI18n } from "@workspace/i18n";
-import type { TrendingKpi } from "@workspace/types";
-import { getLucideIconComponent } from "@workspace/utils";
 import {
   Button,
   Card,
@@ -17,9 +14,12 @@ import {
   Spinner,
   Tooltip,
 } from "@heroui/react";
+import { localize, useI18n } from "@workspace/i18n";
+import type { TrendingKpi } from "@workspace/types";
+import { getLucideIconComponent } from "@workspace/utils";
+import { AreaChart, BarChart, LineChart, ToggleLeftIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 import React, { useMemo, useState } from "react";
-import { AreaChart, BarChart, LineChart, ToggleLeftIcon } from "lucide-react";
 
 type ChartType = "line" | "area";
 
@@ -59,30 +59,29 @@ export function TrendingKpiDetailedViewer({
     ? getLucideIconComponent(trendingKpi.icon)
     : null;
 
-  const { name, source, unit, description, xAxisLabel, yAxisLabel } =
-    useMemo(
-      () => ({
-        name: localize({ key: "name", lang, object: trendingKpi }),
-        source: localize({ key: "source", lang, object: trendingKpi }),
-        unit: localize({ key: "unit", lang, object: trendingKpi }),
-        description: localize({
-          key: "description",
-          lang,
-          object: trendingKpi,
-        }),
-        xAxisLabel: localize({
-          key: "x_axis_label",
-          lang,
-          object: trendingKpi,
-        }),
-        yAxisLabel: localize({
-          key: "y_axis_label",
-          lang,
-          object: trendingKpi,
-        }),
+  const { name, source, unit, description, xAxisLabel, yAxisLabel } = useMemo(
+    () => ({
+      name: localize({ key: "name", lang, object: trendingKpi }),
+      source: localize({ key: "source", lang, object: trendingKpi }),
+      unit: localize({ key: "unit", lang, object: trendingKpi }),
+      description: localize({
+        key: "description",
+        lang,
+        object: trendingKpi,
       }),
-      [lang, trendingKpi],
-    );
+      xAxisLabel: localize({
+        key: "x_axis_label",
+        lang,
+        object: trendingKpi,
+      }),
+      yAxisLabel: localize({
+        key: "y_axis_label",
+        lang,
+        object: trendingKpi,
+      }),
+    }),
+    [lang, trendingKpi],
+  );
 
   const seriesColor = useMemo(() => {
     const length =
@@ -96,10 +95,10 @@ export function TrendingKpiDetailedViewer({
     const diff =
       Number(points[length - 1]?.value) - Number(points[length - 2]?.value);
     return diff >= 0
-      ? topicDetails?.data?.positive_change_color ??
-        trendingKpi?.positive_change_color
-      : topicDetails?.data?.negative_change_color ??
-        trendingKpi?.negative_change_color;
+      ? (topicDetails?.data?.positive_change_color ??
+          trendingKpi?.positive_change_color)
+      : (topicDetails?.data?.negative_change_color ??
+          trendingKpi?.negative_change_color);
   }, [topicDetails, trendingKpi]);
 
   const chartData =
@@ -174,9 +173,7 @@ export function TrendingKpiDetailedViewer({
       </CardBody>
 
       <CardFooter className="p-1 sm:h-full min-h-100 my-auto">
-        {isPending && (
-          <Spinner color="primary" size="lg" className="m-auto" />
-        )}
+        {isPending && <Spinner color="primary" size="lg" className="m-auto" />}
 
         {!isPending && (
           <section className="size-full flex flex-col gap-2">

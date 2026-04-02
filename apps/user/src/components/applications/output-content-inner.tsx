@@ -3,10 +3,10 @@
 import { BASE_BACKEND_API } from "@/constants";
 import { Button } from "@heroui/react";
 import { Uploader, useUploader } from "@js-empire/emperor-ui";
+import { useI18n } from "@workspace/i18n";
 import { CustomTextarea } from "@workspace/ui";
 import { fileNameFromApplicationDownloadPath } from "@workspace/utils";
-import { useI18n } from "@workspace/i18n";
-import { Download ,Trash2 } from "lucide-react";
+import { Download, Trash2 } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   type Control,
@@ -42,7 +42,7 @@ export function OutputContentInner<TFieldValues extends FieldValues>({
   downloadLabel: string;
 }) {
   const { locale } = useI18n();
-console.log('canSubmitOutput',canSubmitOutput);
+
   const existingOutputText = useMemo(() => {
     const text = existingOutput?.output_text;
     return typeof text === "string" ? text : "";
@@ -134,9 +134,7 @@ console.log('canSubmitOutput',canSubmitOutput);
 
   useEffect(() => {
     const current =
-      typeof outputTextField.value === "string"
-        ? outputTextField.value
-        : "";
+      typeof outputTextField.value === "string" ? outputTextField.value : "";
 
     // Prefill only when there's nothing typed yet.
     if (existingOutputText.trim().length === 0) return;
@@ -196,7 +194,7 @@ console.log('canSubmitOutput',canSubmitOutput);
 
                   {canSubmitOutput ? (
                     <Button
-                    // size="md"
+                      // size="md"
                       color="danger"
                       variant="ghost"
                       startContent={<Trash2 className="size-4" />}

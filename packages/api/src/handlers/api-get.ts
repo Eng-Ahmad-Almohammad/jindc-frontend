@@ -32,6 +32,10 @@ export async function apiGet<ResType>(
       //   next,
     });
 
+    if (response?.status > 399) {
+      console.error("Error at apiGet: ", response);
+    }
+
     if (response?.status === 401) {
       const tokens = await refreshAccessToken(props);
 
@@ -55,7 +59,8 @@ export async function apiGet<ResType>(
     const isJsonResponse =
       contentTypeHeader.includes("application/json") ||
       contentTypeHeader.includes("+json");
-    const shouldParseAsJson = responseType === "json" || (!responseType && isJsonResponse);
+    const shouldParseAsJson =
+      responseType === "json" || (!responseType && isJsonResponse);
 
     if (shouldParseAsJson) {
       const parsedResponse = await response?.json();

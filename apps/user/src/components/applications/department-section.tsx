@@ -2,6 +2,7 @@
 
 import { DepartmentContent } from "@/components";
 import { useGetPublicApplicationDepartments } from "@/hooks";
+import { ApplicationNotesSchema } from "@/schemas";
 import type { Department } from "@workspace/types";
 import React, { useMemo } from "react";
 import type { Control } from "react-hook-form";
@@ -14,8 +15,7 @@ export function DepartmentSection({
   departmentsResponse,
 }: {
   canSubmitDepartment?: boolean;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  formControl?: Control<any, any>;
+  formControl?: Control<ApplicationNotesSchema>;
   lang: "ar" | "en";
   isDepartmentsPending: boolean;
   departmentsResponse: Awaited<
@@ -46,4 +46,3 @@ export function DepartmentSection({
     />
   );
 }
-

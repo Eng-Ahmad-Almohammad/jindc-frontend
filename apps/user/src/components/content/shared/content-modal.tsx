@@ -70,14 +70,12 @@ function buildContentModalDefaults({
       metadata: {
         icon,
         isMinistryPlanningIndicator:
-          s.section_metadata?.section_role ===
-          "ministry_planning_indicators",
+          s.section_metadata?.section_role === "ministry_planning_indicators",
       },
     };
   }
   const t = resource as Topic;
-  const icon =
-    t.topic_metadata?.icon ?? t.metadata?.icon ?? "smile";
+  const icon = t.topic_metadata?.icon ?? t.metadata?.icon ?? "smile";
   return {
     name_ar: t.name_ar ?? "",
     name_en: t.name_en ?? "",
@@ -274,8 +272,8 @@ export function ContentModal({
                 withCounter
               />
 
-              <IconPicker
-                control={control}
+              <IconPicker<ContentSchema>
+                control={control as unknown as Control<ContentSchema>}
                 name="metadata.icon"
                 label={addNewTopicForm?.icon}
                 defaultIcon="smile"

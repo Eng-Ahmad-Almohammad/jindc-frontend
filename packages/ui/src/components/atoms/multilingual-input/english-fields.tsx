@@ -1,14 +1,14 @@
 "use client";
 
-import { cn, Input, Textarea } from "@heroui/react";
+import { Input, Textarea, cn } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import { FieldsSharedProps, MultilingualInputProps } from "@workspace/ui";
 import React from "react";
-import { Controller } from "react-hook-form";
+import { Controller, FieldValues, Path } from "react-hook-form";
 
 const ENGLISH_ONLY_REGEX = /[\u0600-\u06FF]/g;
 
-export function EnglishFields({
+export function EnglishFields<T extends FieldValues = FieldValues>({
   control,
   nameEn,
   inputType,
@@ -20,7 +20,7 @@ export function EnglishFields({
   getCounterDescription,
   inputSharedProps,
   textareaSharedProps,
-}: MultilingualInputProps & FieldsSharedProps) {
+}: MultilingualInputProps<T> & FieldsSharedProps) {
   const { locale } = useI18n();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -56,7 +56,7 @@ export function EnglishFields({
   return (
     <Controller
       control={control}
-      name={nameEn}
+      name={nameEn as Path<T>}
       render={({
         field: { onChange: fieldOnChange, value: fieldValue, ...field },
         fieldState: { invalid, error },
@@ -68,7 +68,10 @@ export function EnglishFields({
             errorMessage={error?.message}
             value={fieldValue || ""}
             onValueChange={(inputValue) => {
-              const effectiveValue = handleEnglishInputChange(inputValue, fieldOnChange);
+              const effectiveValue = handleEnglishInputChange(
+                inputValue,
+                fieldOnChange,
+              );
               if (effectiveValue !== (fieldValue || "")) {
                 onChangeEn?.(effectiveValue);
               }
@@ -92,7 +95,10 @@ export function EnglishFields({
             errorMessage={error?.message}
             value={fieldValue || ""}
             onValueChange={(inputValue) => {
-              const effectiveValue = handleEnglishInputChange(inputValue, fieldOnChange);
+              const effectiveValue = handleEnglishInputChange(
+                inputValue,
+                fieldOnChange,
+              );
               if (effectiveValue !== (fieldValue || "")) {
                 onChangeEn?.(effectiveValue);
               }

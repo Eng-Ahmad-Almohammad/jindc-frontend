@@ -1,5 +1,6 @@
 "use client";
 
+import { AuditLogTableCellValue } from "@/components/audit-logs/audit-log-table-cell-value";
 import {
   Table,
   TableBody,
@@ -47,9 +48,7 @@ export function AuditLogObjectTable({
                 {row.key}
               </TableCell>
               <TableCell className="text-center align-middle w-3xl">
-                <pre className="mx-auto max-h-48 max-w-full overflow-auto whitespace-pre-wrap break-all text-center text-sm font-sans">
-                  {row.value}
-                </pre>
+                <AuditLogTableCellValue value={row.value} rowKey={row.key} />
               </TableCell>
             </TableRow>
           ))}

@@ -28,6 +28,10 @@ export async function apiGetPaginated<ResType>(
       //   next,
     });
 
+    if (response?.status > 399) {
+      console.error("Error at apiGetPaginated: ", response);
+    }
+
     if (response?.status === 401) {
       const tokens = await refreshAccessToken(props);
 

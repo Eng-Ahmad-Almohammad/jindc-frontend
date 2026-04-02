@@ -1,22 +1,25 @@
 "use client";
 
+import { KeywordsInput } from "@/components";
+import type {
+  FolderMetadataFormLocale,
+  MetadataFormInput,
+} from "@/types/folder-metadata";
+import { useI18n } from "@workspace/i18n";
 import { MultilingualInput } from "@workspace/ui";
 import React from "react";
 import { Control } from "react-hook-form";
-import type { FolderMetadataFormLocale } from "@/types/folder-metadata";
-import { KeywordsInput } from "./keywords-input";
-import { useI18n } from "@workspace/i18n";
+
 export function TechnicalAndMethodologicalSection({
   control,
   folderMetadataForm,
   isDisabled = false,
 }: {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  control: Control<any, any>;
+  control: Control<MetadataFormInput>;
   folderMetadataForm?: FolderMetadataFormLocale;
   isDisabled?: boolean;
 }) {
-  const { lang ,locale } = useI18n();
+  const { lang, locale } = useI18n();
   return (
     <section className="flex flex-col gap-4">
       <div className="flex items-center gap-2 border-b-1 border-default-200 pb-2">
@@ -24,7 +27,10 @@ export function TechnicalAndMethodologicalSection({
           {folderMetadataForm?.technicalAndMethodological ??
             "Technical and methodological data"}
         </h3>
-        <p className="text-sm text-gray-500"> {locale.user.datasets.folderMetadataForm.optional}</p>
+        <p className="text-sm text-gray-500">
+          {" "}
+          {locale.user.datasets.folderMetadataForm.optional}
+        </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -53,12 +59,14 @@ export function TechnicalAndMethodologicalSection({
         nameAr="objectives_ar"
         nameEn="objectives_en"
         withCounter
-        
         label={folderMetadataForm?.objectives ?? "Table objectives"}
         inputType="textarea"
         containerClassName="flex flex-col gap-4"
         textareaProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.objectivesAr ?? "" : folderMetadataForm?.placeholders?.objectivesEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.objectivesAr ?? "")
+              : (folderMetadataForm?.placeholders?.objectivesEn ?? ""),
           minRows: 4,
           maxLength: 500,
           isDisabled,
@@ -76,7 +84,10 @@ export function TechnicalAndMethodologicalSection({
         inputType="textarea"
         containerClassName="flex flex-col gap-4"
         textareaProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.characteristicsAr ?? "" : folderMetadataForm?.placeholders?.characteristicsEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.characteristicsAr ?? "")
+              : (folderMetadataForm?.placeholders?.characteristicsEn ?? ""),
           minRows: 4,
           maxLength: 500,
           isDisabled,
@@ -92,7 +103,10 @@ export function TechnicalAndMethodologicalSection({
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
         inputProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.methodologyNameAr ?? "" : folderMetadataForm?.placeholders?.methodologyNameEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.methodologyNameAr ?? "")
+              : (folderMetadataForm?.placeholders?.methodologyNameEn ?? ""),
           maxLength: 500,
           isDisabled,
         }}
@@ -107,7 +121,10 @@ export function TechnicalAndMethodologicalSection({
         inputType="textarea"
         containerClassName="flex flex-col gap-4"
         textareaProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.calculationMethodAr ?? "" : folderMetadataForm?.placeholders?.calculationMethodEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.calculationMethodAr ?? "")
+              : (folderMetadataForm?.placeholders?.calculationMethodEn ?? ""),
           minRows: 4,
           maxLength: 500,
           isDisabled,
@@ -123,7 +140,10 @@ export function TechnicalAndMethodologicalSection({
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
         inputProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.periodicityAr ?? "" : folderMetadataForm?.placeholders?.periodicityEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.periodicityAr ?? "")
+              : (folderMetadataForm?.placeholders?.periodicityEn ?? ""),
           maxLength: 500,
           isDisabled,
         }}
@@ -138,7 +158,10 @@ export function TechnicalAndMethodologicalSection({
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
         inputProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.baseYearAr ?? "" : folderMetadataForm?.placeholders?.baseYearEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.baseYearAr ?? "")
+              : (folderMetadataForm?.placeholders?.baseYearEn ?? ""),
           maxLength: 500,
           isDisabled,
         }}
@@ -149,12 +172,16 @@ export function TechnicalAndMethodologicalSection({
         nameAr="classifications_used_ar"
         nameEn="classifications_used_en"
         withCounter
-        label={folderMetadataForm?.classificationsUsed ?? "Classifications used"}
+        label={
+          folderMetadataForm?.classificationsUsed ?? "Classifications used"
+        }
         inputType="textarea"
         containerClassName="flex flex-col gap-4"
         textareaProps={{
           placeholder:
-            lang === "ar" ? folderMetadataForm?.placeholders?.classificationsUsedAr ?? "" : folderMetadataForm?.placeholders?.classificationsUsedEn ?? "",
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.classificationsUsedAr ?? "")
+              : (folderMetadataForm?.placeholders?.classificationsUsedEn ?? ""),
           minRows: 4,
           maxLength: 500,
           isDisabled,
@@ -170,7 +197,10 @@ export function TechnicalAndMethodologicalSection({
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
         inputProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.contactPersonAr ?? "" : folderMetadataForm?.placeholders?.contactPersonEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.contactPersonAr ?? "")
+              : (folderMetadataForm?.placeholders?.contactPersonEn ?? ""),
           maxLength: 500,
           isDisabled,
         }}
@@ -185,7 +215,10 @@ export function TechnicalAndMethodologicalSection({
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
         inputProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.marginOfErrorAr ?? "" : folderMetadataForm?.placeholders?.marginOfErrorEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.marginOfErrorAr ?? "")
+              : (folderMetadataForm?.placeholders?.marginOfErrorEn ?? ""),
           maxLength: 500,
           isDisabled,
         }}
@@ -200,7 +233,10 @@ export function TechnicalAndMethodologicalSection({
         inputType="textarea"
         containerClassName="flex flex-col gap-4"
         textareaProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.additionalNotesAr ?? "" : folderMetadataForm?.placeholders?.additionalNotesEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.additionalNotesAr ?? "")
+              : (folderMetadataForm?.placeholders?.additionalNotesEn ?? ""),
           minRows: 4,
           maxLength: 500,
           isDisabled,
@@ -209,4 +245,3 @@ export function TechnicalAndMethodologicalSection({
     </section>
   );
 }
-

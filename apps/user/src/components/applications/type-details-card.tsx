@@ -10,6 +10,7 @@ import {
   Section,
   Service,
 } from "@/components";
+import { ApplicationNotesSchema } from "@/schemas";
 import type {
   ReviewPoolAvailableAction,
   ReviewPoolItem,
@@ -25,8 +26,7 @@ export function TypeDetailsCard({
 }: {
   details: ReviewPoolItem;
   actions?: ReviewPoolAvailableAction[];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  formControl?: Control<any, any>;
+  formControl?: Control<ApplicationNotesSchema>;
 }) {
   const type = details?.content_type_display;
   if (type === "kpi") {
@@ -52,12 +52,13 @@ export function TypeDetailsCard({
     type === "requestdataapplication" ||
     type === "request_data_application"
   ) {
-    const capabilities = actions?.flatMap(
-      (action) => action.payload_capabilities ?? [],
-    ) ?? [];
+    const capabilities =
+      actions?.flatMap((action) => action.payload_capabilities ?? []) ?? [];
 
     const hasCapability = (capability: string) =>
-      capabilities.some((c) => typeof c === "string" && c.trim() === capability);
+      capabilities.some(
+        (c) => typeof c === "string" && c.trim() === capability,
+      );
 
     const canChangeDirectorate = hasCapability("can_change_directorate");
     const canSubmitDepartment = hasCapability("can_submit_department");

@@ -1,37 +1,37 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  emptyMetadataFormValues,
-  mapMetadataFormValuesToCreatePayload,
-  mapTableMetadataToFormValues,
-} from "@/hooks/helpers";
-import {
-  useCreateTableMetadata,
-  useGetTableMetadata,
-  useUpdateTableMetadata,
-} from "@/hooks";
-import { Button, addToast } from "@heroui/react";
-import { useQueryClient } from "@tanstack/react-query";
-import { useI18n } from "@workspace/i18n";
-import { UnauthorizedAlert } from "@workspace/ui";
-import { useParams } from "next/navigation";
-import React, { useEffect, useMemo } from "react";
-import { useForm } from "react-hook-form";
+import { isAuthorized } from "@/auth/is-authorized";
 import {
   BasicInfoSection,
   EntitiesAndSourcesSection,
   RelatedConceptsTermsSection,
   TechnicalAndMethodologicalSection,
 } from "@/components";
-import { folderMetadataFormSchema } from "@workspace/schemas";
+import {
+  useCreateTableMetadata,
+  useGetTableMetadata,
+  useUpdateTableMetadata,
+} from "@/hooks";
+import {
+  emptyMetadataFormValues,
+  mapMetadataFormValuesToCreatePayload,
+  mapTableMetadataToFormValues,
+} from "@/hooks/helpers";
+import { useAuthStore } from "@/stores/auth-store";
 import type {
   FolderMetadataFormLocale,
-  MetadataFormInput,
   MetadataFormValues,
 } from "@/types/folder-metadata";
-import { useAuthStore } from "@/stores/auth-store";
-import { isAuthorized } from "@/auth/is-authorized";
+import { Button, addToast } from "@heroui/react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
+import { useI18n } from "@workspace/i18n";
+import { folderMetadataFormSchema } from "@workspace/schemas";
+import { UnauthorizedAlert } from "@workspace/ui";
+import { useParams } from "next/navigation";
+import React, { useEffect, useMemo } from "react";
+import { Resolver, useForm } from "react-hook-form";
+
 export function MetadataForm() {
   const { folderId } = useParams<{ folderId: string }>();
   const { locale } = useI18n();
@@ -43,18 +43,11 @@ export function MetadataForm() {
   ).folderMetadataForm;
   const { buttons } = locale.common.global;
 
-  const schema = useMemo(
-    () => folderMetadataFormSchema({ locale }),
-    [locale],
-  );
+  const schema = useMemo(() => folderMetadataFormSchema({ locale }), [locale]);
   const { permissionsMatrix } = useAuthStore();
 
-  const { control, handleSubmit, reset } = useForm<
-    MetadataFormInput,
-    unknown,
-    MetadataFormValues
-  >({
-    resolver: zodResolver(schema) as never,
+  const { control, handleSubmit, reset } = useForm<MetadataFormValues>({
+    resolver: zodResolver(schema) as Resolver<MetadataFormValues>,
     defaultValues: emptyMetadataFormValues,
   });
 
@@ -77,10 +70,14 @@ export function MetadataForm() {
     folderId,
     enabled: !!folderId && canReadTableMetadata,
   });
-  const { mutateAsync: createTableMetadata, isPending: isCreatingTableMetadata } =
-    useCreateTableMetadata();
-  const { mutateAsync: updateTableMetadata, isPending: isUpdatingTableMetadata } =
-    useUpdateTableMetadata();
+  const {
+    mutateAsync: createTableMetadata,
+    isPending: isCreatingTableMetadata,
+  } = useCreateTableMetadata();
+  const {
+    mutateAsync: updateTableMetadata,
+    isPending: isUpdatingTableMetadata,
+  } = useUpdateTableMetadata();
 
   useEffect(() => {
     const tableMetadata = tableMetadataResponse?.data;
@@ -134,7 +131,10 @@ export function MetadataForm() {
 
   return (
     <div>
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6 p-5 bg-white rounded-2xl shadow-sm dark:bg-gray-8">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex flex-col gap-6 p-5 bg-white rounded-2xl shadow-sm dark:bg-gray-8"
+      >
         <BasicInfoSection
           control={control}
           folderMetadataForm={folderMetadataForm}

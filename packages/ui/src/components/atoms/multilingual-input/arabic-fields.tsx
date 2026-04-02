@@ -1,14 +1,14 @@
 "use client";
 
-import { cn, Input, Textarea } from "@heroui/react";
+import { Input, Textarea, cn } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import { FieldsSharedProps, MultilingualInputProps } from "@workspace/ui";
 import React from "react";
-import { Controller } from "react-hook-form";
+import { Controller, FieldValues, Path } from "react-hook-form";
 
 const ARABIC_ONLY_REGEX = /[A-Za-z]/g;
 
-export function ArabicFields({
+export function ArabicFields<T extends FieldValues = FieldValues>({
   control,
   nameAr,
   inputType,
@@ -20,7 +20,7 @@ export function ArabicFields({
   getCounterDescription,
   inputSharedProps,
   textareaSharedProps,
-}: MultilingualInputProps & FieldsSharedProps) {
+}: MultilingualInputProps<T> & FieldsSharedProps) {
   const { locale } = useI18n();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -55,7 +55,7 @@ export function ArabicFields({
   return (
     <Controller
       control={control}
-      name={nameAr}
+      name={nameAr as Path<T>}
       render={({
         field: { onChange: fieldOnChange, value: fieldValue, ...field },
         fieldState: { invalid, error },
@@ -67,7 +67,10 @@ export function ArabicFields({
             errorMessage={error?.message}
             value={fieldValue || ""}
             onValueChange={(inputValue) => {
-              const effectiveValue = handleArabicInputChange(inputValue, fieldOnChange);
+              const effectiveValue = handleArabicInputChange(
+                inputValue,
+                fieldOnChange,
+              );
               if (effectiveValue !== (fieldValue || "")) {
                 onChangeAr?.(effectiveValue);
               }
@@ -90,7 +93,10 @@ export function ArabicFields({
             errorMessage={error?.message}
             value={fieldValue || ""}
             onValueChange={(inputValue) => {
-              const effectiveValue = handleArabicInputChange(inputValue, fieldOnChange);
+              const effectiveValue = handleArabicInputChange(
+                inputValue,
+                fieldOnChange,
+              );
               if (effectiveValue !== (fieldValue || "")) {
                 onChangeAr?.(effectiveValue);
               }

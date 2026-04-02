@@ -1,16 +1,16 @@
 "use client";
 
 import { Button } from "@heroui/react";
-import { MultilingualInput } from "@workspace/ui";
-import { Plus, Trash2 } from "lucide-react";
-import React from "react";
-import { Control, useFieldArray } from "react-hook-form";
+import { useI18n } from "@workspace/i18n";
 import type {
   FolderMetadataFormLocale,
   MetadataFormInput,
   MetadataFormValues,
 } from "@workspace/types";
-import { useI18n } from "@workspace/i18n";
+import { MultilingualInput } from "@workspace/ui";
+import { Plus, Trash2 } from "lucide-react";
+import React from "react";
+import { Control, useFieldArray } from "react-hook-form";
 
 export function RelatedConceptsTermsSection({
   control,
@@ -26,15 +26,20 @@ export function RelatedConceptsTermsSection({
     name: "terms",
   });
 
-  const { lang ,locale } = useI18n();
+  const { lang, locale } = useI18n();
   return (
     <section className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-1 border-default-200 pb-2">
-        
-        <div className="flex items-center gap-2 "><h3 className="min-w-0 text-lg font-bold">
-          {folderMetadataForm?.relatedConceptsTerms ?? "Related concepts and terms"}
-        </h3>
-        <p className="text-sm text-gray-500"> {locale.user.datasets.folderMetadataForm.optional}</p></div>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-default-200 pb-2">
+        <div className="flex items-center gap-2 ">
+          <h3 className="min-w-0 text-lg font-bold">
+            {folderMetadataForm?.relatedConceptsTerms ??
+              "Related concepts and terms"}
+          </h3>
+          <p className="text-sm text-gray-500">
+            {" "}
+            {locale.user.datasets.folderMetadataForm.optional}
+          </p>
+        </div>
         {!isDisabled && (
           <Button
             type="button"
@@ -70,8 +75,14 @@ export function RelatedConceptsTermsSection({
             label={folderMetadataForm?.termName ?? "Term name"}
             inputType="input"
             containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
-            inputProps={{ maxLength: 500, placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.termNameAr ?? "" : folderMetadataForm?.placeholders?.termNameEn ?? "", isDisabled }}
-            
+            inputProps={{
+              maxLength: 500,
+              placeholder:
+                lang === "ar"
+                  ? (folderMetadataForm?.placeholders?.termNameAr ?? "")
+                  : (folderMetadataForm?.placeholders?.termNameEn ?? ""),
+              isDisabled,
+            }}
           />
 
           <MultilingualInput
@@ -83,7 +94,12 @@ export function RelatedConceptsTermsSection({
             inputType="textarea"
             containerClassName="flex flex-col gap-4"
             textareaProps={{ minRows: 3, maxLength: 500, isDisabled }}
-            inputProps={{ placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.definitionAr ?? "" : folderMetadataForm?.placeholders?.definitionEn ?? "" }}
+            inputProps={{
+              placeholder:
+                lang === "ar"
+                  ? (folderMetadataForm?.placeholders?.definitionAr ?? "")
+                  : (folderMetadataForm?.placeholders?.definitionEn ?? ""),
+            }}
           />
 
           {!isDisabled && (
@@ -105,4 +121,3 @@ export function RelatedConceptsTermsSection({
     </section>
   );
 }
-

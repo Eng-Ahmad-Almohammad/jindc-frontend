@@ -1,13 +1,13 @@
 "use client";
 
-import { MultilingualInput } from "@workspace/ui";
-import React from "react";
-import { Control } from "react-hook-form";
+import { useI18n } from "@workspace/i18n";
 import type {
   FolderMetadataFormLocale,
   MetadataFormInput,
 } from "@workspace/types";
-import { useI18n } from "@workspace/i18n";
+import { MultilingualInput } from "@workspace/ui";
+import React from "react";
+import { Control } from "react-hook-form";
 
 export function EntitiesAndSourcesSection({
   control,
@@ -18,14 +18,17 @@ export function EntitiesAndSourcesSection({
   folderMetadataForm?: FolderMetadataFormLocale;
   isDisabled?: boolean;
 }) {
-  const { locale ,lang } = useI18n();
+  const { locale, lang } = useI18n();
   return (
     <section className="flex flex-col gap-4">
-      <div className="flex items-center gap-2 border-b-1 border-default-200 pb-2">
+      <div className="flex items-center gap-2 border-b border-default-200 pb-2">
         <h3 className="text-lg font-bold">
           {folderMetadataForm?.entitiesAndSources ?? "Entities and sources"}
         </h3>
-       <p className="text-sm text-gray-500"> {locale.user.datasets.folderMetadataForm.optional}</p>
+        <p className="text-sm text-gray-500">
+          {" "}
+          {locale.user.datasets.folderMetadataForm.optional}
+        </p>
       </div>
 
       <MultilingualInput
@@ -37,7 +40,10 @@ export function EntitiesAndSourcesSection({
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
         inputProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.collectingEntityAr ?? "" : folderMetadataForm?.placeholders?.collectingEntityEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.collectingEntityAr ?? "")
+              : (folderMetadataForm?.placeholders?.collectingEntityEn ?? ""),
           maxLength: 500,
           isDisabled,
         }}
@@ -55,7 +61,10 @@ export function EntitiesAndSourcesSection({
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
         inputProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.calculatingEntityAr ?? "" : folderMetadataForm?.placeholders?.calculatingEntityEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.calculatingEntityAr ?? "")
+              : (folderMetadataForm?.placeholders?.calculatingEntityEn ?? ""),
           maxLength: 500,
           isDisabled,
         }}
@@ -72,7 +81,10 @@ export function EntitiesAndSourcesSection({
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
         inputProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.publishingEntityAr ?? "" : folderMetadataForm?.placeholders?.publishingEntityEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.publishingEntityAr ?? "")
+              : (folderMetadataForm?.placeholders?.publishingEntityEn ?? ""),
           maxLength: 500,
           isDisabled,
         }}
@@ -87,7 +99,10 @@ export function EntitiesAndSourcesSection({
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
         inputProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.dataSourceNameAr ?? "" : folderMetadataForm?.placeholders?.dataSourceNameEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.dataSourceNameAr ?? "")
+              : (folderMetadataForm?.placeholders?.dataSourceNameEn ?? ""),
           maxLength: 500,
           isDisabled,
         }}
@@ -104,7 +119,10 @@ export function EntitiesAndSourcesSection({
         inputType="input"
         containerClassName="grid grid-cols-1 gap-4 sm:grid-cols-2"
         inputProps={{
-          placeholder: lang === "ar" ? folderMetadataForm?.placeholders?.dataSourceTypeAr ?? "" : folderMetadataForm?.placeholders?.dataSourceTypeEn ?? "",
+          placeholder:
+            lang === "ar"
+              ? (folderMetadataForm?.placeholders?.dataSourceTypeAr ?? "")
+              : (folderMetadataForm?.placeholders?.dataSourceTypeEn ?? ""),
           maxLength: 500,
           isDisabled,
         }}
@@ -112,4 +130,3 @@ export function EntitiesAndSourcesSection({
     </section>
   );
 }
-
