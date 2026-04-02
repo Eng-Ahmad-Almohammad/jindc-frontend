@@ -119,6 +119,9 @@ export function RequestDataView({
         "can_submit_department",
       );
       const canSubmitOutput = capabilities.includes("can_submit_output");
+      const requiredFields = action?.payload_required_fields ?? [];
+      const requiresFilledExcelFiles =
+        requiredFields.includes("filled_excel_files");
 
       if (canSubmitDepartment && !values.department_id) {
         setError("department_id", {
@@ -146,6 +149,16 @@ export function RequestDataView({
         return;
       }
 
+      const officerFiles =
+        (values.officer_files as File[] | undefined) ?? [];
+      if (requiresFilledExcelFiles && officerFiles.length === 0) {
+        setError("officer_files", {
+          type: "required",
+          message: locale.user.applications.errorMessages.required,
+        });
+        return;
+      }
+
       const response = await takeAction({
         instanceId: id,
         action_id: actionId,
@@ -162,6 +175,9 @@ export function RequestDataView({
             output_attachments: outputAttachments,
             output_existing_attachments: outputExistingAttachments,
           }),
+        ...(requiresFilledExcelFiles && officerFiles.length > 0 && {
+          filled_excel_files: officerFiles,
+        }),
       });
       if (response?.success) {
         onClose();

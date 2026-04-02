@@ -1,7 +1,6 @@
 "use client";
 import { normalizeApplicationContentTypeForLabels } from "@/constants";
-import { getServiceTypeObject } from "@/hooks";
-import { reviewPoolItemToNameObject } from "@/utils";
+import { getContentTypeObject, getServiceTypeObject } from "@/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { ReviewPoolItem } from "@workspace/types";
 import React from "react";
@@ -13,7 +12,8 @@ export function CardTitle({ item }: { item: ReviewPoolItem }) {
     normalizeApplicationContentTypeForLabels(content_type_display);
   if (
     serviceTypeKey === "researcherapplication" ||
-    serviceTypeKey === "requestdataapplication"
+    serviceTypeKey === "requestdataapplication" ||
+    serviceTypeKey === "externalentityexcelapplication"
   ) {
     return (
       <span className="font-bold text-start text-base text-foreground">
@@ -24,14 +24,15 @@ export function CardTitle({ item }: { item: ReviewPoolItem }) {
         })}
       </span>
     );
-  } else
+  } else {
     return (
       <span className="font-bold text-start text-base text-foreground">
         {localize({
           key: "name",
           lang,
-          object: reviewPoolItemToNameObject(item),
+          object: getContentTypeObject(content_type_display),
         })}
       </span>
     );
+  }
 }

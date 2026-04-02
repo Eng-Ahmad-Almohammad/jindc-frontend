@@ -11,6 +11,7 @@ export const applicationNotesSchema = ({ locale }: { locale: Locale }) =>
     output_text: z.string().optional(),
     output_attachments: z.any().optional(),
     output_existing_attachments: z.array(z.string()).optional(),
+    officer_files: z.array(z.instanceof(File)).optional(),
   });
 
 export type ApplicationNotesSchema = z.infer<

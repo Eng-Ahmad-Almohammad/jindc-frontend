@@ -37,6 +37,10 @@ export const CONTENT_TYPE_LABELS = {
     name_en: "Services",
     name_ar: "الخدمات",
   },
+  externalentityexcelapplication: {
+    name_en: "External Entity Excel",
+    name_ar: "نماذج الجهات الخارجية",
+  },
 } as const;
 
 export function getContentTypeObject(type: string) {
