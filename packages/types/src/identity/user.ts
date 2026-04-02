@@ -1,4 +1,4 @@
-import { Directorate, Permission } from "@workspace/types";
+import { Permission } from "@workspace/types";
 
 export interface User {
   id?: string;
@@ -33,17 +33,8 @@ export interface Role {
 
 export type LiaisonRole = {
   id: string;
-  application_number: string;
-  status: string;
-  note: string;
-  directorate: Directorate;
-  liaison_officer_role: Role;
-  template_files: File[];
-  filled_files: File[];
-  application_type: string;
-  submitted_by: User;
-  created_at: string;
-  updated_at: string;
+  name: string;
+  name_ar: string;
 };
 
 export type PermissionTree = {

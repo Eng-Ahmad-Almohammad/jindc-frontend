@@ -3,10 +3,9 @@ import { textFieldSchema } from "@workspace/schemas";
 import * as z from "zod";
 
 export const StatisticalDataRequestReason = {
-  RESEARCH: "research",
-  MEDIA: "media",
-  GOVERNMENT: "government",
-  PERSONAL: "personal",
+  STUDIES_AND_RESEARCH: "studies_and_research",
+  STANDARD_COMPARISONS: "standard_comparisons",
+  FOR_PUBLICATION: "for_publication",
   OTHER: "other",
 } as const;
 

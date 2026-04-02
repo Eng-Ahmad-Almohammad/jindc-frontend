@@ -89,17 +89,16 @@ export function StatisticalDataRequestForm({
 
   const reasonOptions: SelectOption[] = [
     {
-      id: StatisticalDataRequestReason.RESEARCH,
-      label: form.reasonOptions.research,
-    },
-    { id: StatisticalDataRequestReason.MEDIA, label: form.reasonOptions.media },
-    {
-      id: StatisticalDataRequestReason.GOVERNMENT,
-      label: form.reasonOptions.government,
+      id: StatisticalDataRequestReason.STUDIES_AND_RESEARCH,
+      label: form.reasonOptions.studies_and_research,
     },
     {
-      id: StatisticalDataRequestReason.PERSONAL,
-      label: form.reasonOptions.personal,
+      id: StatisticalDataRequestReason.STANDARD_COMPARISONS,
+      label: form.reasonOptions.standard_comparisons,
+    },
+    {
+      id: StatisticalDataRequestReason.FOR_PUBLICATION,
+      label: form.reasonOptions.for_publication,
     },
     { id: StatisticalDataRequestReason.OTHER, label: form.reasonOptions.other },
   ];

@@ -1,6 +1,6 @@
 "use client";
-import { ApplicationsList } from "@/components";
-import { ApplicationInquiriesFiltersBar } from "@/components/applications/application-inquiries-filters-bar";
+
+import { ApplicationInquiriesFiltersBar, ApplicationsList } from "@/components";
 import {
   SELECTED_TYPE_TO_CONTENT_TYPE,
   matchesApplicationContentTypeFilter,
@@ -18,7 +18,7 @@ import { useFilters } from "@js-empire/emperor-ui";
 import { UserRoutes } from "@workspace/constants";
 import { useSearchParamsHandler } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { BreadcrumbsComponent, parseDateValueFromString } from "@workspace/ui";
+import { BreadcrumbsComponent } from "@workspace/ui";
 import { Bookmark, HelpCircle, Inbox } from "lucide-react";
 import React, { useMemo } from "react";
 
@@ -29,6 +29,7 @@ export function ApplicationLanding() {
   const { filters } = useFilters<{
     search?: string;
     application_state?: string;
+    service_name?: string;
     from_date?: string;
     end_date?: string;
   }>();
@@ -84,22 +85,34 @@ export function ApplicationLanding() {
     return undefined;
   }, [filters?.application_state]);
 
-  const endDateValue = useMemo(
-    () => parseDateValueFromString(filters?.end_date),
-    [filters?.end_date],
-  );
-  const fromDateValue = useMemo(
-    () => parseDateValueFromString(filters?.from_date),
-    [filters?.from_date],
-  );
+  const serviceNameForApi = useMemo(():
+    | "transfer_to_researcher"
+    | "statistical_data_request"
+    | undefined => {
+    const raw = filters?.service_name;
+    if (!raw || raw === "all") return undefined;
+    if (raw === "transfer_to_researcher" || raw === "statistical_data_request")
+      return raw;
+    return undefined;
+  }, [filters?.service_name]);
 
-  const applicationStateOptions = useMemo(
+  const serviceNameOptions = useMemo(
     () => [
       { key: "all", label: applicationTypes.all },
-      { key: "open", label: inquiriesFilters.applicationStateOpen },
-      { key: "close", label: inquiriesFilters.applicationStateClose },
+      {
+        key: "transfer_to_researcher",
+        label: inquiriesFilters.serviceNameTransferToResearcher,
+      },
+      {
+        key: "statistical_data_request",
+        label: inquiriesFilters.serviceNameStatisticalDataRequest,
+      },
     ],
-    [applicationTypes.all, inquiriesFilters],
+    [
+      applicationTypes.all,
+      inquiriesFilters.serviceNameStatisticalDataRequest,
+      inquiriesFilters.serviceNameTransferToResearcher,
+    ],
   );
 
   const isInquiriesTab = selectedTab === ApplicationsStatus.Inquiries;
@@ -109,6 +122,7 @@ export function ApplicationLanding() {
       enabled: isInquiriesTab,
       search: isInquiriesTab ? filters?.search : undefined,
       application_state: isInquiriesTab ? applicationStateForApi : undefined,
+      service_name: isInquiriesTab ? serviceNameForApi : undefined,
       from_date: isInquiriesTab ? filters?.from_date : undefined,
       end_date: isInquiriesTab ? filters?.end_date : undefined,
     });
@@ -157,20 +171,20 @@ export function ApplicationLanding() {
 
   const applicationTypesFilter = useMemo(
     () => [
-      { lable: applicationTypes.all, value: "all" },
-      { lable: applicationTypes.kpis, value: "kpi" },
-      { lable: applicationTypes.dashboards, value: "dashboard" },
-      { lable: applicationTypes.topics, value: "topic" },
-      { lable: applicationTypes.sections, value: "section" },
-      { lable: applicationTypes.folders, value: "folder" },
-      { lable: applicationTypes.datasets, value: "dataset" },
-      { lable: applicationTypes.kpiwithtrends, value: "kpiwithtrends" },
+      { label: applicationTypes.all, value: "all" },
+      { label: applicationTypes.kpis, value: "kpi" },
+      { label: applicationTypes.dashboards, value: "dashboard" },
+      { label: applicationTypes.topics, value: "topic" },
+      { label: applicationTypes.sections, value: "section" },
+      { label: applicationTypes.folders, value: "folder" },
+      { label: applicationTypes.datasets, value: "dataset" },
+      { label: applicationTypes.kpiwithtrends, value: "kpiwithtrends" },
       {
-        lable: applicationTypes.researcherapplication,
+        label: applicationTypes.researcherapplication,
         value: "researcher_application",
       },
       {
-        lable: applicationTypes.requestdataapplication,
+        label: applicationTypes.requestdataapplication,
         value: "request_data_application",
       },
     ],
@@ -238,43 +252,41 @@ export function ApplicationLanding() {
           ))}
         </Tabs>
 
-        <Select
-          aria-label={applicationType}
-          className="my-3 max-w-xs"
-          classNames={{
-            trigger: "rounded-2xl border border-default-200 ",
-          }}
-          selectedKeys={[selectedType]}
-          onSelectionChange={(keys) => {
-            const key = [...keys][0];
-            if (key != null) setSelectedType(String(key));
-          }}
-          startContent={getApplicationTypeIcon(selectedType)}
-          label={applicationType}
-          labelPlacement="outside"
-        >
-          {applicationTypesFilter?.map((type) => (
-            <SelectItem
-              key={type.value}
-              startContent={getApplicationTypeIcon(type.value)}
-              textValue={type.lable}
-            >
-              {type.lable}
-            </SelectItem>
-          ))}
-        </Select>
+        {!isInquiriesTab && (
+          <Select
+            aria-label={applicationType}
+            className="my-3 max-w-xs"
+            classNames={{
+              trigger: "rounded-2xl border border-default-200 ",
+            }}
+            selectedKeys={[selectedType]}
+            onSelectionChange={(keys) => {
+              const key = [...keys][0];
+              if (key != null) setSelectedType(String(key));
+            }}
+            startContent={getApplicationTypeIcon(selectedType)}
+            label={applicationType}
+            labelPlacement="outside"
+          >
+            {applicationTypesFilter?.map((type) => (
+              <SelectItem
+                key={type.value}
+                startContent={getApplicationTypeIcon(type.value)}
+                textValue={type.label}
+              >
+                {type.label}
+              </SelectItem>
+            ))}
+          </Select>
+        )}
       </div>
 
       {isInquiriesTab && (
         <ApplicationInquiriesFiltersBar
-          applicationStateOptions={applicationStateOptions}
+          serviceNameOptions={serviceNameOptions}
           searchLabel={locale.common.global.search.placeholder}
           searchPlaceholder={locale.common.global.search.placeholder}
-          applicationStateLabel={inquiriesFilters.applicationState}
-          fromDateLabel={inquiriesFilters.fromDate}
-          endDateLabel={inquiriesFilters.endDate}
-          endDateValue={endDateValue}
-          fromDateValue={fromDateValue}
+          serviceNameLabel={inquiriesFilters.serviceName}
         />
       )}
 

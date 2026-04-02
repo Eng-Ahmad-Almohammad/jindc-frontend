@@ -342,7 +342,7 @@ export enum BackendEndpoints {
 
   // external entity excel application
   CREATE_EXTERNAL_ENTITY = "/applications/employee/external-entity-excel/",
-  GET_LIAISON_OFFICER_ROLES = "/applications/employee/external-entity-excel/",
+  GET_LIAISON_OFFICER_ROLES = "/applications/employee/liaison-officer-roles/",
 
   GET_DEPARTMENTS = "/applications/admin/departments/",
   GET_PUBLIC_APPLICATION_DEPARTMENTS = "/applications/departments/",

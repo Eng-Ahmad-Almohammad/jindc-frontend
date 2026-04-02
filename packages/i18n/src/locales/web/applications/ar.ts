@@ -29,11 +29,10 @@ export const applicationsAr = {
       confirmation: "أؤكد أنني فهمت التعليمات وأوافق على طلب البيانات",
       submit: "إرسال",
       reasonOptions: {
-        research: "بحث",
-        media: "إعلام",
-        government: "حكومة",
-        personal: "شخصي",
-        other: "أخرى",
+        studies_and_research: "الدراسات والأبحاث",
+        standard_comparisons: "مقارنات معيارية",
+        for_publication: "للنشر",
+        other: "أُخرى",
       },
       errorMessages: {
         detailsRequired: "التفاصيل مطلوبة",

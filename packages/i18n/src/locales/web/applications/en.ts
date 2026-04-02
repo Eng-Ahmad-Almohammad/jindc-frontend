@@ -30,11 +30,10 @@ export const applicationsEn = {
         "I acknowledge that I have read the instructions and agree to the data request",
       submit: "Submit",
       reasonOptions: {
-        research: "Research",
-        media: "Media",
-        government: "Government",
-        personal: "Personal",
-        other: "Other",
+        studies_and_research: "Studies and Research",
+        standard_comparisons: "Standard comparisons",
+        for_publication: "for publication",
+        other: "other",
       },
       errorMessages: {
         detailsRequired: "Details are required",
