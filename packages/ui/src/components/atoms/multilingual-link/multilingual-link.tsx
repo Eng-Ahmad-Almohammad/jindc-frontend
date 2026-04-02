@@ -3,11 +3,31 @@
 import { setLangCookie, useI18n, useLangCookieAction } from "@workspace/i18n";
 import { MultilingualLinkProps } from "@workspace/ui";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useSearchParams } from "next/navigation";
-import { join } from "path";
+import { useRouter, useSearchParams } from "next/navigation";
 import { AnchorHTMLAttributes } from "react";
 import React from "react";
+
+/** Locale-prefixed path + optional query; avoids Node `path` (Turbopack file-tracing warnings). */
+function buildLocalizedHref({
+  lang,
+  href,
+  preserveParams,
+  searchParams,
+}: {
+  lang: string;
+  href: string;
+  preserveParams: boolean;
+  searchParams: ReturnType<typeof useSearchParams>;
+}): string {
+  const path = href.startsWith("/")
+    ? `/${lang}${href === "/" ? "" : href}`
+    : `/${lang}/${href}`;
+  const query =
+    preserveParams && searchParams.toString()
+      ? `?${searchParams.toString()}`
+      : "";
+  return `${path}${query}`;
+}
 
 async function persistLangCookie({
   lang,
@@ -46,11 +66,12 @@ export function MultilingualLink({
         lang,
         action: setLangCookieAction,
       });
-      const targetHref = join(
-        `/${lang}/`,
+      const targetHref = buildLocalizedHref({
+        lang,
         href,
-        preserveParams ? `?${searchParams.toString()}` : "",
-      );
+        preserveParams,
+        searchParams,
+      });
       router.push(targetHref);
     }
     onClick?.(e);
@@ -61,11 +82,12 @@ export function MultilingualLink({
       href={
         isExternal
           ? href
-          : join(
-              `/${lang}/`,
+          : buildLocalizedHref({
+              lang,
               href,
-              preserveParams ? `?${searchParams.toString()}` : "",
-            )
+              preserveParams,
+              searchParams,
+            })
       }
       target={isExternal ? "_blank" : undefined}
       className={className}
