@@ -1,13 +1,23 @@
-import { NumericClockProps, cn } from "@workspace/ui";
+"use client";
+
+import { NumericClockProps, cn, useAnimatedNumber } from "@workspace/ui";
 import React, { useMemo } from "react";
 
 export function NumericClock({
   className,
   total,
   minDigits = 1,
+  animateCount = true,
+  animationDurationMs = 5000,
   classNames,
 }: NumericClockProps) {
-  const totalString = total.toLocaleString("en-US", {
+  const displayTotal = useAnimatedNumber(
+    total,
+    animateCount,
+    animationDurationMs,
+  );
+
+  const totalString = displayTotal.toLocaleString("en-US", {
     maximumFractionDigits: 0,
   });
 
@@ -39,7 +49,9 @@ export function NumericClock({
                   "flex h-15 items-center justify-center rounded-lg bg-green-1 text-4xl font-semibold text-white",
                   isComma
                     ? "border-none bg-transparent text-emerald-800"
-                    : isLarge ? "min-w-7 px-2" : "min-w-9 px-2",
+                    : isLarge
+                      ? "min-w-7 px-2"
+                      : "min-w-9 px-2",
                   isComma ? classNames?.comma : classNames?.digit,
                 )}
               >

@@ -16,6 +16,7 @@ export function useGetWorkflowInstances({
   search,
   from_date,
   end_date,
+  service_name,
   enabled = true,
 }: {
   limit?: number;
@@ -24,6 +25,7 @@ export function useGetWorkflowInstances({
   search?: string;
   from_date?: string;
   end_date?: string;
+  service_name?: "transfer_to_researcher" | "statistical_data_request";
   enabled?: boolean;
 }) {
   const { lang } = useI18n();
@@ -37,6 +39,7 @@ export function useGetWorkflowInstances({
       search,
       from_date,
       end_date,
+      service_name,
     ],
     enabled,
     queryFn: async () => {
@@ -51,6 +54,7 @@ export function useGetWorkflowInstances({
           ...(search ? { search } : {}),
           ...(from_date ? { from_date } : {}),
           ...(end_date ? { end_date } : {}),
+          ...(service_name ? { service_name } : {}),
         },
       });
 

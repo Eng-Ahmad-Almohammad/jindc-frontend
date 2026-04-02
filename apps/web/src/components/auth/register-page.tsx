@@ -19,9 +19,9 @@ import {
   PasswordInput,
   getBirthdateConstraintsForMinAge,
 } from "@workspace/ui";
+import Image from "next/image";
 import React, { useMemo } from "react";
 import { useForm } from "react-hook-form";
-import Image from "next/image";
 import {
   getCountries,
   getCountryCallingCode,
@@ -72,15 +72,14 @@ export function RegisterPage() {
     },
   });
 
-  const {
-    captchaImageSrc,
-    captchaKey,
-    isCaptchaPending,
-    regenerateCaptcha,
-  } = useRegisterCaptcha({
-    setCaptchaValue: (value) =>
-      setValue("captcha_value", value, { shouldValidate: false, shouldDirty: false }),
-  });
+  const { captchaImageSrc, captchaKey, isCaptchaPending, regenerateCaptcha } =
+    useRegisterCaptcha({
+      setCaptchaValue: (value) =>
+        setValue("captcha_value", value, {
+          shouldValidate: false,
+          shouldDirty: false,
+        }),
+    });
   const password = watch("password") || "";
   const passwordStrength = getPasswordStrength({ password });
   const passwordStrengthLabel =

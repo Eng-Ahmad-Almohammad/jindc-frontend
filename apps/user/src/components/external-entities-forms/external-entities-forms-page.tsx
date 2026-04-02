@@ -89,23 +89,21 @@ export function ExternalEntitiesFormsPage() {
     });
 
   const roleOptions = useMemo(() => {
-    const list = rolesResponse?.data?.results ?? [];
+    const list = rolesResponse?.data ?? [];
 
     return list
-      .filter(
-        (liaisonRole) => liaisonRole?.liaison_officer_role?.name !== "admin",
-      )
+      .filter((liaisonRole) => liaisonRole?.name !== "admin")
       .map((liaisonRole) => ({
         id: liaisonRole.id ?? "",
         label:
           localize({
             key: "name",
             lang,
-            object: liaisonRole.liaison_officer_role,
+            object: liaisonRole,
           }) ?? "",
       }))
       .filter((o) => o.id !== "");
-  }, [rolesResponse?.data?.results, lang]);
+  }, [rolesResponse, lang]);
 
   const directorateOptions = useMemo(() => {
     const list = (directoratesResponse?.data?.results ?? []) as Directorate[];
