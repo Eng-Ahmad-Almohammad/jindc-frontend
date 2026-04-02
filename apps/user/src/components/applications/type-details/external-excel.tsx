@@ -72,6 +72,8 @@ export function ExternalExcel({
         <OfficerFilesContent
           canUpload={canUploadOfficerFiles}
           officerFiles={content?.filled_excel_files ?? []}
+          isRequired={canUploadOfficerFiles}
+          requiredMessage={externalExcelDetails.officerFilesRequired}
         />
       ),
       isSpanned: true,

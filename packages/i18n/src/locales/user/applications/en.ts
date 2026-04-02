@@ -227,6 +227,7 @@ export const applicationsEn = {
     liaisonOfficerRoleEn: "Liaison Officer Role in English",
     templateFile: "Models Manager Files",
     officerFiles: "Liaison Officer Files",
+    officerFilesRequired: "Please upload at least one file.",
     uploader: {
       mainText: "Select a file or drag and drop here",
       helpText: "xls, xlsx, file size no more than 5MB",

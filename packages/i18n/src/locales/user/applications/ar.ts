@@ -228,6 +228,7 @@ export const applicationsAr = {
     liaisonOfficerRoleEn: "Liaison Officer Role",
     templateFile: "ملفات مدير النماذج",
     officerFiles: "ملفات ضابط الارتباط",
+    officerFilesRequired: "يرجى رفع ملف واحد على الأقل.",
     uploader: {
       mainText: "حدد ملفًا أو اسحبه وأفلته هنا",
       helpText: "xls، xlsx، حجم الملف لا يزيد عن 5MB",

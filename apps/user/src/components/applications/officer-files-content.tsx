@@ -6,14 +6,19 @@ import { Button } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import React, { useEffect } from "react";
 import { UploadCloud } from "lucide-react";
+
 export function OfficerFilesContent({
   canUpload = false,
   officerFiles = [],
   onFilesChange,
+  isRequired = false,
+  requiredMessage,
 }: {
   canUpload?: boolean;
   officerFiles?: { id?: string; file?: string | null }[];
   onFilesChange?: (files: File[]) => void;
+  isRequired?: boolean;
+  requiredMessage?: string;
 }) {
   const { locale } = useI18n();
   const downloadLabel = locale.user.applications.serviceDetails.download;
@@ -50,8 +55,22 @@ export function OfficerFilesContent({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uploaderProps.files]);
 
+  const uploadedFilesCount =
+    uploaderProps.files
+      ?.map((file) => file.file)
+      .filter((file): file is File => file instanceof File).length ?? 0;
+  const shouldShowRequiredMessage =
+    canUpload && isRequired && files.length === 0 && uploadedFilesCount === 0;
+
   return canUpload ? (
-    <Uploader {...uploaderProps} hideErrorMessage />
+    <div className="flex flex-col gap-2">
+      <Uploader {...uploaderProps} hideErrorMessage />
+      {shouldShowRequiredMessage ? (
+        <p className="text-xs text-danger">
+          {requiredMessage ?? "Please upload at least one file."}
+        </p>
+      ) : null}
+    </div>
   ) : files.length === 0 ? (
     <span>—</span>
   ) : (
