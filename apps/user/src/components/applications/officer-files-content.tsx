@@ -1,24 +1,29 @@
 "use client";
 
-import { FileType, Uploader, useUploader } from "@js-empire/emperor-ui";
+import { Uploader, useUploader } from "@js-empire/emperor-ui";
 import { BASE_BACKEND_API } from "@/constants";
 import { Button } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
-import React, { useEffect } from "react";
-import { UploadCloud } from "lucide-react";
+import React, { useMemo, useEffect } from "react";
+import { Download, Trash2, UploadCloud } from "lucide-react";
+import {
+  useController,
+  type Control,
+} from "react-hook-form";
+import type { ApplicationNotesSchema } from "@/schemas";
 
 export function OfficerFilesContent({
   canUpload = false,
   officerFiles = [],
+  formControl,
   onFilesChange,
-  isRequired = false,
-  requiredMessage,
+
 }: {
   canUpload?: boolean;
   officerFiles?: { id?: string; file?: string | null }[];
+  formControl: Control<ApplicationNotesSchema>;
   onFilesChange?: (files: File[]) => void;
-  isRequired?: boolean;
-  requiredMessage?: string;
+  
 }) {
   const { locale } = useI18n();
   const downloadLabel = locale.user.applications.serviceDetails.download;
@@ -31,7 +36,7 @@ export function OfficerFilesContent({
 
   const uploaderProps = useUploader({
     labelId: "external-excel-officer-files",
-    fileTypes: ["pdf", "doc", "xls", "xlsx"] as unknown as FileType[],
+    fileTypes: ["sheet"],
     isRequired: false,
     isMulti: true,
     maxCount: 5,
@@ -45,6 +50,11 @@ export function OfficerFilesContent({
     ),
   });
 
+  const { field: officerFilesField } = useController({
+    control: formControl,
+    name: "officer_files",
+  });
+
   useEffect(() => {
     if (!canUpload) return;
     const files =
@@ -52,23 +62,71 @@ export function OfficerFilesContent({
         ?.map((file) => file.file)
         .filter((file): file is File => file instanceof File) ?? [];
     onFilesChange?.(files);
+    officerFilesField.onChange(files);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uploaderProps.files]);
 
-  const uploadedFilesCount =
-    uploaderProps.files
-      ?.map((file) => file.file)
-      .filter((file): file is File => file instanceof File).length ?? 0;
-  const shouldShowRequiredMessage =
-    canUpload && isRequired && files.length === 0 && uploadedFilesCount === 0;
+  const uploadedFiles = useMemo(() => {
+    return (
+      uploaderProps.files?.filter(
+        (f): f is { file: File; url?: string } =>
+          f?.file instanceof File && typeof f.file.name === "string",
+      ) ?? []
+    );
+  }, [uploaderProps.files]);
 
   return canUpload ? (
     <div className="flex flex-col gap-2">
-      <Uploader {...uploaderProps} hideErrorMessage />
-      {shouldShowRequiredMessage ? (
-        <p className="text-xs text-danger">
-          {requiredMessage ?? "Please upload at least one file."}
-        </p>
+      <Uploader {...uploaderProps} hideErrorMessage hideListing />
+
+      
+
+      {uploadedFiles.length > 0 ? (
+        <div className="flex flex-col gap-3">
+          {uploadedFiles.map((uploadedFile, index) => {
+            const fileName = uploadedFile.file.name;
+            const href = uploadedFile.url;
+
+            return (
+              <div
+                key={`${fileName}-${index}`}
+                className="flex justify-between gap-2"
+              >
+                <span className="break-all">{fileName}</span>
+
+                <div className="flex items-center gap-2">
+                  {href ? (
+                    <Button
+                      variant="bordered"
+                      color="primary"
+                      size="sm"
+                      as="a"
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-fit"
+                      startContent={<Download className="size-4" />}
+                    >
+                      {downloadLabel}
+                    </Button>
+                  ) : null}
+
+                  <Button
+                    color="danger"
+                    variant="ghost"
+                    size="sm"
+                    onPress={() =>
+                      uploaderProps.handleClearFile(uploadedFile.file.name)
+                    }
+                    startContent={<Trash2 className="size-4" />}
+                  >
+                    {locale.common.global.buttons.delete}
+                  </Button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       ) : null}
     </div>
   ) : files.length === 0 ? (
@@ -98,6 +156,8 @@ export function OfficerFilesContent({
               target="_blank"
               rel="noopener noreferrer"
               className="w-fit"
+              startContent={<Download className="size-4" />}
+
             >
               {downloadLabel}
             </Button>

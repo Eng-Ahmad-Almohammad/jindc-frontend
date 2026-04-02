@@ -26,7 +26,7 @@ export function TypeDetailsCard({
 }: {
   details: ReviewPoolItem;
   actions?: ReviewPoolAvailableAction[];
-  formControl?: Control<ApplicationNotesSchema>;
+  formControl: Control<ApplicationNotesSchema>;
 }) {
   const type = details?.content_type_display;
   if (type === "kpi") {
@@ -49,7 +49,7 @@ export function TypeDetailsCard({
   ) {
     return <Service details={details} content_type_display={type} />;
   } else if (type === "externalentityexcelapplication") {
-    return <ExternalExcel details={details} actions={actions} />;
+    return <ExternalExcel details={details} actions={actions} formControl={formControl} />;
   } else if (
     type === "requestdataapplication" ||
     type === "request_data_application"

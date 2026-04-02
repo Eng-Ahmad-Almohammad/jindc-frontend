@@ -164,7 +164,7 @@ export type ContentDetail = {
     id?: string;
     file?: string | null;
   }];
-  filled_excel_files?: [{
+  filled_files?: [{
     id?: string;
     file?: string | null;
   }];

@@ -6,15 +6,17 @@ import type {
 } from "@workspace/types";
 import { useI18n } from "@workspace/i18n";
 import { Info } from "lucide-react";
-import { DetailsCard } from "../details-card";
-import { TemplateFilesContent } from "../models-files-content";
-import { OfficerFilesContent } from "../officer-files-content";
+import { TemplateFilesContent,OfficerFilesContent ,DetailsCard } from "@/components";
+import { ApplicationNotesSchema } from "@/schemas";
+import { Control } from "react-hook-form";
 export function ExternalExcel({
   details,
   actions,
+  formControl
 }: {
   details: ReviewPoolItem;
   actions?: ReviewPoolAvailableAction[];
+  formControl: Control<ApplicationNotesSchema>;
 }) {
   const { locale } = useI18n();
   const { externalExcelDetails } = locale.user.applications;
@@ -25,7 +27,6 @@ export function ExternalExcel({
       action.payload_required_fields?.includes("filled_excel_files"),
     ),
   );
-
   const currentValueCard = [
     {
       icon: <Info className="size-4 shrink-0" />,
@@ -70,10 +71,9 @@ export function ExternalExcel({
       title: externalExcelDetails.officerFiles,
       content: (
         <OfficerFilesContent
+          formControl={formControl}
           canUpload={canUploadOfficerFiles}
-          officerFiles={content?.filled_excel_files ?? []}
-          isRequired={canUploadOfficerFiles}
-          requiredMessage={externalExcelDetails.officerFilesRequired}
+          officerFiles={content?.filled_files ?? []}
         />
       ),
       isSpanned: true,
