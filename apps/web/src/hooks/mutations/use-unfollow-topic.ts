@@ -20,6 +20,7 @@ export function useUnfollowTopic() {
           TOPIC_ID: topicId,
         },
       });
+      console.log('response' , response);
       return response;
     },
   });

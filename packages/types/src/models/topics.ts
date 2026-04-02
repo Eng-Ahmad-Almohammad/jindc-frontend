@@ -34,4 +34,5 @@ export type TopicFollow = {
   id: string;
   topic: Topic;
   created_at: string;
+  status: WorkflowStatus;
 };

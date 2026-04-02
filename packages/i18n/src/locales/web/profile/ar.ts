@@ -40,7 +40,7 @@ export const profileAr = {
     unfollowSuccess: "تم إلغاء المتابعة بنجاح.",
     unfollowError: "فشل إلغاء المتابعة.",
     followSuccess: "تمت المتابعة بنجاح.",
-    followError: "فشلت المتابعة.",
+    followError: "عليك تسجيل الدخول اولاً.",
   },
   deleteAccount: {
     title: "حذف الحساب",

@@ -41,7 +41,7 @@ export const profileEn = {
     unfollowSuccess: "Unfollowed successfully.",
     unfollowError: "Failed to unfollow.",
     followSuccess: "Following successfully.",
-    followError: "Failed to follow.",
+    followError: "You must be logged in first.",
   },
   deleteAccount: {
     title: "Delete Account",
