@@ -2,10 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-function easeOutCubic(t: number): number {
-  return 1 - (1 - t) ** 3;
-}
-
 /**
  * Animates from 0 toward `target` over `durationMs` when `enabled` is true;
  * otherwise mirrors `target` immediately.
@@ -32,7 +28,7 @@ export function useAnimatedNumber(
       if (start === null) start = now;
       const elapsed = now - start;
       const progress = Math.min(elapsed / durationMs, 1);
-      setValue(Math.round(safeTarget * easeOutCubic(progress)));
+      setValue(Math.round(safeTarget * (1 - (1 - progress) ** 3)));
       if (progress < 1) {
         rafId = requestAnimationFrame(tick);
       }
