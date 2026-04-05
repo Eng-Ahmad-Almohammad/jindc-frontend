@@ -155,9 +155,10 @@ export function useCarouselHelper({
     if (count > 0) {
       Slides?.forEach((slide) => {
         if (isValidElement(slide) && slide?.type !== CarouselSlide)
-          throw new Error(
+          console.error(
             "Children of Carousel component must be all of type CarouselSlide",
           );
+        return;
       });
     }
   }, [count, Slides]);

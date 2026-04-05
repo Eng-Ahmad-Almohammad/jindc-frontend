@@ -188,6 +188,18 @@ export const applicationsEn = {
     download: "Download Attachement",
     applicationNumber: "Application Number",
   },
+  workflowInstanceStatuses: {
+    closed: "Closed",
+    open: "Open",
+    completed: "Completed",
+    cancelled: "Cancelled",
+    draft: "Draft",
+    submitted: "Submitted",
+    active: "Active",
+    paused: "Paused",
+    failed: "Failed",
+    rejected: "Rejected",
+  },
   reopenModal: {
     title: "Reopen application",
     subtitle: "Choose the workflow step to return this application to.",

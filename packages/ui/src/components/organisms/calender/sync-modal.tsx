@@ -60,7 +60,11 @@ export function SyncModal({ calendarFeedUrl, ...modalProps }: SyncModalProps) {
       if (successful) {
         showSuccess();
       } else {
-        throw new Error("Copy command failed");
+        console.error("Copy command failed");
+        addToast({
+          title: locale.toasts.ERROR_OCCURRED,
+          color: "danger",
+        });
       }
     } catch (error) {
       console.error("Error copying calendar feed URL:", error);
@@ -69,7 +73,11 @@ export function SyncModal({ calendarFeedUrl, ...modalProps }: SyncModalProps) {
         color: "danger",
       });
     }
-  }, [calendarFeedUrl, locale.toasts.COPIED_TO_CLIPBOARD, locale.toasts.ERROR_OCCURRED]);
+  }, [
+    calendarFeedUrl,
+    locale.toasts.COPIED_TO_CLIPBOARD,
+    locale.toasts.ERROR_OCCURRED,
+  ]);
 
   return (
     <Modal placement="center" size="xl" {...modalProps}>

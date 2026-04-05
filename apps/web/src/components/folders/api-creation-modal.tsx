@@ -209,7 +209,11 @@ export function ApiCreationModal({
       if (successful) {
         showSuccess();
       } else {
-        throw new Error("Copy command failed");
+        console.error("Copy command failed");
+        addToast({
+          title: locale.toasts.ERROR_OCCURRED,
+          color: "danger",
+        });
       }
     } catch (error) {
       console.error("Error copying to clipboard:", error);

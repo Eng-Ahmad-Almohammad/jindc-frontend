@@ -19,6 +19,8 @@ export function useEmbedDashboardHelper({
   const refreshTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isEmbeddedRef = useRef(false);
   const hasReceivedFirstResizeRef = useRef(false);
+  const lastRefetchAtRef = useRef(0);
+  const MIN_MS_BETWEEN_REFETCHES = 1000;
 
   const finalContainerId = `superset-dashboard-${dashboardId}`;
 
@@ -29,9 +31,21 @@ export function useEmbedDashboardHelper({
     refetch: refetchToken,
   } = useGenerateSupersetEmbedToken({ dashboardId, BASE_BACKEND_API });
 
+  const refetchWithGap = useCallback(async () => {
+    const now = Date.now();
+    const elapsed = now - lastRefetchAtRef.current;
+    if (elapsed < MIN_MS_BETWEEN_REFETCHES) {
+      await new Promise((resolve) =>
+        setTimeout(resolve, MIN_MS_BETWEEN_REFETCHES - elapsed),
+      );
+    }
+    lastRefetchAtRef.current = Date.now();
+    return refetchToken();
+  }, [refetchToken]);
+
   // Refs to store latest values without causing re-renders
   const tokenDataRef = useRef(tokenData);
-  const refetchTokenRef = useRef(refetchToken);
+  const refetchWithGapRef = useRef(refetchWithGap);
 
   // Keep refs in sync with latest values
   useEffect(() => {
@@ -39,14 +53,14 @@ export function useEmbedDashboardHelper({
   }, [tokenData]);
 
   useEffect(() => {
-    refetchTokenRef.current = refetchToken;
-  }, [refetchToken]);
+    refetchWithGapRef.current = refetchWithGap;
+  }, [refetchWithGap]);
 
   // Dynamic token fetcher - always returns a fresh token when SDK requests it
   // Using refs to avoid dependency on tokenData which causes re-renders
   const getFreshToken = useCallback(async (): Promise<string> => {
     const currentTokenData = tokenDataRef.current;
-    const currentRefetch = refetchTokenRef.current;
+    const refetchThrottled = refetchWithGapRef.current;
 
     try {
       // If we have cached token data, check if it's still valid
@@ -72,12 +86,14 @@ export function useEmbedDashboardHelper({
       }
 
       // Fetch a fresh token
-      if (!currentRefetch) {
-        throw new Error("Refetch function not available");
+      if (!refetchThrottled) {
+        console.error("Refetch function not available");
+        return "";
       }
-      const result = await currentRefetch();
+      const result = await refetchThrottled();
       if (!result?.data?.data?.token) {
-        throw new Error("Failed to fetch fresh token: no token in response");
+        console.error("Failed to fetch fresh token: no token in response");
+        return "";
       }
       return result?.data?.data?.token;
     } catch (error) {
@@ -92,7 +108,9 @@ export function useEmbedDashboardHelper({
         );
         return currentTokenData?.data?.token;
       }
-      throw error;
+
+      console.error("Failed to fetch fresh token: no token in response");
+      return "";
     }
   }, [dashboardId]);
 
@@ -177,7 +195,7 @@ export function useEmbedDashboardHelper({
 
       // If token expires soon or already expired, refresh immediately
       if (timeUntilExpiration <= refreshBuffer) {
-        refetchToken();
+        void refetchWithGap();
         return;
       }
 
@@ -186,7 +204,7 @@ export function useEmbedDashboardHelper({
         refreshTimeoutRef.current = setTimeout(() => {
           // This will update tokenDataRef.current via the useEffect above
           // The SDK will use the fresh token via getFreshToken when needed
-          refetchToken();
+          void refetchWithGap();
         }, refreshTime);
       }
     } catch (error) {
@@ -197,7 +215,7 @@ export function useEmbedDashboardHelper({
       // If parsing fails, refresh after a conservative time (10 minutes)
       refreshTimeoutRef.current = setTimeout(
         () => {
-          refetchToken();
+          void refetchWithGap();
         },
         10 * 60 * 1000,
       );
@@ -210,7 +228,7 @@ export function useEmbedDashboardHelper({
         refreshTimeoutRef.current = null;
       }
     };
-  }, [tokenData, refetchToken, dashboardId]);
+  }, [tokenData, refetchWithGap, dashboardId]);
 
   // Initialize iframe-resizer after dashboard is embedded; hide loading when resize completes
   useEffect(() => {
@@ -282,7 +300,7 @@ export function useEmbedDashboardHelper({
     tokenError,
     tokenData,
     finalContainerId,
-    refetchToken,
+    refetchToken: refetchWithGap,
     getFreshToken,
     embedSupersetDashboard,
   };
