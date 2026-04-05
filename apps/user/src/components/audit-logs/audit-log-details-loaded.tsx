@@ -5,6 +5,7 @@ import { AuditLogObjectTable } from "@/components/audit-logs/audit-log-object-ta
 import {
   filterAuditLogDataObjectForDisplay,
   formatAuditKeyValueCell,
+  getLocalizedAuditLogActionChip,
   getSortedObjectKeyValueRows,
 } from "@/utils";
 import { Card, CardBody, CardHeader, Chip } from "@heroui/react";
@@ -15,6 +16,10 @@ import React, { useMemo } from "react";
 export function AuditLogDetailsLoaded({ log }: { log: SystemAuditLog }) {
   const { locale, lang } = useI18n();
   const t = locale.user.auditLogs;
+  const actionLabel = getLocalizedAuditLogActionChip(
+    log.action,
+    t.actionChips,
+  );
 
   const formattedTime = useMemo(() => {
     try {
@@ -52,7 +57,7 @@ export function AuditLogDetailsLoaded({ log }: { log: SystemAuditLog }) {
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl font-bold">{log.module_display}</h1>
             <Chip size="sm" variant="flat" color="primary">
-              {log.action}
+              {actionLabel}
             </Chip>
             <Chip size="sm" variant="bordered" color="success">
               {log.result}

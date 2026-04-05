@@ -16,8 +16,9 @@ export const landingPageAr = {
     platforms: "منصات",
     selectiveIndicators: "منتجات",
     statisticalServices: "الخدمات الإحصائية",
-    inistryPlanningIndicators: "الاداء الاقتصادي",
+    ministryPlanningIndicators: "الاداء الاقتصادي",
   },
+  tabsSkeletonAriaLabel: "جاري تحميل شريط التبويب",
   banner: {
     title: "مركز البيانات الوطني",
     description:

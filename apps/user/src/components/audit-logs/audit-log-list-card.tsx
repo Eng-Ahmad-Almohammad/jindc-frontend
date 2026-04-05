@@ -1,5 +1,6 @@
 "use client";
 
+import { getLocalizedAuditLogActionChip } from "@/utils";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { SystemAuditLog } from "@workspace/types";
@@ -9,7 +10,11 @@ import React, { useMemo } from "react";
 
 export function AuditLogListCard({ log }: { log: SystemAuditLog }) {
   const { push } = useCustomRouter();
-  const { lang } = useI18n();
+  const { lang, locale } = useI18n();
+  const actionLabel = getLocalizedAuditLogActionChip(
+    log.action,
+    locale.user.auditLogs.actionChips,
+  );
 
   const formattedTime = useMemo(() => {
     try {
@@ -41,7 +46,7 @@ export function AuditLogListCard({ log }: { log: SystemAuditLog }) {
           {log.module_display}
         </p>
         <Chip size="sm" variant="flat" color="primary">
-          {log.action}
+          {actionLabel}
         </Chip>
       </CardHeader>
       <CardBody className="pt-2">

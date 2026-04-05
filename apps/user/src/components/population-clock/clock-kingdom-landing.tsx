@@ -8,6 +8,7 @@ import { Button, addToast } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
 import { CustomInput, UnauthorizedAlert } from "@workspace/ui";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect, useMemo } from "react";
 import { Path, SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
@@ -16,7 +17,8 @@ type ClockKingdomFormData = z.input<ReturnType<typeof clockKingdomSchema>>;
 
 export function ClockLanding() {
   const { locale } = useI18n();
-  const { mutateAsync: createKingdomClock } = useCreateKingdomClock();
+  const { mutateAsync: createKingdomClock, isPending } =
+    useCreateKingdomClock();
   const { permissionsMatrix } = useAuthStore();
 
   const {
@@ -34,7 +36,7 @@ export function ClockLanding() {
 
   const clockKingdomData = clockKingdom?.data?.[0];
 
-  const { control, handleSubmit, reset, watch, setValue } =
+  const { control, handleSubmit, reset, watch, setValue, formState } =
     useForm<ClockKingdomFormData>({
       mode: "all",
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -49,6 +51,15 @@ export function ClockLanding() {
       },
     });
 
+  const { isDirty, isValid } = formState;
+
+  const saveDisabled = isUpdateSubmitDisabled({
+    isEditMode: true,
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending,
+  });
+
   const malePercentageValue = watch("malePercentage");
   const femalePercentageValue = watch("femalePercentage");
 
@@ -60,7 +71,10 @@ export function ClockLanding() {
 
       if (!isNaN(maleNum) && maleNum >= 0 && maleNum <= 1) {
         const femaleValue = fixed(1 - maleNum, 3).toString();
-        setValue("femalePercentage", femaleValue, { shouldValidate: true });
+        setValue("femalePercentage", femaleValue, {
+          shouldValidate: true,
+          shouldDirty: false,
+        });
       }
     }
   }, [malePercentageValue, setValue]);
@@ -71,7 +85,10 @@ export function ClockLanding() {
 
       if (!isNaN(femaleNum) && femaleNum >= 0 && femaleNum <= 1) {
         const maleValue = fixed(1 - femaleNum, 3).toString();
-        setValue("malePercentage", maleValue, { shouldValidate: true });
+        setValue("malePercentage", maleValue, {
+          shouldValidate: true,
+          shouldDirty: false,
+        });
       }
     }
   }, [femalePercentageValue, setValue]);
@@ -176,6 +193,7 @@ export function ClockLanding() {
         title: response.message,
         color: "success",
       });
+      reset(data);
     } else {
       addToast({
         title: response.message,
@@ -212,7 +230,13 @@ export function ClockLanding() {
 
           {canEditGlobalClock && (
             <div className="col-span-full flex justify-end">
-              <Button className="my-5" type="submit" color="primary">
+              <Button
+                className="my-5"
+                type="submit"
+                color="primary"
+                isLoading={isPending}
+                isDisabled={saveDisabled}
+              >
                 {save}
               </Button>
             </div>

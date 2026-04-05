@@ -22,8 +22,11 @@ export function AuditLogsListings() {
   const { permissionsMatrix } = useAuthStore();
   const { filters } = useFilters<{ search?: string; module?: string }>();
   const { empty } = locale.common.global;
-  const { emptyList, filters: filterLabels, modules: moduleLabels } =
-    locale.user.auditLogs;
+  const {
+    emptyList,
+    filters: filterLabels,
+    modules: moduleLabels,
+  } = locale.user.auditLogs;
 
   const moduleOptions = useMemo(
     () => [
@@ -87,9 +90,15 @@ export function AuditLogsListings() {
               className="w-fit"
               selectProps={{
                 size: "sm",
-                className: "max-w-[220px]",
                 label: filterLabels.module,
                 placeholder: filterLabels.module,
+                classNames: {
+                  trigger: "min-w-[300px] max-w-[min(100%,420px)]",
+                  innerWrapper: "min-w-[300px] max-w-[min(100%,420px)]",
+                  listbox: "min-w-[300px] max-w-[min(100%,420px)]",
+                  listboxWrapper: "min-w-[300px] max-w-[min(100%,420px)]",
+                  value: "min-w-[300px] max-w-[min(100%,420px)]",
+                },
               }}
             />
           </section>

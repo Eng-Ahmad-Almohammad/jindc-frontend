@@ -98,6 +98,8 @@ export enum BackendEndpoints {
   // sections (public)
   GET_TOPIC_SECTIONS = "/content/sections/",
   GET_SECTIONS_TRENDS = "/superset/dashboards/topic-sections/",
+  GET_MINISTRY_PLANNING_INDICATOR_SECTION = "/content/sections/ministry-planning-indicators/",
+
   // sections
   GET_SECTION_DASHBOARDS = "/superset/dashboards/",
   GET_SECTION_DETAILS = "/content/sections/SECTION_ID/",

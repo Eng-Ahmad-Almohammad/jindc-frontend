@@ -1,12 +1,12 @@
 "use client";
 
-import { tabsKeys, tabsMapping } from "@/constants";
+import { tabsMapping } from "@/constants";
 import { TabKey } from "@/types";
 import { Select, SelectItem } from "@heroui/react";
 import { useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { cn } from "@workspace/ui";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 
 export function MobileTabs() {
   const [selectedKey, setSelectedKey] = useState<TabKey>("main");
@@ -14,6 +14,16 @@ export function MobileTabs() {
   const { isSmallDevice } = useWindowSize();
 
   const { tabs } = locale.web.landingPage;
+
+  const tabsKeys: TabKey[] = useMemo(() => {
+    return [
+      "main",
+      "modeling",
+      "platforms",
+      "selectiveIndicators",
+      "ministryPlanningIndicators",
+    ] as TabKey[];
+  }, []);
 
   if (!isSmallDevice) return null;
 
