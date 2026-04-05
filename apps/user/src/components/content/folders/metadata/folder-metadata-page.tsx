@@ -102,6 +102,7 @@ const { mutateAsync: updateTableMetadata, isPending: isUpdatingTableMetadata } =
               })
             : emptyMetadataFormValues
         }
+        isEditMode={Boolean(tableMetadataResponse?.data)}
         isDisabled={!canWriteTableMetadata}
         isSubmitting={isCreatingTableMetadata || isUpdatingTableMetadata}
         showSaveButton={canWriteTableMetadata}

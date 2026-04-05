@@ -12,6 +12,7 @@ import {
   TechnicalAndMethodologicalSection,
 } from "@workspace/ui";
 import { folderMetadataFormSchema } from "@workspace/schemas";
+import { isUpdateSubmitDisabled } from "@workspace/utils";
 import { emptyMetadataFormValues } from "./metadata-form-default-values";
 import { MetadataFormSkeleton } from "./metadata-form-skeleton";
 import type {
@@ -26,6 +27,8 @@ export function MetadataForm({
   isLoading = false,
   isSubmitting = false,
   showSaveButton = true,
+  /** When true (editing existing saved metadata), Save stays disabled until the form is dirty. */
+  isEditMode = false,
   onSubmit,
 }: {
   initialValues?: MetadataFormInput;
@@ -33,6 +36,7 @@ export function MetadataForm({
   isLoading?: boolean;
   isSubmitting?: boolean;
   showSaveButton?: boolean;
+  isEditMode?: boolean;
   onSubmit?: (data: MetadataFormValues) => void | Promise<void>;
 }) {
   const { locale } = useI18n();
@@ -48,13 +52,18 @@ export function MetadataForm({
     [locale],
   );
 
-  const { control, handleSubmit, reset } = useForm<
-    MetadataFormInput,
-    unknown,
-    MetadataFormValues
-  >({
-    resolver: zodResolver(schema) as never,
-    defaultValues: emptyMetadataFormValues,
+  const { control, handleSubmit, reset, formState: { isDirty, isValid } } =
+    useForm<MetadataFormInput, unknown, MetadataFormValues>({
+      mode: "all",
+      resolver: zodResolver(schema) as never,
+      defaultValues: emptyMetadataFormValues,
+    });
+
+  const submitDisabled = isUpdateSubmitDisabled({
+    isEditMode,
+    hasUnsavedChanges: isDirty,
+    isValid,
+    isPending: isSubmitting,
   });
 
   useEffect(() => {
@@ -99,7 +108,7 @@ export function MetadataForm({
               color="primary"
               className="min-w-32"
               isLoading={isSubmitting}
-              isDisabled={isSubmitting}
+              isDisabled={submitDisabled}
             >
               {buttons?.save ?? "Save"}
             </Button>
