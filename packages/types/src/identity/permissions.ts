@@ -1,46 +1,56 @@
 export type PermissionCode =
+  // calendar events permissions
   | "calendar_events.calendarevent.write_calendarevent"
+  // config permissions
   | "config.populationglobalvariables.read_populationglobalvariables"
   | "config.populationglobalvariables.write_populationglobalvariables"
+  // cms permissions
+  | "cms.feedback.read_feedback"
+  | "cms.feedback.export_feedback"
+  | "cms.feedback.write_feedback"
+  | "cms.contactus.write_contactus"
+  | "cms.policypage.write_policypage"
+  | "cms.platform.write_platform"
+  | "cms.socialmedia.write_socialmedia"
   | "cms.serviceinstruction.write_serviceinstruction"
   | "cms.faq.write_faq"
   | "cms.righttoaccessinformation.write_righttoaccessinformation"
-  | "cms.policypage.write_policypage"
-  | "cms.contactus.write_contactus"
-  | "cms.socialmedia.write_socialmedia"
   | "cms.helpcenter.write_helpcenter"
-  | "cms.platform.write_platform"
-  | "cms.feedback.read_feedback"
-  | "cms.feedback.write_feedback"
-  | "identity.user_role.write_user_role"
-  | "identity.user.read_user"
+  // identity permissions
   | "identity.role.read_role"
   | "identity.role.write_role"
-  | "identity.role_permission.write_role_permission"
   | "identity.permission.read_permission"
+  | "identity.user_role.write_user_role"
+  | "identity.role_permission.write_role_permission"
+  | "identity.user.read_user"
+  // content permissions
   | "content.contentnode.read_contentnode"
   | "content.contentnode.write_contentnode"
+  // kpi permissions
   | "kpi.kpi.read_kpi"
   | "kpi.kpi.write_kpi"
-  | "kpi.kpiwithtrends.write_kpiwithtrends"
   | "kpi.kpiwithtrends.read_kpiwithtrends"
-  | "superset_integration.chart.read_superset_chart"
+  | "kpi.kpiwithtrends.write_kpiwithtrends"
+  // superset integration permissions
   | "superset_integration.dataset.read_dataset"
   | "superset_integration.dataset.write_dataset"
   | "superset_integration.dashboard.read_dashboard"
   | "superset_integration.dashboard.write_dashboard"
+  // applications permissions
   | "applications.directorate.read_directorate"
   | "applications.directorate.write_directorate"
   | "applications.department.read_department"
   | "applications.department.write_department"
-  | "audit.auditlog.read_auditlog"
-  | "workflow.workflow.read_workflow"
-  | "workflow.workflowinstance.reopen_workflowinstance"
-  | "workflow.workflowinstance.read_workflowinstance"
-  | "workflow.workflowstepdeadlineconfig.write_workflowstepdeadlineconfig"
-  | "workflow.workflowstepdeadlineconfig.export_workflowstepdeadlineconfig"
   | "applications.external_entity_excel.read_externalentityexcelapplication"
   | "applications.external_entity_excel.write_externalentityexcelapplication"
+  // audit permissions
+  | "audit.auditlog.read_auditlog"
+  // workflow permissions
+  | "workflow.workflowinstance.read_workflowinstance"
+  | "workflow.workflowstepdeadlineconfig.write_workflowstepdeadlineconfig"
+  | "workflow.workflow.read_workflow"
+  | "workflow.workflowinstance.reopen_workflowinstance"
+  | "workflow.workflowstepdeadlineconfig.export_workflowstepdeadlineconfig"
 
   // ! ============= not done yet ==============
   | "cms.feedback.export_feedback";

@@ -64,8 +64,12 @@ export function ContentCardActions({
     const directSections = (rootNode.sections ||
       rootNode.children_hierarchy ||
       []) as Array<Record<string, unknown>>;
-    const directFolders = (rootNode.folders || []) as Array<Record<string, unknown>>;
-    const directDatasets = (rootNode.datasets || []) as Array<Record<string, unknown>>;
+    const directFolders = (rootNode.folders || []) as Array<
+      Record<string, unknown>
+    >;
+    const directDatasets = (rootNode.datasets || []) as Array<
+      Record<string, unknown>
+    >;
     const directDashboards = (rootNode.dashboards || []) as Array<
       Record<string, unknown>
     >;
@@ -113,30 +117,32 @@ export function ContentCardActions({
     return locale.user.topics.tabs.kpis;
   };
 
-  const deleteContent: React.ReactNode = childrenHeading &&
-    childrenToDelete.length ? (
-    <div className="flex flex-col gap-3">
-      <p>{baseDescription}</p>
-      <p className="text-sm font-medium text-default-500">{childrenHeading}</p>
-      <ul className="list-disc list-inside flex flex-col gap-1">
-        {childrenToDelete.map((child, idx) => {
-          return (
-            <li key={child.id ?? idx} className="text-sm">
-              {child.name}{" "}
-              <span className="text-xs text-default-500">
-                ({getChildTypeLabel(child.type)})
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-      {childrenDisclosureText && shouldShowChildrenDisclosure && (
-        <p className="text-xs text-default-500">{childrenDisclosureText}</p>
-      )}
-    </div>
-  ) : (
-    baseDescription
-  );
+  const deleteContent: React.ReactNode =
+    childrenHeading && childrenToDelete.length ? (
+      <div className="flex flex-col gap-3">
+        <p>{baseDescription}</p>
+        <p className="text-sm font-medium text-default-500">
+          {childrenHeading}
+        </p>
+        <ul className="list-disc list-inside flex flex-col gap-1">
+          {childrenToDelete.map((child, idx) => {
+            return (
+              <li key={child.id ?? idx} className="text-sm">
+                {child.name}{" "}
+                <span className="text-xs text-default-500">
+                  ({getChildTypeLabel(child.type)})
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+        {childrenDisclosureText && shouldShowChildrenDisclosure && (
+          <p className="text-xs text-default-500">{childrenDisclosureText}</p>
+        )}
+      </div>
+    ) : (
+      baseDescription
+    );
 
   const invalidateResourceQueries = async () => {
     const resourceKey = `Get${resourceType
@@ -184,7 +190,9 @@ export function ContentCardActions({
     }
 
     addToast({
-      title: response?.message,
+      title: response?.success
+        ? locale.toasts.SUCCEEDED
+        : locale.toasts.ERROR_OCCURRED,
       color: response?.success ? "success" : "danger",
     });
   };
