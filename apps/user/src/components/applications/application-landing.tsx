@@ -65,16 +65,19 @@ export function ApplicationLanding() {
 
   const content_type = SELECTED_TYPE_TO_CONTENT_TYPE[selectedType];
 
+  /** Fetch both pools on submitted & picked tabs so each list loads and tab badge counts stay in sync. */
+  const shouldFetchPools = selectedTab !== ApplicationsStatus.Inquiries;
+
   const { data: reviewPoolData, isPending: isReviewPoolPending } = useGetPool({
     variant: "review-pool",
     content_type,
-    enabled: selectedTab === ApplicationsStatus.AllApplications,
+    enabled: shouldFetchPools,
   });
 
   const { data: assignedPoolData, isPending: isAssignedPending } = useGetPool({
     variant: "assigned",
     content_type,
-    enabled: selectedTab === ApplicationsStatus.AllApplications,
+    enabled: shouldFetchPools,
   });
 
   const applicationStateForApi = useMemo((): "open" | "closed" | undefined => {
