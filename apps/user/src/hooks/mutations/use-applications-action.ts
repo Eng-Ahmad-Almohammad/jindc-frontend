@@ -31,6 +31,7 @@ export type ApplicationsActionBody = {
   output_text?: string;
   output_attachments?: File[];
   output_existing_attachments?: string[];
+  filled_excel_files?: File[];
 };
 
 export type UseApplicationsActionParams = {
@@ -42,6 +43,7 @@ export type UseApplicationsActionParams = {
   output_text?: string;
   output_attachments?: File[];
   output_existing_attachments?: string[];
+  filled_excel_files?: File[];
 };
 
 export function useApplicationsAction() {
@@ -58,11 +60,13 @@ export function useApplicationsAction() {
       output_text,
       output_attachments,
       output_existing_attachments,
+      filled_excel_files,
     }: UseApplicationsActionParams) => {
       const hasFiles = (output_attachments?.length ?? 0) > 0;
       const hasExisting = (output_existing_attachments?.length ?? 0) > 0;
+      const hasFilledExcelFiles = (filled_excel_files?.length ?? 0) > 0;
 
-      if (hasFiles || hasExisting) {
+      if (hasFiles || hasExisting || hasFilledExcelFiles) {
         const formData = new FormData();
         formData.append("action_id", action_id);
         if (notes !== undefined && notes !== "") formData.append("notes", notes);
@@ -84,6 +88,10 @@ export function useApplicationsAction() {
         }
         output_attachments?.forEach((file) => {
           formData.append("output_attachments", file);
+        });
+
+        filled_excel_files?.forEach((file) => {
+          formData.append("filled_excel_files", file);
         });
 
         const response = await apiPost<
@@ -109,6 +117,7 @@ export function useApplicationsAction() {
         body.department_id = department_id;
       if (output_text !== undefined && output_text !== "")
         body.output_text = output_text;
+      if (filled_excel_files?.length) body.filled_excel_files = filled_excel_files;
 
       const response = await apiPost<
         ReviewPoolAssignmentResponse,

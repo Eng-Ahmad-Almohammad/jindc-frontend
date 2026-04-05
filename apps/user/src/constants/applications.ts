@@ -17,13 +17,16 @@ export const SELECTED_TYPE_TO_CONTENT_TYPE: Record<
   kpiwithtrends: "kpiwithtrends",
   researcher_application: "researcher_application",
   request_data_application: "request_data_application",
+  external_entity_excel_application:
+    "external_entity_excel_application" as ReviewPoolContentType,
 };
 
 /** Some responses still use legacy display strings; pool filter uses snake_case keys. */
 const APPLICATION_TYPE_LEGACY_DISPLAY: Record<string, string> = {
   researcher_application: "researcherapplication",
   request_data_application: "requestdataapplication",
-};
+  external_entity_excel_application: "externalentityexcelapplication",
+  };
 
 export function matchesApplicationContentTypeFilter(
   contentTypeDisplay: string | undefined,

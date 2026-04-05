@@ -9,6 +9,10 @@ export const SERVICE_TYPE_LABELS = {
     name_en: "Request Data Application",
     name_ar: "طلب بيانات إحصائية",
   },
+  externalentityexcelapplication: {
+    name_en: "External Entity Excel Application",
+    name_ar: "نماذج الجهات الخارجية",
+  },
 } as const;
 
 export function getServiceTypeObject(type: string) {

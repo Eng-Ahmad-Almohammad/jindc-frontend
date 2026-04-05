@@ -8,6 +8,7 @@ import {
   Folder,
   LayoutDashboard,
   Pin,
+  Hammer,
 } from "lucide-react";
 import React from "react";
 
@@ -38,6 +39,9 @@ export function getApplicationTypeIcon(typeValue: string): React.ReactElement {
     case "request_data_application":
     case "requestdataapplication":
       return <Pin className={TAB_ICON_CLASS} />;
+    case "external_entity_excel_application":
+    case "externalentityexcelapplication":
+      return <Hammer className={TAB_ICON_CLASS} />;
     default:
       return <Pin className={TAB_ICON_CLASS} />;
   }
@@ -60,7 +64,7 @@ export function getPoolItemTypeIcon(item: ReviewPoolItem): React.ReactElement {
     case "researcherapplication":
     case "request_data_application":
     case "requestdataapplication":
-      return <ChartLine className={`${TYPE_ICON_CLASS} bg-green-3`} />;
+      return <Hammer className={`${TYPE_ICON_CLASS} bg-green-3`} />;
 
     default:
       return <ChartLine className={`${TYPE_ICON_CLASS} bg-green-3`} />;

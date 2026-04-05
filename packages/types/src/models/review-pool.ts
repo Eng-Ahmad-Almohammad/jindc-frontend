@@ -114,6 +114,14 @@ export type ContentDetail = {
   target_value?: number | string | null;
   gap?: number | string | null;
   classification?: string[] | null;
+  liaison_officer_role?: {
+    name_ar?: string | null;
+    name?: string | null;
+  };
+  directorate?: {
+    name_ar?: string | null;
+    name_en?: string | null;
+  };
   icon?: string;
   refresh_period?: string | null;
   positive_change_color?: string | null;
@@ -124,6 +132,7 @@ export type ContentDetail = {
   icon_color?: string | null;
   name_en?: string | null;
   name_ar?: string | null;
+  note?: string | null;
   topic_metadata?: TopicMetadata;
   placements?: ReviewPoolPlacement[];
   metadata?: SectionMetadata;
@@ -151,6 +160,14 @@ export type ContentDetail = {
   service_instruction_text_en?: string | null;
   directorate_name?: string | null;
   details?: string | null;
+  template_files?: [{
+    id?: string;
+    file?: string | null;
+  }];
+  filled_files?: [{
+    id?: string;
+    file?: string | null;
+  }];
 };
 
 export type DetailsWithContent = ReviewPoolItem & {

@@ -2,6 +2,7 @@
 import {
   Dashboard,
   Dataset,
+  ExternalExcel,
   Folder,
   KPIs,
   KPIsTrends,
@@ -15,7 +16,6 @@ import type {
   ReviewPoolAvailableAction,
   ReviewPoolItem,
 } from "@workspace/types";
-import { ClipboardCheck } from "lucide-react";
 import React from "react";
 import type { Control } from "react-hook-form";
 
@@ -26,7 +26,7 @@ export function TypeDetailsCard({
 }: {
   details: ReviewPoolItem;
   actions?: ReviewPoolAvailableAction[];
-  formControl?: Control<ApplicationNotesSchema>;
+  formControl: Control<ApplicationNotesSchema>;
 }) {
   const type = details?.content_type_display;
   if (type === "kpi") {
@@ -48,6 +48,8 @@ export function TypeDetailsCard({
     type === "researcher_application"
   ) {
     return <Service details={details} content_type_display={type} />;
+  } else if (type === "externalentityexcelapplication") {
+    return <ExternalExcel details={details} actions={actions} formControl={formControl} />;
   } else if (
     type === "requestdataapplication" ||
     type === "request_data_application"
@@ -74,10 +76,5 @@ export function TypeDetailsCard({
       />
     );
   }
-
-  return (
-    <h1 className="text-xl py-3 flex items-center gap-2">
-      <ClipboardCheck className="size-6" fill="white" /> {type}
-    </h1>
-  );
+  return null;
 }

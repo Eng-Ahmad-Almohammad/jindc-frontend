@@ -3,6 +3,8 @@
 import { useFollowTopic, useUnfollowTopic } from "@/hooks";
 import { Button, ButtonProps, addToast } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
+import { WebRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import { cn } from "@workspace/ui";
 import React, { useCallback, useEffect, useState } from "react";
@@ -26,6 +28,7 @@ export function FollowComponent({
   const { locale } = useI18n();
   const { followings } = locale.web.profile;
   const queryClient = useQueryClient();
+  const { push } = useCustomRouter();
   const { mutateAsync: followTopic, isPending: isFollowingPending } =
     useFollowTopic();
   const { mutateAsync: unfollowTopic, isPending: isUnfollowingPending } =
@@ -54,10 +57,7 @@ export function FollowComponent({
         addToast({ title: followings.unfollowSuccess, color: "success" });
         await queryClient.invalidateQueries({ queryKey: ["GetMyFollows"] });
       } else {
-        addToast({
-          title: response?.message ?? followings.unfollowError,
-          color: "danger",
-        });
+        push({ href: WebRoutes.LOGIN_PAGE });
       }
     } else {
       const response = await followTopic({ topicId });
@@ -66,11 +66,9 @@ export function FollowComponent({
         onFollowingChange?.(true);
         addToast({ title: followings.followSuccess, color: "success" });
         await queryClient.invalidateQueries({ queryKey: ["GetMyFollows"] });
-      } else {
-        addToast({
-          title: response?.message ?? followings.followError,
-          color: "danger",
-        });
+      } else  {
+        push({ href: WebRoutes.LOGIN_PAGE });
+        addToast({ title:  followings.followError, color: "danger" });
       }
     }
   }, [
@@ -81,6 +79,7 @@ export function FollowComponent({
     queryClient,
     followings,
     onFollowingChange,
+    push,
   ]);
 
   return (

@@ -48,27 +48,27 @@ export function ApplicationsList({
     );
   }
 
-  if (!poolItems?.length) {
-    return (
-      <div className="mt-4 flex min-h-[40vh] items-center justify-center">
-        <p className="text-sm text-default-500">{noDataMessage}</p>
-      </div>
-    );
-  }
+  const hasItems = (poolItems?.length ?? 0) > 0;
 
   return (
     <div>
-      <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {poolItems?.map((item) => (
-          <ApplicationCard
-            key={item.id}
-            item={item}
-            setSelectedItem={setSelectedItem}
-            setReopenItem={setReopenItem}
-            variant={variant}
-          />
-        ))}
-      </div>
+      {hasItems ? (
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {poolItems.map((item) => (
+            <ApplicationCard
+              key={item.id}
+              item={item}
+              setSelectedItem={setSelectedItem}
+              setReopenItem={setReopenItem}
+              variant={variant}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="mt-4 flex min-h-[40vh] items-center justify-center">
+          <p className="text-sm text-default-500">{noDataMessage}</p>
+        </div>
+      )}
 
       {selectedItem &&
         matchesApplicationContentTypeFilter(
