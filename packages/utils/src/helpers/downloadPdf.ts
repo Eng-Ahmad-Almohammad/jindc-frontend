@@ -18,6 +18,12 @@ export async function downloadPDF(
     scale: CAPTURE_SCALE,
     useCORS: true,
     backgroundColor: options?.backgroundColor,
+    onclone: (_clonedDoc: Document, clonedElement: HTMLElement) => {
+      clonedElement.querySelectorAll<HTMLElement>('[lang="ar"]').forEach((el) => {
+        el.style.letterSpacing = "0";
+        el.style.fontVariantLigatures = "normal";
+      });
+    },
   });
 
   const finalCanvas =
@@ -29,32 +35,66 @@ export async function downloadPDF(
         )
       : canvas;
 
-  const imgData = finalCanvas.toDataURL("image/png");
-
   const pdf = new jsPDF("p", "mm", "a4");
 
   const pdfWidth = pdf.internal.pageSize.getWidth();
   const pageHeight = pdf.internal.pageSize.getHeight();
-  const imgWidth = pdfWidth - 20;
-  const imgHeight = (finalCanvas.height * imgWidth) / finalCanvas.width;
+  const margin = 10;
+  const contentWidth = pdfWidth - margin * 2;
+  const contentHeightMm = pageHeight - margin * 2;
+
+  const imgHeightMm =
+    (finalCanvas.height * contentWidth) / finalCanvas.width;
 
   if (!options?.multiPage) {
-    pdf.addImage(imgData, "PNG", 10, 10, imgWidth, imgHeight);
+    const imgData = finalCanvas.toDataURL("image/png");
+    pdf.addImage(imgData, "PNG", margin, margin, contentWidth, imgHeightMm);
     pdf.save(filename);
     return;
   }
 
-  let heightLeft = imgHeight;
-  let position = 10;
+  /** Max canvas height per page so the scaled slice fits `contentHeightMm` (avoids repeating one full image with negative Y). */
+  const maxPxPerPage = Math.max(
+    1,
+    Math.floor((contentHeightMm * finalCanvas.height) / imgHeightMm),
+  );
 
-  pdf.addImage(imgData, "PNG", 10, position, imgWidth, imgHeight);
-  heightLeft -= pageHeight - 20;
+  let offsetY = 0;
+  let pageIndex = 0;
 
-  while (heightLeft > 0) {
-    position = heightLeft - imgHeight + 10;
-    pdf.addPage();
-    pdf.addImage(imgData, "PNG", 10, position, imgWidth, imgHeight);
-    heightLeft -= pageHeight - 20;
+  while (offsetY < finalCanvas.height) {
+    if (pageIndex > 0) {
+      pdf.addPage();
+    }
+
+    const slicePx = Math.min(maxPxPerPage, finalCanvas.height - offsetY);
+
+    const sliceCanvas = document.createElement("canvas");
+    sliceCanvas.width = finalCanvas.width;
+    sliceCanvas.height = slicePx;
+    const ctx = sliceCanvas.getContext("2d");
+    if (!ctx) {
+      break;
+    }
+
+    ctx.drawImage(
+      finalCanvas,
+      0,
+      offsetY,
+      finalCanvas.width,
+      slicePx,
+      0,
+      0,
+      finalCanvas.width,
+      slicePx,
+    );
+
+    const sliceImgData = sliceCanvas.toDataURL("image/png");
+    const sliceHeightMm = (slicePx / finalCanvas.height) * imgHeightMm;
+    pdf.addImage(sliceImgData, "PNG", margin, margin, contentWidth, sliceHeightMm);
+
+    offsetY += slicePx;
+    pageIndex += 1;
   }
 
   pdf.save(filename);

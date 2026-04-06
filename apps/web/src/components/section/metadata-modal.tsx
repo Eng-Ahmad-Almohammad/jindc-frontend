@@ -11,7 +11,7 @@ import {
 } from "@heroui/react";
 import { useGetTableMetadata } from "@/hooks";
 import { useI18n } from "@workspace/i18n";
-import { MetadataForm } from "@workspace/ui";
+import { MetadataPreview } from "@workspace/ui/metadata-preview";
 import { downloadPDF } from "@workspace/utils";
 import React, { RefObject, useMemo, useRef } from "react";
 import { mapTableMetadataToFormValues } from "@/hooks/helpers";
@@ -29,10 +29,10 @@ export function MetadataModal({
   ...props
 }: MetadataModalProps) {
   const { locale } = useI18n();
-  const { downloadPDFText, finishText, selectedTable } = locale.web.section;
+  const { downloadPDFText, finishText, selectedTable ,description} = locale.web.section;
   const pdfRef = useRef<HTMLDivElement>(null);
   const { MetadataTitle } = locale.web.section;
-  const { data: tableMetadataResponse } = useGetTableMetadata({
+  const { data: tableMetadataResponse, isPending } = useGetTableMetadata({
     folderId,
     enabled: !!folderId,
   });
@@ -74,28 +74,15 @@ export function MetadataModal({
                 <p className="text-base">{tableName}</p>
               </div>
 
-              <div>
-                <MetadataForm
-                  initialValues={metadataValues}
-                  isDisabled
-                  showSaveButton={false}
+              <div ref={pdfRef} className="space-y-4">
+                <h2 className="text-lg font-semibold">{description}</h2>
+              <MetadataPreview
+                  values={metadataValues}
+                  isLoading={isPending}
                 />
               </div>
 
-              <div className="fixed -left-[10000px] top-0 w-[1200px] bg-white p-6">
-                <div ref={pdfRef} className="space-y-4">
-                  <div className="border border-gray-300 rounded-md p-4">
-                    <p className="text-sm font-medium mb-2">{selectedTable}:</p>
-                    <p className="text-base">{tableName}</p>
-                  </div>
-                  <MetadataForm
-                    initialValues={metadataValues}
-                    isDisabled={false}
-                    showSaveButton={false}
-
-                  />
-                </div>
-              </div>
+             
             </ModalBody>
             <ModalFooter className="flex justify-between gap-2">
               <Button
