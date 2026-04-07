@@ -1,6 +1,6 @@
 "use client";
 
-import { useTopicProcess } from "@/hooks";
+import { useContentProcess } from "@/hooks";
 import {
   ContentSchema,
   FolderSchema,
@@ -96,7 +96,7 @@ export function ContentModal({
   parent?: string;
 }) {
   const { locale, lang } = useI18n();
-  const { mutateAsync, isPending } = useTopicProcess();
+  const { mutateAsync, isPending } = useContentProcess();
   const queryClient = useQueryClient();
 
   const { buttons } = locale.common.global;

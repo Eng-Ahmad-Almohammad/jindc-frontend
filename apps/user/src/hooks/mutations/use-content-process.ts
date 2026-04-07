@@ -9,7 +9,7 @@ import { useI18n } from "@workspace/i18n";
 import { Topic, TopicMetadata } from "@workspace/types";
 import { useParams } from "next/navigation";
 
-export function useTopicProcess() {
+export function useContentProcess() {
   const { lang } = useI18n();
   const { topicId, sectionId } = useParams();
 
