@@ -23,7 +23,7 @@ export const useGetSectionDashboards = ({
         endpoint: BackendEndpoints.GET_SECTION_DASHBOARDS,
         lang,
         params: {
-          section_id: sectionId,
+          node: sectionId,
         },
       });
 
