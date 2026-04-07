@@ -1,7 +1,11 @@
 "use client";
 
 import { ContentModal } from "@/components";
-import { useGetTreeRange, useSubmitToWorkflow, useTopicProcess } from "@/hooks";
+import {
+  useContentProcess,
+  useGetTreeRange,
+  useSubmitToWorkflow,
+} from "@/hooks";
 import { Button, Tooltip, addToast, useDisclosure } from "@heroui/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { localize, useI18n } from "@workspace/i18n";
@@ -22,7 +26,7 @@ export function ContentCardActions({
   const { lang, locale } = useI18n();
   const deleteDisclosure = useDisclosure();
   const editDisclosure = useDisclosure();
-  const { mutateAsync, isPending } = useTopicProcess();
+  const { mutateAsync, isPending } = useContentProcess();
   const { mutateAsync: submitToWorkflow, isPending: isSubmitting } =
     useSubmitToWorkflow();
   const queryClient = useQueryClient();

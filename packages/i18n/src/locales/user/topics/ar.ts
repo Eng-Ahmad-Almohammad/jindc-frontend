@@ -36,7 +36,7 @@ export const topicsAr = {
     name: "الاسم",
     description: "الوصف",
     icon: "الأيقونة",
-    sectionRoleMinistryPlanning: "تعييت كمؤشر وزارة التخطيط",
+    sectionRoleMinistryPlanning: "تعيين كمؤشر وزارة التخطيط",
     ministryPlanningIndicatorBadge: "مؤشر وزارة التخطيط",
   },
   chips: {
