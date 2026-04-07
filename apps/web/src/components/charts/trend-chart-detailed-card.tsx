@@ -121,11 +121,11 @@ export function TrendChartDetailedCard({
       }}
     >
       <CardBody className="p-2 sm:h-full flex flex-col">
-        <div className="grid grid-rows-[26px_auto] grid-cols-[28px_auto] items-start justify-start gap-x-2">
+        <div className="grid  grid-cols-[28px_auto] items-start justify-start gap-x-2">
           {LucideIcon && (
             <LucideIcon className="rounded-sm p-2 bg-green-2 text-white row-span-2 size-7 mt-1" />
           )}
-
+<div>
           <p className="text-start text-lg">{name}</p>
 
           <p className="text-start text-xs font-light flex items-center gap-1 mt-1">
@@ -133,12 +133,13 @@ export function TrendChartDetailedCard({
             <span>{"-"}</span>
             <span>{topicDetails?.data?.cached_year}</span>
           </p>
+          </div>
         </div>
 
         <div className="flex flex-col gap-1 mt-4">
           <p className="text-start text-lg">{description}</p>
 
-          <p className="flex items-end">
+          <p className="flex items-start">
             <span className="text-start text-3xl font-bold text-green-2">
               {topicDetails?.data?.cached_value != null
                 ? (() => {
