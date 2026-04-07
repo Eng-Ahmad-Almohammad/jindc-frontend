@@ -15,8 +15,9 @@ export const landingPageEn = {
     platforms: "Platforms",
     selectiveIndicators: "Products",
     statisticalServices: "Statistical Services",
-    inistryPlanningIndicators: "Economic Performance",
+    ministryPlanningIndicators: "Economic Performance",
   },
+  tabsSkeletonAriaLabel: "Loading tab navigation",
   banner: {
     title: "National Data Center",
     description:

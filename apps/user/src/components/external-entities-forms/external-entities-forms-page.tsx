@@ -37,7 +37,7 @@ export function ExternalEntitiesFormsPage() {
     () =>
       isAuthorized({
         permissions: [
-          "applications.external_entity_excel.write_externalentityexcelapplication",
+          "applications.external_entity_excel.read_externalentityexcelapplication",
         ],
         permissionsMatrix,
       }),

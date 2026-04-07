@@ -4,3 +4,4 @@ export type TabKey =
   | "platforms"
   | "selectiveIndicators"
   // | "statisticalServices";
+  | "ministryPlanningIndicators";

@@ -45,15 +45,20 @@ export function UpdateKpiForm({
   useEffect(() => {
     if (!selectedKpi || !isUpdateModalOpen) return;
 
+    const mapping = {
+      year: selectedKpi?.current_year || "",
+      quarter: selectedKpi?.current_quarter || "",
+    };
+
+    const periodic_duration: string = (
+      mapping[selectedKpi?.refresh_period as keyof typeof mapping] || ""
+    )?.toString();
+
     reset({
       previous_value: "",
       ...selectedKpi,
       placements: [],
-      periodic_duration: (
-        selectedKpi?.current_year ||
-        selectedKpi?.current_quarter ||
-        ""
-      )?.toString(),
+      periodic_duration,
     });
   }, [selectedKpi, isUpdateModalOpen, reset]);
 

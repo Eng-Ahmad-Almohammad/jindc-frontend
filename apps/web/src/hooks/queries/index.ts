@@ -1,4 +1,5 @@
 export * from "./use-get-kpis";
+export * from "./use-get-ministry-planning-indicator-section";
 export * from "./use-get-trends";
 export * from "./use-get-trend-charts";
 export * from "./use-get-topic-trend-details";

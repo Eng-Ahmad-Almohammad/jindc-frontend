@@ -34,6 +34,22 @@ export const auditLogsEn = {
     module: "Module",
     allModules: "All modules",
   },
+  /** Labels for `log.action` chip when the API returns these raw values. */
+  actionChips: {
+    roles_assigned_to_user: "Roles assigned to user",
+    released: "Released",
+    published: "Published",
+    assigned: "Assigned",
+    updated: "Updated",
+    step_completed: "Step completed",
+    submitted: "Submitted",
+    workflow_started: "Workflow started",
+    workflow_reopened: "Workflow reopened",
+    version_created: "Version created",
+    submitted_to_workflow: "Submitted to workflow",
+    created: "Created",
+    deleted: "Deleted",
+  },
   modules: {
     researcher_application: "Researcher application",
     request_data_applications: "Request data applications",
