@@ -163,22 +163,37 @@ export function ContentModal({
 
             const metadata = {
               icon: values.metadata.icon,
-              ...(resourceType === "section" &&
-              values?.metadata?.isMinistryPlanningIndicator
-                ? { section_role: "ministry_planning_indicators" }
-                : {}),
+              ...(resourceType === "section" && {
+                section_role: values?.metadata?.isMinistryPlanningIndicator
+                  ? "ministry_planning_indicators"
+                  : "standard",
+              }),
             };
 
             return { ...values, metadata };
           })();
 
+    const oldData =
+      resource?.id && resourceType === "section"
+        ? (buildContentModalDefaults({
+            resourceType,
+            resource,
+          }) as ContentSchema)
+        : undefined;
+
     const response = await mutateAsync({
       data,
+      oldData,
       resourceId: resource?.id || undefined,
       parent,
       resourceType,
       processType: resource?.id ? "update" : "create",
-      resourceMetadataId: resource?.topic_metadata?.id || undefined,
+      resourceMetadataId:
+        {
+          section: (resource as Section)?.section_metadata?.id || undefined,
+          topic: (resource as Topic)?.topic_metadata?.id || undefined,
+          folder: undefined,
+        }[resourceType] || undefined,
     });
 
     if (response?.success) {

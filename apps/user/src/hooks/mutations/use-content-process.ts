@@ -16,6 +16,7 @@ export function useContentProcess() {
   return useMutation({
     mutationFn: async ({
       data,
+      oldData,
       resourceId,
       resourceMetadataId,
       resourceType,
@@ -23,6 +24,7 @@ export function useContentProcess() {
       parent,
     }: {
       data: Partial<ContentSchema>;
+      oldData?: Partial<ContentSchema>;
       resourceId?: string;
       resourceMetadataId?: string;
       resourceType: "topic" | "section" | "folder";
@@ -73,6 +75,38 @@ export function useContentProcess() {
       };
 
       const endpointMetadataReplacements: Record<string, string> = {};
+
+      if (resourceType === "section" && processType === "update" && oldData) {
+        const old = oldData as ContentSchema;
+        const current = data as ContentSchema;
+
+        const onlyMetadataChanged =
+          old.name_ar === current.name_ar &&
+          old.name_en === current.name_en &&
+          old.description_ar === current.description_ar &&
+          old.description_en === current.description_en;
+
+        if (onlyMetadataChanged && data?.metadata) {
+          if (resourceMetadataId) {
+            endpointMetadataReplacements["METADATA_ID"] = resourceMetadataId;
+          }
+
+          const metadataResponse = await (
+            processType === "update" ? apiPatch : apiPost
+          )<TopicMetadata, TopicMetadata>({
+            baseUrl: BASE_BACKEND_API,
+            endpoint: endpointMetadata[processType],
+            lang,
+            body: data.metadata,
+            endpointReplacements: {
+              ...endpointReplacements,
+              ...endpointMetadataReplacements,
+            },
+          });
+
+          return metadataResponse;
+        }
+      }
 
       if (processType === "delete") {
         const response = await apiDelete<{ success: boolean }>({
