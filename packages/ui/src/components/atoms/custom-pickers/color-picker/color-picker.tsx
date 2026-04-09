@@ -1,11 +1,8 @@
 "use client";
 
 import { cn } from "@heroui/react";
-import {
-  ColorPicker,
-  ColorPickerProps as EmperorColorPickerProps,
-} from "@js-empire/emperor-ui";
-import React from "react";
+import type { ColorPickerProps as EmperorColorPickerProps } from "@js-empire/emperor-ui";
+import React, { type ComponentType, useEffect, useState } from "react";
 import { Control, Controller, FieldValues, Path } from "react-hook-form";
 
 type ColorPickerProps<T extends FieldValues> = Omit<
@@ -27,6 +24,17 @@ export function CustomColorPicker<T extends FieldValues>({
   inputType = "free",
   ...props
 }: ColorPickerProps<T>) {
+  const [ColorPicker, setColorPicker] =
+    useState<ComponentType<EmperorColorPickerProps> | null>(null);
+
+  useEffect(() => {
+    import("@js-empire/emperor-ui").then((mod) => {
+      setColorPicker(() => mod.ColorPicker);
+    });
+  }, []);
+
+  if (!ColorPicker) return null;
+
   return (
     <Controller
       control={control}

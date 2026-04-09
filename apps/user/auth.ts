@@ -77,28 +77,10 @@ export const { handlers, signOut, auth } = NextAuth({
 
       return { ...token, ...user };
     },
-    // called after the jwt function is finished
+    // Transfers JWT token data into the session object.
+    // Profile data is already stored in the token by the jwt callback above.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     session: async ({ session, token }: { session: any; token: any }) => {
-      const userResponse = await apiGet<AuthUser>({
-        baseUrl: BASE_BACKEND_API,
-        endpoint: BackendEndpoints.GET_CURRENT_USER_PROFILE,
-        lang: LangKey.ENGLISH,
-      });
-
-      if (userResponse?.data) {
-        const { roles, effective_permissions, ...rest } = userResponse?.data;
-
-        return {
-          ...session,
-          user: {
-            ...session.user,
-            ...token,
-            ...rest,
-          },
-        };
-      }
-
       return {
         ...session,
         user: {

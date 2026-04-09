@@ -8,6 +8,7 @@ export const auditLogsAr = {
   sections: {
     dataBefore: "البيانات قبل",
     dataAfter: "البيانات بعد",
+    additionalData: "بيانات إضافية",
   },
   fields: {
     timestamp: "الوقت",

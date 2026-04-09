@@ -24,6 +24,13 @@ const nextConfig = {
     serverActions: {
       bodySizeLimit: "20mb",
     },
+    optimizePackageImports: [
+      "@workspace/ui",
+      "@workspace/hooks",
+      "@workspace/utils",
+      "@workspace/constants",
+      "@js-empire/emperor-ui",
+    ],
   },
   async redirects() {
     return [

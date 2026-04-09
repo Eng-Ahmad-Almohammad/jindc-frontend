@@ -8,6 +8,19 @@ import { SessionProvider } from "next-auth/react";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import React, { Fragment } from "react";
 
+if (typeof window !== "undefined" && process.env.NODE_ENV === "development") {
+  const orig = console.error;
+  console.error = (...args: unknown[]) => {
+    if (
+      typeof args[0] === "string" &&
+      args[0].includes("Encountered a script tag")
+    ) {
+      return;
+    }
+    orig.apply(console, args);
+  };
+}
+
 import { SessionInactivityHandler } from "./session-inactivity-handler";
 import { TanStackProvider } from "./tanstack-provider";
 
