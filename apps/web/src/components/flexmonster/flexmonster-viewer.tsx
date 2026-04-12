@@ -9,7 +9,24 @@ import dynamic from "next/dynamic";
 import { useParams } from "next/navigation";
 import React from "react";
 
+
+
 import { FlexmonsterThemeLoader } from "./flexmonster-theme-loader";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 const FlexmonsterWrapper = dynamic(() => import("./flexmonster-wrapper"), {
   ssr: false,
@@ -54,7 +71,7 @@ export function FlexmonsterViewer() {
         <FlexmonsterWrapper
           key={theme}
           toolbar={true}
-          licenseKey="Z744-XB794Z-6N5N69-3Y5105"
+          licenseKey="Z7C1-XJ061T-5F6908-1S534D-4N6I6D-2H3O38-580E14-6T5Z6I-5L0T2G-5I4I4Z-4S39"
           global={{
             localization:
               lang === "ar" ? "/flexmonster-ar.json" : "/flexmonster-en.json",
