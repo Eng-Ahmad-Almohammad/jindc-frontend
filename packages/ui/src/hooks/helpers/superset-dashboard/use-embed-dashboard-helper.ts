@@ -31,6 +31,25 @@ export function useEmbedDashboardHelper({
     refetch: refetchToken,
   } = useGenerateSupersetEmbedToken({ dashboardId, BASE_BACKEND_API });
 
+  useEffect(() => {
+    isEmbeddedRef.current = false;
+    hasReceivedFirstResizeRef.current = false;
+    setIsEmbedding(false);
+    setIsEmbedded(false);
+    setIsDashboardReady(false);
+    setEmbedError(null);
+
+    if (refreshTimeoutRef.current) {
+      clearTimeout(refreshTimeoutRef.current);
+      refreshTimeoutRef.current = null;
+    }
+
+    const container = document.getElementById(finalContainerId);
+    if (container) {
+      container.innerHTML = "";
+    }
+  }, [dashboardId, finalContainerId]);
+
   const refetchWithGap = useCallback(async () => {
     const now = Date.now();
     const elapsed = now - lastRefetchAtRef.current;
