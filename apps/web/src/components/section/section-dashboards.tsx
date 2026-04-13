@@ -45,7 +45,16 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
   }, [sectionId]);
 
   useEffect(() => {
-    if (items?.length && !selectedDashboardId && items?.[0]?.id) {
+    if (!items.length) {
+      setSelectedDashboardId(null);
+      return;
+    }
+
+    const hasSelectedDashboard = items.some(
+      ({ id }) => id && id === selectedDashboardId,
+    );
+
+    if (!hasSelectedDashboard && items[0]?.id) {
       setSelectedDashboardId(items[0].id);
     }
   }, [items, selectedDashboardId]);
@@ -121,6 +130,7 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
 
             {selectedDashboardId ? (
               <EmbedDashboard
+                key={selectedDashboardId}
                 dashboardId={selectedDashboardId}
                 BASE_BACKEND_API={BASE_BACKEND_API}
               />
