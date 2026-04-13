@@ -4,10 +4,14 @@ import { useCreateKingdomClock } from "@/hooks/mutations";
 import { useGetClockKingdom } from "@/hooks/queries";
 import { ClockKingdomSchema, clockKingdomSchema } from "@/schemas";
 import { useAuthStore } from "@/stores";
-import { Button, addToast } from "@heroui/react";
+import { Button, addToast, useDisclosure } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
-import { CustomInput, UnauthorizedAlert } from "@workspace/ui";
+import {
+  ConfirmationModal,
+  CustomInput,
+  UnauthorizedAlert,
+} from "@workspace/ui";
 import { isUpdateSubmitDisabled } from "@workspace/utils";
 import React, { useEffect, useMemo } from "react";
 import { Path, SubmitHandler, useForm } from "react-hook-form";
@@ -29,10 +33,12 @@ export function ClockLanding() {
     nonJordanianNumber,
     jordanianGrowthRate,
     nonJordanianGrowthRate,
+    saveConfirmation,
   } = locale.user.clockManagement.kingdom;
 
   const { save } = locale.common.global.buttons;
   const { data: clockKingdom } = useGetClockKingdom();
+  const saveConfirmDisclosure = useDisclosure();
 
   const clockKingdomData = clockKingdom?.data?.[0];
 
@@ -194,6 +200,7 @@ export function ClockLanding() {
         color: "success",
       });
       reset(data);
+      saveConfirmDisclosure.onClose();
     } else {
       addToast({
         title: response.message,
@@ -214,7 +221,7 @@ export function ClockLanding() {
 
       <section>
         <form
-          onSubmit={handleSubmit(onSubmit)}
+          onSubmit={(e) => e.preventDefault()}
           className="grid grid-cols-1 md:grid-cols-2 gap-6"
         >
           {inputsData.map((input) => (
@@ -232,16 +239,37 @@ export function ClockLanding() {
             <div className="col-span-full flex justify-end">
               <Button
                 className="my-5"
-                type="submit"
+                type="button"
                 color="primary"
                 isLoading={isPending}
                 isDisabled={saveDisabled}
+                onPress={saveConfirmDisclosure.onOpen}
               >
                 {save}
               </Button>
             </div>
           )}
         </form>
+
+        {canEditGlobalClock && (
+          <ConfirmationModal
+            title={saveConfirmation.title}
+            content={saveConfirmation.message}
+            isOpen={saveConfirmDisclosure.isOpen}
+            onOpenChange={saveConfirmDisclosure.onOpenChange}
+            confirmBtn={{
+              onPress: () => void handleSubmit(onSubmit)(),
+              isLoading: isPending,
+              isDisabled: isPending,
+              disabled: isPending,
+            }}
+            declineBtn={{
+              onPress: saveConfirmDisclosure.onClose,
+              isDisabled: isPending,
+              disabled: isPending,
+            }}
+          />
+        )}
       </section>
     </div>
   );

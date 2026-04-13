@@ -17,8 +17,27 @@ export function SearchResultCard({
 
   const { sourceLabels } = locale.common.global.search.searchPage;
 
-  const { title, name, description, LucideIcon, diff, unit, chipText } =
+  const { title, name, description, LucideIcon, kpiValueDisplay, unit, chipText } =
     useMemo(() => {
+      const raw = searchObject?.current_value;
+      const hasValue =
+        raw != null && String(raw).trim() !== "" && !Number.isNaN(parseFloat(String(raw)));
+      const kpiValueDisplay = !hasValue
+        ? "-"
+        : (() => {
+            const value = parseFloat(String(raw));
+            const rounded = Math.round(value * 100) / 100;
+            return rounded % 1 === 0
+              ? rounded.toLocaleString(undefined, {
+                  minimumFractionDigits: 0,
+                  maximumFractionDigits: 0,
+                })
+              : rounded.toLocaleString(undefined, {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                });
+          })();
+
       return {
         title: localize({ key: "title", lang, object: searchObject }),
         name: localize({ key: "name", lang, object: searchObject }),
@@ -29,9 +48,7 @@ export function SearchResultCard({
         }),
         unit: localize({ key: "unit", lang, object: searchObject }),
         LucideIcon: getLucideIconComponent(searchObject?.icon || "") || null,
-        diff:
-          Number(searchObject?.current_value || 0) -
-          Number(searchObject?.previous_value || 0),
+        kpiValueDisplay,
         chipText:
           searchObject?.source === "content_nodes"
             ? sourceLabels[searchObject?.type as keyof typeof sourceLabels]
@@ -77,18 +94,8 @@ export function SearchResultCard({
 
         {searchObject?.type === "kpi" && (
           <p className="flex items-end gap-2 p-2">
-            <span
-              className="text-4xl font-bold"
-              style={{
-                color:
-                  diff > 0
-                    ? searchObject?.positive_change_color
-                    : diff < 0
-                      ? searchObject?.negative_change_color
-                      : "black",
-              }}
-            >
-              {diff}
+            <span className="text-4xl font-bold text-black-1 dark:text-gray-6">
+              {kpiValueDisplay}
             </span>
             <span className="text">{unit}</span>
           </p>
