@@ -2,14 +2,15 @@
 
 import { useGetTreeRange } from "@/hooks";
 import { WebRoutes } from "@workspace/constants";
+import { useCustomRouter } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
 import { Topic } from "@workspace/types";
-import { MultilingualLink } from "@workspace/ui";
 import React from "react";
 
 export function MainTopicsContent() {
   const { data } = useGetTreeRange({ from: 1, to: 2 });
   const { lang, locale } = useI18n();
+  const { push } = useCustomRouter();
 
   const topics = (Array.isArray(data?.data) ? data?.data : []) as Topic[];
 
@@ -24,53 +25,71 @@ export function MainTopicsContent() {
 
         return (
           <div key={id} className="flex flex-col gap-3 text-lg">
-            <MultilingualLink
-              lang={lang}
-              href={WebRoutes.TOPIC_PAGE.replace("TOPIC_ID", topicId || "")}
-              className="font-bold transition-colors rounded px-2 py-1 -mx-2 -my-1 hover:underline"
-              preserveParams={false}
+            <button
+              type="button"
+              className="text-start cursor-pointer font-bold transition-colors rounded px-2 py-1 -mx-2 -my-1 hover:underline"
+              onClick={() =>
+                push({
+                  href: WebRoutes.TOPIC_PAGE.replace("TOPIC_ID", topicId || ""),
+                  options: {
+                    preserveParams: false,
+                  },
+                })
+              }
             >
               {localize({
                 object: topic,
                 lang,
                 key: "name",
               })}
-            </MultilingualLink>
+            </button>
 
             <ul className="flex flex-col gap-2">
               {displayedSections?.map(({ id: sectionId, ...section }) => (
                 <li key={sectionId}>
-                  <MultilingualLink
-                    lang={lang}
-                    preserveParams={false}
-                    href={WebRoutes.SECTION_PAGE.replace(
-                      "TOPIC_ID",
-                      topicId || "",
-                    ).replace("SECTION_ID", sectionId || "")}
-                    className="opacity-80 hover:underline transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block"
+                  <button
+                    type="button"
+                    className="text-start cursor-pointer opacity-80 hover:underline transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block"
+                    onClick={() =>
+                      push({
+                        href: WebRoutes.SECTION_PAGE.replace(
+                          "TOPIC_ID",
+                          topicId || "",
+                        ).replace("SECTION_ID", sectionId || ""),
+                        options: {
+                          preserveParams: false,
+                        },
+                      })
+                    }
                   >
                     {localize({
                       object: section,
                       lang,
                       key: "name",
                     })}
-                  </MultilingualLink>
+                  </button>
                 </li>
               ))}
 
               {hasMoreSections && (
                 <li>
-                  <MultilingualLink
-                    lang={lang}
-                    href={WebRoutes.TOPIC_PAGE.replace(
-                      "TOPIC_ID",
-                      topicId || "",
-                    )}
+                  <button
+                    type="button"
                     className="opacity-80 hover:underline transition-colors rounded px-2 py-1 -mx-2 -my-1 inline-block text-green-2 font-medium"
-                    preserveParams={false}
+                    onClick={() =>
+                      push({
+                        href: WebRoutes.TOPIC_PAGE.replace(
+                          "TOPIC_ID",
+                          topicId || "",
+                        ),
+                        options: {
+                          preserveParams: false,
+                        },
+                      })
+                    }
                   >
                     {locale.common.global.buttons.showMore}
-                  </MultilingualLink>
+                  </button>
                 </li>
               )}
             </ul>

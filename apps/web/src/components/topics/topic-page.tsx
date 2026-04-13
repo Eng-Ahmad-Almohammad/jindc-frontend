@@ -98,7 +98,10 @@ export function TopicPage({ topic }: { topic?: Topic | null }) {
 
         <KpisCarousel place="topic" />
 
-        <SectionsSlider topicId={topic?.id || ""} />
+        <SectionsSlider
+          topicId={topic?.id || ""}
+          sections={topic?.sections || topic?.children_hierarchy || []}
+        />
       </section>
     </div>
   );

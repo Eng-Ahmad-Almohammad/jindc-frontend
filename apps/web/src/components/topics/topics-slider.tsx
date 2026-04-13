@@ -74,6 +74,9 @@ export function TopicsSlider({
           if (selectedTopicId) {
             push({
               href: WebRoutes.TOPIC_PAGE?.replace("TOPIC_ID", selectedTopicId),
+              options: {
+                preserveParams: false,
+              },
             });
           }
         }}
