@@ -5,10 +5,16 @@ import { Button } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { WindowSize, useCustomRouter, useWindowSize } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
-import { Topic } from "@workspace/types";
-import React, { useEffect, useState } from "react";
+import { Section, Topic } from "@workspace/types";
+import React, { useEffect, useMemo, useState } from "react";
 
-export function SectionsSlider({ topicId }: { topicId: string }) {
+export function SectionsSlider({
+  topicId,
+  sections = [],
+}: {
+  topicId: string;
+  sections?: Section[];
+}) {
   const { locale } = useI18n();
 
   const { data: resources, isLoading } = useGetTreeRange({
@@ -21,6 +27,14 @@ export function SectionsSlider({ topicId }: { topicId: string }) {
   const { push } = useCustomRouter();
 
   const topic = resources?.data as Topic;
+  const resolvedSections = useMemo(
+    () => (sections.length ? sections : topic?.sections || []),
+    [sections, topic?.sections],
+  );
+  const sectionIdsKey = useMemo(
+    () => resolvedSections.map(({ id }) => id || "").join("|"),
+    [resolvedSections],
+  );
 
   const { subTopics } = locale.web.mainTopics;
   const { buttons } = locale.common.global;
@@ -35,33 +49,38 @@ export function SectionsSlider({ topicId }: { topicId: string }) {
   };
 
   useEffect(() => {
-    const topicId = topic?.sections?.[0]?.id;
+    const firstSectionId = resolvedSections[0]?.id || null;
 
-    if (topicId) {
-      setSelectedSectionId(topicId || null);
-    }
-  }, [topic]);
+    setSelectedSectionId((currentSectionId) => {
+      if (
+        currentSectionId &&
+        resolvedSections.some(({ id }) => id === currentSectionId)
+      ) {
+        return currentSectionId;
+      }
+
+      return firstSectionId;
+    });
+  }, [topicId, resolvedSections, sectionIdsKey]);
 
   return (
     <section className="w-full flex flex-col gap-4 pt-5 pb-10">
       <ContentsSlider
-        resources={topic?.sections || []}
+        resources={resolvedSections}
         selectedKey={selectedSectionId}
         setSelectedKey={setSelectedSectionId}
         visibleSlides={visibleSlides}
         currentScreen={currentScreen}
         title={subTopics}
-        isLoading={isLoading}
+        isLoading={!resolvedSections.length && isLoading}
       />
-      {!!topic?.sections?.length && topic?.sections?.length > 0 && (
-         <TrendChartsListings
-        resourceId={selectedSectionId || undefined}
-        place="topic"
-        placeId={topicId}
-      />
+      {!!resolvedSections.length && (
+        <TrendChartsListings
+          resourceId={selectedSectionId || undefined}
+          place="topic"
+          placeId={topicId}
+        />
       )}
-
-    
 
       {selectedSectionId && (
         <Button
@@ -74,6 +93,9 @@ export function SectionsSlider({ topicId }: { topicId: string }) {
                 "SECTION_ID",
                 selectedSectionId || "",
               ),
+              options: {
+                preserveParams: false,
+              },
             });
           }}
         >
