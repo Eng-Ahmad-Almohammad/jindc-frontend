@@ -6,21 +6,19 @@ import {
   Overview,
   SectionDashboards,
   TopicHero,
-  TrendChartsListings,
 } from "@/components";
 import { WebRoutes } from "@workspace/constants";
 import { Lang, localize, useI18n } from "@workspace/i18n";
 import { Folder, Section, Topic } from "@workspace/types";
-import { BreadcrumbsComponent, WebTitle } from "@workspace/ui";
+import { BreadcrumbsComponent } from "@workspace/ui";
 import { useParams } from "next/navigation";
 import React from "react";
 
 export function SectionContent({ data }: { data?: Section | null }) {
   const { lang, locale } = useI18n();
-  const { sectionId, topicId } = useParams();
+  const { sectionId } = useParams();
 
   const { home } = locale.common.global.breadcrumbs;
-  const { trendingKpisTitle } = locale.web.section;
 
   const bannerTitle =
     localize({
@@ -91,7 +89,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
 
         <KpisCarousel place="section" />
 
-        {(data?.id || sectionId) && (topicId || parentId) ? (
+        {/* {(data?.id || sectionId) && (topicId || parentId) ? (
           <div className="flex w-full flex-col gap-2">
             <WebTitle title={trendingKpisTitle} />
             <TrendChartsListings
@@ -100,7 +98,7 @@ export function SectionContent({ data }: { data?: Section | null }) {
               placeId={(topicId as string) || parentId}
             />
           </div>
-        ) : null}
+        ) : null} */}
 
         <SectionDashboards sectionId={(sectionId as string) || ""} />
 

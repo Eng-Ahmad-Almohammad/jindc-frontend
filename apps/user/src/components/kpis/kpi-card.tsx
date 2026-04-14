@@ -16,7 +16,7 @@ import { localize, useI18n } from "@workspace/i18n";
 import { KPI } from "@workspace/types";
 import { WorkflowStatusChip, cn } from "@workspace/ui";
 import { getLucideIconComponent } from "@workspace/utils";
-import { TrendingDown, TrendingUp } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import React, { useMemo } from "react";
 
 export function KPICard({
@@ -58,27 +58,27 @@ export function KPICard({
     };
   }, [kpi, lang]);
 
-  const { valueDiff, valueDiffPercentage, valueDiffColor } = useMemo(() => {
-    const valueDiff =
-      Number(kpi?.current_value || 0) - Number(kpi?.previous_value || 0) + 10;
+  const { change, changeColor, hasChangeValue, isPositive } = useMemo(() => {
+    const currentValue = kpi?.current_value ? parseFloat(kpi.current_value) : 0;
+    const previousValue = kpi?.previous_value
+      ? parseFloat(kpi.previous_value)
+      : null;
 
-    const previousValue = Number(kpi?.previous_value || 0);
-    const calculatedPercentage =
-      previousValue === 0 ? 0 : (valueDiff / previousValue) * 100;
-    const valueDiffPercentage = !isFinite(calculatedPercentage)
-      ? 0
-      : calculatedPercentage;
+    let change: number | null = null;
+    if (previousValue !== null) {
+      change = currentValue - previousValue;
+    }
 
-    const valueDiffColor =
-      (valueDiff > 0
-        ? kpi?.positive_change_color
-        : kpi?.negative_change_color) || "gray";
+    const hasChangeValue = change !== null;
+    const isPositive = change !== null && change >= 0;
 
-    return {
-      valueDiff,
-      valueDiffPercentage,
-      valueDiffColor,
-    };
+    const changeColor = hasChangeValue
+      ? isPositive
+        ? kpi?.positive_change_color || "#16a34a"
+        : kpi?.negative_change_color || "#dc2626"
+      : "#6b7280";
+
+    return { change, changeColor, hasChangeValue, isPositive };
   }, [kpi]);
 
   const LucideIcon = getLucideIconComponent(kpi?.icon || "") || null;
@@ -123,20 +123,23 @@ export function KPICard({
               variant="bordered"
               className="flex items-center gap-1"
               style={{
-                color: valueDiffColor,
-                backgroundColor: valueDiffColor + "30",
-                border: `1px solid ${valueDiffColor}`,
+                color: changeColor,
+                backgroundColor: `${changeColor}20`,
+                border: `1px solid ${changeColor}`,
               }}
               endContent={
-                valueDiff > 0 ? (
-                  <TrendingUp className="size-3" />
-                ) : (
-                  <TrendingDown className="size-3" />
-                )
+                <ArrowUp
+                  className={cn(
+                    "size-3",
+                    hasChangeValue && !isPositive && "rotate-180",
+                  )}
+                />
               }
             >
-              <span>{valueDiffPercentage.toFixed(2)?.toLocaleString()}</span>
-              <span>{"%"}</span>
+              <span>
+                {hasChangeValue && isPositive ? "+" : ""}
+                {hasChangeValue ? change?.toLocaleString() : "-"}
+              </span>
             </Chip>
           )}
         </div>
