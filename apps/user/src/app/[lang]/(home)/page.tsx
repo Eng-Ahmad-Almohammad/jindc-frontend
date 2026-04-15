@@ -1,3 +1,5 @@
+"use client";
+
 import { HomePage } from "@/components";
 import React from "react";
 
