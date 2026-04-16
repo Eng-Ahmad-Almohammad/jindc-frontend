@@ -18,8 +18,25 @@ import { EventFormContent, useCalendarContext } from "@workspace/ui";
 import { normalizeDate } from "@workspace/utils";
 import { UploadCloud } from "lucide-react";
 import React from "react";
-import { Control, UseFormWatch, useForm } from "react-hook-form";
-import { UseFormSetValue } from "react-hook-form";
+import {
+  Control,
+  UseFormSetValue,
+  UseFormWatch,
+  useForm,
+} from "react-hook-form";
+
+const CREATE_EVENT_FORM_DEFAULTS: EventSchema = {
+  name_ar: "",
+  name_en: "",
+  description_ar: "",
+  description_en: "",
+  place_ar: "",
+  place_en: "",
+  topic: "",
+  section: null,
+  recurrence: "no_repeat",
+  event_color: "#10b981",
+};
 
 export function CreateEventComponent() {
   const { locale } = useI18n();
@@ -40,14 +57,12 @@ export function CreateEventComponent() {
 
   const { uploader } = locale.common.calender;
 
-  const { control, handleSubmit, setValue, watch, reset } = useForm({
-    mode: "all",
-    resolver: zodResolver(eventSchema({ locale })),
-    defaultValues: {
-      recurrence: "no_repeat",
-      event_color: "#10b981",
-    },
-  });
+  const { control, handleSubmit, setValue, watch, reset, clearErrors } =
+    useForm({
+      mode: "all",
+      resolver: zodResolver(eventSchema({ locale })),
+      defaultValues: CREATE_EVENT_FORM_DEFAULTS,
+    });
 
   const { data: topics } = useGetTopics({
     BASE_BACKEND_API: baseBackendApi,
@@ -75,10 +90,16 @@ export function CreateEventComponent() {
     ),
   });
 
-  const handleClose = () => {
-    reset();
+  const resetCreateEventForm = () => {
+    reset(CREATE_EVENT_FORM_DEFAULTS);
+    clearErrors();
     uploaderProps.setFiles([]);
+  };
+
+  const handleClose = () => {
+    resetCreateEventForm();
     setIsAddEventModalOpen(false);
+    setSelectedDateForAdd("");
   };
 
   const onSubmit = async (data: EventSchema) => {
@@ -120,10 +141,9 @@ export function CreateEventComponent() {
         await queryClient.invalidateQueries({ queryKey: ["GetEvents"] });
       }, 500);
 
-      reset();
-
-      uploaderProps.setFiles([]);
+      resetCreateEventForm();
       setIsAddEventModalOpen(false);
+      setSelectedDateForAdd("");
 
       const createdEvent =
         ((response.data ?? response.results) as CalendarEvent | null) ?? null;
@@ -151,6 +171,7 @@ export function CreateEventComponent() {
       isOpen={isAddEventModalOpen}
       onOpenChange={(open) => {
         if (!open) {
+          resetCreateEventForm();
           setIsAddEventModalOpen(false);
           setSelectedDateForAdd("");
         }

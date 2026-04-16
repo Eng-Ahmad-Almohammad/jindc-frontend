@@ -29,7 +29,7 @@ export function useCustomRouter() {
 
   const push = ({
     href,
-    options,
+    options = { preserveParams: true },
     event,
   }: {
     href: string;
