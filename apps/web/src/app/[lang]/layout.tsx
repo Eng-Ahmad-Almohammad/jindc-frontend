@@ -1,7 +1,7 @@
 import { setLangCookieAction } from "@/actions";
 import { Footer, Header } from "@/components";
 import { Providers } from "@/providers";
-import { PortalId } from "@workspace/constants";
+import { LayoutDomId, PortalId } from "@workspace/constants";
 import { LayoutCustomProps } from "@workspace/types";
 import { cn } from "@workspace/ui";
 import { Metadata } from "next";
@@ -54,8 +54,10 @@ export default async function RootLayout({
           <div id={PortalId.SEARCH_SUGGESTIONS_BOX_OVERLAY} />
 
           <Header />
-          {children}
-          <Footer />
+          <div id={LayoutDomId.FONT_SCALABLE_ROOT} className="w-full min-w-0">
+            {children}
+            <Footer />
+          </div>
         </Providers>
       </body>
     </html>
