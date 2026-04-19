@@ -29,8 +29,6 @@ function isFontScaleBaseline(scale: number): boolean {
 }
 
 function ScaleMultiplierBadge({ label }: { label: string }) {
-  return null;
-
   return (
     <span
       aria-hidden
