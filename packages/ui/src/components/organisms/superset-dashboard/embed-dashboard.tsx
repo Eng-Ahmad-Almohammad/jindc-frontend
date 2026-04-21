@@ -33,7 +33,7 @@ export function EmbedDashboard({
 
   if (tokenLoading) {
     return (
-      <div className="w-full bg-gray-4 rounded-2xl p-6 z-50">
+      <div className="w-full bg-gray-4 rounded-2xl p-6 z-50 dark:bg-transparent">
         <Skeleton className="w-full" style={{ height }} />
       </div>
     );
@@ -41,7 +41,7 @@ export function EmbedDashboard({
 
   if (tokenError) {
     return (
-      <div className="w-full bg-gray-4 rounded-2xl p-6 z-50">
+      <div className="w-full bg-gray-4 rounded-2xl p-6 z-50 dark:bg-transparent">
         <div className="flex items-center gap-2 text-red-600">
           <AlertCircle className="h-5 w-5" />
           <p className="text-sm">{dashboardLoadError}</p>
@@ -59,10 +59,10 @@ export function EmbedDashboard({
   }
 
   return (
-    <div className="w-full bg-gray-4 rounded-2xl p-6 z-50">
+    <div className="w-full bg-gray-4 rounded-2xl p-6 z-50 dark:bg-transparent">
       <div className="relative" style={{ minHeight: height }}>
         {embedError && (
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-4 z-10 rounded-lg">
+          <div className="absolute inset-0 flex items-center justify-center bg-gray-4 z-10 rounded-lg dark:bg-transparent">
             <div className="text-center p-4">
               <AlertCircle className="mx-auto h-8 w-8 text-red-500 mb-2" />
               <p className="text-red-700 text-sm">{embedError}</p>
@@ -79,7 +79,7 @@ export function EmbedDashboard({
         />
 
         {(isEmbedding || !isDashboardReady) && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-4 z-10 rounded-lg">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-4 z-10 rounded-lg dark:bg-transparent">
             <Spinner color="primary" size="lg" className="mb-3" />
             <p className="text-gray-600 text-sm">{loadingDashboard}</p>
           </div>
