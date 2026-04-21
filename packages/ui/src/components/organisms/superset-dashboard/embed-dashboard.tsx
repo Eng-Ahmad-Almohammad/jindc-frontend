@@ -33,7 +33,7 @@ export function EmbedDashboard({
 
   if (tokenLoading) {
     return (
-      <div className="w-full bg-gray-4 rounded-2xl p-6 z-50">
+      <div className="w-full bg-gray-4 rounded-2xl p-6 z-50 dark:bg-transparent">
         <Skeleton className="w-full" style={{ height }} />
       </div>
     );
@@ -41,7 +41,7 @@ export function EmbedDashboard({
 
   if (tokenError) {
     return (
-      <div className="w-full bg-gray-4 rounded-2xl p-6 z-50">
+      <div className="w-full bg-gray-4 rounded-2xl p-6 z-50 dark:bg-transparent">
         <div className="flex items-center gap-2 text-red-600">
           <AlertCircle className="h-5 w-5" />
           <p className="text-sm">{dashboardLoadError}</p>
@@ -59,7 +59,7 @@ export function EmbedDashboard({
   }
 
   return (
-    <div className="w-full bg-gray-4 rounded-2xl p-6 z-50">
+    <div className="w-full bg-gray-4 rounded-2xl p-6 z-50 dark:bg-transparent">
       <div className="relative" style={{ minHeight: height }}>
         {embedError && (
           <div className="absolute inset-0 flex items-center justify-center bg-gray-4 z-10 rounded-lg">

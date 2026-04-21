@@ -60,7 +60,7 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
   }, [items, selectedDashboardId]);
 
   return (
-    <div className="bg-gray-4 rounded-lg py-5 w-full">
+    <div className="bg-gray-4 rounded-lg py-5 w-full dark:bg-transparent">
       <WebTitle title={dashboardTitle} />
 
       <section className="w-full flex flex-col gap-4">
