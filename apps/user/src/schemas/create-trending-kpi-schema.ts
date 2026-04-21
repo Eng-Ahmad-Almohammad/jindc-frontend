@@ -91,13 +91,13 @@ export const createTrendingKPISchema = ({ locale }: { locale: Locale }) =>
     description_en: textFieldSchema({
       locale,
       minLength: 1,
-      maxLength: 255,
+      maxLength: 500,
       isOptional: true,
     }),
     description_ar: textFieldSchema({
       locale,
       minLength: 1,
-      maxLength: 255,
+      maxLength: 500,
       isOptional: true,
     }),
   });
