@@ -1,15 +1,33 @@
 "use client";
 
 import { Spinner } from "@heroui/react";
+import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
+import { AvailablePlacementObject } from "@workspace/types";
 import {
   PlacementCard,
   PlacementPickerProps,
   PlacementType,
+  PaginationComponent,
   cn,
 } from "@workspace/ui";
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Controller, FieldValues, useController } from "react-hook-form";
+
+const PLACEMENT_GROUP_ORDER = [
+  "main",
+  "governorates",
+  "topics",
+  "sections",
+] as const;
+
+function orderPlacementKeys(a: string, b: string) {
+  const indexA = (PLACEMENT_GROUP_ORDER as readonly string[]).indexOf(a);
+  const indexB = (PLACEMENT_GROUP_ORDER as readonly string[]).indexOf(b);
+  const ia = indexA === -1 ? 100 : indexA;
+  const ib = indexB === -1 ? 100 : indexB;
+  return ia - ib;
+}
 
 export function PlacementPicker<T extends FieldValues>({
   control,
@@ -27,7 +45,57 @@ export function PlacementPicker<T extends FieldValues>({
   const { empty } = locale.common.global;
   const { placements: placementsText } = locale.user.kpis.addNewKPI;
 
-  const placements = Object.entries(data?.data || {});
+  const placementEntries = useMemo(
+    () =>
+      Object.entries(data?.data || {}).sort((a, b) =>
+        orderPlacementKeys(a[0], b[0]),
+      ),
+    [data?.data],
+  );
+
+  const flatPlacements = useMemo(() => {
+    const out: { placementType: string; object: AvailablePlacementObject }[] =
+      [];
+    for (const [placementType, placementObjects] of placementEntries) {
+      if (!Array.isArray(placementObjects)) continue;
+      for (const object of placementObjects) {
+        out.push({ placementType, object });
+      }
+    }
+    return out;
+  }, [placementEntries]);
+
+  const pageSize = paginationLimit.kpis;
+  const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    setPage(1);
+  }, [data?.data]);
+
+  const totalRecords = flatPlacements.length;
+
+  const groupedPageSlice = useMemo(() => {
+    const slice = flatPlacements.slice(
+      (page - 1) * pageSize,
+      page * pageSize,
+    );
+    const groups: {
+      placementType: string;
+      objects: AvailablePlacementObject[];
+    }[] = [];
+    for (const item of slice) {
+      const last = groups[groups.length - 1];
+      if (last?.placementType === item.placementType) {
+        last.objects.push(item.object);
+      } else {
+        groups.push({
+          placementType: item.placementType,
+          objects: [item.object],
+        });
+      }
+    }
+    return groups;
+  }, [flatPlacements, page, pageSize]);
 
   const {
     field: { onChange: fieldOnChange, value: fieldValue },
@@ -39,14 +107,14 @@ export function PlacementPicker<T extends FieldValues>({
   useEffect(() => {
     if (
       !isPending &&
-      placements?.length > 0 &&
+      placementEntries?.length > 0 &&
       defaultValue &&
       fieldValue?.length === 0
     )
       fieldOnChange(defaultValue);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPending, defaultValue, placements, fieldValue]);
+  }, [isPending, defaultValue, placementEntries, fieldValue]);
 
   if (isPending) {
     return <Spinner color="primary" size="lg" />;
@@ -64,43 +132,51 @@ export function PlacementPicker<T extends FieldValues>({
               {label}
             </label>
 
-            {placements?.length === 0 && <p>{empty.datasets}</p>}
+            {placementEntries?.length === 0 && <p>{empty.datasets}</p>}
 
-            {placements?.map(([placementType, placementObjects]) => {
-              return (
-                <section key={placementType} className="flex flex-col gap-2">
-                  <h3 className="text-sm font-medium">
-                    {
-                      placementsText[
-                        placementType as keyof typeof placementsText
-                      ]
-                    }
-                  </h3>
+            {groupedPageSlice.map((group) => (
+              <section
+                key={group.placementType}
+                className="flex flex-col gap-2"
+              >
+                <h3 className="text-sm font-medium">
+                  {
+                    placementsText[
+                      group.placementType as keyof typeof placementsText
+                    ]
+                  }
+                </h3>
 
-                  <menu className="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
-                    {placementObjects.map((object) => {
-                      const isSelected = fieldValue?.some(
-                        (value: { id: string; place: string }) =>
-                          value?.id === object?.id,
-                      );
+                <menu className="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
+                  {group.objects.map((object) => {
+                    const isSelected = fieldValue?.some(
+                      (value: { id: string; place: string }) =>
+                        value?.id === object?.id,
+                    );
 
-                      return (
-                        <PlacementCard
-                          key={object?.id}
-                          place={object}
-                          fieldValue={fieldValue}
-                          placementType={placementType as PlacementType}
-                          fieldOnChange={fieldOnChange}
-                          onChange={onChange}
-                          isSelected={isSelected}
-                          isMultiple={isMultiple}
-                        />
-                      );
-                    })}
-                  </menu>
-                </section>
-              );
-            })}
+                    return (
+                      <PlacementCard
+                        key={object?.id}
+                        place={object}
+                        fieldValue={fieldValue}
+                        placementType={group.placementType as PlacementType}
+                        fieldOnChange={fieldOnChange}
+                        onChange={onChange}
+                        isSelected={isSelected}
+                        isMultiple={isMultiple}
+                      />
+                    );
+                  })}
+                </menu>
+              </section>
+            ))}
+
+            <PaginationComponent
+              totalRecords={totalRecords}
+              page={page}
+              pageSize={pageSize}
+              setPage={setPage}
+            />
           </div>
         );
       }}

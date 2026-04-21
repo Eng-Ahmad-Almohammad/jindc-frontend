@@ -11,6 +11,10 @@ export type DashboardPickerProps<T extends FieldValues = FieldValues> = {
   defaultValue?: T[Path<T>];
   isPending?: boolean;
   data?: CustomPaginatedResponse<AvailableDashboard>;
+  page?: number;
+  setPage?: (page: number) => void;
+  /** When false, omit the paginator (e.g. parent renders one shared pagination for multiple pickers). */
+  showPagination?: boolean;
 };
 
 export type DashboardPlacementPickerProps<T extends FieldValues = FieldValues> =

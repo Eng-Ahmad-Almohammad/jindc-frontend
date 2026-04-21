@@ -11,4 +11,6 @@ export type BigNumberPickerProps<T extends FieldValues = FieldValues> = {
   defaultValue?: T[Path<T>];
   isPending?: boolean;
   data?: CustomPaginatedSupersetResponse<AvailableChart>;
+  page?: number;
+  setPage?: (page: number) => void;
 };
