@@ -61,12 +61,14 @@ export function DashboardPicker<T extends FieldValues>({
               const isSelected =
                 String(fieldValue ?? "") === String(dashboard?.id ?? "");
 
-              return (
-                <Card
-                  shadow="sm"
-                  key={dashboard?.id}
-                  onPress={() => {
-                    const newValue = isSelected ? null : dashboard?.id;
+            return (
+              <Card
+                shadow="sm"
+                key={dashboard?.id}
+                onPress={() => {
+                  const newValue = isSelected
+                    ? ""
+                    : String(dashboard?.id ?? "");
 
                     fieldOnChange(newValue);
 
