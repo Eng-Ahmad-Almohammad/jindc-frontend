@@ -27,6 +27,7 @@ export function CreateDashboardHero() {
 
   const { addNewDashboard } = locale.user.dashboards;
   const { buttons } = locale.common.global;
+  const selectedTool = dashboardDraft?.dashboard_tool;
 
   const handleCreateDashboard = async () => {
     const response = await createDashboard({ data: dashboardDraft });
@@ -56,18 +57,42 @@ export function CreateDashboardHero() {
   const { prev, next, isFirstStep, isLastStep } = useStepsHelper({
     isSafeToNavigate,
     setIsSafeToNavigate,
-    steps: [
-      {
-        previousRoute: UserRoutes.HOME_PAGE,
-        route: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_1,
-        nextRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_2,
-      },
-      {
-        previousRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_1,
-        route: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_2,
-        handleNext: handleCreateDashboard,
-      },
-    ],
+    steps:
+      selectedTool === "floresh"
+        ? [
+            {
+              previousRoute: UserRoutes.HOME_PAGE,
+              route: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_1,
+              nextRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_3,
+            },
+            {
+              previousRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_1,
+              route: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_3,
+              nextRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_4,
+            },
+            {
+              previousRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_3,
+              route: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_4,
+              handleNext: handleCreateDashboard,
+            },
+          ]
+        : [
+            {
+              previousRoute: UserRoutes.HOME_PAGE,
+              route: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_1,
+              nextRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_2,
+            },
+            {
+              previousRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_1,
+              route: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_2,
+              nextRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_4,
+            },
+            {
+              previousRoute: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_2,
+              route: UserRoutes.DASHBOARDS_CREATE_PAGE_STEP_4,
+              handleNext: handleCreateDashboard,
+            },
+          ],
   });
 
   return (

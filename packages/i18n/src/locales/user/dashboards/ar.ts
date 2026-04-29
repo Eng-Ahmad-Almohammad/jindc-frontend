@@ -11,6 +11,12 @@ export const dashboardsAr = {
   },
   addNewDashboard: {
     addNewDashboard: "إضافة لوحة بيانية",
+    selectDashboardTool: "اختر أداة اللوحة البيانية",
+    selectedDashboardTool: "أداة اللوحة البيانية المختارة",
+    supersetTool: "سوبرسيت",
+    floreshTool: "فلوريش",
+    enterFloreshUrl: "أدخل رابط تضمين فلوريش",
+    enteredFloreshUrl: "رابط تضمين فلوريش المدخل",
     selectDashboard: "اختر اللوحة البيانية",
     selectArabicDashboard: "اختر اللوحة البيانية العربية",
     selectEnglishDashboard: "اختر اللوحة البيانية الإنجليزية",

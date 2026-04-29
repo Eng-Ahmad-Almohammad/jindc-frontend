@@ -13,14 +13,47 @@ export function useCreateDashboard() {
 
   return useMutation({
     mutationFn: async ({ data }: { data: Partial<CreateDashboardSchema> }) => {
+      const body: Partial<CreateDashboardSchema> & {
+        shared_with_users?: string[];
+        providers?: Array<{
+          provider: "flourish";
+          language: "en" | "ar";
+          embed_type: "script";
+          embed_payload: {
+            html: string;
+          };
+        }>;
+      } = { ...data };
+
+      if (data.dashboard_tool === "floresh" && data.floresh_empeded_url?.trim()) {
+        body.shared_with_users = [];
+        body.providers = [
+          {
+            provider: "flourish",
+            language: "en",
+            embed_type: "script",
+            embed_payload: {
+              html: data.floresh_empeded_url.trim(),
+            },
+          },
+          {
+            provider: "flourish",
+            language: "ar",
+            embed_type: "script",
+            embed_payload: {
+              html: data.floresh_empeded_url.trim(),
+            },
+          },
+        ];
+      }
       const response = await apiPost<
         CustomResponse<CreateDashboardSchema>,
-        Partial<CreateDashboardSchema>
+        typeof body
       >({
         baseUrl: BASE_BACKEND_API,
         endpoint: BackendEndpoints.CREATE_DASHBOARD,
         lang,
-        body: data,
+        body,
       });
 
       return response;

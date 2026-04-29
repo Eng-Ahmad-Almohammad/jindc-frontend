@@ -11,6 +11,12 @@ export const dashboardsEn = {
   },
   addNewDashboard: {
     addNewDashboard: "Add New Dashboard",
+    selectDashboardTool: "Select Dashboard Tool",
+    selectedDashboardTool: "Selected Dashboard Tool",
+    supersetTool: "Superset",
+    floreshTool: "Floresh",
+    enterFloreshUrl: "Enter Floresh embedded URL",
+    enteredFloreshUrl: "Entered Floresh embedded URL",
     selectDashboard: "Select Dashboard",
     selectArabicDashboard: "Select Arabic Dashboard",
     selectEnglishDashboard: "Select English Dashboard",

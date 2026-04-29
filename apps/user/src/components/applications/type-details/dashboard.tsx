@@ -20,13 +20,47 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
 
   const content = (details?.content_object_detail ??
     null) as DashboardType | null;
+  const providers =
+    (
+      content as DashboardType & {
+        providers?: Array<{
+          provider?: string;
+          language?: string;
+          embed_payload?: { html?: string };
+        }>;
+      }
+    )?.providers ?? [];
+  const preferredLanguages =
+    lang === "ar"
+      ? ["ar", "arabic"]
+      : lang === "en"
+        ? ["en", "english"]
+        : [lang];
+  const flourishProvider =
+    providers.find(
+      ({ provider, language }) =>
+        provider === "flourish" &&
+        !!language &&
+        preferredLanguages.includes(language.toLowerCase()),
+    ) ??
+    providers.find(
+      ({ provider, language }) =>
+        provider === "flourish" && language === "multi",
+    ) ??
+    providers.find(({ provider }) => provider === "flourish");
+  const flourishHtml = flourishProvider?.embed_payload?.html?.trim() || "";
   const supersetId =
     lang === "ar"
       ? content?.superset_dashboard_id_ar
       : content?.superset_dashboard_id_en;
-  const dashboardId = content?.id ?? details?.object_id ?? supersetId ?? "";
+  const dashboardId =
+    flourishHtml || content?.id || details?.object_id || supersetId
+      ? content?.id ?? details?.object_id ?? supersetId ?? "flourish-provider"
+      : "";
   const { isOpen, onOpen, onClose } = useDisclosure({ defaultOpen: false });
-  const handleViewDashboard = () => onOpen();
+  const handleViewDashboard = () => {
+    onOpen();
+  };
 
   const dashboardCards = [
     {
@@ -124,6 +158,7 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
           <EmbedDashboard
             dashboardId={dashboardId}
             BASE_BACKEND_API={BASE_BACKEND_API}
+            flourishHtml={flourishHtml}
           />
         )}
       </ViewerModal>

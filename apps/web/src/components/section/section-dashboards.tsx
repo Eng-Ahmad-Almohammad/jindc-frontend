@@ -5,6 +5,7 @@ import { useGetSectionDashboards } from "@/hooks";
 import { Skeleton, Tooltip } from "@heroui/react";
 import { WindowSize, useWindowSize } from "@workspace/hooks";
 import { localize, useI18n } from "@workspace/i18n";
+import type { Dashboard } from "@workspace/types";
 import { EmbedDashboard } from "@workspace/ui";
 import { Carousel, CarouselSlide, WebTitle, cn } from "@workspace/ui";
 import React, { useEffect, useMemo, useState } from "react";
@@ -58,6 +59,38 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
       setSelectedDashboardId(items[0].id);
     }
   }, [items, selectedDashboardId]);
+  const selectedDashboard = items.find(({ id }) => id === selectedDashboardId) as
+    | (Dashboard & {
+        providers?: Array<{
+          provider?: string;
+          language?: string;
+          embed_payload?: { html?: string };
+        }>;
+      })
+    | undefined;
+  const providers = selectedDashboard?.providers ?? [];
+  const preferredLanguages =
+    lang === "ar"
+      ? ["ar", "arabic"]
+      : lang === "en"
+        ? ["en", "english"]
+        : [lang];
+  const flourishProvider =
+    providers.find(
+      ({ provider, language }) =>
+        (provider === "flourish" || provider === "floresh") &&
+        !!language &&
+        preferredLanguages.includes(language.toLowerCase()),
+    ) ??
+    providers.find(
+      ({ provider, language }) =>
+        (provider === "flourish" || provider === "floresh") &&
+        language === "multi",
+    ) ??
+    providers.find(
+      ({ provider }) => provider === "flourish" || provider === "floresh",
+    );
+  const flourishHtml = flourishProvider?.embed_payload?.html?.trim() || "";
 
   return (
     <div className="bg-gray-4 rounded-lg py-5 w-full dark:bg-transparent">
@@ -133,6 +166,8 @@ export function SectionDashboards({ sectionId }: { sectionId: string }) {
                 key={selectedDashboardId}
                 dashboardId={selectedDashboardId}
                 BASE_BACKEND_API={BASE_BACKEND_API}
+                flourishHtml={flourishHtml}
+
               />
             ) : null}
           </>

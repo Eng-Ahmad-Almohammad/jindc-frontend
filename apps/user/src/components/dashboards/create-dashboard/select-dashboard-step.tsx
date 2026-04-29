@@ -24,6 +24,7 @@ export function SelectDashboardStep() {
 
   const draftIdAr = dashboardDraft?.superset_dashboard_id_ar;
   const draftIdEn = dashboardDraft?.superset_dashboard_id_en;
+  const selectedTool = dashboardDraft?.dashboard_tool;
 
   const { control, watch, setValue } = useForm({
     mode: "all",
@@ -52,11 +53,21 @@ export function SelectDashboardStep() {
   }, [draftIdAr, draftIdEn, setValue]);
 
   useEffect(() => {
+    if (selectedTool && selectedTool !== "superset") {
+      setIsSafeToNavigate(false);
+      return;
+    }
+
     const hasBothDashboards = Boolean(
       supersetDashboardIdAr && supersetDashboardIdEn,
     );
     setIsSafeToNavigate(hasBothDashboards);
-  }, [supersetDashboardIdAr, supersetDashboardIdEn, setIsSafeToNavigate]);
+  }, [
+    supersetDashboardIdAr,
+    supersetDashboardIdEn,
+    selectedTool,
+    setIsSafeToNavigate,
+  ]);
 
   return (
     <section className="mt-5 flex flex-col gap-5">

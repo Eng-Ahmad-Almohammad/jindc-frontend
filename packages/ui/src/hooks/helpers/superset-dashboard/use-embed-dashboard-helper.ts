@@ -30,7 +30,6 @@ export function useEmbedDashboardHelper({
     error: tokenError,
     refetch: refetchToken,
   } = useGenerateSupersetEmbedToken({ dashboardId, BASE_BACKEND_API });
-
   useEffect(() => {
     isEmbeddedRef.current = false;
     hasReceivedFirstResizeRef.current = false;
