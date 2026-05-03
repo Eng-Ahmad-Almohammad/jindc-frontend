@@ -156,6 +156,7 @@ export const globalAr = {
   },
   sidebar: {
     sendNote: "إرسال ملاحظة",
+    calendar: "الرزنامة الإحصائية",
     login: "تسجيل دخول",
     logout: "تسجيل خروج",
   },

@@ -156,6 +156,7 @@ export const globalEn = {
   },
   sidebar: {
     sendNote: "Send note",
+    calendar: "Statistical Calendar",
     login: "Login",
     logout: "Logout",
   },
