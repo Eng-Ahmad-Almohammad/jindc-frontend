@@ -28,7 +28,8 @@ export function SelectDashboardToolStep() {
     appendToDashboardDraft({ dashboard_tool: tool });
 
     if (tool === "superset") {
-      removeFromDashboardDraft("floresh_empeded_url");
+      removeFromDashboardDraft("floresh_empeded_url_en");
+      removeFromDashboardDraft("floresh_empeded_url_ar");
     } else {
       removeFromDashboardDraft("superset_dashboard_id_ar");
       removeFromDashboardDraft("superset_dashboard_id_en");

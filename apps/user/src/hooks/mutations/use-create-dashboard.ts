@@ -25,7 +25,10 @@ export function useCreateDashboard() {
         }>;
       } = { ...data };
 
-      if (data.dashboard_tool === "floresh" && data.floresh_empeded_url?.trim()) {
+      const floreshEn = data.floresh_empeded_url_en?.trim();
+      const floreshAr = data.floresh_empeded_url_ar?.trim();
+
+      if (data.dashboard_tool === "floresh" && floreshEn && floreshAr) {
         body.shared_with_users = [];
         body.providers = [
           {
@@ -33,7 +36,7 @@ export function useCreateDashboard() {
             language: "en",
             embed_type: "script",
             embed_payload: {
-              html: data.floresh_empeded_url.trim(),
+              html: floreshEn,
             },
           },
           {
@@ -41,7 +44,7 @@ export function useCreateDashboard() {
             language: "ar",
             embed_type: "script",
             embed_payload: {
-              html: data.floresh_empeded_url.trim(),
+              html: floreshAr,
             },
           },
         ];

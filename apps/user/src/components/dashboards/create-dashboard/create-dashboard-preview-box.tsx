@@ -14,7 +14,8 @@ export function CreateDashboardPreviewBox() {
     selectedArabicDashboard: string;
     selectedEnglishDashboard: string;
     selectedDashboardTool: string;
-    enteredFloreshUrl: string;
+    enteredFloreshUrlEn: string;
+    enteredFloreshUrlAr: string;
     supersetTool: string;
     floreshTool: string;
   };
@@ -46,8 +47,12 @@ export function CreateDashboardPreviewBox() {
           : null,
       },
       {
-        title: addNewDashboard.enteredFloreshUrl,
-        content: dashboardDraft?.floresh_empeded_url || null,
+        title: addNewDashboard.enteredFloreshUrlEn,
+        content: dashboardDraft?.floresh_empeded_url_en?.trim() || null,
+      },
+      {
+        title: addNewDashboard.enteredFloreshUrlAr,
+        content: dashboardDraft?.floresh_empeded_url_ar?.trim() || null,
       },
       {
         title: addNewDashboard.selectedPlace,
