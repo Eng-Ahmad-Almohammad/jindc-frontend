@@ -1,6 +1,7 @@
 "use client";
 
-import { Button } from "@heroui/react";
+import { Button, Tooltip } from "@heroui/react";
+import { useI18n } from "@workspace/i18n";
 import { RotateCcw } from "lucide-react";
 import React, { useTheme } from "next-themes";
 
@@ -10,6 +11,8 @@ const THEME_STORAGE_KEY = "theme";
 
 export function Reset() {
   const { setTheme } = useTheme();
+  const { locale } = useI18n();
+  const { reset: resetTooltip } = locale.web.header.tooltips;
 
   const handleReset = () => {
     if (typeof window === "undefined") return;
@@ -42,12 +45,14 @@ export function Reset() {
   };
 
   return (
-    <Button
-      variant="light"
-      size="sm"
-      isIconOnly
-      startContent={<RotateCcw className="size-4" />}
-      onPress={handleReset}
-    ></Button>
+    <Tooltip content={resetTooltip}>
+      <Button
+        variant="light"
+        size="sm"
+        isIconOnly
+        startContent={<RotateCcw className="size-4" />}
+        onPress={handleReset}
+      />
+    </Tooltip>
   );
 }
