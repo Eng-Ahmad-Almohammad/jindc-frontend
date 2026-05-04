@@ -1,6 +1,8 @@
+"use client";
+
 import { UsersListings } from "@/components";
 import React from "react";
 
-export default async function Page() {
+export default function Page() {
   return <UsersListings />;
 }

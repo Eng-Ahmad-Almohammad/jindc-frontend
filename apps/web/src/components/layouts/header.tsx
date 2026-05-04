@@ -6,11 +6,11 @@ import { WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
 import {
+  FontResizer,
   GrayScale,
   HeaderWrapper,
   LangSwitcher,
   Reset,
-  ResizeFont,
   ThemeSwitcher,
 } from "@workspace/ui";
 import { Home, LogIn } from "lucide-react";
@@ -72,7 +72,7 @@ export function Header() {
           }}
         />
         <ThemeSwitcher />
-        <ResizeFont />
+        <FontResizer />
         <GrayScale />
         <Reset />
         <LangSwitcher />
