@@ -3,6 +3,7 @@
 import { AuditLogDetailRow } from "@/components/audit-logs/audit-log-detail-row";
 import { AuditLogObjectTable } from "@/components/audit-logs/audit-log-object-table";
 import {
+  AUDIT_HIDE_DATA_BEFORE_MODULES,
   filterAuditLogDataObjectForDisplay,
   formatAuditKeyValueCell,
   getLocalizedAuditLogActionChip,
@@ -16,10 +17,7 @@ import React, { useMemo } from "react";
 export function AuditLogDetailsLoaded({ log }: { log: SystemAuditLog }) {
   const { locale, lang } = useI18n();
   const t = locale.user.auditLogs;
-  const actionLabel = getLocalizedAuditLogActionChip(
-    log.action,
-    t.actionChips,
-  );
+  const actionLabel = getLocalizedAuditLogActionChip(log.action, t.actionChips);
 
   const formattedTime = useMemo(() => {
     try {
@@ -32,14 +30,23 @@ export function AuditLogDetailsLoaded({ log }: { log: SystemAuditLog }) {
     }
   }, [lang, log.timestamp]);
 
-  const beforeRows = useMemo(
-    () =>
-      getSortedObjectKeyValueRows({
-        obj: log.data_before as Record<string, unknown> | undefined,
-        formatValue: formatAuditKeyValueCell,
-      }),
-    [log.data_before],
-  );
+  const additionalData = useMemo(() => {
+    const raw = log.additional_data as Record<string, unknown> | undefined;
+    const obj = filterAuditLogDataObjectForDisplay(raw, log.module);
+    return getSortedObjectKeyValueRows({
+      obj,
+      formatValue: formatAuditKeyValueCell,
+    });
+  }, [log.additional_data, log.module]);
+
+  const beforeRows = useMemo(() => {
+    const raw = log.data_before as Record<string, unknown> | undefined;
+    const obj = filterAuditLogDataObjectForDisplay(raw, log.module);
+    return getSortedObjectKeyValueRows({
+      obj,
+      formatValue: formatAuditKeyValueCell,
+    });
+  }, [log.data_before, log.module]);
 
   const afterRows = useMemo(() => {
     const raw = log.data_after as Record<string, unknown> | undefined;
@@ -81,19 +88,21 @@ export function AuditLogDetailsLoaded({ log }: { log: SystemAuditLog }) {
             label={t.fields.sourceIp}
             value={log.source_ip ?? "—"}
           />
-          {log.additional_data &&
-          Object.keys(log.additional_data).length > 0 ? (
-            <AuditLogDetailRow
-              label={t.fields.additionalData}
-              value={formatAuditKeyValueCell(log.additional_data)}
-            />
-          ) : null}
         </CardBody>
       </Card>
 
-      {beforeRows.length > 0 ? (
+      {additionalData.length > 0 ? (
+        <AuditLogObjectTable
+          title={t.sections.additionalData}
+          rows={additionalData}
+        />
+      ) : null}
+
+      {beforeRows.length > 0 &&
+      !AUDIT_HIDE_DATA_BEFORE_MODULES.has(log.module) ? (
         <AuditLogObjectTable title={t.sections.dataBefore} rows={beforeRows} />
       ) : null}
+
       {afterRows.length > 0 ? (
         <AuditLogObjectTable title={t.sections.dataAfter} rows={afterRows} />
       ) : null}

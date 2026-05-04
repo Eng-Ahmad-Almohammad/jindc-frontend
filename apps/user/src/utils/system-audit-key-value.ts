@@ -1,6 +1,11 @@
 /**
  * Matches CSS-like hex colors: `#RGB`, `#RGBA`, `#RRGGBB`, or `#RRGGBBAA` (case-insensitive).
  */
+/** Modules where the "data before" section should be completely hidden. */
+export const AUDIT_HIDE_DATA_BEFORE_MODULES: ReadonlySet<string> = new Set([
+  "feedback",
+]);
+
 export const AUDIT_HEX_COLOR_REGEX =
   /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 
@@ -62,9 +67,34 @@ export const auditLogDataDisplayFiltersByModule: Record<
     ],
     nestedKeyRemovals: [{ parentKey: "description", keys: ["ar", "en"] }],
   },
+  kpi: {
+    excludeTopLevelKeys: ["description_ar", "description_en"],
+    nestedKeyRemovals: [{ parentKey: "description", keys: ["ar", "en"] }],
+  },
+  section: {
+    excludeTopLevelKeys: ["parent_id"],
+  },
+  topic: {
+    excludeTopLevelKeys: ["parent_id"],
+  },
+  folder: {
+    excludeTopLevelKeys: ["parent_id"],
+  },
+  dashboard: {
+    excludeTopLevelKeys: [
+      "object_id",
+      "superset_dashboard_id_ar",
+      "superset_dashboard_id_en",
+    ],
+  },
+  calendar_events: {
+    excludeTopLevelKeys: ["section_id", "topic_id"],
+  },
   kpi_with_trends: {
     excludeTopLevelKeys: [
       "created_by_id",
+      "description_ar",
+      "description_en",
       "id",
       "is_archived",
       "last_cached_at",
@@ -73,6 +103,7 @@ export const auditLogDataDisplayFiltersByModule: Record<
       "previous_version_id",
       "version_number",
     ],
+    nestedKeyRemovals: [{ parentKey: "description", keys: ["ar", "en"] }],
   },
 };
 

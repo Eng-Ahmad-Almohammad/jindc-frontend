@@ -8,6 +8,7 @@ export const auditLogsEn = {
   sections: {
     dataBefore: "Data before",
     dataAfter: "Data after",
+    additionalData: "Additional data",
   },
   fields: {
     timestamp: "Timestamp",

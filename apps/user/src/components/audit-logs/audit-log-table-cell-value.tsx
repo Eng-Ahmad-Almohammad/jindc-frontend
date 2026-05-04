@@ -34,6 +34,16 @@ export function AuditLogTableCellValue({
     );
   }
 
+  if (rowKey?.toLowerCase() === "image" && trimmed && trimmed !== "—") {
+    return (
+      <img
+        src={trimmed}
+        alt="image"
+        className="mx-auto max-h-48 max-w-full rounded-lg object-contain"
+      />
+    );
+  }
+
   if (isAuditLogHexColorString(value)) {
     return (
       <div
