@@ -4,14 +4,29 @@ import { useGetAvailableDashboards } from "@/hooks";
 import { createDashboardSchema } from "@/schemas";
 import { useDashboardStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
-import { DashboardPicker } from "@workspace/ui";
-import React, { useEffect, useRef } from "react";
+import { CustomPaginatedResponse } from "@workspace/api";
+import { AvailableDashboard } from "@workspace/types";
+import { DashboardPicker, PaginationComponent } from "@workspace/ui";
+import React, { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+
+function getAvailableDashboardList(
+  payload: CustomPaginatedResponse<AvailableDashboard> | undefined,
+): AvailableDashboard[] {
+  const raw = payload?.data as
+    | AvailableDashboard[]
+    | { results?: AvailableDashboard[] }
+    | undefined;
+  if (Array.isArray(raw)) return raw;
+  return raw?.results ?? [];
+}
 
 export function SelectDashboardStep() {
   const { locale } = useI18n();
   const hasAppliedDraftRef = useRef(false);
+  const [page, setPage] = useState(1);
 
   const {
     appendToDashboardDraft,
@@ -20,7 +35,7 @@ export function SelectDashboardStep() {
     removeFromDashboardDraft,
   } = useDashboardStore();
 
-  const { data, isPending } = useGetAvailableDashboards();
+  const { data, isPending } = useGetAvailableDashboards({ page });
 
   const draftIdAr = dashboardDraft?.superset_dashboard_id_ar;
   const draftIdEn = dashboardDraft?.superset_dashboard_id_en;
@@ -67,9 +82,12 @@ export function SelectDashboardStep() {
         defaultValue={dashboardDraft?.superset_dashboard_id_ar}
         isPending={isPending}
         data={data}
+        page={page}
+        setPage={setPage}
+        showPagination={false}
         onChange={(value) => {
           if (value) {
-            const dashboard = data?.data?.find(
+            const dashboard = getAvailableDashboardList(data).find(
               (d) => String(d?.id) === String(value),
             );
             appendToDashboardDraft({
@@ -90,9 +108,12 @@ export function SelectDashboardStep() {
         defaultValue={dashboardDraft?.superset_dashboard_id_en}
         isPending={isPending}
         data={data}
+        page={page}
+        setPage={setPage}
+        showPagination={false}
         onChange={(value) => {
           if (value) {
-            const dashboard = data?.data?.find(
+            const dashboard = getAvailableDashboardList(data).find(
               (d) => String(d?.id) === String(value),
             );
             appendToDashboardDraft({
@@ -104,6 +125,13 @@ export function SelectDashboardStep() {
             removeFromDashboardDraft("superset_dashboard_title_en");
           }
         }}
+      />
+
+      <PaginationComponent
+        totalRecords={data?.count ?? 0}
+        page={page}
+        pageSize={paginationLimit.dashboards}
+        setPage={setPage}
       />
     </section>
   );

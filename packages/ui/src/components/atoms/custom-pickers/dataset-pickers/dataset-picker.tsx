@@ -89,7 +89,7 @@ export function DatasetPicker<T extends FieldValues>({
           })}
 
           <PaginationComponent
-            totalRecords={data?.data?.total || 0}
+            totalRecords={data?.data?.total ?? data?.data?.count ?? 0}
             page={page}
             pageSize={paginationLimit?.datasets}
             setPage={setPage}

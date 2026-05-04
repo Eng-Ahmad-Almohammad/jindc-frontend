@@ -19,18 +19,21 @@ import {
 } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
+import { paginationLimit } from "@workspace/constants";
 import { useI18n } from "@workspace/i18n";
 import {
   DashboardPicker,
   DashboardPlacementPicker,
   MultilingualInput,
+  PaginationComponent,
 } from "@workspace/ui";
 import { isUpdateSubmitDisabled } from "@workspace/utils";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export function UpdateDashboardModal() {
   const { locale } = useI18n();
+  const [availableDashboardsPage, setAvailableDashboardsPage] = useState(1);
   const queryClient = useQueryClient();
   const {
     selectedDashboard,
@@ -46,7 +49,7 @@ export function UpdateDashboardModal() {
     useUpdateDashboard();
 
   const { data: availableDashboards, isPending: isDashboardsPending } =
-    useGetAvailableDashboards();
+    useGetAvailableDashboards({ page: availableDashboardsPage });
   const { data: availableSections, isPending: isSectionsPending } =
     useGetAvailableSections({});
 
@@ -149,6 +152,9 @@ export function UpdateDashboardModal() {
             label={addNewDashboardTyped.selectArabicDashboard}
             isPending={isDashboardsPending}
             data={availableDashboards}
+            page={availableDashboardsPage}
+            setPage={setAvailableDashboardsPage}
+            showPagination={false}
           />
 
           <DashboardPicker
@@ -157,6 +163,16 @@ export function UpdateDashboardModal() {
             label={addNewDashboardTyped.selectEnglishDashboard}
             isPending={isDashboardsPending}
             data={availableDashboards}
+            page={availableDashboardsPage}
+            setPage={setAvailableDashboardsPage}
+            showPagination={false}
+          />
+
+          <PaginationComponent
+            totalRecords={availableDashboards?.count ?? 0}
+            page={availableDashboardsPage}
+            pageSize={paginationLimit.dashboards}
+            setPage={setAvailableDashboardsPage}
           />
 
           <MultilingualInput

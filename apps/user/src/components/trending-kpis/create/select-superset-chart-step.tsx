@@ -9,11 +9,12 @@ import { useTrendingKPIsStore } from "@/stores";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useI18n } from "@workspace/i18n";
 import { BigNumberPicker, PlacementPicker } from "@workspace/ui";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export function SelectSupersetChartStep() {
   const { locale } = useI18n();
+  const [chartPage, setChartPage] = useState(1);
 
   const {
     appendToTrendingKpiDraft,
@@ -25,6 +26,7 @@ export function SelectSupersetChartStep() {
 
   const { data, isPending } = useGetAvailableCharts({
     chart_type: "big_number_with_trend",
+    page: chartPage,
   });
 
   const { data: placementsData, isPending: placementsIsPending } =
@@ -86,6 +88,8 @@ export function SelectSupersetChartStep() {
         className="mt-5"
         label={addNewKPI.selectBigNumber}
         defaultValue={trendingKpiDraft?.superset_chart_id}
+        page={chartPage}
+        setPage={setChartPage}
         onChange={(value) => {
           if (value) {
             appendToTrendingKpiDraft({
