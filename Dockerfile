@@ -22,6 +22,7 @@ COPY packages/constants/package.json packages/constants/
 COPY packages/eslint-config/package.json packages/eslint-config/
 COPY packages/hooks/package.json packages/hooks/
 COPY packages/i18n/package.json packages/i18n/
+COPY packages/schemas/package.json packages/schemas/
 COPY packages/tailwind-config/package.json packages/tailwind-config/
 COPY packages/types/package.json packages/types/
 COPY packages/typescript-config/package.json packages/typescript-config/
@@ -56,6 +57,7 @@ RUN mkdir -p \
     /app/packages/eslint-config/.turbo \
     /app/packages/hooks/.turbo \
     /app/packages/i18n/.turbo \
+    /app/packages/schemas/.turbo \
     /app/packages/tailwind-config/.turbo \
     /app/packages/types/.turbo \
     /app/packages/typescript-config/.turbo \
