@@ -197,7 +197,15 @@ export function Sidebar() {
                 >
                   {locale.common.global.sidebar.sendNote}
                 </MultilingualLink>
-
+                <Divider />
+                <MultilingualLink
+                  lang={lang}
+                  href={WebRoutes.STATISTICAL_CALENDAR_PAGE}
+                  className="font-bold px-2  inline-block cursor-pointer"
+                  onClick={onClose}
+                >
+                  {locale.common.global.sidebar.calendar}
+                </MultilingualLink>
                 <Divider />
 
                 <LogoutButton onAfterLogout={onClose} />
