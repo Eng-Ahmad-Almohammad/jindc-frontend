@@ -3,7 +3,7 @@ export const homeAr = {
   routes: {
     footerConfig: "إعدادات التذييل",
     calendarConfig: "إعدادات التقويم",
-    kingdomDetails: "تفاصيل المملكة",
+    kingdomDetails: "تفاصيل الصفحة الرئيسية",
     governorates: "المحافظات",
     dashboards: "لوحات التحكم",
     kpis: "مؤشرات الأداء الرئيسية",
