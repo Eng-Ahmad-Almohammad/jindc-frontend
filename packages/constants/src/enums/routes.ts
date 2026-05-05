@@ -56,7 +56,9 @@ export enum UserRoutes {
 
   // dashboards
   DASHBOARDS_CREATE_PAGE_STEP_1 = "/dashboards/create",
-  DASHBOARDS_CREATE_PAGE_STEP_2 = "/dashboards/create/info",
+  DASHBOARDS_CREATE_PAGE_STEP_2 = "/dashboards/create/select-dashboard",
+  DASHBOARDS_CREATE_PAGE_STEP_3 = "/dashboards/create/floresh-empeded-url",
+  DASHBOARDS_CREATE_PAGE_STEP_4 = "/dashboards/create/info",
 
   // kpis
   KPI_CREATE_PAGE_STEP_1 = "/kpis/create",

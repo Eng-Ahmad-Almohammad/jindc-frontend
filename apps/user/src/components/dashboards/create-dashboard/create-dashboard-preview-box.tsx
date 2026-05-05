@@ -13,10 +13,23 @@ export function CreateDashboardPreviewBox() {
     .addNewDashboard as typeof locale.user.dashboards.addNewDashboard & {
     selectedArabicDashboard: string;
     selectedEnglishDashboard: string;
+    selectedDashboardTool: string;
+    enteredFloreshUrlEn: string;
+    enteredFloreshUrlAr: string;
+    supersetTool: string;
+    floreshTool: string;
   };
 
   const previewBoxes = useMemo(
     () => [
+      {
+        title: addNewDashboard.selectedDashboardTool,
+        content: dashboardDraft?.dashboard_tool
+          ? dashboardDraft.dashboard_tool === "superset"
+            ? addNewDashboard.supersetTool
+            : addNewDashboard.floreshTool
+          : null,
+      },
       {
         title: addNewDashboard.selectedArabicDashboard,
         content: dashboardDraft?.superset_dashboard_id_ar
@@ -32,6 +45,14 @@ export function CreateDashboardPreviewBox() {
             ? `${dashboardDraft.superset_dashboard_title_en} (${dashboardDraft.superset_dashboard_id_en})`
             : dashboardDraft.superset_dashboard_id_en
           : null,
+      },
+      {
+        title: addNewDashboard.enteredFloreshUrlEn,
+        content: dashboardDraft?.floresh_empeded_url_en?.trim() || null,
+      },
+      {
+        title: addNewDashboard.enteredFloreshUrlAr,
+        content: dashboardDraft?.floresh_empeded_url_ar?.trim() || null,
       },
       {
         title: addNewDashboard.selectedPlace,

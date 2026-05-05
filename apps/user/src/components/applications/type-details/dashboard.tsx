@@ -11,22 +11,108 @@ import type {
 } from "@workspace/types";
 import { EmbedDashboard } from "@workspace/ui";
 import { FileText, Info, Link, Pin } from "lucide-react";
-import React from "react";
+import React, { useMemo, useState } from "react";
+
+type FlourishProvider = {
+  provider?: string;
+  language?: string;
+  embed_payload?: { html?: string };
+};
 
 export function Dashboard({ details }: { details: ReviewPoolItem }) {
   const { locale, lang } = useI18n();
   const { dashboardDetails, kpisTrendsPlacementTypes } =
     locale.user.applications;
+  const { english: englishLabel, arabic: arabicLabel } =
+    locale.common.global.lang;
 
   const content = (details?.content_object_detail ??
     null) as DashboardType | null;
-  const supersetId =
-    lang === "ar"
-      ? content?.superset_dashboard_id_ar
-      : content?.superset_dashboard_id_en;
-  const dashboardId = content?.id ?? details?.object_id ?? supersetId ?? "";
+
+  const { flourishHtmlEn, flourishHtmlAr, flourishFallbackHtml } =
+    useMemo(() => {
+      const providers =
+        (
+          content as DashboardType & {
+            providers?: FlourishProvider[];
+          }
+        )?.providers ?? [];
+
+      let en = "";
+      let ar = "";
+      let fallback = "";
+
+      for (const p of providers) {
+        if (p.provider !== "flourish") continue;
+
+        const html = p.embed_payload?.html?.trim();
+        if (!html) continue;
+
+        const langKey = p.language?.toLowerCase() ?? "";
+
+        if (!p.language) {
+          fallback = fallback || html;
+          continue;
+        }
+
+        if (langKey === "multi") {
+          fallback = fallback || html;
+          continue;
+        }
+
+        if (langKey === "en" || langKey === "english") en = en || html;
+        if (langKey === "ar" || langKey === "arabic") ar = ar || html;
+      }
+
+      return {
+        flourishHtmlEn: en,
+        flourishHtmlAr: ar,
+        flourishFallbackHtml: fallback,
+      };
+    }, [content]);
+
+  const flourishHtmlEnResolved = flourishHtmlEn || flourishFallbackHtml;
+  const flourishHtmlArResolved = flourishHtmlAr || flourishFallbackHtml;
+
+  const supersetIdEn = content?.superset_dashboard_id_en;
+  const supersetIdAr = content?.superset_dashboard_id_ar;
+
+  const hasEnglishDashboard =
+    Boolean(flourishHtmlEnResolved.trim()) || Boolean(supersetIdEn);
+  const hasArabicDashboard =
+    Boolean(flourishHtmlArResolved.trim()) || Boolean(supersetIdAr);
+
+  const [modalLang, setModalLang] = useState<"en" | "ar" | null>(null);
+
+  const flourishHtmlActive =
+    modalLang === "en"
+      ? flourishHtmlEnResolved
+      : modalLang === "ar"
+        ? flourishHtmlArResolved
+        : "";
+
+  const supersetIdActive =
+    modalLang === "en" ? supersetIdEn : modalLang === "ar" ? supersetIdAr : "";
+
+  const embedDashboardId =
+    flourishHtmlActive.trim()
+      ? content?.id ??
+        details?.object_id ??
+        supersetIdActive ??
+        "flourish-provider"
+      : supersetIdActive || "";
+
   const { isOpen, onOpen, onClose } = useDisclosure({ defaultOpen: false });
-  const handleViewDashboard = () => onOpen();
+
+  const handleCloseViewer = () => {
+    setModalLang(null);
+    onClose();
+  };
+
+  const openViewer = ({ language }: { language: "en" | "ar" }) => {
+    setModalLang(language);
+    onOpen();
+  };
 
   const dashboardCards = [
     {
@@ -79,17 +165,28 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
         (dashboardDetails as { viewDashboard?: string }).viewDashboard ??
         "View Dashboard",
       content: (
-        <Button
-          size="sm"
-          color="primary"
-          variant="solid"
-          startContent={<Link className="size-4" />}
-          onPress={handleViewDashboard}
-          isDisabled={!dashboardId}
-        >
-          {(dashboardDetails as { viewDashboard?: string }).viewDashboard ??
-            "View Dashboard"}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            color="primary"
+            variant="solid"
+            startContent={<Link className="size-4" />}
+            onPress={() => openViewer({ language: "en" })}
+            isDisabled={!hasEnglishDashboard}
+          >
+            {englishLabel}
+          </Button>
+          <Button
+            size="sm"
+            color="primary"
+            variant="solid"
+            startContent={<Link className="size-4" />}
+            onPress={() => openViewer({ language: "ar" })}
+            isDisabled={!hasArabicDashboard}
+          >
+            {arabicLabel}
+          </Button>
+        </div>
       ),
     },
   ];
@@ -116,14 +213,15 @@ export function Dashboard({ details }: { details: ReviewPoolItem }) {
 
       <ViewerModal
         isOpen={isOpen}
-        onClose={onClose}
+        onClose={handleCloseViewer}
         title={dashboardDetails.title}
         size="5xl"
       >
-        {isOpen && dashboardId && (
+        {isOpen && modalLang && embedDashboardId && (
           <EmbedDashboard
-            dashboardId={dashboardId}
+            dashboardId={embedDashboardId}
             BASE_BACKEND_API={BASE_BACKEND_API}
+            flourishHtml={flourishHtmlActive}
           />
         )}
       </ViewerModal>

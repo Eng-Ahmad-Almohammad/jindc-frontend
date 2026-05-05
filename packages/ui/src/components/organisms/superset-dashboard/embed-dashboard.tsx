@@ -4,19 +4,24 @@ import { Skeleton, Spinner } from "@heroui/react";
 import { useI18n } from "@workspace/i18n";
 import { useEmbedDashboardHelper } from "@workspace/ui";
 import { AlertCircle } from "lucide-react";
-import React from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 
 interface EmbedDashboardProps {
   dashboardId: string;
   height?: string;
   BASE_BACKEND_API: string;
+  flourishHtml?: string;
 }
 
-export function EmbedDashboard({
+function SupersetEmbed({
   dashboardId,
-  height = "600px",
+  height,
   BASE_BACKEND_API,
-}: EmbedDashboardProps) {
+}: {
+  dashboardId: string;
+  height: string;
+  BASE_BACKEND_API: string;
+}) {
   const { locale } = useI18n();
   const { empty } = locale.common.global;
   const { loadingDashboard, dashboardLoadError } = locale.web.section;
@@ -86,5 +91,93 @@ export function EmbedDashboard({
         )}
       </div>
     </div>
+  );
+}
+
+export function EmbedDashboard({
+  dashboardId,
+  height = "600px",
+  BASE_BACKEND_API,
+  flourishHtml = "",
+}: EmbedDashboardProps) {
+  const flourishContainerRef = useRef<HTMLDivElement>(null);
+
+  const normalizedFlourishHtml = useMemo(
+    () => flourishHtml.trim(),
+    [flourishHtml],
+  );
+
+  useEffect(() => {
+    if (!normalizedFlourishHtml || !flourishContainerRef.current) return;
+
+    const container = flourishContainerRef.current;
+    const template = document.createElement("div");
+    template.innerHTML = normalizedFlourishHtml;
+
+    container.innerHTML = "";
+
+    Array.from(template.childNodes).forEach((node) => {
+      if (node.nodeName.toLowerCase() !== "script") {
+        container.appendChild(node.cloneNode(true));
+      }
+    });
+
+    const scriptNodes = template.querySelectorAll("script");
+    scriptNodes.forEach((scriptNode) => {
+      const nextScript = document.createElement("script");
+      Array.from(scriptNode.attributes).forEach((attr) => {
+        nextScript.setAttribute(attr.name, attr.value);
+      });
+      nextScript.text = scriptNode.text;
+      container.appendChild(nextScript);
+    });
+
+    const flourishWindow = window as Window & {
+      Flourish?: {
+        load?: () => void;
+      };
+    };
+
+    const triggerFlourishLoad = () => {
+      flourishWindow.Flourish?.load?.();
+    };
+
+    // Re-run Flourish initialization and retry for hidden->visible tab switches.
+    requestAnimationFrame(triggerFlourishLoad);
+    const timeoutIds = [150, 500, 1000].map((delay) =>
+      window.setTimeout(triggerFlourishLoad, delay),
+    );
+
+    const onVisibilityChange = () => {
+      if (!document.hidden) {
+        triggerFlourishLoad();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    return () => {
+      timeoutIds.forEach((timeoutId) => window.clearTimeout(timeoutId));
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [normalizedFlourishHtml]);
+
+  if (normalizedFlourishHtml) {
+    return (
+      <div className="w-full bg-gray-4 rounded-2xl p-6 z-50 dark:bg-transparent">
+        <div
+          ref={flourishContainerRef}
+          className="w-full overflow-auto"
+          style={{ minHeight: height }}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <SupersetEmbed
+      dashboardId={dashboardId}
+      height={height}
+      BASE_BACKEND_API={BASE_BACKEND_API}
+    />
   );
 }
