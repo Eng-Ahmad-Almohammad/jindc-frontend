@@ -36,6 +36,7 @@ export function AuditLogTableCellValue({
 
   if (rowKey?.toLowerCase() === "image" && trimmed && trimmed !== "—") {
     return (
+      // eslint-disable-next-line @next/next/no-img-element -- dynamic audit-log image URLs are not compatible with next/image constraints
       <img
         src={trimmed}
         alt="image"
