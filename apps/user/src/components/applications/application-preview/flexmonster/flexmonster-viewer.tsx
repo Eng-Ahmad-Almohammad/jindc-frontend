@@ -53,7 +53,10 @@ export function FlexmonsterViewer() {
         <FlexmonsterWrapper
           key={theme}
           toolbar={true}
-          licenseKey="Z7C1-XJ061T-5F6908-1S534D-4N6I6D-2H3O38-580E14-6T5Z6I-5L0T2G-5I4I4Z-4S39"
+          licenseKey={[
+            "Z7YC-XJ134E-313O2O-4P6N2D-4O044S-146235-5K0C71-58490L-263I4A-3N1W21",
+            "Z7LG-XH550K-306M5G-0Z1J40-2L6N6T-535P33-380N17-450N51-2J321N-2L42",
+          ]}
           global={{
             localization:
               lang === "ar" ? "/flexmonster-ar.json" : "/flexmonster-en.json",
