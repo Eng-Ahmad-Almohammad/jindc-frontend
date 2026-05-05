@@ -45,7 +45,8 @@ export function DashboardPlacementPicker<T extends FieldValues>({
         {isPending && <Spinner color="primary" size="lg" />}
 
         {data?.data?.sections?.map((section) => {
-          const isSelected = fieldValue === section?.id;
+          const isSelected =
+            String(fieldValue ?? "") === String(section?.id ?? "");
 
           return (
             <ContentCard
@@ -54,7 +55,7 @@ export function DashboardPlacementPicker<T extends FieldValues>({
               resourceType="topic"
               isPressable
               onPress={() => {
-                const newValue = isSelected ? null : section?.id;
+                const newValue = isSelected ? "" : String(section?.id ?? "");
                 fieldOnChange(newValue);
                 if (onChange) onChange(newValue as T[Path<T>] | null);
               }}
