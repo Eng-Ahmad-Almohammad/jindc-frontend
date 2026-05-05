@@ -1,7 +1,7 @@
 "use client";
 
 import { Sidebar } from "@/components";
-import { Button, Skeleton } from "@heroui/react";
+import { Button, Skeleton, Tooltip } from "@heroui/react";
 import { WebRoutes } from "@workspace/constants";
 import { useCustomRouter } from "@workspace/hooks";
 import { useI18n } from "@workspace/i18n";
@@ -22,6 +22,7 @@ import "../../styles/header.css";
 export function Header() {
   const { push } = useCustomRouter();
   const { locale } = useI18n();
+  const { tooltips: headerTooltips } = locale.web.header;
   const { data: session, status } = useSession();
 
   const userNameContent = useMemo(() => {
@@ -62,15 +63,17 @@ export function Header() {
       <section className="flex w-full items-center gap-2">
         <span className="me-auto">{userNameContent}</span>
 
-        <Button
-          variant="light"
-          endContent={<Home className="size-4" />}
-          size="sm"
-          isIconOnly
-          onPress={() => {
-            push({ href: WebRoutes.HOME_PAGE });
-          }}
-        />
+        <Tooltip content={headerTooltips.home}>
+          <Button
+            variant="light"
+            endContent={<Home className="size-4" />}
+            size="sm"
+            isIconOnly
+            onPress={() => {
+              push({ href: WebRoutes.HOME_PAGE });
+            }}
+          />
+        </Tooltip>
         <ThemeSwitcher />
         <FontResizer />
         <GrayScale />

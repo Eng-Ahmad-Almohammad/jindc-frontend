@@ -1,12 +1,16 @@
 "use client";
 
-import { Button } from "@heroui/react";
+import { Button, Tooltip } from "@heroui/react";
+import { useI18n } from "@workspace/i18n";
 import { Eye } from "lucide-react";
 import React, { useEffect, useState } from "react";
 
 const GRAYSCALE_STORAGE_KEY = "grayscale-enabled";
 
 export function GrayScale() {
+  const { locale } = useI18n();
+  const { grayscale: grayscaleTooltip } = locale.web.header.tooltips;
+
   const [isGrayscale, setIsGrayscale] = useState(() => {
     // Load from localStorage on initial render
     if (typeof window !== "undefined") {
@@ -53,12 +57,14 @@ export function GrayScale() {
   }, [isGrayscale]);
 
   return (
-    <Button
-      variant={isGrayscale ? "solid" : "light"}
-      size="sm"
-      isIconOnly
-      startContent={<Eye className="size-4" />}
-      onPress={() => setIsGrayscale(!isGrayscale)}
-    ></Button>
+    <Tooltip content={grayscaleTooltip}>
+      <Button
+        variant={isGrayscale ? "solid" : "light"}
+        size="sm"
+        isIconOnly
+        startContent={<Eye className="size-4" />}
+        onPress={() => setIsGrayscale(!isGrayscale)}
+      />
+    </Tooltip>
   );
 }

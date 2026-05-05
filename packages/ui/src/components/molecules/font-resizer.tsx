@@ -1,7 +1,8 @@
 "use client";
 
-import { Button } from "@heroui/react";
+import { Button, Tooltip } from "@heroui/react";
 import { LayoutDomId } from "@workspace/constants";
+import { useI18n } from "@workspace/i18n";
 import { AArrowDown, AArrowUp } from "lucide-react";
 import React, { useEffect, useState } from "react";
 
@@ -40,6 +41,9 @@ function ScaleMultiplierBadge({ label }: { label: string }) {
 }
 
 export function FontResizer() {
+  const { locale } = useI18n();
+  const { fontSmaller, fontLarger } = locale.web.header.tooltips;
+
   const [fontScale, setFontScale] = useState(() => {
     // Load from localStorage on initial render
     if (typeof window !== "undefined") {
@@ -107,29 +111,31 @@ export function FontResizer() {
       >
         {showZoomOutIndicator && <ScaleMultiplierBadge label={scaleLabel} />}
 
-        <Button
-          variant="light"
-          size="sm"
-          isIconOnly
-          className="px-0"
-          style={{
-            width: ZOOM_BTN_PX,
-            height: ZOOM_BTN_PX,
-            minWidth: ZOOM_BTN_PX,
-            minHeight: ZOOM_BTN_PX,
-            maxWidth: ZOOM_BTN_PX,
-            maxHeight: ZOOM_BTN_PX,
-          }}
-          onPress={() =>
-            setFontScale((p) => Math.max(FONT_SCALE_MIN, p - FONT_SCALE_STEP))
-          }
-        >
-          <AArrowDown
-            size={ZOOM_ICON_PX}
-            aria-hidden
-            className="pointer-events-none shrink-0"
-          />
-        </Button>
+        <Tooltip content={fontSmaller}>
+          <Button
+            variant="light"
+            size="sm"
+            isIconOnly
+            className="px-0"
+            style={{
+              width: ZOOM_BTN_PX,
+              height: ZOOM_BTN_PX,
+              minWidth: ZOOM_BTN_PX,
+              minHeight: ZOOM_BTN_PX,
+              maxWidth: ZOOM_BTN_PX,
+              maxHeight: ZOOM_BTN_PX,
+            }}
+            onPress={() =>
+              setFontScale((p) => Math.max(FONT_SCALE_MIN, p - FONT_SCALE_STEP))
+            }
+          >
+            <AArrowDown
+              size={ZOOM_ICON_PX}
+              aria-hidden
+              className="pointer-events-none shrink-0"
+            />
+          </Button>
+        </Tooltip>
       </div>
 
       <div
@@ -137,33 +143,35 @@ export function FontResizer() {
         style={{ width: ZOOM_BTN_PX, height: ZOOM_BTN_PX }}
       >
         {showZoomInIndicator && <ScaleMultiplierBadge label={scaleLabel} />}
-        <Button
-          variant="light"
-          size="sm"
-          isIconOnly
-          className="px-0"
-          style={{
-            width: ZOOM_BTN_PX,
-            height: ZOOM_BTN_PX,
-            minWidth: ZOOM_BTN_PX,
-            minHeight: ZOOM_BTN_PX,
-            maxWidth: ZOOM_BTN_PX,
-            maxHeight: ZOOM_BTN_PX,
-          }}
-          onPress={() =>
-            setFontScale((p) =>
-              BASE_FONT_SIZE * (p + FONT_SCALE_STEP) > MAX_ROOT_FONT_PX
-                ? p
-                : p + FONT_SCALE_STEP,
-            )
-          }
-        >
-          <AArrowUp
-            size={ZOOM_ICON_PX}
-            aria-hidden
-            className="pointer-events-none shrink-0"
-          />
-        </Button>
+        <Tooltip content={fontLarger}>
+          <Button
+            variant="light"
+            size="sm"
+            isIconOnly
+            className="px-0"
+            style={{
+              width: ZOOM_BTN_PX,
+              height: ZOOM_BTN_PX,
+              minWidth: ZOOM_BTN_PX,
+              minHeight: ZOOM_BTN_PX,
+              maxWidth: ZOOM_BTN_PX,
+              maxHeight: ZOOM_BTN_PX,
+            }}
+            onPress={() =>
+              setFontScale((p) =>
+                BASE_FONT_SIZE * (p + FONT_SCALE_STEP) > MAX_ROOT_FONT_PX
+                  ? p
+                  : p + FONT_SCALE_STEP,
+              )
+            }
+          >
+            <AArrowUp
+              size={ZOOM_ICON_PX}
+              aria-hidden
+              className="pointer-events-none shrink-0"
+            />
+          </Button>
+        </Tooltip>
       </div>
     </div>
   );

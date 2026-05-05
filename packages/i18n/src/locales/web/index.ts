@@ -2,7 +2,7 @@ import { applicationsAr, applicationsEn } from "./applications";
 import { authAr, authEn } from "./auth";
 import { footerAr, footerEn } from "./footer";
 import { govAr, govEn } from "./gov";
-import { headerAr, headerEn } from "./header";
+import { headerAr ,headerEn  } from "./header";
 import { landingPageAr, landingPageEn } from "./landing-page";
 import { mainTopicsAr, mainTopicsEn } from "./main-topic";
 import { profileAr, profileEn } from "./profile";
