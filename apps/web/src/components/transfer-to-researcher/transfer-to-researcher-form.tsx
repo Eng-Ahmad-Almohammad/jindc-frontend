@@ -90,6 +90,7 @@ export function TransferToResearcherForm({
         <UploadCloudIcon className="size-8" />
         <p className="text-sm font-medium">{form.attachment}</p>
         <p className="text-xs text-default-500">{form.attachmentPdfOnly}</p>
+        <p className="text-xs text-red-500 font-bold">{form.attachmentNote}</p>
       </div>
     ),
   });
@@ -154,6 +155,7 @@ export function TransferToResearcherForm({
           classNames={{
             listingItem: "border-2 border-dashed border-gray-400",
           }}
+          
         />
       </div>
 
