@@ -66,6 +66,7 @@ export const applicationsAr = {
       reasonPlaceholder: "أدخل سبب التحويل",
       attachment: "المرفق",
       attachmentPdfOnly: "رفع ملفات PDF فقط",
+      attachmentNote:"أرفق وثيقة رسمية تثبت أنك باحث",
       confirmation: "أؤكد أنني فهمت التعليمات وأوافق على طلب التحويل",
       submit: "إرسال",
       errorMessages: {

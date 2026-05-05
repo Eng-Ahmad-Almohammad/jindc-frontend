@@ -67,6 +67,7 @@ export const applicationsEn = {
       reasonPlaceholder: "Enter the reason for transfer",
       attachment: "Attachment",
       attachmentPdfOnly: "Upload PDF files only",
+      attachmentNote:"Attach a formal document that proves you are a researcher",
       confirmation:
         "I acknowledge that I have read the instructions and agree to the transfer request",
       submit: "Submit",
